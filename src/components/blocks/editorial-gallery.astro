@@ -1,30 +1,8 @@
 ---
 import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialGalleryBlock } from "../../../emdash-env";
 
-type EmDashImage = {
-	id: string;
-	src?: string;
-	alt?: string;
-	caption?: string;
-	width?: number;
-	height?: number;
-};
-
-type GalleryRow = {
-	image: EmDashImage;
-	caption?: string | null;
-};
-
-type EditorialGalleryValue = {
-	_type: "editorial_gallery";
-	_version: number;
-	_key: string;
-	heading?: string | null;
-	images: GalleryRow[];
-	anchor_id?: string | null;
-};
-
-type Props = BlockComponentProps<EditorialGalleryValue>;
+type Props = BlockComponentProps<PageContentEditorialGalleryBlock>;
 
 const { value, blockKey } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;

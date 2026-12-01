@@ -1,25 +1,8 @@
 ---
 import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialImageBlock } from "../../../emdash-env";
 
-type EmDashImage = {
-	id: string;
-	src?: string;
-	alt?: string;
-	caption?: string;
-	width?: number;
-	height?: number;
-};
-
-type EditorialImageValue = {
-	_type: "editorial_image";
-	_version: number;
-	_key: string;
-	image: EmDashImage;
-	image_caption?: string | null;
-	anchor_id?: string | null;
-};
-
-type Props = BlockComponentProps<EditorialImageValue>;
+type Props = BlockComponentProps<PageContentEditorialImageBlock>;
 
 const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;

@@ -1,16 +1,8 @@
 ---
 import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialQuoteBlock } from "../../../emdash-env";
 
-type EditorialQuoteValue = {
-	_type: "editorial_quote";
-	_version: number;
-	_key: string;
-	quote: string;
-	attribution?: string | null;
-	anchor_id?: string | null;
-};
-
-type Props = BlockComponentProps<EditorialQuoteValue>;
+type Props = BlockComponentProps<PageContentEditorialQuoteBlock>;
 
 const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
