@@ -1,0 +1,97 @@
+{
+	"id": "0006_page-hero-blocks",
+	"description": "Add Pages-only editorial hero block types",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_hero_bleed",
+				"label": "Hero a tutta larghezza",
+				"description": "Immagine a tutta larghezza con titolo della pagina e sottotitolo opzionale",
+				"icon": "browser",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "subtitle",
+						"label": "Sottotitolo",
+						"type": "string"
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_hero_split",
+				"label": "Hero testo e immagine",
+				"description": "Titolo della pagina e immagine affiancati",
+				"icon": "columns",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "subtitle",
+						"label": "Sottotitolo",
+						"type": "string"
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "pages",
+			"field": "content",
+			"set": {
+				"validation": {
+					"allowedTypes": [
+						"editorial_hero_bleed",
+						"editorial_hero_split",
+						"editorial_prose",
+						"editorial_split",
+						"editorial_image",
+						"editorial_gallery",
+						"editorial_quote"
+					],
+					"maxItems": 40
+				}
+			}
+		}
+	]
+}

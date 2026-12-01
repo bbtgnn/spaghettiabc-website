@@ -22,6 +22,11 @@ const RESERVED_ROOT_SEGMENTS = new Set([
 	"_astro",
 ]);
 
+const PAGE_HERO_TYPES = new Set([
+	"editorial_hero_bleed",
+	"editorial_hero_split",
+]);
+
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 
@@ -49,6 +54,10 @@ const seo = getSeoMeta(page, {
 	siteUrl: Astro.url.origin,
 	path,
 });
+
+const firstBlockType = page.data.content?.[0]?._type;
+const hasLeadingHero =
+	typeof firstBlockType === "string" && PAGE_HERO_TYPES.has(firstBlockType);
 ---
 
 <Base
@@ -60,12 +69,20 @@ const seo = getSeoMeta(page, {
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 >
 	<article class="editorial-page">
-		<header class="editorial-page__header shell">
-			<h1 class="editorial-page__title" {...page.edit.title}>
-				{page.data.title}
-			</h1>
-		</header>
-		<EditorialBlocks value={page.data.content} />
+		{
+			!hasLeadingHero && (
+				<header class="editorial-page__header shell">
+					<h1 class="editorial-page__title" {...page.edit.title}>
+						{page.data.title}
+					</h1>
+				</header>
+			)
+		}
+		<EditorialBlocks
+			value={page.data.content}
+			pageTitle={page.data.title}
+			pageTitleEdit={page.edit.title}
+		/>
 	</article>
 </Base>
 

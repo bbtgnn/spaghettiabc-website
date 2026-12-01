@@ -1,0 +1,142 @@
+---
+import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialHeroBleedBlock } from "../../../emdash-env";
+
+type Props = BlockComponentProps<PageContentEditorialHeroBleedBlock> & {
+	pageTitle?: string;
+	pageTitleEdit?: Record<string, unknown>;
+};
+
+const { value, pageTitle, pageTitleEdit } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const subtitle = value.subtitle?.trim();
+const imageCaption = value.image_caption?.trim();
+const hasImage = Boolean(value.image?.id);
+const titleEdit = pageTitleEdit ?? {};
+---
+
+<section class="editorial-hero-bleed" id={anchorId}>
+	<div
+		class:list={[
+			"editorial-hero-bleed__stage",
+			!hasImage && "editorial-hero-bleed__stage--empty",
+		]}
+	>
+		{
+			hasImage && value.image && (
+				<div class="editorial-hero-bleed__media" aria-hidden="true">
+					<Image image={value.image} />
+				</div>
+			)
+		}
+		<div class="editorial-hero-bleed__scrim" aria-hidden="true"></div>
+		<div class="editorial-hero-bleed__copy">
+			{
+				pageTitle && (
+					<h1 class="editorial-hero-bleed__title" {...titleEdit}>
+						{pageTitle}
+					</h1>
+				)
+			}
+			{
+				subtitle && (
+					<p class="type-body editorial-hero-bleed__subtitle">{subtitle}</p>
+				)
+			}
+		</div>
+	</div>
+	{
+		imageCaption && (
+			<p class="editorial-hero-bleed__caption shell">{imageCaption}</p>
+		)
+	}
+</section>
+
+<style>
+	.editorial-hero-bleed {
+		display: grid;
+		gap: var(--space-2);
+		width: 100%;
+	}
+
+	.editorial-hero-bleed__stage {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		isolation: isolate;
+		width: 100%;
+		min-height: clamp(28rem, 62vh, 40rem);
+		background: var(--surface-strong);
+	}
+
+	.editorial-hero-bleed__media {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.editorial-hero-bleed__media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.editorial-hero-bleed__scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			180deg,
+			color-mix(in oklab, var(--ink) 45%, transparent) 0%,
+			color-mix(in oklab, var(--ink) 28%, transparent) 42%,
+			color-mix(in oklab, var(--ink) 55%, transparent) 100%
+		);
+		pointer-events: none;
+	}
+
+	.editorial-hero-bleed__stage--empty .editorial-hero-bleed__scrim {
+		background: color-mix(in oklab, var(--ink) 18%, var(--surface));
+	}
+
+	.editorial-hero-bleed__copy {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		width: min(100%, 36rem);
+		padding: 4.5rem var(--gutter) 3rem;
+		text-align: center;
+	}
+
+	.editorial-hero-bleed__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.875rem, 4vw, 3rem);
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+		font-weight: var(--font-display-weight);
+		color: #fff;
+		text-wrap: balance;
+	}
+
+	.editorial-hero-bleed__subtitle {
+		margin: 0;
+		width: 100%;
+		max-width: 32ch;
+		color: color-mix(in oklab, #fff 88%, transparent);
+	}
+
+	.editorial-hero-bleed__caption {
+		margin: 0;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+		max-width: var(--measure);
+	}
+</style>

@@ -12,6 +12,45 @@
 	},
 	"blockTypes": [
 		{
+			"slug": "editorial_hero_bleed",
+			"label": "Hero a tutta larghezza",
+			"description": "Immagine a tutta larghezza con titolo della pagina e sottotitolo opzionale",
+			"icon": "browser",
+			"category": "Editoriale",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
+						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_hero_split",
+			"label": "Hero testo e immagine",
+			"description": "Titolo della pagina e immagine affiancati",
+			"icon": "columns",
+			"category": "Editoriale",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
+						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
+						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+					]
+				}
+			]
+		},
+		{
 			"slug": "editorial_prose",
 			"label": "Testo",
 			"description": "Testo lungo a colonna singola",
@@ -513,6 +552,8 @@
 					"type": "blocks",
 					"validation": {
 						"allowedTypes": [
+							"editorial_hero_bleed",
+							"editorial_hero_split",
 							"editorial_prose",
 							"editorial_split",
 							"editorial_image",
@@ -1772,43 +1813,23 @@
 					"title": "Training for companies",
 					"content": [
 						{
-							"_type": "editorial_split",
+							"_type": "editorial_hero_bleed",
 							"_version": 1,
-							"_key": "training-en-split",
-							"heading": "Training for companies",
-							"image_first": true,
+							"_key": "training-en-hero-bleed",
+							"subtitle": "Food culture for teams and professionals. Paths and meetings built around food culture — placeholder to replace.",
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
 									"alt": "Set table, training placeholder",
 									"filename": "training-cover.jpg"
 								}
-							},
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-en-prose",
 							"body": [
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "Food culture for teams and professionals",
-											"_key": "training-en-sub-s0"
-										}
-									],
-									"_key": "training-en-sub-b0"
-								},
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "Paths and meetings built around food culture — placeholder to replace.",
-											"_key": "training-en-excerpt-s0"
-										}
-									],
-									"_key": "training-en-excerpt-b0"
-								},
 								{
 									"_type": "block",
 									"style": "normal",
@@ -1848,43 +1869,23 @@
 					"title": "Formazione per aziende",
 					"content": [
 						{
-							"_type": "editorial_split",
+							"_type": "editorial_hero_bleed",
 							"_version": 1,
-							"_key": "training-it-split",
-							"heading": "Formazione per aziende",
-							"image_first": true,
+							"_key": "training-it-hero-bleed",
+							"subtitle": "Cultura del cibo per team e professionisti. Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
 									"alt": "Tavolo apparecchiato, placeholder formazione",
 									"filename": "training-cover.jpg"
 								}
-							},
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-it-prose",
 							"body": [
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "Cultura del cibo per team e professionisti",
-											"_key": "training-it-sub-s0"
-										}
-									],
-									"_key": "training-it-sub-b0"
-								},
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
-											"_key": "training-it-excerpt-s0"
-										}
-									],
-									"_key": "training-it-excerpt-b0"
-								},
 								{
 									"_type": "block",
 									"style": "normal",
@@ -1923,6 +1924,20 @@
 					"title": "About",
 					"content": [
 						{
+							"_type": "editorial_hero_split",
+							"_version": 1,
+							"_key": "about-en-hero-split",
+							"subtitle": "Food, stories, and places",
+							"image_first": true,
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+									"alt": "Group at the table, about placeholder",
+									"filename": "about-cover.jpg"
+								}
+							}
+						},
+						{
 							"_type": "editorial_prose",
 							"_version": 1,
 							"_key": "about-en-prose",
@@ -1953,6 +1968,19 @@
 				"data": {
 					"title": "Chi siamo",
 					"content": [
+						{
+							"_type": "editorial_hero_split",
+							"_version": 1,
+							"_key": "about-it-hero-split",
+							"subtitle": "Cibo, storie e luoghi",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+									"alt": "Gruppo a tavola, placeholder chi siamo",
+									"filename": "about-cover.jpg"
+								}
+							}
+						},
 						{
 							"_type": "editorial_prose",
 							"_version": 1,

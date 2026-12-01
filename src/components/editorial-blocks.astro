@@ -1,6 +1,8 @@
 ---
-import { Blocks, defineBlockComponents } from "emdash/ui";
+import { defineBlockComponents, type BlockComponent } from "emdash/ui";
 import type { LibriComposedBodyBlock, PageContentBlock } from "../../emdash-env";
+import EditorialHeroBleed from "./blocks/editorial-hero-bleed.astro";
+import EditorialHeroSplit from "./blocks/editorial-hero-split.astro";
 import EditorialProse from "./blocks/editorial-prose.astro";
 import EditorialSplit from "./blocks/editorial-split.astro";
 import EditorialImage from "./blocks/editorial-image.astro";
@@ -10,11 +12,27 @@ import EditorialQuote from "./blocks/editorial-quote.astro";
 /** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
 export type EditorialBlock = PageContentBlock | LibriComposedBodyBlock;
 
+/** Extra page-title props heroes read; other blocks ignore them. */
+type EditorialBlockComponent = BlockComponent<PageContentBlock> &
+	((props: {
+		value: PageContentBlock;
+		index: number;
+		blockKey: string;
+		pageTitle?: string;
+		pageTitleEdit?: Record<string, unknown>;
+	}) => unknown);
+
+const HERO_TYPES = new Set(["editorial_hero_bleed", "editorial_hero_split"]);
+
 interface Props {
 	value?: readonly EditorialBlock[] | null;
+	pageTitle?: string;
+	pageTitleEdit?: Record<string, unknown>;
 }
 
 const components = defineBlockComponents<PageContentBlock>({
+	editorial_hero_bleed: EditorialHeroBleed,
+	editorial_hero_split: EditorialHeroSplit,
 	editorial_prose: EditorialProse,
 	editorial_split: EditorialSplit,
 	editorial_image: EditorialImage,
@@ -22,11 +40,106 @@ const components = defineBlockComponents<PageContentBlock>({
 	editorial_quote: EditorialQuote,
 });
 
-const { value } = Astro.props;
+const { value, pageTitle, pageTitleEdit } = Astro.props;
+const blocks = (Array.isArray(value) ? value : []) as PageContentBlock[];
+
+type BlockEntry = {
+	block: PageContentBlock;
+	index: number;
+	Component: EditorialBlockComponent | undefined;
+};
+
+const entries: BlockEntry[] = blocks.map((block, index) => ({
+	block,
+	index,
+	// Map lookup widens to a union of specific components; cast back to the
+	// shared renderer signature so `value={block}` stays a PageContentBlock.
+	Component: components[block._type] as EditorialBlockComponent | undefined,
+}));
+
+if (import.meta.env.DEV) {
+	for (const { block, Component } of entries) {
+		if (!Component) {
+			console.warn(
+				`[emdash] No component was provided for block type "${block._type}".`,
+			);
+		}
+	}
+}
+
+type Segment =
+	| { kind: "hero"; entry: BlockEntry }
+	| { kind: "shell"; entries: BlockEntry[] };
+
+const segments: Segment[] = [];
+for (const entry of entries) {
+	if (HERO_TYPES.has(entry.block._type)) {
+		segments.push({ kind: "hero", entry });
+		continue;
+	}
+	const last = segments.at(-1);
+	if (last?.kind === "shell") {
+		last.entries.push(entry);
+	} else {
+		segments.push({ kind: "shell", entries: [entry] });
+	}
+}
+
+const startsWithHero = segments[0]?.kind === "hero";
 ---
 
-<div class="editorial-blocks shell">
-	<Blocks value={value as PageContentBlock[] | null | undefined} components={components} />
+<div
+	class:list={[
+		"editorial-blocks",
+		startsWithHero && "editorial-blocks--hero-first",
+	]}
+>
+	{
+		segments.map((segment) => {
+			if (segment.kind === "hero") {
+				const { block, index, Component } = segment.entry;
+				if (!Component) {
+					return import.meta.env.DEV ? (
+						<div role="alert" data-emdash-missing-block={block._type}>
+							No component was provided for block type “{block._type}”.
+						</div>
+					) : null;
+				}
+				return (
+					<Component
+						value={block}
+						index={index}
+						blockKey={block._key}
+						pageTitle={pageTitle}
+						pageTitleEdit={pageTitleEdit}
+					/>
+				);
+			}
+
+			return (
+				<div class="editorial-blocks__shell shell">
+					{segment.entries.map(({ block, index, Component }) => {
+						if (!Component) {
+							return import.meta.env.DEV ? (
+								<div role="alert" data-emdash-missing-block={block._type}>
+									No component was provided for block type “{block._type}”.
+								</div>
+							) : null;
+						}
+						return (
+							<Component
+								value={block}
+								index={index}
+								blockKey={block._key}
+								pageTitle={pageTitle}
+								pageTitleEdit={pageTitleEdit}
+							/>
+						);
+					})}
+				</div>
+			);
+		})
+	}
 </div>
 
 <style>
@@ -36,7 +149,16 @@ const { value } = Astro.props;
 		padding-block: var(--space-5) var(--space-7);
 	}
 
-	.editorial-blocks :global(> *) {
+	.editorial-blocks--hero-first {
+		padding-block-start: 0;
+	}
+
+	.editorial-blocks__shell {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.editorial-blocks__shell :global(> *) {
 		min-width: 0;
 	}
 </style>
