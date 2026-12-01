@@ -1,0 +1,260 @@
+{
+	"id": "0004_editorial-page-blocks",
+	"description": "createBlockType editorial_*; createCollection pages; addField libri.composed_body; removeField libri.content; deleteCollection training",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_gallery",
+				"label": "Gallery",
+				"description": "Ordered set of images with captions",
+				"icon": "images",
+				"category": "Editorial",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Heading",
+						"type": "string"
+					},
+					{
+						"slug": "images",
+						"label": "Images",
+						"type": "repeater",
+						"required": true,
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Image",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "caption",
+									"label": "Caption",
+									"type": "string"
+								}
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "Anchor ID",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_image",
+				"label": "Image",
+				"description": "Full-width image with optional caption",
+				"icon": "image",
+				"category": "Editorial",
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Image",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Image caption",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "Anchor ID",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_prose",
+				"label": "Text",
+				"description": "Single-column long-form copy",
+				"icon": "article",
+				"category": "Editorial",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Heading",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Body",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "anchor_id",
+						"label": "Anchor ID",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_quote",
+				"label": "Quote",
+				"description": "Pull quote with optional attribution",
+				"icon": "quotes",
+				"category": "Editorial",
+				"fields": [
+					{
+						"slug": "quote",
+						"label": "Quote",
+						"type": "text",
+						"required": true
+					},
+					{
+						"slug": "attribution",
+						"label": "Attribution",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "Anchor ID",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_split",
+				"label": "Text and image",
+				"description": "Two-column text beside an image",
+				"icon": "square-half",
+				"category": "Editorial",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Heading",
+						"type": "string",
+						"required": true
+					},
+					{
+						"slug": "body",
+						"label": "Body",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Image",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Image caption",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Image first",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "Anchor ID",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "pages",
+				"label": "Pages",
+				"labelSingular": "Page",
+				"icon": "article-medium",
+				"urlPattern": "/{slug}",
+				"titleField": "title",
+				"sortOrder": 40,
+				"supports": [
+					"drafts",
+					"preview",
+					"revisions",
+					"search",
+					"seo"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote"
+						],
+						"maxItems": 40
+					}
+				}
+			]
+		},
+		{
+			"op": "addField",
+			"collection": "libri",
+			"field": {
+				"slug": "composed_body",
+				"label": "Content",
+				"type": "blocks",
+				"validation": {
+					"allowedTypes": [
+						"editorial_prose",
+						"editorial_split",
+						"editorial_image",
+						"editorial_gallery",
+						"editorial_quote"
+					],
+					"maxItems": 40
+				}
+			}
+		},
+		{
+			"op": "removeField",
+			"collection": "libri",
+			"field": "content"
+		},
+		{
+			"op": "deleteCollection",
+			"collection": "training"
+		}
+	],
+	"backfills": [
+		{
+			"id": "libri-composed_body",
+			"collection": "libri",
+			"to": "composed_body",
+			"from": "content",
+			"transform": "module",
+			"locales": "all"
+		}
+	]
+}

@@ -10,6 +10,112 @@
 		"title": "Spaghetti ABC",
 		"tagline": "Travel and tours"
 	},
+	"blockTypes": [
+		{
+			"slug": "editorial_prose",
+			"label": "Text",
+			"description": "Single-column long-form copy",
+			"icon": "article",
+			"category": "Editorial",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "Heading", "type": "string" },
+						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
+						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_split",
+			"label": "Text and image",
+			"description": "Two-column text beside an image",
+			"icon": "square-half",
+			"category": "Editorial",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "Heading", "type": "string", "required": true },
+						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
+						{ "slug": "image", "label": "Image", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Image caption", "type": "string" },
+						{ "slug": "image_first", "label": "Image first", "type": "boolean" },
+						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_image",
+			"label": "Image",
+			"description": "Full-width image with optional caption",
+			"icon": "image",
+			"category": "Editorial",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "image", "label": "Image", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Image caption", "type": "string" },
+						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_gallery",
+			"label": "Gallery",
+			"description": "Ordered set of images with captions",
+			"icon": "images",
+			"category": "Editorial",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "heading", "label": "Heading", "type": "string" },
+						{
+							"slug": "images",
+							"label": "Images",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"subFields": [
+									{ "slug": "image", "label": "Image", "type": "image", "required": true },
+									{ "slug": "caption", "label": "Caption", "type": "string" }
+								]
+							}
+						},
+						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_quote",
+			"label": "Quote",
+			"description": "Pull quote with optional attribution",
+			"icon": "quotes",
+			"category": "Editorial",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "quote", "label": "Quote", "type": "text", "required": true },
+						{ "slug": "attribution", "label": "Attribution", "type": "string" },
+						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+					]
+				}
+			]
+		}
+	],
 	"collections": [
 		{
 			"slug": "homepage",
@@ -361,21 +467,30 @@
 					"type": "string"
 				},
 				{
-					"slug": "content",
+					"slug": "composed_body",
 					"label": "Content",
-					"type": "portableText",
-					"searchable": true
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote"
+						],
+						"maxItems": 40
+					}
 				}
 			]
 		},
 		{
-			"slug": "training",
-			"label": "Formazione",
-			"labelSingular": "Formazione",
-			"icon": "graduation-cap",
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"icon": "article-medium",
 			"sortOrder": 40,
-			"routable": false,
-			"urlPattern": "/training",
+			"routable": true,
+			"urlPattern": "/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -393,26 +508,19 @@
 					"searchable": true
 				},
 				{
-					"slug": "subtitle",
-					"label": "Subtitle",
-					"type": "string"
-				},
-				{
-					"slug": "cover",
-					"label": "Cover",
-					"type": "image"
-				},
-				{
-					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text",
-					"searchable": true
-				},
-				{
 					"slug": "content",
 					"label": "Content",
-					"type": "portableText",
-					"searchable": true
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote"
+						],
+						"maxItems": 40
+					}
 				}
 			]
 		},
@@ -1251,30 +1359,37 @@
 					},
 					"buy_url": "https://example.com/shop/puglia-international",
 					"buy_label": "Buy",
-					"content": [
+					"composed_body": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-en-prose",
+							"body": [
 								{
-									"_type": "span",
-									"text": "This is the International edition page for the Libro. The text is a placeholder: replace it from the admin with the definitive description of the volume.",
-									"_key": "libro-intl-en-s0"
-								}
-							],
-							"_key": "libro-intl-en-b0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "This is the International edition page for the Libro. The text is a placeholder: replace it from the admin with the definitive description of the volume.",
+											"_key": "libro-intl-en-s0"
+										}
+									],
+									"_key": "libro-intl-en-b0"
+								},
 								{
-									"_type": "span",
-									"text": "Chapters, previews, and publication details will go here.",
-									"_key": "libro-intl-en-s1"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Chapters, previews, and publication details will go here.",
+											"_key": "libro-intl-en-s1"
+										}
+									],
+									"_key": "libro-intl-en-b1"
 								}
-							],
-							"_key": "libro-intl-en-b1"
+							]
 						}
 					]
 				}
@@ -1297,30 +1412,37 @@
 					},
 					"buy_url": "https://example.com/shop/puglia-international",
 					"buy_label": "Acquista",
-					"content": [
+					"composed_body": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-it-prose",
+							"body": [
 								{
-									"_type": "span",
-									"text": "Questa è la Scheda Edizione internazionale del Libro. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione definitiva del volume.",
-									"_key": "libro-intl-it-s0"
-								}
-							],
-							"_key": "libro-intl-it-b0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Questa è la Scheda Edizione internazionale del Libro. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione definitiva del volume.",
+											"_key": "libro-intl-it-s0"
+										}
+									],
+									"_key": "libro-intl-it-b0"
+								},
 								{
-									"_type": "span",
-									"text": "Qui andranno capitoli, anteprime e dettagli di pubblicazione.",
-									"_key": "libro-intl-it-s1"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Qui andranno capitoli, anteprime e dettagli di pubblicazione.",
+											"_key": "libro-intl-it-s1"
+										}
+									],
+									"_key": "libro-intl-it-b1"
 								}
-							],
-							"_key": "libro-intl-it-b1"
+							]
 						}
 					]
 				}
@@ -1342,18 +1464,25 @@
 					},
 					"buy_url": "https://example.com/shop/puglia-special",
 					"buy_label": "Buy the special edition",
-					"content": [
+					"composed_body": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-en-prose",
+							"body": [
 								{
-									"_type": "span",
-									"text": "This is the Special edition page. Placeholder: replace title and content from the admin when the edition is ready.",
-									"_key": "libro-spec-en-s0"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "This is the Special edition page. Placeholder: replace title and content from the admin when the edition is ready.",
+											"_key": "libro-spec-en-s0"
+										}
+									],
+									"_key": "libro-spec-en-b0"
 								}
-							],
-							"_key": "libro-spec-en-b0"
+							]
 						}
 					]
 				}
@@ -1376,18 +1505,25 @@
 					},
 					"buy_url": "https://example.com/shop/puglia-special",
 					"buy_label": "Acquista l’edizione speciale",
-					"content": [
+					"composed_body": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-it-prose",
+							"body": [
 								{
-									"_type": "span",
-									"text": "Questa è la Scheda Edizione speciale. Placeholder: sostituisci titolo e contenuto dall’admin quando l’edizione è pronta.",
-									"_key": "libro-spec-it-s0"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Questa è la Scheda Edizione speciale. Placeholder: sostituisci titolo e contenuto dall’admin quando l’edizione è pronta.",
+											"_key": "libro-spec-it-s0"
+										}
+									],
+									"_key": "libro-spec-it-b0"
 								}
-							],
-							"_key": "libro-spec-it-b0"
+							]
 						}
 					]
 				}
@@ -1626,7 +1762,7 @@
 				}
 			}
 		],
-		"training": [
+		"pages": [
 			{
 				"id": "training",
 				"slug": "training",
@@ -1634,39 +1770,70 @@
 				"status": "published",
 				"data": {
 					"title": "Training for companies",
-					"subtitle": "Food culture for teams and professionals",
-					"excerpt": "Paths and meetings built around food culture — placeholder to replace.",
-					"cover": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-							"alt": "Set table, training placeholder",
-							"filename": "training-cover.jpg"
-						}
-					},
 					"content": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is the Training landing. The text is a placeholder: replace it from the admin with the description of paths for companies and professionals.",
-									"_key": "training-en-s0"
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "training-en-split",
+							"heading": "Training for companies",
+							"image_first": true,
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Set table, training placeholder",
+									"filename": "training-cover.jpg"
 								}
-							],
-							"_key": "training-en-b0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							},
+							"body": [
 								{
-									"_type": "span",
-									"text": "Formats, audiences, and contact details will go here.",
-									"_key": "training-en-s1"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Food culture for teams and professionals",
+											"_key": "training-en-sub-s0"
+										}
+									],
+									"_key": "training-en-sub-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Paths and meetings built around food culture — placeholder to replace.",
+											"_key": "training-en-excerpt-s0"
+										}
+									],
+									"_key": "training-en-excerpt-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "This is the Training landing. The text is a placeholder: replace it from the admin with the description of paths for companies and professionals.",
+											"_key": "training-en-s0"
+										}
+									],
+									"_key": "training-en-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Formats, audiences, and contact details will go here.",
+											"_key": "training-en-s1"
+										}
+									],
+									"_key": "training-en-b1"
 								}
-							],
-							"_key": "training-en-b1"
+							]
 						}
 					]
 				}
@@ -1679,39 +1846,131 @@
 				"status": "published",
 				"data": {
 					"title": "Formazione per aziende",
-					"subtitle": "Cultura del cibo per team e professionisti",
-					"excerpt": "Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
-					"cover": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-							"alt": "Tavolo apparecchiato, placeholder formazione",
-							"filename": "training-cover.jpg"
-						}
-					},
 					"content": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Questa è la landing Formazione. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione dei percorsi per aziende e professionisti.",
-									"_key": "training-it-s0"
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "training-it-split",
+							"heading": "Formazione per aziende",
+							"image_first": true,
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Tavolo apparecchiato, placeholder formazione",
+									"filename": "training-cover.jpg"
 								}
-							],
-							"_key": "training-it-b0"
-						},
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cultura del cibo per team e professionisti",
+											"_key": "training-it-sub-s0"
+										}
+									],
+									"_key": "training-it-sub-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
+											"_key": "training-it-excerpt-s0"
+										}
+									],
+									"_key": "training-it-excerpt-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Questa è la landing Formazione. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione dei percorsi per aziende e professionisti.",
+											"_key": "training-it-s0"
+										}
+									],
+									"_key": "training-it-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Qui andranno formato degli incontri, pubblici di riferimento e modalità di contatto.",
+											"_key": "training-it-s1"
+										}
+									],
+									"_key": "training-it-b1"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
 						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose",
+							"body": [
 								{
-									"_type": "span",
-									"text": "Qui andranno formato degli incontri, pubblici di riferimento e modalità di contatto.",
-									"_key": "training-it-s1"
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder about page — replace from the admin when copy is ready.",
+											"_key": "about-en-s0"
+										}
+									],
+									"_key": "about-en-b0"
 								}
-							],
-							"_key": "training-it-b1"
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "about-it",
+				"slug": "about",
+				"locale": "it",
+				"translationOf": "about",
+				"status": "published",
+				"data": {
+					"title": "Chi siamo",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Pagina Chi siamo segnaposto — sostituire dall’admin quando il testo è pronto.",
+											"_key": "about-it-s0"
+										}
+									],
+									"_key": "about-it-b0"
+								}
+							]
 						}
 					]
 				}

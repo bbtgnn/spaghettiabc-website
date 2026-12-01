@@ -1,0 +1,135 @@
+---
+import {
+	Image,
+	PortableText,
+	type BlockComponentProps,
+	type PortableTextBlock,
+} from "emdash/ui";
+
+type EmDashImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	caption?: string;
+	width?: number;
+	height?: number;
+};
+
+type EditorialSplitValue = {
+	_type: "editorial_split";
+	_version: number;
+	_key: string;
+	heading: string;
+	body: PortableTextBlock[];
+	image?: EmDashImage | null;
+	image_caption?: string | null;
+	image_first?: boolean | null;
+	anchor_id?: string | null;
+};
+
+type Props = BlockComponentProps<EditorialSplitValue>;
+
+const { value, blockKey } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const heading = value.heading.trim();
+const imageCaption = value.image_caption?.trim();
+const imageFirst = value.image_first === true;
+const hasImage = Boolean(value.image?.id);
+---
+
+<section
+	class:list={["editorial-split", imageFirst && "editorial-split--image-first"]}
+	id={anchorId}
+	aria-labelledby={`${blockKey}-heading`}
+>
+	<div class="editorial-split__copy">
+		<h2 class="type-h3 editorial-split__heading" id={`${blockKey}-heading`}>
+			{heading}
+		</h2>
+		<div class="editorial-split__body type-body">
+			<PortableText value={value.body} />
+		</div>
+	</div>
+
+	{
+		hasImage && value.image && (
+			<figure class="editorial-split__media">
+				<div class="editorial-split__figure">
+					<Image image={value.image} />
+				</div>
+				{imageCaption && <figcaption class="editorial-split__caption">{imageCaption}</figcaption>}
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.editorial-split {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+	}
+
+	.editorial-split__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: var(--measure);
+		min-width: 0;
+	}
+
+	.editorial-split__heading {
+		margin: 0;
+	}
+
+	.editorial-split__body {
+		font-size: var(--text-base);
+		color: var(--ink);
+	}
+
+	.editorial-split__body :global(p) {
+		margin: 0 0 1.1em;
+		line-height: 1.7;
+	}
+
+	.editorial-split__body :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.editorial-split__media {
+		margin: 0;
+		display: grid;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	.editorial-split__figure {
+		overflow: hidden;
+		background: var(--surface);
+	}
+
+	.editorial-split__figure :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+	}
+
+	.editorial-split__caption {
+		margin: 0;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+	}
+
+	@media (min-width: 768px) {
+		.editorial-split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: var(--space-5) var(--space-6);
+			align-items: center;
+		}
+
+		.editorial-split--image-first .editorial-split__media {
+			order: -1;
+		}
+	}
+</style>

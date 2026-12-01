@@ -19,7 +19,7 @@ const itDir = path.join(pagesDir, "it");
 const ALLOWLIST = [
 	"index.astro",
 	"404.astro",
-	"training.astro",
+	"[slug].astro",
 	"tours/index.astro",
 	"tours/[slug].astro",
 	"books/[slug].astro",

@@ -1,0 +1,125 @@
+---
+import { Image, type BlockComponentProps } from "emdash/ui";
+
+type EmDashImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	caption?: string;
+	width?: number;
+	height?: number;
+};
+
+type GalleryRow = {
+	image: EmDashImage;
+	caption?: string | null;
+};
+
+type EditorialGalleryValue = {
+	_type: "editorial_gallery";
+	_version: number;
+	_key: string;
+	heading?: string | null;
+	images: GalleryRow[];
+	anchor_id?: string | null;
+};
+
+type Props = BlockComponentProps<EditorialGalleryValue>;
+
+const { value, blockKey } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const heading = value.heading?.trim();
+const images = Array.isArray(value.images) ? value.images : [];
+---
+
+<section
+	class="editorial-gallery"
+	id={anchorId}
+	aria-labelledby={heading ? `${blockKey}-heading` : undefined}
+>
+	{heading && (
+		<h2 class="type-h3 editorial-gallery__heading" id={`${blockKey}-heading`}>
+			{heading}
+		</h2>
+	)}
+
+	{
+		images.length > 0 && (
+			<ul class="editorial-gallery__grid" role="list">
+				{images.map((row) => {
+					if (!row?.image?.id) return null;
+					const caption = row.caption?.trim();
+					return (
+						<li class="editorial-gallery__item">
+							<figure class="editorial-gallery__figure">
+								<div class="editorial-gallery__frame">
+									<Image image={row.image} />
+								</div>
+								{caption && <figcaption class="editorial-gallery__caption">{caption}</figcaption>}
+							</figure>
+						</li>
+					);
+				})}
+			</ul>
+		)
+	}
+</section>
+
+<style>
+	.editorial-gallery {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.editorial-gallery__heading {
+		margin: 0;
+		max-width: var(--measure);
+	}
+
+	.editorial-gallery__grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-4) var(--space-3);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.editorial-gallery__item {
+		min-width: 0;
+	}
+
+	.editorial-gallery__figure {
+		margin: 0;
+		display: grid;
+		gap: var(--space-2);
+		height: 100%;
+	}
+
+	.editorial-gallery__frame {
+		overflow: hidden;
+		background: var(--surface);
+	}
+
+	.editorial-gallery__frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.editorial-gallery__caption {
+		margin: 0;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+	}
+
+	@media (min-width: 768px) {
+		.editorial-gallery__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+	}
+</style>

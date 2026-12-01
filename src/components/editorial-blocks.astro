@@ -1,0 +1,95 @@
+---
+import { Blocks, defineBlockComponents, type PortableTextBlock } from "emdash/ui";
+import EditorialProse from "./blocks/editorial-prose.astro";
+import EditorialSplit from "./blocks/editorial-split.astro";
+import EditorialImage from "./blocks/editorial-image.astro";
+import EditorialGallery from "./blocks/editorial-gallery.astro";
+import EditorialQuote from "./blocks/editorial-quote.astro";
+
+type EmDashImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	caption?: string;
+	width?: number;
+	height?: number;
+	filename?: string;
+	mimeType?: string;
+};
+
+type EditorialBlockBase = {
+	_version: number;
+	_key: string;
+	anchor_id?: string | null;
+};
+
+export type EditorialProseBlock = EditorialBlockBase & {
+	_type: "editorial_prose";
+	heading?: string | null;
+	body: PortableTextBlock[];
+};
+
+export type EditorialSplitBlock = EditorialBlockBase & {
+	_type: "editorial_split";
+	heading: string;
+	body: PortableTextBlock[];
+	image?: EmDashImage | null;
+	image_caption?: string | null;
+	image_first?: boolean | null;
+};
+
+export type EditorialImageBlock = EditorialBlockBase & {
+	_type: "editorial_image";
+	image: EmDashImage;
+	image_caption?: string | null;
+};
+
+export type EditorialGalleryBlock = EditorialBlockBase & {
+	_type: "editorial_gallery";
+	heading?: string | null;
+	images: { image: EmDashImage; caption?: string | null }[];
+};
+
+export type EditorialQuoteBlock = EditorialBlockBase & {
+	_type: "editorial_quote";
+	quote: string;
+	attribution?: string | null;
+};
+
+export type EditorialBlock =
+	| EditorialProseBlock
+	| EditorialSplitBlock
+	| EditorialImageBlock
+	| EditorialGalleryBlock
+	| EditorialQuoteBlock;
+
+interface Props {
+	value?: readonly EditorialBlock[] | null;
+}
+
+const components = defineBlockComponents<EditorialBlock>({
+	editorial_prose: EditorialProse,
+	editorial_split: EditorialSplit,
+	editorial_image: EditorialImage,
+	editorial_gallery: EditorialGallery,
+	editorial_quote: EditorialQuote,
+});
+
+const { value } = Astro.props;
+---
+
+<div class="editorial-blocks shell">
+	<Blocks value={value} components={components} />
+</div>
+
+<style>
+	.editorial-blocks {
+		display: grid;
+		gap: var(--space-6);
+		padding-block: var(--space-5) var(--space-7);
+	}
+
+	.editorial-blocks :global(> *) {
+		min-width: 0;
+	}
+</style>

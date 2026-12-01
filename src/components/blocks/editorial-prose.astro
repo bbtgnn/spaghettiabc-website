@@ -1,0 +1,84 @@
+---
+import { PortableText, type BlockComponentProps, type PortableTextBlock } from "emdash/ui";
+
+type EditorialProseValue = {
+	_type: "editorial_prose";
+	_version: number;
+	_key: string;
+	heading?: string | null;
+	body: PortableTextBlock[];
+	anchor_id?: string | null;
+};
+
+type Props = BlockComponentProps<EditorialProseValue>;
+
+const { value, blockKey } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const heading = value.heading?.trim();
+---
+
+<section
+	class="editorial-prose"
+	id={anchorId}
+	aria-labelledby={heading ? `${blockKey}-heading` : undefined}
+>
+	{
+		heading && (
+			<h2 class="type-h3 editorial-prose__heading" id={`${blockKey}-heading`}>
+				{heading}
+			</h2>
+		)
+	}
+	<div class="editorial-prose__body type-body">
+		<PortableText value={value.body} />
+	</div>
+</section>
+
+<style>
+	.editorial-prose {
+		display: grid;
+		gap: var(--space-3);
+		max-width: var(--measure);
+	}
+
+	.editorial-prose__heading {
+		margin: 0;
+	}
+
+	.editorial-prose__body {
+		font-size: var(--text-base);
+		color: var(--ink);
+	}
+
+	.editorial-prose__body :global(p) {
+		margin: 0 0 1.1em;
+		line-height: 1.7;
+	}
+
+	.editorial-prose__body :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.editorial-prose__body :global(h2),
+	.editorial-prose__body :global(h3),
+	.editorial-prose__body :global(h4) {
+		margin: 1.6em 0 0.5em;
+		color: var(--title);
+	}
+
+	.editorial-prose__body :global(h2:first-child),
+	.editorial-prose__body :global(h3:first-child),
+	.editorial-prose__body :global(h4:first-child) {
+		margin-top: 0;
+	}
+
+	.editorial-prose__body :global(ul),
+	.editorial-prose__body :global(ol) {
+		margin: 0 0 1.1em;
+		padding-left: 1.25em;
+	}
+
+	.editorial-prose__body :global(li + li) {
+		margin-top: 0.35em;
+	}
+</style>
