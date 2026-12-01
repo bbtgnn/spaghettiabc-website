@@ -1,16 +1,8 @@
 ---
-import { PortableText, type BlockComponentProps, type PortableTextBlock } from "emdash/ui";
+import { PortableText, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialProseBlock } from "../../../emdash-env";
 
-type EditorialProseValue = {
-	_type: "editorial_prose";
-	_version: number;
-	_key: string;
-	heading?: string | null;
-	body: PortableTextBlock[];
-	anchor_id?: string | null;
-};
-
-type Props = BlockComponentProps<EditorialProseValue>;
+type Props = BlockComponentProps<PageContentEditorialProseBlock>;
 
 const { value, blockKey } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;

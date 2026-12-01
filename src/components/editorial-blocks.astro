@@ -1,73 +1,20 @@
 ---
-import { Blocks, defineBlockComponents, type PortableTextBlock } from "emdash/ui";
+import { Blocks, defineBlockComponents } from "emdash/ui";
+import type { LibriComposedBodyBlock, PageContentBlock } from "../../emdash-env";
 import EditorialProse from "./blocks/editorial-prose.astro";
 import EditorialSplit from "./blocks/editorial-split.astro";
 import EditorialImage from "./blocks/editorial-image.astro";
 import EditorialGallery from "./blocks/editorial-gallery.astro";
 import EditorialQuote from "./blocks/editorial-quote.astro";
 
-type EmDashImage = {
-	id: string;
-	src?: string;
-	alt?: string;
-	caption?: string;
-	width?: number;
-	height?: number;
-	filename?: string;
-	mimeType?: string;
-};
-
-type EditorialBlockBase = {
-	_version: number;
-	_key: string;
-	anchor_id?: string | null;
-};
-
-export type EditorialProseBlock = EditorialBlockBase & {
-	_type: "editorial_prose";
-	heading?: string | null;
-	body: PortableTextBlock[];
-};
-
-export type EditorialSplitBlock = EditorialBlockBase & {
-	_type: "editorial_split";
-	heading: string;
-	body: PortableTextBlock[];
-	image?: EmDashImage | null;
-	image_caption?: string | null;
-	image_first?: boolean | null;
-};
-
-export type EditorialImageBlock = EditorialBlockBase & {
-	_type: "editorial_image";
-	image: EmDashImage;
-	image_caption?: string | null;
-};
-
-export type EditorialGalleryBlock = EditorialBlockBase & {
-	_type: "editorial_gallery";
-	heading?: string | null;
-	images: { image: EmDashImage; caption?: string | null }[];
-};
-
-export type EditorialQuoteBlock = EditorialBlockBase & {
-	_type: "editorial_quote";
-	quote: string;
-	attribution?: string | null;
-};
-
-export type EditorialBlock =
-	| EditorialProseBlock
-	| EditorialSplitBlock
-	| EditorialImageBlock
-	| EditorialGalleryBlock
-	| EditorialQuoteBlock;
+/** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
+export type EditorialBlock = PageContentBlock | LibriComposedBodyBlock;
 
 interface Props {
 	value?: readonly EditorialBlock[] | null;
 }
 
-const components = defineBlockComponents<EditorialBlock>({
+const components = defineBlockComponents<PageContentBlock>({
 	editorial_prose: EditorialProse,
 	editorial_split: EditorialSplit,
 	editorial_image: EditorialImage,
@@ -79,7 +26,7 @@ const { value } = Astro.props;
 ---
 
 <div class="editorial-blocks shell">
-	<Blocks value={value} components={components} />
+	<Blocks value={value as PageContentBlock[] | null | undefined} components={components} />
 </div>
 
 <style>
