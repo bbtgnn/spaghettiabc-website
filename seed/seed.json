@@ -13,104 +13,104 @@
 	"blockTypes": [
 		{
 			"slug": "editorial_prose",
-			"label": "Text",
-			"description": "Single-column long-form copy",
+			"label": "Testo",
+			"description": "Testo lungo a colonna singola",
 			"icon": "article",
-			"category": "Editorial",
+			"category": "Editoriale",
 			"currentVersion": 1,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Heading", "type": "string" },
-						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
-						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+						{ "slug": "heading", "label": "Titolo", "type": "string" },
+						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
 			]
 		},
 		{
 			"slug": "editorial_split",
-			"label": "Text and image",
-			"description": "Two-column text beside an image",
+			"label": "Testo e immagine",
+			"description": "Testo a due colonne con immagine",
 			"icon": "square-half",
-			"category": "Editorial",
+			"category": "Editoriale",
 			"currentVersion": 1,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Heading", "type": "string", "required": true },
-						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
-						{ "slug": "image", "label": "Image", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Image caption", "type": "string" },
-						{ "slug": "image_first", "label": "Image first", "type": "boolean" },
-						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+						{ "slug": "heading", "label": "Titolo", "type": "string", "required": true },
+						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
+						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
+						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
 			]
 		},
 		{
 			"slug": "editorial_image",
-			"label": "Image",
-			"description": "Full-width image with optional caption",
+			"label": "Immagine",
+			"description": "Immagine a tutta larghezza con didascalia opzionale",
 			"icon": "image",
-			"category": "Editorial",
+			"category": "Editoriale",
 			"currentVersion": 1,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "image", "label": "Image", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Image caption", "type": "string" },
-						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
 			]
 		},
 		{
 			"slug": "editorial_gallery",
-			"label": "Gallery",
-			"description": "Ordered set of images with captions",
+			"label": "Galleria",
+			"description": "Serie ordinata di immagini con didascalie",
 			"icon": "images",
-			"category": "Editorial",
+			"category": "Editoriale",
 			"currentVersion": 1,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Heading", "type": "string" },
+						{ "slug": "heading", "label": "Titolo", "type": "string" },
 						{
 							"slug": "images",
-							"label": "Images",
+							"label": "Immagini",
 							"type": "repeater",
 							"required": true,
 							"validation": {
 								"subFields": [
-									{ "slug": "image", "label": "Image", "type": "image", "required": true },
-									{ "slug": "caption", "label": "Caption", "type": "string" }
+									{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+									{ "slug": "caption", "label": "Didascalia", "type": "string" }
 								]
 							}
 						},
-						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
 			]
 		},
 		{
 			"slug": "editorial_quote",
-			"label": "Quote",
-			"description": "Pull quote with optional attribution",
+			"label": "Citazione",
+			"description": "Citazione in evidenza con attribuzione opzionale",
 			"icon": "quotes",
-			"category": "Editorial",
+			"category": "Editoriale",
 			"currentVersion": 1,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "quote", "label": "Quote", "type": "text", "required": true },
-						{ "slug": "attribution", "label": "Attribution", "type": "string" },
-						{ "slug": "anchor_id", "label": "Anchor ID", "type": "string" }
+						{ "slug": "quote", "label": "Citazione", "type": "text", "required": true },
+						{ "slug": "attribution", "label": "Attribuzione", "type": "string" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
 			]

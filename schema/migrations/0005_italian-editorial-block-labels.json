@@ -1,0 +1,174 @@
+{
+	"id": "0005_italian-editorial-block-labels",
+	"description": "Italian labels for editorial block types",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_gallery",
+			"set": {
+				"label": "Galleria",
+				"description": "Serie ordinata di immagini con didascalie",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "images",
+						"label": "Immagini",
+						"type": "repeater",
+						"required": true,
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Immagine",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "caption",
+									"label": "Didascalia",
+									"type": "string"
+								}
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_image",
+			"set": {
+				"label": "Immagine",
+				"description": "Immagine a tutta larghezza con didascalia opzionale",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_prose",
+			"set": {
+				"label": "Testo",
+				"description": "Testo lungo a colonna singola",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_quote",
+			"set": {
+				"label": "Citazione",
+				"description": "Citazione in evidenza con attribuzione opzionale",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "quote",
+						"label": "Citazione",
+						"type": "text",
+						"required": true
+					},
+					{
+						"slug": "attribution",
+						"label": "Attribuzione",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_split",
+			"set": {
+				"label": "Testo e immagine",
+				"description": "Testo a due colonne con immagine",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string",
+						"required": true
+					},
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		}
+	]
+}
