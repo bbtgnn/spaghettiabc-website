@@ -4,7 +4,7 @@
  * One call walks every step (ops / backfill / gate), re-hashes after ops, and returns a structured outcome.
  * Expected apply failures (BLOCKED, DRIFT, REMOTE) are returned as `{ exit }`, not thrown.
  */
-import { defaultLocaleOf, findBlockers, runBackfill } from "./backfill.mjs";
+import { defaultLocaleOf, emptyCollection, findBlockers, loadBackfillModule, runBackfill } from "./backfill.mjs";
 import { diffPaths } from "./canonical.mjs";
 import { EXIT, LoopError } from "./errors.mjs";
 import { applyOpLive } from "./live-ops.mjs";
@@ -49,8 +49,24 @@ export async function executePlan({ server, plan, positions, migrations, opts = 
 
 		if (step.kind === "ops") {
 			rec.ops = step.ops.map(describeOp);
+			const emptyBefore = new Set(m.emptyBeforeDelete ?? []);
 			for (const [j, op] of step.ops.entries()) {
 				try {
+					if (op.op === "deleteCollection") {
+						const mod = await loadBackfillModule(m).catch(() => null);
+						if (typeof mod?.beforeDeleteCollection === "function") {
+							await mod.beforeDeleteCollection(server, op.collection, {
+								log: verbose ? (l) => log(`    ${l}`) : () => {},
+							});
+						}
+						if (emptyBefore.has(op.collection)) {
+							const purge = await emptyCollection(server, op.collection, {
+								log: verbose ? (l) => log(`    ${l}`) : () => {},
+							});
+							log(`${label} emptied ${op.collection} before delete: ${purge.entries} entries (trashed=${purge.trashed}, purged=${purge.purged})`);
+							rec.emptied = { ...(rec.emptied ?? {}), [op.collection]: purge };
+						}
+					}
 					await applyOpLive(server, op);
 				} catch (e) {
 					rec.failedOp = describeOp(op);

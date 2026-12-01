@@ -2,6 +2,7 @@
 	"id": "0004_editorial-page-blocks",
 	"description": "createBlockType editorial_*; createCollection pages; addField libri.composed_body; removeField libri.content; deleteCollection training",
 	"destructive": true,
+	"emptyBeforeDelete": ["training"],
 	"ops": [
 		{
 			"op": "createBlockType",

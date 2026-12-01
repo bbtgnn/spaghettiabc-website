@@ -25,13 +25,37 @@ const without = (o, k) => {
 const enc = encodeURIComponent;
 const MAX_ATTEMPTS = 4;
 
+/** Load `<migration.id>.backfill.mjs` next to the migration JSON (shared by field transforms + hooks). */
+export async function loadBackfillModule(migration) {
+	const file = path.join(path.dirname(migration.file), `${migration.id}.backfill.mjs`);
+	return import(pathToFileURL(file).href);
+}
+
 /** -> async (value, entryData) => newValue (module transforms are loaded from `<migration>.backfill.mjs`) */
 export async function loadTransform(migration, backfill) {
 	if (backfill.transform === "copy") return async (value) => structuredClone(value);
-	const file = path.join(path.dirname(migration.file), `${migration.id}.backfill.mjs`);
-	const mod = await import(pathToFileURL(file).href);
-	if (typeof mod.transform !== "function") throw new Error(`${file}: transform is not exported`);
+	const mod = await loadBackfillModule(migration);
+	if (typeof mod.transform !== "function") {
+		throw new Error(`${path.join(path.dirname(migration.file), `${migration.id}.backfill.mjs`)}: transform is not exported`);
+	}
 	return async (value, entry) => mod.transform(structuredClone(value), structuredClone(entry));
+}
+
+/**
+ * Soft-delete every live entry in `collection`.
+ * Used before `deleteCollection` when the migration opts in (apply never sends force: true).
+ * If soft-deleted rows still block deletion, EmDash returns COLLECTION_HAS_CONTENT (exit 5).
+ */
+export async function emptyCollection(server, collection, { log = () => {} } = {}) {
+	const entries = await listEntries(server, collection, { locales: "all" });
+	let trashed = 0;
+	for (const e of entries) {
+		if (e.trashed) continue;
+		await server.request("DELETE", `/content/${enc(collection)}/${enc(e.id)}`);
+		trashed++;
+		log(`${collection}/${e.slug ?? e.id}: trashed`);
+	}
+	return { entries: entries.length, trashed, purged: 0 };
 }
 
 /** all entries of a collection: live (all statuses, all locales) then trashed. Ids are materialised up front. */

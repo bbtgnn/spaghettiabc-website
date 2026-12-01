@@ -91,6 +91,10 @@ export async function rehearse(root, opts = {}) {
 	let envBackup;
 	let desiredEnv; // what emdash-env.d.ts must contain once the server is gone
 	const envFile = path.join(root, "emdash-env.d.ts");
+	// setup-dev-bypass re-applies the project seed on first boot; pin merge-base seed so it
+	// cannot overlay HEAD blockTypes/pages onto the throwaway DB before schema:apply.
+	const emdashSeedFile = path.join(root, ".emdash", "seed.json");
+	let emdashSeedBackup; // undefined = path did not exist before
 	let cleaned = false;
 	const cleanup = async () => {
 		if (cleaned) return;
@@ -111,6 +115,10 @@ export async function rehearse(root, opts = {}) {
 			}
 		}
 		if (desiredEnv !== undefined && existsSync(envFile) && readFileSync(envFile, "utf8") !== desiredEnv) writeFileSync(envFile, desiredEnv);
+		if (emdashSeedBackup !== undefined) {
+			if (emdashSeedBackup === null) rmSync(emdashSeedFile, { force: true });
+			else writeFileSync(emdashSeedFile, emdashSeedBackup);
+		}
 		if (tmp && keep) {
 			try {
 				writeFileSync(path.join(tmp, "dev.log"), logChunks.join(""));
@@ -154,6 +162,9 @@ export async function rehearse(root, opts = {}) {
 		if (existsSync(media)) symlinkSync(media, path.join(tmp, "seed", "media"));
 		const dbPath = path.join(tmp, "data.db");
 		const uploads = path.join(tmp, "uploads");
+		emdashSeedBackup = existsSync(emdashSeedFile) ? readFileSync(emdashSeedFile, "utf8") : null;
+		mkdirSync(path.dirname(emdashSeedFile), { recursive: true });
+		writeFileSync(emdashSeedFile, baseSeedText.out);
 
 		// 2. seed with content
 		let t = performance.now();
