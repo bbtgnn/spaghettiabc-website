@@ -3,9 +3,13 @@
  *
  * Clearability truth lives in model.mjs (`CLEARABLE_*`); this module only turns a `set`
  * (with `null` meaning clear) into the JSON body the REST update must send.
+ *
+ * Block-type creates omit `source` (EmDash 1.6.0 create Zod body rejects it). Fingerprints are
+ * never projected here — live-ops injects `expectedFingerprint` at apply time.
  */
 import {
-	CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS, normalizeCollection, normalizeField,
+	CLEARABLE_BLOCK_TYPE_KEYS, CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS, minimizeBlockField,
+	minimizeBlockType, normalizeCollection, normalizeField,
 } from "./model.mjs";
 import { EXIT, LoopError } from "./errors.mjs";
 
@@ -56,3 +60,27 @@ export function collectionUpdateBody(set) {
 
 /** -> body of the REST update that implements `updateField.set` (`defaultValue: null` is the literal null) */
 export const fieldUpdateBody = (set) => clearing(set, CLEARABLE_FIELD_KEYS, { defaultValue: null });
+
+/** Nested block field -> create/update field entry (no collection-only flags). */
+export function blockFieldBody(f) {
+	const min = minimizeBlockField({ required: false, ...f });
+	return { required: false, ...min };
+}
+
+/**
+ * `createBlockType` op.blockType (v1 fields only) -> POST /schema/block-types body.
+ * Does not send `versions` / `currentVersion` / `source` (create Zod body rejects `source`).
+ */
+export function blockTypeCreateBody(blockType) {
+	return minimizeBlockType(blockType, { fields: blockType.fields });
+}
+
+/**
+ * `updateBlockType.set` -> PUT body without `expectedFingerprint` / `breaking`
+ * (`null` clears description/icon/category; live-ops adds fingerprint + optional breaking).
+ */
+export function blockTypeUpdateBody(set) {
+	const body = clearing(set, CLEARABLE_BLOCK_TYPE_KEYS);
+	if (Array.isArray(body.fields)) body.fields = body.fields.map(blockFieldBody);
+	return body;
+}

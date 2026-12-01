@@ -1,7 +1,9 @@
 import { deepEqual } from "./hash.mjs";
 import {
-	CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS, SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, TEXT_ALIAS_TYPES,
-	describeOp, minimizeCollection, minimizeField, newHistory,
+	CLEARABLE_BLOCK_TYPE_KEYS, CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS,
+	SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, TEXT_ALIAS_TYPES,
+	compareBlockFields, describeOp, minimizeBlockField, minimizeBlockType, minimizeCollection, minimizeField,
+	newHistory,
 } from "./model.mjs";
 
 /** bad CLI input for --rename / --resolve (generator exit 2) */
@@ -9,7 +11,135 @@ export class UsageError extends Error {}
 
 const COLLECTION_KEYS = SEED_COLLECTION_KEYS.filter((k) => k !== "slug");
 const FIELD_KEYS = SEED_FIELD_KEYS.filter((k) => k !== "slug");
+const BLOCK_TYPE_META_KEYS = ["label", "description", "icon", "category"];
 const NEVER_CLEARABLE = { collection: ["admin"], field: ["defaultValue"] };
+
+function versionFields(bt, version) {
+	return bt.versions.find((v) => v.version === version)?.fields;
+}
+
+/** Diff blockTypes; returns { creates, updates, activates, stops } already sorted (creates→updates→activates by slug). */
+function diffBlockTypes(oldList, newList, stop) {
+	const oldBy = new Map((oldList ?? []).map((bt) => [bt.slug, bt]));
+	const newBy = new Map((newList ?? []).map((bt) => [bt.slug, bt]));
+	const creates = [];
+	const updates = [];
+	const activates = [];
+
+	for (const slug of [...oldBy.keys()].sort()) {
+		if (!newBy.has(slug))
+			stop("BLOCK_TYPE_REMOVAL_UNSUPPORTED", {
+				slug,
+				message: `block type "${slug}" was removed from the seed; EmDash has no delete for block types`,
+			}, "keep the block type in seed.json (retire it from allowedTypes instead)");
+	}
+
+	for (const slug of [...newBy.keys()].sort()) {
+		const n = newBy.get(slug);
+		const o = oldBy.get(slug);
+		if (!o) {
+			const v1 = versionFields(n, 1);
+			if (!v1) {
+				stop("BLOCK_TYPE_VERSION_CONFLICT", { slug, message: `new block type "${slug}" must declare version 1` }, "add version 1 before higher versions");
+				continue;
+			}
+			creates.push({ op: "createBlockType", blockType: minimizeBlockType(n, { fields: v1 }) });
+			for (const ver of n.versions.filter((v) => v.version > 1)) {
+				updates.push({
+					op: "updateBlockType",
+					slug,
+					set: { fields: ver.fields.map(minimizeBlockField) },
+					breaking: true,
+				});
+			}
+			if (n.currentVersion !== 1) activates.push({ op: "activateBlockTypeVersion", slug, version: n.currentVersion });
+			continue;
+		}
+
+		const metaSet = {};
+		for (const k of BLOCK_TYPE_META_KEYS) {
+			if (deepEqual(o[k], n[k])) continue;
+			if (n[k] !== undefined) metaSet[k] = n[k];
+			else if (k in CLEARABLE_BLOCK_TYPE_KEYS) metaSet[k] = null;
+			else stop("PROPERTY_NOT_CLEARABLE", { message: `${slug}: blockType.${k} cannot be removed`, at: slug, property: k }, "keep the property");
+		}
+
+		const oldVersions = new Map(o.versions.map((v) => [v.version, v]));
+		const newVersions = new Map(n.versions.map((v) => [v.version, v]));
+		for (const ver of o.versions) {
+			if (!newVersions.has(ver.version)) {
+				stop("BLOCK_TYPE_VERSION_CONFLICT", {
+					slug,
+					version: ver.version,
+					message: `block type "${slug}" version ${ver.version} was removed from the seed`,
+				}, "retained versions cannot be deleted; keep them in seed.json");
+			}
+		}
+		const sortedNew = [...n.versions].sort((a, b) => a.version - b.version);
+		if (sortedNew.length === 0 || sortedNew[0].version !== 1
+			|| sortedNew.some((v, i) => i > 0 && v.version !== sortedNew[i - 1].version + 1)) {
+			stop("BLOCK_TYPE_VERSION_CONFLICT", {
+				slug,
+				message: `block type "${slug}" versions must be contiguous positive integers starting at 1`,
+			}, "fix version numbering in seed.json");
+			continue;
+		}
+
+		for (const ver of sortedNew) {
+			const prev = oldVersions.get(ver.version);
+			if (!prev) continue; // handled below as new versions
+			if (deepEqual(prev.fields, ver.fields)) continue;
+			const { compatible } = compareBlockFields(prev.fields, ver.fields);
+			if (!compatible) {
+				stop("BLOCK_TYPE_VERSION_CONFLICT", {
+					slug,
+					version: ver.version,
+					message: `block type "${slug}" version ${ver.version} changed incompatibly; add a new version number instead`,
+				}, "append a new version with the breaking fields, then set currentVersion / activate");
+			} else if (ver.version === o.currentVersion) {
+				Object.assign(metaSet, { fields: ver.fields.map(minimizeBlockField) });
+			} else {
+				// compatible amend of a retained inactive version — still an in-place fields update via breaking? No:
+				// REST update always targets the *active* version. Inactive versions can only change via seed apply.
+				// Offline loop cannot amend inactive versions through REST-shaped ops → STOP.
+				stop("BLOCK_TYPE_VERSION_CONFLICT", {
+					slug,
+					version: ver.version,
+					message: `block type "${slug}" inactive version ${ver.version} changed; REST updates only the active version`,
+				}, "only amend the active version, or add a new version for breaking changes");
+			}
+		}
+
+		const addedVersions = sortedNew.filter((v) => !oldVersions.has(v.version));
+		for (const ver of addedVersions) {
+			updates.push({
+				op: "updateBlockType",
+				slug,
+				set: { fields: ver.fields.map(minimizeBlockField) },
+				breaking: true,
+			});
+		}
+
+		if (Object.keys(metaSet).length) updates.push({ op: "updateBlockType", slug, set: metaSet });
+
+		if (n.currentVersion !== o.currentVersion) {
+			if (!newVersions.has(n.currentVersion)) {
+				stop("BLOCK_TYPE_VERSION_CONFLICT", {
+					slug,
+					version: n.currentVersion,
+					message: `block type "${slug}" currentVersion ${n.currentVersion} is not declared`,
+				}, "point currentVersion at a declared version");
+			} else {
+				activates.push({ op: "activateBlockTypeVersion", slug, version: n.currentVersion });
+			}
+		}
+	}
+
+	creates.sort((a, b) => (a.blockType.slug < b.blockType.slug ? -1 : 1));
+	updates.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+	activates.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+	return { creates, updates, activates };
+}
 
 /** keys that differ: `set` (value or null=clear) + `unset` keys that cannot be expressed as null */
 function propDiff(a, b, keys, kind) {
@@ -73,6 +203,10 @@ export function diffSchemas(oldC, newC, opts = {}) {
 		if (!a || !b || extra.length) throw new UsageError(`--resolve drop-add:${s}: expected drop-add:<old>,<new> (collection.field,collection.field or collection,collection)`);
 		(a.includes(".") ? fieldPairs : colPairs).add(`${a},${b}`);
 	}
+
+	// Block-type ops first (pre): creates → updates → activates, stable by slug.
+	const bt = diffBlockTypes(oldC.blockTypes ?? [], newC.blockTypes ?? [], stop);
+	pre.push(...bt.creates, ...bt.updates, ...bt.activates);
 
 	const oldBy = new Map(oldC.collections.map((c) => [c.slug, c]));
 	const newBy = new Map(newC.collections.map((c) => [c.slug, c]));

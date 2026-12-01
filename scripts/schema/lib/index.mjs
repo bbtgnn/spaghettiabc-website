@@ -17,8 +17,10 @@
  *
  * Shapes
  *   seed collections  raw `seed.json` collections/fields.
- *   canonical         { v, collections: [{slug,label,supports,hasSeo,...,fields:[{slug,label,type,required,...}]}] }
- *                     defaults filled, volatile keys stripped, collections sorted by (sortOrder, slug).
+ *   seed blockTypes   raw `seed.json` blockTypes (versioned shapes for `blocks` fields).
+ *   canonical         { v, collections: [...], blockTypes: [{slug,label,currentVersion,versions:[{version,fields}],...}] }
+ *                     defaults filled, volatile keys stripped, collections sorted by (sortOrder, slug),
+ *                     blockTypes sorted by slug / versions by version.
  *   migration         { id, seq, name, file, description, destructive, ops, backfills, preOps, postOps }
  *   position          { k, n, hash, canonical, kind: base|pre|full|partial, label }
  *                     built by one replay (`buildPositions`); coarse chain is a view (base|pre|full only).
@@ -27,10 +29,10 @@
  *   stop              { code, details, hint }   (generator STOP, exit 3)
  *
  * Seed / live
- *   loadSeedSchema(root?) -> { path, seed, collections, canonical, hash, errors }
+ *   loadSeedSchema(root?) -> { path, seed, collections, blockTypes, canonical, hash, errors }
  *   validateSeedData(seed) -> Promise<[{code,message}]>          EmDash `validateSeed`, lazy import
  *   canonicalFromSeed(seedOrCollections) -> canonical
- *   canonicalFromLive(collections) -> canonical                   array of `EmDashClient.collection(slug)` results
+ *   canonicalFromLive(liveOrCollections) -> canonical              `{collections, blockTypes}` or bare collections array
  *   hashSchema(canonical) -> sha256 hex ; stableStringify(v) ; diffPaths(a, b) -> [{path, a, b}]
  *
  * Migrations / positions
@@ -46,12 +48,16 @@
  * Model (single module: scripts/schema/lib/model.mjs; defaults table, refusal rules, op semantics)
  *   applyOps(canonical, ops, { history?, offset? }) -> canonical  throws ModelError { code, opIndex, op }
  *   phaseOf(op) -> "pre" | "post" ; splitOps(ops) -> { pre, post, ordered } ; isDestructive(op)
- *   normalizeCollection / normalizeField / minimizeCollection / minimizeField ; COLLECTION_DEFAULTS, FIELD_DEFAULTS
- *   CLEARABLE_COLLECTION_KEYS / CLEARABLE_FIELD_KEYS              value the REST update must send to clear a key
+ *   normalizeCollection / normalizeField / minimizeCollection / minimizeField
+ *   normalizeBlockType / normalizeBlockField / minimizeBlockType / minimizeBlockField / compareBlockFields
+ *   COLLECTION_DEFAULTS, FIELD_DEFAULTS, BLOCK_FIELD_TYPES
+ *   CLEARABLE_COLLECTION_KEYS / CLEARABLE_FIELD_KEYS / CLEARABLE_BLOCK_TYPE_KEYS
  *
  * Differ
  *   diffSchemas(oldCanonical, newCanonical, { renames, dropAdd, allowDestructive, history })
  *       -> { ops, pre, post, backfills, stops, notes }
+ *       block-type ops (createBlockType / updateBlockType / activateBlockTypeVersion) are pre and precede
+ *       collection/field ops; removal of a block type is STOP BLOCK_TYPE_REMOVAL_UNSUPPORTED.
  *
  * Repo checks
  *   checkImmutability(root?) -> { errors, base, skipped }         git merge-base based
@@ -68,7 +74,7 @@ export { EXIT, LoopError, asLoopError } from "./errors.mjs";
 
 export { stableStringify, hashSchema, sha256, deepEqual } from "./hash.mjs";
 export { canonicalFromSeed, canonicalFromLive, diffPaths } from "./canonical.mjs";
-export { loadSeedSchema, lintSeedCollections, validateSeedData } from "./seed.mjs";
+export { loadSeedSchema, lintSeedCollections, lintSeedBlockTypes, validateSeedData } from "./seed.mjs";
 export { loadMigrations, validateMigrationDoc, backfillModuleName, TODO_STUB } from "./migrations.mjs";
 export {
 	buildPositions, locate, nearest, positionAt, buildChain, locateInChain, chainFromBuilt,
@@ -80,7 +86,11 @@ export { lintRefs } from "./refs.mjs";
 export { repoRoot, seedPath, migrationsDir } from "./paths.mjs";
 export {
 	applyOps, ModelError, MODEL_ONLY_CODES, phaseOf, splitOps, isDestructive, describeOp, newHistory, cloneHistory,
-	normalizeCollection, normalizeField, minimizeCollection, minimizeField, emptyCanonical, sortCollections,
-	COLLECTION_DEFAULTS, FIELD_DEFAULTS, FIELD_TYPE_TO_COLUMN, TEXT_ALIAS_TYPES, CANONICAL_VERSION,
-	CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS, SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, OP_NAMES,
+	normalizeCollection, normalizeField, minimizeCollection, minimizeField,
+	normalizeBlockType, normalizeBlockField, minimizeBlockType, minimizeBlockField, compareBlockFields,
+	emptyCanonical, sortCollections, sortBlockTypes,
+	COLLECTION_DEFAULTS, FIELD_DEFAULTS, FIELD_TYPE_TO_COLUMN, TEXT_ALIAS_TYPES, BLOCK_FIELD_TYPES, CANONICAL_VERSION,
+	CLEARABLE_COLLECTION_KEYS, CLEARABLE_FIELD_KEYS, CLEARABLE_BLOCK_TYPE_KEYS,
+	SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, SEED_BLOCK_TYPE_KEYS, SEED_BLOCK_FIELD_KEYS, SEED_BLOCK_TYPE_VERSION_KEYS,
+	OP_NAMES,
 } from "./model.mjs";

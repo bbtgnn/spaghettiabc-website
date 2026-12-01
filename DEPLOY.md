@@ -246,7 +246,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 ## Schema changes
 
-`seed/seed.json` collections + fields are the single source of truth. Migrations in `schema/migrations/` are generated from it, immutable once committed, and replayed on staging by CI. Taxonomies, menus, settings and content are out of scope (seed content is local fixtures only).
+`seed/seed.json` collections + fields **and** `blockTypes` are the single source of truth. Migrations in `schema/migrations/` are generated from it, immutable once committed, and replayed on staging by CI (block-type ops run in **pre**, before any `blocks` field / `allowedTypes`). Taxonomies, menus, settings and content are out of scope (seed content is local fixtures only).
 
 ### The loop
 

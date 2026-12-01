@@ -92,6 +92,11 @@ export const FIELD_TYPE_TO_COLUMN = {
 };
 
 export const TEXT_ALIAS_TYPES = new Set(["string", "text", "slug"]);
+/** Nested fields allowed inside a block type version (EmDash 1.6.0). */
+export const BLOCK_FIELD_TYPES = new Set([
+	"string", "text", "url", "number", "integer", "boolean", "datetime",
+	"select", "multiSelect", "portableText", "image", "file", "repeater",
+]);
 const TITLE_FIELD_TYPES = TEXT_ALIAS_TYPES;
 const SYSTEM_DATE_FIELDS = new Set(["publishedAt", "createdAt", "updatedAt"]);
 
@@ -102,6 +107,9 @@ const RESERVED_FIELD_SLUGS = new Set([
 	"id", "slug", "status", "author_id", "primary_byline_id", "created_at", "updated_at", "published_at",
 	"scheduled_at", "deleted_at", "version", "live_revision_id", "draft_revision_id", "terms", "bylines", "byline",
 ]);
+/** Block type slugs share the reserved field-slug set; nested block fields also reserve `_type`/`_version`/`_key`. */
+const RESERVED_BLOCK_TYPE_SLUGS = RESERVED_FIELD_SLUGS;
+const RESERVED_BLOCK_FIELD_SLUGS = new Set(["_type", "_version", "_key"]);
 const SLUG_PATTERN = /^[a-z][a-z0-9_]*$/;
 const MAX_SLUG_LENGTH = 63;
 
@@ -183,7 +191,52 @@ export function sortCollections(cols) {
 	);
 }
 
-export const emptyCanonical = () => ({ v: CANONICAL_VERSION, collections: [] });
+function normalizeBlockValidation(v) {
+	if (v === null || v === undefined) return undefined;
+	if (typeof v !== "object" || Array.isArray(v)) return v;
+	const out = { ...v };
+	if (Array.isArray(out.subFields)) out.subFields = out.subFields.map(normalizeBlockField);
+	return out;
+}
+
+/** Nested block-field normalizer (version `fields[]` and repeater `subFields`). */
+export function normalizeBlockField(f) {
+	const validation = normalizeBlockValidation(f.validation);
+	return {
+		slug: f.slug,
+		label: f.label,
+		type: f.type,
+		required: f.required === true,
+		...(f.defaultValue !== undefined ? { defaultValue: f.defaultValue } : {}),
+		...(validation !== undefined ? { validation } : {}),
+		...(emptyToAbsent(f.options) !== undefined && Object.keys(f.options).length ? { options: f.options } : {}),
+	};
+}
+
+export function normalizeBlockType(bt) {
+	const versions = [...(bt.versions ?? [])]
+		.map((ver) => ({
+			version: ver.version,
+			fields: (ver.fields ?? []).map(normalizeBlockField),
+		}))
+		.sort((a, b) => a.version - b.version);
+	const o = {
+		slug: bt.slug,
+		label: bt.label,
+		currentVersion: bt.currentVersion ?? versions[0]?.version ?? 1,
+		versions,
+	};
+	for (const k of ["description", "icon", "category"]) {
+		if (emptyToAbsent(bt[k]) !== undefined) o[k] = bt[k];
+	}
+	return o;
+}
+
+export function sortBlockTypes(types) {
+	return types.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+}
+
+export const emptyCanonical = () => ({ v: CANONICAL_VERSION, collections: [], blockTypes: [] });
 
 // ---------------------------------------------------------------------------------------------
 // Minimal seed-shaped payloads (what generated migrations carry). normalize(minimize(x)) == x.
@@ -197,6 +250,9 @@ const FIELD_KEY_ORDER = [
 	"slug", "label", "type", "required", "unique", "searchable", "indexed", "translatable", "defaultValue",
 	"validation", "widget", "options",
 ];
+const BLOCK_TYPE_META_KEY_ORDER = ["slug", "label", "description", "icon", "category"];
+const BLOCK_FIELD_KEY_ORDER = ["slug", "label", "type", "required", "defaultValue", "validation", "options"];
+const BLOCK_FIELD_DEFAULTS = { required: false };
 
 /** canonical collection (fields ignored) -> seed-shaped, default-valued keys omitted, `supports` always explicit */
 export function minimizeCollection(c) {
@@ -219,6 +275,36 @@ export function minimizeField(f) {
 	return out;
 }
 
+function minimizeBlockValidation(v) {
+	if (v === undefined) return undefined;
+	if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+	const out = { ...v };
+	if (Array.isArray(out.subFields)) out.subFields = out.subFields.map(minimizeBlockField);
+	return out;
+}
+
+export function minimizeBlockField(f) {
+	const out = {};
+	for (const k of BLOCK_FIELD_KEY_ORDER) {
+		if (f[k] === undefined) continue;
+		if (k in BLOCK_FIELD_DEFAULTS && f[k] === BLOCK_FIELD_DEFAULTS[k]) continue;
+		out[k] = k === "validation" ? minimizeBlockValidation(f[k]) : f[k];
+	}
+	return out;
+}
+
+/** Create-op / metadata projection: seed-shaped block type without versions/currentVersion. */
+export function minimizeBlockType(bt, { fields } = {}) {
+	const out = {};
+	for (const k of BLOCK_TYPE_META_KEY_ORDER) {
+		if (bt[k] === undefined) continue;
+		out[k] = bt[k];
+	}
+	const fieldList = fields ?? bt.versions?.find((v) => v.version === (bt.currentVersion ?? 1))?.fields ?? bt.versions?.[0]?.fields ?? [];
+	out.fields = fieldList.map(minimizeBlockField);
+	return out;
+}
+
 // ---------------------------------------------------------------------------------------------
 // 3. Op shapes, phases, REST clearing
 // ---------------------------------------------------------------------------------------------
@@ -232,8 +318,17 @@ export const SEED_FIELD_KEYS = [
 	"slug", "label", "type", "required", "unique", "searchable", "indexed", "translatable", "defaultValue",
 	"validation", "widget", "options",
 ];
+export const SEED_BLOCK_TYPE_KEYS = [
+	"slug", "label", "description", "icon", "category", "currentVersion", "versions",
+];
+export const SEED_BLOCK_FIELD_KEYS = [
+	"slug", "label", "type", "required", "defaultValue", "validation", "options",
+];
+export const SEED_BLOCK_TYPE_VERSION_KEYS = ["version", "fields"];
 const COLLECTION_SET_KEYS = SEED_COLLECTION_KEYS.filter((k) => k !== "slug");
 const FIELD_SET_KEYS = SEED_FIELD_KEYS.filter((k) => k !== "slug");
+const BLOCK_TYPE_SET_KEYS = ["label", "description", "icon", "category", "fields"];
+const BLOCK_TYPE_CREATE_KEYS = ["slug", "label", "description", "icon", "category", "fields"];
 
 /** keys whose `null` in `set` means "unset" (value = what the REST update must send to clear it) */
 export const CLEARABLE_COLLECTION_KEYS = {
@@ -247,9 +342,16 @@ export const CLEARABLE_COLLECTION_KEYS = {
 	dateField: null,
 };
 export const CLEARABLE_FIELD_KEYS = { validation: null, widget: "", options: {} };
+/** UpdateBlockTypeInput clears optional metadata with null. */
+export const CLEARABLE_BLOCK_TYPE_KEYS = {
+	description: null,
+	icon: null,
+	category: null,
+};
 /** `defaultValue: null` is the literal JSON null (REST cannot remove a default); `admin` cannot be cleared either. */
 
 export const OP_NAMES = [
+	"createBlockType", "updateBlockType", "activateBlockTypeVersion",
 	"createCollection", "updateCollection", "deleteCollection", "reorderCollections",
 	"addField", "updateField", "removeField", "reorderFields",
 ];
@@ -268,6 +370,9 @@ export function splitOps(ops) {
 
 export function describeOp(op) {
 	switch (op.op) {
+		case "createBlockType": return `createBlockType ${op.blockType?.slug}`;
+		case "updateBlockType": return `updateBlockType ${op.slug}`;
+		case "activateBlockTypeVersion": return `activateBlockTypeVersion ${op.slug}@${op.version}`;
 		case "createCollection": return `createCollection ${op.collection?.slug}`;
 		case "updateCollection": case "deleteCollection": return `${op.op} ${op.collection}`;
 		case "reorderCollections": return "reorderCollections";
@@ -330,6 +435,101 @@ function checkRefTarget(cols, f, selfSlug) {
 		fail("REFERENCE_TARGET_NOT_FOUND", `reference field "${f.slug}" targets unknown collection "${t}"`, { target: t });
 }
 
+function checkAllowedBlockTypes(blockTypes, f, where) {
+	if (f.type !== "blocks") return;
+	const allowed = f.validation?.allowedTypes;
+	if (!Array.isArray(allowed)) return;
+	for (const slug of allowed) {
+		if (!blockTypes.some((bt) => bt.slug === slug))
+			fail("BLOCK_TYPE_NOT_FOUND", `${where}: blocks field references unknown block type "${slug}"`, { slug });
+	}
+}
+
+function checkBlockFieldPayload(f, where) {
+	checkKeys(f, SEED_BLOCK_FIELD_KEYS, where);
+	for (const k of ["slug", "label", "type"])
+		if (typeof f[k] !== "string" || !f[k]) fail("VALIDATION_ERROR", `${where}: "${k}" must be a non-empty string`);
+	if (!BLOCK_FIELD_TYPES.has(f.type)) fail("VALIDATION_ERROR", `${where}: unsupported block field type "${f.type}"`);
+	if (RESERVED_BLOCK_FIELD_SLUGS.has(f.slug)) fail("RESERVED_SLUG", `${where}: slug "${f.slug}" is reserved`);
+	if (f.required !== undefined && typeof f.required !== "boolean") fail("VALIDATION_ERROR", `${where}: "required" must be boolean`);
+	if (Array.isArray(f.validation?.subFields)) {
+		const seen = new Set();
+		for (const [i, sub] of f.validation.subFields.entries()) {
+			checkBlockFieldPayload(sub, `${where}.validation.subFields[${i}]`);
+			if (seen.has(sub.slug)) fail("VALIDATION_ERROR", `${where}: duplicate subField slug "${sub.slug}"`);
+			seen.add(sub.slug);
+		}
+	}
+}
+
+function checkBlockTypeSlug(slug) {
+	if (typeof slug !== "string" || !SLUG_PATTERN.test(slug) || slug.length > MAX_SLUG_LENGTH)
+		fail("INVALID_SLUG", `Block type slug "${slug}" must match ${SLUG_PATTERN} and be at most ${MAX_SLUG_LENGTH} characters`);
+	if (RESERVED_BLOCK_TYPE_SLUGS.has(slug)) fail("RESERVED_SLUG", `Block type slug "${slug}" is reserved`);
+}
+
+/** EmDash block-field compatibility (label ignored; used to decide breaking vs amend). */
+export function compareBlockFields(before, after) {
+	const differences = [];
+	const note = (path, change, compatibility) => differences.push({ path, change, compatibility });
+	const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+	const lower = (path, key, prev, next) => {
+		if (prev === next) return;
+		note(`${path}.validation.${key}`, "changed", next === undefined || (prev !== undefined && next <= prev) ? "compatible" : "breaking");
+	};
+	const upper = (path, key, prev, next) => {
+		if (prev === next) return;
+		note(`${path}.validation.${key}`, "changed", next === undefined || (prev !== undefined && next >= prev) ? "compatible" : "breaking");
+	};
+	const setCmp = (path, prev, next) => {
+		if (eq(prev, next)) return;
+		if (next === undefined) return note(path, "constraint removed", "compatible");
+		if (prev === undefined) return note(path, "constraint added", "breaking");
+		const afterSet = new Set(next);
+		note(path, "allowed values changed", prev.some((v) => !afterSet.has(v)) ? "breaking" : "compatible");
+	};
+	const compareValidation = (path, prev, next) => {
+		const a = prev.validation ?? {};
+		const b = next.validation ?? {};
+		lower(path, "min", a.min, b.min);
+		upper(path, "max", a.max, b.max);
+		lower(path, "minLength", a.minLength, b.minLength);
+		upper(path, "maxLength", a.maxLength, b.maxLength);
+		lower(path, "minItems", a.minItems, b.minItems);
+		upper(path, "maxItems", a.maxItems, b.maxItems);
+		if (a.pattern !== b.pattern) note(`${path}.validation.pattern`, "changed", b.pattern === undefined ? "compatible" : "breaking");
+		setCmp(`${path}.validation.options`, a.options, b.options);
+		setCmp(`${path}.validation.allowedMimeTypes`, a.allowedMimeTypes, b.allowedMimeTypes);
+		if (prev.type === "repeater" && next.type === "repeater")
+			compare((a.subFields ?? []).map(normalizeBlockField), (b.subFields ?? []).map(normalizeBlockField), `${path}.validation.subFields`);
+	};
+	const compare = (prevFields, nextFields, path) => {
+		const prevBy = new Map(prevFields.map((f) => [f.slug, f]));
+		const nextBy = new Map(nextFields.map((f) => [f.slug, f]));
+		for (const f of prevFields) if (!nextBy.has(f.slug)) note(`${path}.${f.slug}`, "field removed", "breaking");
+		for (const f of nextFields) {
+			const previous = prevBy.get(f.slug);
+			const fieldPath = `${path}.${f.slug}`;
+			if (!previous) {
+				note(fieldPath, "field added", f.required ? "breaking" : "compatible");
+				continue;
+			}
+			if (previous.type !== f.type) {
+				note(`${fieldPath}.type`, "type changed", "breaking");
+				continue;
+			}
+			if ((previous.required ?? false) !== (f.required ?? false))
+				note(`${fieldPath}.required`, "required changed", f.required ? "breaking" : "compatible");
+			if (!eq(previous.defaultValue, f.defaultValue)) note(`${fieldPath}.defaultValue`, "default changed", "compatible");
+			compareValidation(fieldPath, previous, f);
+			if ((previous.options?.darkVariant ?? false) !== (f.options?.darkVariant ?? false))
+				note(`${fieldPath}.options.darkVariant`, "dark variant changed", f.options?.darkVariant ? "compatible" : "breaking");
+		}
+	};
+	compare(before.map(normalizeBlockField), after.map(normalizeBlockField), "fields");
+	return { compatible: differences.every((d) => d.compatibility === "compatible"), differences };
+}
+
 function checkTitleDate(c) {
 	const type = (slug) => c.fields.find((f) => f.slug === slug)?.type;
 	if (c.titleField !== undefined) {
@@ -358,14 +558,97 @@ function mergeSet(cur, set, clearable, where, extraNullOk = []) {
 }
 
 function applyOp(ctx, op) {
-	const { cols, history } = ctx;
+	const { cols, blockTypes, history } = ctx;
 	const col = (slug) => {
 		const c = cols.find((x) => x.slug === slug);
 		if (!c) fail("COLLECTION_NOT_FOUND", `Collection "${slug}" not found`);
 		return c;
 	};
+	const blockType = (slug) => {
+		const bt = blockTypes.find((x) => x.slug === slug);
+		if (!bt) fail("BLOCK_TYPE_NOT_FOUND", `Block type "${slug}" not found`, { slug });
+		return bt;
+	};
 	const removedFields = (slug) => history.fields.get(slug) ?? history.fields.set(slug, new Set()).get(slug);
 	switch (op.op) {
+		case "createBlockType": {
+			checkKeys(op, ["op", "blockType"], "createBlockType");
+			checkKeys(op.blockType, BLOCK_TYPE_CREATE_KEYS, "createBlockType.blockType");
+			if (typeof op.blockType.label !== "string" || !op.blockType.label) fail("VALIDATION_ERROR", "createBlockType.blockType.label is required");
+			checkBlockTypeSlug(op.blockType.slug);
+			if (blockTypes.some((bt) => bt.slug === op.blockType.slug)) fail("BLOCK_TYPE_EXISTS", `Block type "${op.blockType.slug}" already exists`);
+			if (!Array.isArray(op.blockType.fields)) fail("VALIDATION_ERROR", "createBlockType.blockType.fields must be an array");
+			const seen = new Set();
+			for (const [i, f] of op.blockType.fields.entries()) {
+				checkBlockFieldPayload(f, `createBlockType.blockType.fields[${i}]`);
+				if (seen.has(f.slug)) fail("VALIDATION_ERROR", `createBlockType: duplicate field slug "${f.slug}"`);
+				seen.add(f.slug);
+			}
+			blockTypes.push(normalizeBlockType({
+				slug: op.blockType.slug,
+				label: op.blockType.label,
+				description: op.blockType.description,
+				icon: op.blockType.icon,
+				category: op.blockType.category,
+				currentVersion: 1,
+				versions: [{ version: 1, fields: op.blockType.fields }],
+			}));
+			sortBlockTypes(blockTypes);
+			return;
+		}
+		case "updateBlockType": {
+			checkKeys(op, op.breaking !== undefined ? ["op", "slug", "set", "breaking"] : ["op", "slug", "set"], "updateBlockType");
+			if (op.breaking !== undefined && op.breaking !== true) fail("VALIDATION_ERROR", "updateBlockType.breaking must be true when present");
+			const cur = blockType(op.slug);
+			checkKeys(op.set, BLOCK_TYPE_SET_KEYS, "updateBlockType.set");
+			if (Object.keys(op.set).length === 0) fail("VALIDATION_ERROR", "updateBlockType.set must not be empty");
+			const metaSet = { ...op.set };
+			const fields = metaSet.fields;
+			delete metaSet.fields;
+			if (Object.keys(metaSet).length) {
+				if (metaSet.label !== undefined && (typeof metaSet.label !== "string" || !metaSet.label))
+					fail("VALIDATION_ERROR", "updateBlockType.set.label must be a non-empty string");
+				const merged = mergeSet(cur, metaSet, CLEARABLE_BLOCK_TYPE_KEYS, `updateBlockType ${cur.slug}`);
+				for (const k of ["label", "description", "icon", "category"]) {
+					if (merged[k] === undefined) delete cur[k];
+					else cur[k] = merged[k];
+				}
+			}
+			if (fields !== undefined) {
+				if (!Array.isArray(fields)) fail("VALIDATION_ERROR", "updateBlockType.set.fields must be an array");
+				const seen = new Set();
+				for (const [i, f] of fields.entries()) {
+					checkBlockFieldPayload(f, `updateBlockType.set.fields[${i}]`);
+					if (seen.has(f.slug)) fail("VALIDATION_ERROR", `updateBlockType: duplicate field slug "${f.slug}"`);
+					seen.add(f.slug);
+				}
+				const normalized = fields.map(normalizeBlockField);
+				const active = cur.versions.find((v) => v.version === cur.currentVersion);
+				if (!active) fail("BLOCK_TYPE_VERSION_CONFLICT", `Block type "${cur.slug}" has no active version ${cur.currentVersion}`);
+				const { compatible, differences } = compareBlockFields(active.fields, normalized);
+				if (!compatible && !op.breaking)
+					fail("BLOCK_TYPE_BREAKING_CHANGE", `Block type "${cur.slug}" update requires a new version`, { differences });
+				// Plan + live REST: breaking:true always appends an inactive next version (never amends active).
+				if (op.breaking === true) {
+					const nextVersion = Math.max(...cur.versions.map((v) => v.version)) + 1;
+					cur.versions.push({ version: nextVersion, fields: normalized });
+					cur.versions.sort((a, b) => a.version - b.version);
+				} else {
+					active.fields = normalized;
+				}
+			}
+			return;
+		}
+		case "activateBlockTypeVersion": {
+			checkKeys(op, ["op", "slug", "version"], "activateBlockTypeVersion");
+			const cur = blockType(op.slug);
+			if (!Number.isInteger(op.version) || op.version < 1)
+				fail("VALIDATION_ERROR", "activateBlockTypeVersion.version must be a positive integer");
+			if (!cur.versions.some((v) => v.version === op.version))
+				fail("BLOCK_TYPE_VERSION_CONFLICT", `Block type "${cur.slug}" has no version ${op.version}`, { version: op.version });
+			cur.currentVersion = op.version;
+			return;
+		}
 		case "createCollection": {
 			checkKeys(op, ["op", "collection", "fields"], "createCollection");
 			checkKeys(op.collection, SEED_COLLECTION_KEYS, "createCollection.collection");
@@ -384,7 +667,10 @@ function applyOp(ctx, op) {
 				seen.add(f.slug);
 			}
 			const next = normalizeCollection({ ...op.collection, fields: op.fields });
-			for (const f of next.fields) checkRefTarget(cols, f, next.slug);
+			for (const f of next.fields) {
+				checkRefTarget(cols, f, next.slug);
+				checkAllowedBlockTypes(blockTypes, f, `createCollection ${next.slug}.${f.slug}`);
+			}
 			checkTitleDate(next);
 			cols.push(next);
 			sortCollections(cols);
@@ -435,6 +721,7 @@ function applyOp(ctx, op) {
 			if (removedFields(c.slug).has(op.field.slug)) fail("SLUG_REUSE", `Field slug "${c.slug}.${op.field.slug}" was removed by an earlier migration`);
 			const f = normalizeField(op.field);
 			checkRefTarget(cols, f, c.slug);
+			checkAllowedBlockTypes(blockTypes, f, `addField ${c.slug}.${f.slug}`);
 			c.fields.push(f);
 			return;
 		}
@@ -467,7 +754,9 @@ function applyOp(ctx, op) {
 				if (a.targetCollection !== b.targetCollection) fail("VALIDATION_ERROR", `Changing the reference target of "${at}" is not supported`);
 				if ((a.multiple ?? false) !== (b.multiple ?? false)) fail("REFERENCE_CHANGE_UNSUPPORTED", `Changing "multiple" on reference "${at}" drifts from the relation limit`);
 			}
-			c.fields[idx] = normalizeField(mergeSet(cur, set, CLEARABLE_FIELD_KEYS, `updateField ${at}`, ["defaultValue"]));
+			const next = normalizeField(mergeSet(cur, set, CLEARABLE_FIELD_KEYS, `updateField ${at}`, ["defaultValue"]));
+			checkAllowedBlockTypes(blockTypes, next, `updateField ${at}`);
+			c.fields[idx] = next;
 			return;
 		}
 		case "removeField": {
@@ -500,7 +789,11 @@ function applyOp(ctx, op) {
  * Throws ModelError with `opIndex` (+`offset`) and `op` attached.
  */
 export function applyOps(canonical, ops, { history = newHistory(), offset = 0 } = {}) {
-	const ctx = { cols: structuredClone(canonical.collections), history };
+	const ctx = {
+		cols: structuredClone(canonical.collections),
+		blockTypes: structuredClone(canonical.blockTypes ?? []),
+		history,
+	};
 	for (const [i, op] of ops.entries()) {
 		try {
 			applyOp(ctx, op);
@@ -513,5 +806,5 @@ export function applyOps(canonical, ops, { history = newHistory(), offset = 0 } 
 			throw e;
 		}
 	}
-	return { v: canonical.v ?? CANONICAL_VERSION, collections: ctx.cols };
+	return { v: canonical.v ?? CANONICAL_VERSION, collections: ctx.cols, blockTypes: ctx.blockTypes };
 }

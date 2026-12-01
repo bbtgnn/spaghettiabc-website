@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * schema:verify --url <url> [--json]
- * Live schema hash must equal canonical(seed.json) hash. Exit 0 ok · 1 differs (path-level diff) · 2 usage · 6 API error.
+ * Live schema hash must equal canonical(seed.json) hash (collections + blockTypes).
+ * Exit 0 ok · 1 differs (path-level diff) · 2 usage · 6 API error.
  */
-import { EXIT, canonicalFromSeed, diffPaths, hashSchema, loadSeedSchema } from "./lib/index.mjs";
+import { EXIT, diffPaths, loadSeedSchema } from "./lib/index.mjs";
 import { LoopError, parseArgs, run } from "./lib/cli.mjs";
 import { connect } from "./lib/server.mjs";
 
@@ -15,9 +16,8 @@ export async function main(argv = process.argv.slice(2)) {
 	const seed = loadSeedSchema();
 	const server = await connect({ url: opts.url });
 	const live = await server.readLiveSchema();
-	const expected = canonicalFromSeed(seed.collections);
-	const same = live.hash === hashSchema(expected);
-	const diff = same ? [] : diffPaths(expected, live.canonical);
+	const same = live.hash === seed.hash;
+	const diff = same ? [] : diffPaths(seed.canonical, live.canonical);
 	if (opts.json) {
 		console.log(JSON.stringify({ ok: same, url: server.baseUrl, liveHash: live.hash, seedHash: seed.hash, diff }, null, 2));
 	} else if (same) {

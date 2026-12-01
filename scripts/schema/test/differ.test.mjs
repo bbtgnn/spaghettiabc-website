@@ -181,3 +181,45 @@ test("diff is deterministic", () => {
 	};
 	assert.equal(JSON.stringify(diff(mutate).ops), JSON.stringify(diff(mutate).ops));
 });
+
+test("block type creates precede collection/field ops; removal is STOP", () => {
+	const r = diff((seed) => {
+		seed.blockTypes = [{
+			slug: "editorial_prose",
+			label: "Text",
+			currentVersion: 1,
+			versions: [{
+				version: 1,
+				fields: [
+					{ slug: "heading", label: "Heading", type: "string" },
+					{ slug: "body", label: "Body", type: "portableText", required: true },
+				],
+			}],
+		}];
+		collection(seed, "tours").fields.push({
+			slug: "layout",
+			label: "Layout",
+			type: "blocks",
+			validation: { allowedTypes: ["editorial_prose"] },
+		});
+	});
+	assert.deepEqual(r.stops, []);
+	assert.equal(r.ops[0].op, "createBlockType");
+	assert.equal(r.ops[0].blockType.slug, "editorial_prose");
+	assert.ok(r.ops.findIndex((o) => o.op === "addField" && o.field.slug === "layout") > 0);
+
+	const removed = diffSchemas(
+		canonicalFromSeed({
+			collections: fixtureSeed().collections,
+			blockTypes: [{
+				slug: "editorial_prose",
+				label: "Text",
+				currentVersion: 1,
+				versions: [{ version: 1, fields: [{ slug: "body", label: "Body", type: "portableText" }] }],
+			}],
+		}),
+		canonicalFromSeed(fixtureSeed()),
+	);
+	assert.deepEqual(stopCodes(removed), ["BLOCK_TYPE_REMOVAL_UNSUPPORTED"]);
+	assert.deepEqual(removed.ops, []);
+});

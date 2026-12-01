@@ -1,17 +1,34 @@
-import { CANONICAL_VERSION, normalizeCollection, sortCollections } from "./model.mjs";
+import { CANONICAL_VERSION, normalizeBlockType, normalizeCollection, sortBlockTypes, sortCollections } from "./model.mjs";
 import { stableStringify } from "./hash.mjs";
 
-const finish = (collections) => ({ v: CANONICAL_VERSION, collections: sortCollections(collections) });
+const finish = (collections, blockTypes) => ({
+	v: CANONICAL_VERSION,
+	collections: sortCollections(collections),
+	blockTypes: sortBlockTypes(blockTypes),
+});
 
-/** seed object (`{collections}`) or a bare collections array -> canonical */
+/** seed object (`{collections, blockTypes}`) or a bare collections array -> canonical */
 export function canonicalFromSeed(seedOrCollections) {
 	const list = Array.isArray(seedOrCollections) ? seedOrCollections : (seedOrCollections.collections ?? []);
-	return finish(list.map((c) => normalizeCollection(c)));
+	const blockTypes = Array.isArray(seedOrCollections) ? [] : (seedOrCollections.blockTypes ?? []);
+	return finish(
+		list.map((c) => normalizeCollection(c)),
+		blockTypes.map((bt) => normalizeBlockType(bt)),
+	);
 }
 
-/** array of `EmDashClient.collection(slug)` results (`GET /schema/collections/:slug?includeFields=true`) -> canonical */
-export function canonicalFromLive(collections) {
-	return finish(collections.map((c) => normalizeCollection(c, { live: true })));
+/**
+ * Live dump -> canonical.
+ * Accepts `{ collections, blockTypes }` (preferred) or a bare collections array (blockTypes default to []).
+ * Strips live volatiles via normalize* (ids, fingerprints, active, source, timestamps, …).
+ */
+export function canonicalFromLive(liveOrCollections) {
+	const collections = Array.isArray(liveOrCollections) ? liveOrCollections : (liveOrCollections.collections ?? []);
+	const blockTypes = Array.isArray(liveOrCollections) ? [] : (liveOrCollections.blockTypes ?? []);
+	return finish(
+		collections.map((c) => normalizeCollection(c, { live: true })),
+		blockTypes.map((bt) => normalizeBlockType(bt)),
+	);
 }
 
 /** Path-level diff of two JSON docs for failure output: `[{path, a, b}]` (keyed by `slug` inside arrays). */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * schema:check — offline, no server. Verifies seed.json collections/fields == replay of schema/migrations.
+ * schema:check — offline, no server. Verifies seed.json collections/fields/blockTypes == replay of schema/migrations.
  * Exit 0 ok · 1 check failed · 2 usage.
  */
 import {

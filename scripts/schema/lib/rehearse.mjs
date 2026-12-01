@@ -49,7 +49,8 @@ function runChild(cmd, args, opts) {
 }
 
 /**
- * Pure parity check: live hash must equal the pure-model chain final and the seed hash.
+ * Pure parity check: live hash must equal the pure-model chain final and the seed hash
+ * (full canonical: collections + blockTypes once both are in the loop).
  * @returns {{ ok: true } | { ok: false, message: string, diff: Array<{ path: string, a: unknown, b: unknown }> }}
  */
 export function assertModelLiveParity({ chainFinal, liveHash, liveCanonical, seedHash }) {
