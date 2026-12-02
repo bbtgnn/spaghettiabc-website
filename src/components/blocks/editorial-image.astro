@@ -17,10 +17,12 @@ const imageCaption = value.image_caption?.trim();
 </figure>
 
 <style>
+	/* Shell sets width:100% on children (higher specificity). Cap with
+	   max-width; justify-self centers in the grid (auto margins stay 0). */
 	.editorial-image {
-		width: 100%;
 		max-width: min(100%, 52rem);
 		margin-block: 0;
 		margin-inline: auto;
+		justify-self: center;
 	}
 </style>
