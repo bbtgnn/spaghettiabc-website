@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	loadSiteChromeFrame,
+	resolveSiteChromeBusiness,
 	type LoadPrimaryMenu,
 	type LoadSettings,
+	type LoadSiteGlobals,
 } from "./load-frame.ts";
 import type { Locale } from "../../i18n/ui";
 
@@ -15,12 +17,33 @@ function deferred<T>() {
 	return { promise, resolve };
 }
 
+describe("resolveSiteChromeBusiness", () => {
+	it("trims and drops blank business fields", () => {
+		assert.deepEqual(
+			resolveSiteChromeBusiness({
+				business_name: "  Spaghetti ABC  ",
+				business_address: "\n",
+				vat_number: "IT123",
+				contact_email: null,
+			}),
+			{
+				businessName: "Spaghetti ABC",
+				businessAddress: null,
+				vatNumber: "IT123",
+				contactEmail: null,
+			},
+		);
+	});
+});
+
 describe("loadSiteChromeFrame", () => {
-	it("pairs settings and menu so neither waits on the other", async () => {
+	it("pairs settings, menu, and site_globals so none waits on another", async () => {
 		const settingsGate = deferred<void>();
 		const menuGate = deferred<void>();
+		const globalsGate = deferred<void>();
 		let settingsStarted = false;
 		let menuStarted = false;
+		let globalsStarted = false;
 
 		const loadSettings: LoadSettings = async () => {
 			settingsStarted = true;
@@ -49,6 +72,18 @@ describe("loadSiteChromeFrame", () => {
 			};
 		};
 
+		const loadSiteGlobals: LoadSiteGlobals = async () => {
+			globalsStarted = true;
+			await globalsGate.promise;
+			return {
+				data: {
+					business_name: "Flavia Giordano",
+					vat_number: "IT00000000000",
+				},
+				cacheHint: { tags: ["site_globals"] },
+			};
+		};
+
 		const localizePath = (locale: Locale, path = "/") =>
 			locale === "en" ? path : `/it${path === "/" ? "/" : path}`;
 
@@ -56,14 +91,17 @@ describe("loadSiteChromeFrame", () => {
 			localizePath,
 			loadSettings,
 			loadMenu,
+			loadSiteGlobals,
 		});
 
 		await Promise.resolve();
 		assert.equal(settingsStarted, true);
 		assert.equal(menuStarted, true);
+		assert.equal(globalsStarted, true);
 
 		settingsGate.resolve();
 		menuGate.resolve();
+		globalsGate.resolve();
 
 		const frame = await framePromise;
 		assert.equal(frame.identity.siteTitle, "Spaghetti ABC");
@@ -72,9 +110,16 @@ describe("loadSiteChromeFrame", () => {
 			frame.navItems.map((item) => ({ label: item.label, url: item.url })),
 			[{ label: "Tours", url: "/tours" }],
 		);
+		assert.deepEqual(frame.business, {
+			businessName: "Flavia Giordano",
+			businessAddress: null,
+			vatNumber: "IT00000000000",
+			contactEmail: null,
+		});
 		assert.deepEqual(frame.cacheHints, [
 			{ tags: ["settings"] },
 			{ tags: ["menu"] },
+			{ tags: ["site_globals"] },
 		]);
 	});
 
@@ -97,6 +142,10 @@ describe("loadSiteChromeFrame", () => {
 				},
 				cacheHint: { tags: ["menu"] },
 			}),
+			loadSiteGlobals: async () => ({
+				data: null,
+				cacheHint: { tags: ["site_globals"] },
+			}),
 			localizePath: (locale, path = "/") => {
 				const body = !path || path === "/" ? "" : path.replace(/^\//, "");
 				if (locale === "en") return body ? `/${body}` : "/";
@@ -106,5 +155,11 @@ describe("loadSiteChromeFrame", () => {
 
 		assert.equal(frame.identity.siteTitle, "My Site");
 		assert.equal(frame.navItems[0]?.url, "/it/tours");
+		assert.deepEqual(frame.business, {
+			businessName: null,
+			businessAddress: null,
+			vatNumber: null,
+			contactEmail: null,
+		});
 	});
 });

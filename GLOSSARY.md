@@ -13,8 +13,8 @@ The single module (`src/public-routes.ts`) that owns how EmDash collections beco
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`
 
 **Site Chrome**:
-Brand, primary nav, language switcher, and mobile menu — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only.
-_Avoid_: Base owning menu fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile into pass-through Astro files; inventing a full public-routes unification for the switcher
+Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + `site_globals` business details load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only (places header before `<main>`, footer after). Cookie settings posts Consent Gate withdraw; it does not invent a second cookie API.
+_Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher; bolting consent policy into layout markup outside Consent Gate
 
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.

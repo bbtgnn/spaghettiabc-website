@@ -41,15 +41,15 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Consent gate
 
-6. **Shared consent gate component** (D1, D2): ~~one component in `src/components/` with a consent endpoint. Before consent it renders a placeholder that names the provider, says what loading it means, and offers "Load" plus a direct link. After consent it renders the embed.~~ **Done (2026-12-02):** `consent-gate.astro` + `src/utils/consent-gate/` + `/api/consent` (grant + withdraw); one `embed_consent` cookie with purpose tokens ≤6 months; Calendly migrated onto it (ADR-0011). §8 still needs editorial embeds to render through this gate; §9 still needs footer Cookie settings UI that posts `intent=withdraw`.
+6. **Shared consent gate component** (D1, D2): ~~one component in `src/components/` with a consent endpoint. Before consent it renders a placeholder that names the provider, says what loading it means, and offers "Load" plus a direct link. After consent it renders the embed.~~ **Done (2026-12-02):** `consent-gate.astro` + `src/utils/consent-gate/` + `/api/consent` (grant + withdraw); one `embed_consent` cookie with purpose tokens ≤6 months; Calendly migrated onto it (ADR-0011). §8 still needs editorial embeds to render through this gate.
 7. **Calendly behind the gate.** ~~`calendly-embed.astro` and `src/scripts/calendly-embed.ts` must not render the iframe or inject `widget.js` until consent.~~ **Done (2026-12-02):** cookie-gated adapter + SSR placeholder; `hide_gdpr_banner` only post-consent (D3); ADR-0005 updated. The live capture showed the embed pulls Calendly, Stripe (`js.stripe.com`, `m.stripe.network`), Google reCAPTCHA, Segment, Google Analytics and Tag Manager, Facebook, Sprig, Braze, and Datadog — the gate covers that bundle once Load is accepted.
 8. **CMS / editorial third-party embeds behind the same gate.** Today’s `editorial_*` block kit has no YouTube/iframe type, but Portable Text or a future block can still introduce third-party media. Any new embed/iframe/video/HTML block (or prose embed mark) must render through the gate so Flavia cannot load YouTube before consent.
-9. **Footer "Cookie settings" link** that reopens choices and lets visitors withdraw consent.
+9. **Footer "Cookie settings" link** that reopens choices and lets visitors withdraw consent. **Done (2026-12-02):** Site Chrome footer posts `intent=withdraw` to `/api/consent` (Consent Gate); reload restores embed placeholders.
 
 ### Pages and shared layout
 
 10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.
-11. **Site footer.** There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings. Italian law requires the P.IVA on the site's home page (DPR 633/1972 art. 35) and the business details on any information-society service (D.Lgs. 70/2003 art. 7). Store the details on `site_globals` with `translatable: false`; follow the schema change loop in `DEPLOY.md`.
+11. **Site footer.** ~~There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings.~~ **Done (frame, 2026-12-02):** `site-chrome/site-footer.astro` on Base; business fields on `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`); legal links reserved at `/privacy` `/cookies` `/terms`. **Still open:** Flavia must supply real business values ([checklist](flavia-checklist.md) Q1–Q2); legal page bodies are §10.
 12. **Short notice next to the booking embed.** One line saying booking is handled by Calendly, with a link to the privacy policy.
 
 ### Content-driven code
@@ -74,7 +74,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 - ADR-0005 (Calendly behind consent), ADR-0008 (review storage and photos).
 - ADR-0011 (Consent Gate / D1–D2). New ADRs still needed for D4–D5 (legal pages), D6 (EU jurisdiction).
-- `docs/site-structure.md`: footer, legal pages; rewrite the Newsletter section once Substack ships.
+- `docs/site-structure.md`: ~~footer,~~ legal pages; rewrite the Newsletter section once Substack ships.
 - `DEPLOY.md`: jurisdiction, staging access, admin accounts, backups.
 
 ## Done means

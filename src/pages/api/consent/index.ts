@@ -11,7 +11,7 @@ import {
 /**
  * No-JS Consent Gate endpoint (D1–D2): grant a purpose or withdraw all,
  * then 303 back. GET is rejected so a link prefetch cannot set the cookie.
- * Footer Cookie settings (§9) posts intent=withdraw later.
+ * Site Chrome footer Cookie settings posts intent=withdraw.
  */
 export const POST: APIRoute = async ({ request, cookies, redirect, url }) => {
 	const form = await request.formData();

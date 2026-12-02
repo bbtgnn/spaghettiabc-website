@@ -286,6 +286,10 @@ export interface SiteGlobal {
   slug: string | null;
   status: string;
   calendly_url?: string;
+  business_name?: string;
+  business_address?: string;
+  vat_number?: string;
+  contact_email?: string;
   faq?: { "question": string; "answer": string }[];
   createdAt: Date;
   updatedAt: Date;

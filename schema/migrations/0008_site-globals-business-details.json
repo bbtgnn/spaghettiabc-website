@@ -1,0 +1,59 @@
+{
+	"id": "0008_site-globals-business-details",
+	"description": "addField site_globals.business_name; addField site_globals.business_address; addField site_globals.vat_number; addField site_globals.contact_email; reorderFields site_globals",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "business_name",
+				"label": "Ragione sociale",
+				"type": "string",
+				"translatable": false
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "business_address",
+				"label": "Sede legale",
+				"type": "text",
+				"translatable": false
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "vat_number",
+				"label": "P.IVA",
+				"type": "string",
+				"translatable": false
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "contact_email",
+				"label": "Email / PEC",
+				"type": "string",
+				"translatable": false
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "site_globals",
+			"slugs": [
+				"calendly_url",
+				"business_name",
+				"business_address",
+				"vat_number",
+				"contact_email",
+				"faq"
+			]
+		}
+	]
+}

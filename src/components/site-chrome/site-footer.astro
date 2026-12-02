@@ -1,0 +1,176 @@
+---
+import { localePath, resolveLocale, t } from "../../i18n/utils";
+import { CONSENT_ENDPOINT } from "../../utils/consent-gate/index.ts";
+import type { SiteChromeBusiness } from "../../utils/site-chrome/load-frame";
+
+interface Props {
+	business: SiteChromeBusiness;
+	currentPath: string;
+	locale?: string;
+}
+
+const { business, currentPath, locale: localeProp } = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+
+const legalLinks: { href: string; label: string }[] = [
+	{ href: localePath(locale, "/privacy"), label: t(locale, "footerPrivacy") },
+	{ href: localePath(locale, "/cookies"), label: t(locale, "footerCookies") },
+	{ href: localePath(locale, "/terms"), label: t(locale, "footerTerms") },
+];
+
+const hasBusiness =
+	business.businessName ||
+	business.businessAddress ||
+	business.vatNumber ||
+	business.contactEmail;
+
+/* Cookie settings posts Consent Gate withdraw so embeds re-show the grant gate. */
+---
+
+<footer class="site-footer">
+	<div class="site-footer__inner">
+		{
+			hasBusiness && (
+				<address class="site-footer__business">
+					{business.businessName && (
+						<p class="site-footer__name">{business.businessName}</p>
+					)}
+					{business.businessAddress && (
+						<p class="site-footer__line">{business.businessAddress}</p>
+					)}
+					{business.vatNumber && (
+						<p class="site-footer__line">
+							{t(locale, "footerVatLabel")}: {business.vatNumber}
+						</p>
+					)}
+					{business.contactEmail && (
+						<p class="site-footer__line">
+							<a href={`mailto:${business.contactEmail}`}>
+								{business.contactEmail}
+							</a>
+						</p>
+					)}
+				</address>
+			)
+		}
+
+		<nav class="site-footer__legal" aria-label={t(locale, "footerLegalNav")}>
+			<ul class="site-footer__legal-list">
+				{
+					legalLinks.map((link) => (
+						<li>
+							<a href={link.href}>{link.label}</a>
+						</li>
+					))
+				}
+				<li>
+					<form
+						class="site-footer__cookie-form"
+						method="post"
+						action={CONSENT_ENDPOINT}
+					>
+						<input type="hidden" name="intent" value="withdraw" />
+						<input type="hidden" name="return" value={currentPath} />
+						<button type="submit" class="site-footer__cookie-btn">
+							{t(locale, "footerCookieSettings")}
+						</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--line);
+		background: var(--canvas);
+		padding-block: 2.5rem 3rem;
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 2rem 3rem;
+		max-width: var(--shell);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+
+	.site-footer__business {
+		font-style: normal;
+		max-width: 28rem;
+		color: var(--muted);
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		line-height: 1.55;
+	}
+
+	.site-footer__name {
+		margin: 0 0 0.35rem;
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.site-footer__line {
+		margin: 0;
+		white-space: pre-line;
+	}
+
+	.site-footer__line + .site-footer__line {
+		margin-top: 0.2rem;
+	}
+
+	.site-footer__line a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.site-footer__line a:hover,
+	.site-footer__line a:focus-visible {
+		color: var(--accent);
+	}
+
+	.site-footer__legal-list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		text-transform: uppercase;
+	}
+
+	.site-footer__legal-list a,
+	.site-footer__cookie-btn {
+		color: var(--muted);
+		text-decoration: none;
+		background: none;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		cursor: pointer;
+	}
+
+	.site-footer__legal-list a:hover,
+	.site-footer__legal-list a:focus-visible,
+	.site-footer__cookie-btn:hover,
+	.site-footer__cookie-btn:focus-visible {
+		color: var(--accent);
+	}
+
+	.site-footer__cookie-form {
+		display: inline;
+		margin: 0;
+	}
+</style>

@@ -765,6 +765,30 @@
 					"translatable": false
 				},
 				{
+					"slug": "business_name",
+					"label": "Ragione sociale",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "business_address",
+					"label": "Sede legale",
+					"type": "text",
+					"translatable": false
+				},
+				{
+					"slug": "vat_number",
+					"label": "P.IVA",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "contact_email",
+					"label": "Email / PEC",
+					"type": "string",
+					"translatable": false
+				},
+				{
 					"slug": "faq",
 					"label": "FAQ",
 					"type": "repeater",
@@ -4146,6 +4170,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
+					"business_name": "",
+					"business_address": "",
+					"vat_number": "",
+					"contact_email": "",
 					"faq": [
 						{
 							"question": "What happens if it rains?",
@@ -4174,6 +4202,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
+					"business_name": "",
+					"business_address": "",
+					"vat_number": "",
+					"contact_email": "",
 					"faq": [
 						{
 							"question": "Cosa succede in caso di pioggia?",
