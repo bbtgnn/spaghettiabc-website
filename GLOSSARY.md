@@ -12,6 +12,10 @@ _Avoid_: confondere con la lingua parlata di un Tour
 The single module (`src/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers read derived views; they do not keep their own copies.
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape
 
+**Site Chrome**:
+Brand, primary nav, language switcher, and mobile menu — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Base is the document shell only.
+_Avoid_: Base owning menu fetch or switcher policy; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile into pass-through Astro files; inventing a full public-routes unification for the switcher
+
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.
 _Avoid_: blocco homepage, prodotto, merchandise; non confondere con Edizione

@@ -1,39 +1,33 @@
 ---
-import { getTranslations } from "emdash";
-import { locales, type Locale } from "../i18n/ui";
-import {
-	localePath,
-	resolveLocale,
-	t,
-} from "../i18n/utils";
-import { contentPublicPath } from "../public-routes";
-
-interface MenuItem {
-	label: string;
-	url: string;
-	target?: string | null;
-}
+import { getMenuWithCacheHint, getTranslations } from "emdash";
+import { locales, type Locale } from "../../i18n/ui";
+import { localePath, resolveLocale, t } from "../../i18n/utils";
+import { localeSwitchHref } from "../../utils/site-chrome/locale-switch-href";
 
 interface Props {
 	siteTitle: string;
 	siteLogo?: { url?: string; alt?: string | null } | null;
-	items?: MenuItem[] | null;
 	currentPath: string;
 	locale?: string;
-	/** When set (Wave 2 pages), switcher prefers paired translation slug via getTranslations. */
+	/** When set, switcher prefers paired translation slug (ADR 0007). */
 	content?: { collection: string; id: string; slug?: string | null };
 }
 
 const {
 	siteTitle,
 	siteLogo,
-	items = [],
 	currentPath,
 	locale: localeProp,
 	content,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const navItems = (items ?? []).map((item) => ({
+
+const menuResult = await getMenuWithCacheHint("primary", { locale });
+if (Astro.cache?.enabled) {
+	Astro.cache.set(menuResult.cacheHint);
+}
+
+const navItems = (menuResult.data?.items ?? []).map((item) => ({
 	...item,
 	url: localePath(locale, item.url),
 }));
@@ -47,37 +41,6 @@ const isActive = (url: string) => {
 	return currentPath === url || currentPath.startsWith(`${url}/`);
 };
 
-/**
- * Language switcher:
- * 1. Paired entry when Base passes `content` and getTranslations finds a locale row
- * 2. Otherwise locale home (`/` EN, `/it/` IT) — avoid prefix-swap on independent slugs
- */
-async function switchHref(target: Locale): Promise<string> {
-	if (target === locale) return currentPath;
-
-	if (content?.collection && content.id) {
-		try {
-			const { translations, error } = await getTranslations(
-				content.collection,
-				content.id,
-			);
-			if (!error) {
-				const match = translations.find((row) => row.locale === target);
-				if (match) {
-					return localePath(
-						target,
-						contentPublicPath(content.collection, match.slug),
-					);
-				}
-			}
-		} catch {
-			/* no translation group yet */
-		}
-	}
-
-	return localePath(target, "/");
-}
-
 const langFlags: Record<Locale, string> = {
 	en: "🇬🇧",
 	it: "🇮🇹",
@@ -86,7 +49,20 @@ const langFlags: Record<Locale, string> = {
 const langLinks = await Promise.all(
 	locales.map(async (code) => ({
 		code,
-		href: await switchHref(code),
+		href: await localeSwitchHref({
+			currentLocale: locale,
+			targetLocale: code,
+			currentPath,
+			content,
+			lookupTranslations: async (collection, id) => {
+				const { translations, error } = await getTranslations(
+					collection,
+					id,
+				);
+				return { translations, error };
+			},
+			toLocaleHref: localePath,
+		}),
 		label: t(locale, code === "en" ? "langEn" : "langIt"),
 		flag: langFlags[code],
 		current: code === locale,
