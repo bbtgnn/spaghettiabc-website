@@ -37,7 +37,7 @@ describe("buildSchedaTour", () => {
 		);
 	});
 
-	it("emits only present specs with localized terms", () => {
+	it("emits only present specs with localized terms; place/price stay off hero", () => {
 		const model = buildSchedaTour(
 			tourSource(
 				{
@@ -64,6 +64,13 @@ describe("buildSchedaTour", () => {
 		assert.deepEqual(model.hero.specs[0]?.edit, {
 			"data-edit": "destination",
 		});
+		assert.deepEqual(model.hero.specs[2]?.edit, {
+			"data-edit": "price",
+		});
+		assert.equal("destination" in model.hero, false);
+		assert.equal("price" in model.hero, false);
+		assert.equal("destination" in model.hero.edit, false);
+		assert.equal("price" in model.hero.edit, false);
 	});
 
 	it("resolves Prenotazione URL tour → globals → empty", () => {

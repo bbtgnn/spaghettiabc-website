@@ -35,18 +35,14 @@ export type SchedaTourSpec = {
 
 export type SchedaTourHeroEdit = {
 	title?: Record<string, unknown>;
-	destination?: Record<string, unknown>;
-	price?: Record<string, unknown>;
 	excerpt?: Record<string, unknown>;
 	featured_image?: Record<string, unknown>;
 	calendly_url?: Record<string, unknown>;
 };
 
-/** Props bag for the Scheda Tour hero | Prenotazione split. */
+/** Props bag for the Scheda Tour hero | Prenotazione split. Specs own place/price. */
 export type SchedaTourHero = {
 	title: string;
-	destination?: string;
-	price?: string;
 	excerpt?: string;
 	galleryImages: SchedaTourImage[];
 	specs: SchedaTourSpec[];
@@ -195,8 +191,6 @@ export function buildSchedaTour(
 	return {
 		hero: {
 			title: tour.data.title,
-			destination: tour.data.destination ?? undefined,
-			price: tour.data.price ?? undefined,
 			excerpt: tour.data.excerpt ?? undefined,
 			galleryImages: buildGalleryImages(tour.data),
 			specs: buildSpecs(tour, locale),
@@ -207,8 +201,6 @@ export function buildSchedaTour(
 			locale,
 			edit: {
 				title: tour.edit.title,
-				destination: tour.edit.destination,
-				price: tour.edit.price,
 				excerpt: tour.edit.excerpt,
 				featured_image: tour.edit.featured_image,
 				calendly_url: tour.edit.calendly_url,
