@@ -8,7 +8,7 @@
 	},
 	"settings": {
 		"title": "Spaghetti ABC",
-		"tagline": "Travel and tours"
+		"tagline": "Small-group tours, a book, and training — Italian food culture shaped by hand, shared on the road."
 	},
 	"collections": [
 		{
@@ -568,6 +568,127 @@
 					"type": "custom",
 					"label": "Formazione",
 					"url": "/it/training"
+				}
+			]
+		},
+		{
+			"id": "menu-footer-en",
+			"name": "footer",
+			"label": "Footer",
+			"locale": "en",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Explore",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Tours",
+							"url": "/tours"
+						},
+						{
+							"type": "custom",
+							"label": "The book",
+							"url": "/#libro"
+						},
+						{
+							"type": "custom",
+							"label": "Training",
+							"url": "/training"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Enquiries",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
+						{
+							"type": "custom",
+							"label": "Privacy",
+							"url": "/privacy"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Elsewhere",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Instagram",
+							"url": "https://instagram.com/",
+							"target": "_blank"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "menu-footer-it",
+			"name": "footer",
+			"label": "Footer",
+			"locale": "it",
+			"translationOf": "menu-footer-en",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Scopri",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Tour",
+							"url": "/it/tours"
+						},
+						{
+							"type": "custom",
+							"label": "Il libro",
+							"url": "/it/#libro"
+						},
+						{
+							"type": "custom",
+							"label": "Formazione",
+							"url": "/it/training"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Contatti",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
+						{
+							"type": "custom",
+							"label": "Privacy",
+							"url": "/it/privacy"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Altrove",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Instagram",
+							"url": "https://instagram.com/",
+							"target": "_blank"
+						}
+					]
 				}
 			]
 		}

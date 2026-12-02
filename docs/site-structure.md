@@ -6,7 +6,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
 - **Sections and cards:** `src/components/`.
-- **Shell:** `src/layouts/Base.astro`, `src/components/SiteHeader.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout.
+- **Shell:** `src/layouts/Base.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
@@ -14,8 +14,8 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 - Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` and `entrySlug()`.
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
-- Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`.
-- The `primary` menu exists once per locale; add a new item to both.
+- Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`. The tagline is also the footer brand blurb.
+- The `primary` and `footer` menus each exist once per locale; add a new item to both locales of the same menu.
 
 ## Design
 

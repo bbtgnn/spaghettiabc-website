@@ -79,3 +79,7 @@ _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
 **Sezione Newsletter**:
 Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione (per ora solo interfaccia, senza invio reale).
 _Avoid_: pagina newsletter, form contatti
+
+**Footer**:
+Chrome del sito in fondo a ogni pagina: brand (title e tagline dalle EmDash Site Settings), colonne link dal menu `footer`, riga crediti hardcoded.
+_Avoid_: widget area; Impostazioni sito; pagina footer

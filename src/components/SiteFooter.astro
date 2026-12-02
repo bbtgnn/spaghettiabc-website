@@ -1,0 +1,90 @@
+---
+import { localePath, resolveLocale } from "../i18n/utils";
+
+interface MenuItem {
+	label: string;
+	url: string;
+	target?: string | null;
+	children?: MenuItem[];
+}
+
+interface Props {
+	siteTitle: string;
+	siteTagline?: string | null;
+	items?: MenuItem[] | null;
+	locale?: string;
+}
+
+const CHIARA_URL = "https://example.com/chiara";
+const GIO_URL = "https://example.com/gio";
+
+const {
+	siteTitle,
+	siteTagline = "",
+	items = [],
+	locale: localeProp,
+} = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const year = new Date().getFullYear();
+
+const columns = (items ?? [])
+	.filter((item) => (item.children?.length ?? 0) > 0)
+	.map((item) => ({
+		heading: item.label,
+		links: (item.children ?? []).map((child) => ({
+			label: child.label,
+			url: localePath(locale, child.url),
+			target: child.target ?? undefined,
+		})),
+	}));
+---
+
+<footer class="site-footer">
+	<div class="shell site-footer__inner">
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<p class="site-footer__title">{siteTitle}</p>
+				{
+					siteTagline && (
+						<p class="site-footer__blurb type-body">{siteTagline}</p>
+					)
+				}
+			</div>
+
+			{
+				columns.map((column) => (
+					<nav class="site-footer__column" aria-label={column.heading}>
+						<h2 class="label site-footer__heading">{column.heading}</h2>
+						<ul class="site-footer__list">
+							{column.links.map((link) => (
+								<li>
+									<a
+										href={link.url}
+										class="link site-footer__link"
+										target={link.target}
+										rel={
+											link.target === "_blank"
+												? "noopener noreferrer"
+												: undefined
+										}
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+		</div>
+
+		<div class="site-footer__rule" aria-hidden="true"></div>
+
+		<p class="site-footer__credit">
+			© {year}{" "}{siteTitle} – Made with love by{" "}
+			<a class="link" href={CHIARA_URL}>Chiara</a>
+			{" & "}
+			<a class="link" href={GIO_URL}>Gio</a>
+		</p>
+	</div>
+</footer>

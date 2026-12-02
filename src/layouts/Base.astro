@@ -3,6 +3,7 @@ import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import DevPreviewDock from "../components/DevPreviewDock.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { resolveLocale, t } from "../i18n/utils";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
@@ -35,13 +36,15 @@ const {
 	content,
 } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const [settingsResult, menuResult] = await Promise.all([
+const [settingsResult, menuResult, footerMenuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary", { locale }),
+	getMenuWithCacheHint("footer", { locale }),
 ]);
 if (Astro.cache?.enabled) {
 	Astro.cache.set(settingsResult.cacheHint);
 	Astro.cache.set(menuResult.cacheHint);
+	Astro.cache.set(footerMenuResult.cacheHint);
 }
 
 const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
@@ -54,6 +57,7 @@ const titleIncludesSiteName =
 const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 const menu = menuResult.data;
+const footerMenu = footerMenuResult.data;
 const currentPath = Astro.url.pathname;
 
 const pageCtx = createPublicPageContext({
@@ -201,6 +205,13 @@ const pageCtx = createPublicPageContext({
 		<main class="site-main" id="main-content">
 			<slot />
 		</main>
+
+		<SiteFooter
+			siteTitle={siteTitle}
+			siteTagline={siteTagline}
+			items={footerMenu?.items}
+			locale={locale}
+		/>
 
 		<EmDashBodyEnd page={pageCtx} />
 
