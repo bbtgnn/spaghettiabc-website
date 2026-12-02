@@ -79,17 +79,23 @@ const show = hasScore || reviews.length > 0;
 											<p>{item.quote}</p>
 										</blockquote>
 										<div class="review-rail__author">
-											{item.avatarSrc && (
-												<span class="review-rail__avatar">
-													<img
-														src={item.avatarSrc}
-														alt=""
-														width="24"
-														height="24"
-														loading="lazy"
-														decoding="async"
-														referrerpolicy="no-referrer"
-													/>
+											{(item.avatarSrc || item.avatarInitials) && (
+												<span class="review-rail__avatar" aria-hidden="true">
+													{item.avatarSrc ? (
+														<img
+															src={item.avatarSrc}
+															alt=""
+															width="24"
+															height="24"
+															loading="lazy"
+															decoding="async"
+															referrerpolicy="no-referrer"
+														/>
+													) : (
+														<span class="review-rail__avatar-initials">
+															{item.avatarInitials}
+														</span>
+													)}
 												</span>
 											)}
 											{item.reviewUrl ? (

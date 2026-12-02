@@ -43,6 +43,18 @@ export type FeaturedResponse = {
 	reviews: StoredReview[];
 };
 
+/**
+ * Public `featured` must not expose Google CDN `authorPhotoUri` — the visitor's
+ * browser would fetch it and leak their IP (compliance backlog §13 / ADR-0008).
+ * Admin `list` keeps the URI for Flavia; media-copy into site storage is deferred
+ * until the GBP ≤30-day cache rule is decided.
+ */
+export function withoutAuthorPhotoUri(review: StoredReview): StoredReview {
+	if (review.authorPhotoUri === undefined) return review;
+	const { authorPhotoUri: _omit, ...rest } = review;
+	return rest;
+}
+
 export type ListResponse = {
 	place: LocationSummary | null;
 	meta: SyncMeta;

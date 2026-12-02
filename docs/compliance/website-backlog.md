@@ -54,7 +54,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Content-driven code
 
-13. **Reviewer photos stored on the site.** `src/utils/tour-google-social-proof.ts` passes `authorPhotoUri` straight to the page, so every visitor's IP reaches Google with no consent. Either copy photos into site media during the Google reviews plugin sync, or show initials. Decide this together with the Google Business Profile API rule that cached content stays at most 30 days, since the plugin stores reviews indefinitely (ADR-0008 needs updating).
+13. **Reviewer photos — first-party media (follow-up).** Visitor IP leak from hotlinked `authorPhotoUri` is closed: public `featured` strips the URI, Sezione Tour shows initials (ADR-0008). Remaining: optionally copy photos into site media during plugin sync so the rail can show real avatars without hitting Google — decide together with the Business Profile ≤30-day cached-content rule (plugin storage is indefinite).
 14. **Review disclosure.** Next to the reviews, a short line on where they come from and how they are selected. The Omnibus reform (D.Lgs. 26/2023, amending the Codice del Consumo) requires saying whether and how reviews are checked to come from real customers. Make it a translatable homepage field.
 15. **Dietary and allergy copy.** The tour FAQ in `seed/seed.json` asks guests to note intolerances in the booking form. Allergies and coeliac disease are health data (GDPR Art. 9). Update the FAQ copy to match Flavia's decision ([checklist](flavia-checklist.md), question 6).
 16. **Amazon links.** `buy_url` links open with `rel="noopener noreferrer"`. If any link is an affiliate link, show a short disclosure next to it.

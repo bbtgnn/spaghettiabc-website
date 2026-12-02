@@ -799,6 +799,21 @@ html[data-shell="site"] {
 		opacity: 0.35;
 	}
 
+	.review-rail__avatar-initials {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		font-family: var(--font-ui);
+		font-size: 0.55rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		line-height: 1;
+		color: color-mix(in oklab, var(--muted) 85%, transparent);
+		text-transform: uppercase;
+		user-select: none;
+	}
+
 	.review-rail__name {
 		font-family: var(--font-ui);
 		font-size: var(--font-ui-size);

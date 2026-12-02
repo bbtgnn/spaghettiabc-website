@@ -9,8 +9,13 @@ export type TourGoogleReview = {
 	quote: string;
 	rating: number;
 	reviewUrl?: string | null;
-	/** External photo URL from plugin sync (Google author avatar). */
+	/**
+	 * First-party avatar URL only. Never a Google CDN / remote `authorPhotoUri`
+	 * (visitor IP must not hit Google — compliance backlog §13 / ADR-0008).
+	 */
 	avatarSrc?: string | null;
+	/** Initials when there is no first-party avatar. */
+	avatarInitials?: string | null;
 };
 
 /**
@@ -31,12 +36,25 @@ export const EMPTY_TOUR_GOOGLE_SOCIAL_PROOF: TourGoogleSocialProof = {
 	reviews: [],
 };
 
+/** Initials for the review rail when no first-party photo is available. */
+export function authorInitials(author: string): string {
+	const parts = author.trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return "?";
+	const first = parts[0]!;
+	const firstLetter = Array.from(first)[0];
+	if (!firstLetter) return "?";
+	if (parts.length === 1) return firstLetter.toUpperCase();
+	const lastLetter = Array.from(parts[parts.length - 1]!)[0];
+	if (!lastLetter) return firstLetter.toUpperCase();
+	return (firstLetter + lastLetter).toUpperCase();
+}
+
 function isFeaturedResponse(data: unknown): data is FeaturedResponse {
 	if (!data || typeof data !== "object") return false;
 	return "place" in data && Array.isArray((data as FeaturedResponse).reviews);
 }
 
-function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
+export function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 	const place = payload.place ?? null;
 	const profileUrl = place?.googleMapsUri ?? null;
 
@@ -45,13 +63,19 @@ function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 		reviewCount:
 			typeof place?.userRatingCount === "number" ? place.userRatingCount : 0,
 		profileUrl,
-		reviews: payload.reviews.map((review) => ({
-			author: review.authorName,
-			quote: review.text?.trim() || "",
-			rating: Number(review.rating) || 5,
-			reviewUrl: review.mapsUri ?? profileUrl,
-			avatarSrc: review.authorPhotoUri ?? null,
-		})),
+		reviews: payload.reviews.map((review) => {
+			const author = review.authorName;
+			return {
+				author,
+				quote: review.text?.trim() || "",
+				rating: Number(review.rating) || 5,
+				reviewUrl: review.mapsUri ?? profileUrl,
+				// Media-copy into site storage is deferred (GBP ≤30-day cache).
+				// Never forward authorPhotoUri even if a caller forgot to strip it.
+				avatarSrc: null,
+				avatarInitials: authorInitials(author),
+			};
+		}),
 	};
 }
 
