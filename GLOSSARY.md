@@ -32,6 +32,10 @@ _Avoid_: elenco automatico di tutte le Edizioni; CTA di acquisto (sta sulla Sche
 La pagina dettaglio di una Edizione, l’unico punto da cui la si acquista. Il link indietro torna alla Sezione Libro.
 _Avoid_: product page; pagina del Libro (come se l’opera avesse una sola pagina); pagina hub dei libri
 
+**Modello Scheda Edizione**:
+Dati di presentazione assemblati da Edizione + locale (`buildSchedaEdizione`): parti del titolo (opera / edizione), copertina, CTA di acquisto, body. Lo consuma il modulo di presentazione Scheda Edizione; la route solo carica e fa SEO. Il parse del titolo (`parseEdizioneTitle`) è condiviso con la Sezione Libro.
+_Avoid_: props bag della page; confondere con lo schema CMS di `libri`
+
 **Tour**:
 Esperienza cibo guidata di Flavia: di solito in un paese pugliese, a volte un formato speciale senza singolo paese (cena narrativa, MICE, su misura). Non è un itinerario di viaggio plurigiornaliero in Italia.
 _Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio)
