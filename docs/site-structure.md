@@ -5,7 +5,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 ## Map
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
-- **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; Catalogo Tour body is `catalogo-tour.astro`; Scheda Tour body is `scheda-tour/scheda-tour.astro`; Scheda Edizione body is `scheda-edizione/scheda-edizione.astro`; those pages only fetch and compose).
+- **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; Catalogo Tour body is `catalogo-tour.astro`; Scheda Tour body is `scheda-tour/scheda-tour.astro`; Scheda Edizione body is `scheda-edizione/scheda-edizione.astro`). Homepage, Catalogo, and Schede pages only fetch and SEO; presentation models live under `src/utils/` (`homepage.ts`, `catalogo-tour.ts`, `scheda-tour.ts`, `scheda-edizione.ts`).
 - **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/components/site-chrome/` (frame markup + chrome CSS), and `src/styles/theme.css` for shared tokens and cross-surface layout utilities. Identity + primary nav resolve once in `src/utils/site-chrome/load-frame.ts` (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **Public route map:** `src/public-routes.ts` (collection→path, reserved segments, locale page allowlist, seed `urlPattern` check).
