@@ -83,15 +83,9 @@ for (const entry of entries) {
 	}
 }
 
-const startsWithHero = segments[0]?.kind === "hero";
 ---
 
-<div
-	class:list={[
-		"editorial-blocks",
-		startsWithHero && "editorial-blocks--hero-first",
-	]}
->
+<div class="editorial-blocks">
 	{
 		segments.map((segment) => {
 			if (segment.kind === "hero") {
@@ -145,10 +139,6 @@ const startsWithHero = segments[0]?.kind === "hero";
 		display: grid;
 		gap: var(--space-6);
 		padding-block: var(--space-5) var(--space-7);
-	}
-
-	.editorial-blocks--hero-first {
-		padding-block-start: 0;
 	}
 
 	.editorial-blocks__shell {

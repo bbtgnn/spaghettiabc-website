@@ -51,7 +51,7 @@ const titleEdit = pageTitleEdit ?? {};
 			)}
 		</section>
 	) : (
-		<section class="editorial-hero-bleed" id={anchorId}>
+		<section class="editorial-hero-bleed shell" id={anchorId}>
 			<div
 				class:list={[
 					"editorial-hero-bleed__stage",
@@ -71,12 +71,12 @@ const titleEdit = pageTitleEdit ?? {};
 						</h1>
 					)}
 					{subtitle && (
-						<p class="type-body editorial-hero-bleed__subtitle">{subtitle}</p>
+						<p class="editorial-hero-bleed__subtitle">{subtitle}</p>
 					)}
 				</div>
 			</div>
 			{imageCaption && (
-				<p class="editorial-hero-bleed__caption shell">{imageCaption}</p>
+				<p class="editorial-hero-bleed__caption">{imageCaption}</p>
 			)}
 		</section>
 	)
@@ -99,6 +99,7 @@ const titleEdit = pageTitleEdit ?? {};
 		isolation: isolate;
 		width: 100%;
 		min-height: clamp(28rem, 62vh, 40rem);
+		border-radius: 0.75rem;
 		background: var(--surface-strong);
 	}
 
@@ -160,6 +161,7 @@ const titleEdit = pageTitleEdit ?? {};
 		margin: 0;
 		width: 100%;
 		max-width: var(--measure);
+		font-size: var(--text-lg);
 		color: color-mix(in oklab, #fff 88%, transparent);
 	}
 
