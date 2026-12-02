@@ -1805,11 +1805,11 @@
 							"_version": 1,
 							"_key": "training-en-hero",
 							"layout": "bleed",
-							"subtitle": "Food culture for teams and professionals. Paths and meetings built around food culture — placeholder to replace.",
+							"subtitle": "Food culture for teams and professionals — workshops, tastings, and shared tables.",
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-									"alt": "Set table, training placeholder",
+									"alt": "Long table set for a shared meal",
 									"filename": "training-cover.jpg"
 								}
 							}
@@ -1817,7 +1817,7 @@
 						{
 							"_type": "editorial_prose",
 							"_version": 1,
-							"_key": "training-en-prose",
+							"_key": "training-en-prose-lead",
 							"body": [
 								{
 									"_type": "block",
@@ -1825,11 +1825,23 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "This is the Training landing. The text is a placeholder: replace it from the admin with the description of paths for companies and professionals.",
-											"_key": "training-en-s0"
+											"text": "Spaghetti ABC builds training paths around food as culture: not a cooking class alone, but a way for teams to listen, taste, and work together. This page is seed content — replace it from the admin when the programmes are final.",
+											"_key": "training-en-lead-s0"
 										}
 									],
-									"_key": "training-en-b0"
+									"_key": "training-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Who these paths are for",
+											"_key": "training-en-lead-s1"
+										}
+									],
+									"_key": "training-en-lead-b1"
 								},
 								{
 									"_type": "block",
@@ -1837,11 +1849,200 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Formats, audiences, and contact details will go here.",
-											"_key": "training-en-s1"
+											"text": "We design sessions for companies, hospitality groups, and professionals who want a sharper language around ingredients, territory, and hospitality. Groups can meet in Puglia or in a room you already use — the rhythm stays the same: short briefings, tasting, conversation.",
+											"_key": "training-en-lead-s2"
 										}
 									],
-									"_key": "training-en-b1"
+									"_key": "training-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Formats range from a half-day workshop to a multi-meeting path. Seed copy only: durations, prices, and calendars will live here later.",
+											"_key": "training-en-lead-s3"
+										}
+									],
+									"_key": "training-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "training-en-split",
+							"image_first": true,
+							"image_caption": "Hands at work during a seed workshop scene",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1067&fit=crop",
+									"alt": "People cooking together in a bright kitchen",
+									"filename": "training-split-workshop.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Around the table, not only the stove",
+											"_key": "training-en-split-s0"
+										}
+									],
+									"_key": "training-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A typical module opens with a short story of a product — olive oil, bread, vegetables from the coast — then moves into tasting and a facilitated discussion. Teams leave with shared vocabulary, not a recipe list alone.",
+											"_key": "training-en-split-s1"
+										}
+									],
+									"_key": "training-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What we can tailor",
+											"_key": "training-en-split-s2"
+										}
+									],
+									"_key": "training-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Language (EN/IT), group size, sensory focus, and whether the day ends with a seated lunch or a standing tasting. Placeholder detail for demo rhythm.",
+											"_key": "training-en-split-s3"
+										}
+									],
+									"_key": "training-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 1,
+							"_key": "training-en-quote",
+							"quote": "Food is a language teams already share — training is learning to speak it with more care.",
+							"attribution": "Flavia Giordano — seed attribution"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "training-en-image",
+							"image_caption": "A quiet pause between courses — demo photograph",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=1067&fit=crop",
+									"alt": "Plated seasonal dish on a wooden table",
+									"filename": "training-fullwidth-table.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "training-en-gallery",
+							"heading": "Moments from past workshops",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=800&fit=crop",
+											"alt": "Fresh ingredients laid out for a workshop",
+											"filename": "training-gallery-ingredients.jpg"
+										}
+									},
+									"caption": "Mise en place before a tasting"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&h=800&fit=crop",
+											"alt": "Hands chopping vegetables on a board",
+											"filename": "training-gallery-prep.jpg"
+										}
+									},
+									"caption": "Shared prep as icebreaker"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Fresh pasta on a floured surface",
+											"filename": "training-gallery-pasta.jpg"
+										}
+									},
+									"caption": "Pasta as a teaching tool"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Start a conversation",
+											"_key": "training-en-close-s0"
+										}
+									],
+									"_key": "training-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Tell us who your group is, where you meet, and what you want people to take home. We will reply with a sketched agenda — this CTA block is seed copy for layout, not a live booking form.",
+											"_key": "training-en-close-s1"
+										}
+									],
+									"_key": "training-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Next step",
+											"_key": "training-en-close-s2"
+										}
+									],
+									"_key": "training-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Write from the contact channel you prefer, or open a short call. Replace this paragraph with the real email or Calendly link when ready.",
+											"_key": "training-en-close-s3"
+										}
+									],
+									"_key": "training-en-close-b3"
 								}
 							]
 						}
@@ -1862,11 +2063,11 @@
 							"_version": 1,
 							"_key": "training-it-hero",
 							"layout": "bleed",
-							"subtitle": "Cultura del cibo per team e professionisti. Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
+							"subtitle": "Cultura del cibo per team e professionisti — workshop, degustazioni e tavole condivise.",
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-									"alt": "Tavolo apparecchiato, placeholder formazione",
+									"alt": "Tavola apparecchiata per un pranzo condiviso",
 									"filename": "training-cover.jpg"
 								}
 							}
@@ -1874,7 +2075,7 @@
 						{
 							"_type": "editorial_prose",
 							"_version": 1,
-							"_key": "training-it-prose",
+							"_key": "training-it-prose-lead",
 							"body": [
 								{
 									"_type": "block",
@@ -1882,11 +2083,23 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Questa è la landing Formazione. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione dei percorsi per aziende e professionisti.",
-											"_key": "training-it-s0"
+											"text": "Spaghetti ABC costruisce percorsi formativi intorno al cibo come cultura: non solo una lezione di cucina, ma un modo per far ascoltare, assaggiare e lavorare insieme i team. Questa pagina è contenuto seed — sostituiscila dall’admin quando i programmi sono definitivi.",
+											"_key": "training-it-lead-s0"
 										}
 									],
-									"_key": "training-it-b0"
+									"_key": "training-it-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A chi sono rivolti i percorsi",
+											"_key": "training-it-lead-s1"
+										}
+									],
+									"_key": "training-it-lead-b1"
 								},
 								{
 									"_type": "block",
@@ -1894,11 +2107,200 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Qui andranno formato degli incontri, pubblici di riferimento e modalità di contatto.",
-											"_key": "training-it-s1"
+											"text": "Progettiamo incontri per aziende, gruppi dell’ospitalità e professionisti che vogliono un linguaggio più preciso su ingredienti, territorio e accoglienza. I gruppi possono incontrarsi in Puglia o in una sala che già usate — il ritmo resta lo stesso: brevi briefing, degustazione, conversazione.",
+											"_key": "training-it-lead-s2"
 										}
 									],
-									"_key": "training-it-b1"
+									"_key": "training-it-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "I formati vanno dalla mezza giornata a un percorso su più incontri. Solo copy seed: durate, prezzi e calendari arriveranno qui dopo.",
+											"_key": "training-it-lead-s3"
+										}
+									],
+									"_key": "training-it-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "training-it-split",
+							"image_first": true,
+							"image_caption": "Mani al lavoro durante una scena di workshop seed",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1067&fit=crop",
+									"alt": "Persone che cucinano insieme in una cucina luminosa",
+									"filename": "training-split-workshop.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Intorno al tavolo, non solo ai fornelli",
+											"_key": "training-it-split-s0"
+										}
+									],
+									"_key": "training-it-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Un modulo tipico apre con una breve storia di un prodotto — olio, pane, ortaggi di costa — poi passa alla degustazione e a una discussione facilitata. I team escono con un vocabolario condiviso, non solo con una lista di ricette.",
+											"_key": "training-it-split-s1"
+										}
+									],
+									"_key": "training-it-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cosa possiamo adattare",
+											"_key": "training-it-split-s2"
+										}
+									],
+									"_key": "training-it-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Lingua (EN/IT), dimensione del gruppo, focus sensoriale e se la giornata chiude con un pranzo seduto o una degustazione in piedi. Dettaglio placeholder per il ritmo della demo.",
+											"_key": "training-it-split-s3"
+										}
+									],
+									"_key": "training-it-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 1,
+							"_key": "training-it-quote",
+							"quote": "Il cibo è una lingua che i team già condividono — formare significa imparare a parlarla con più cura.",
+							"attribution": "Flavia Giordano — attribuzione seed"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "training-it-image",
+							"image_caption": "Una pausa quieta tra una portata e l’altra — fotografia demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=1067&fit=crop",
+									"alt": "Piatto di stagione su un tavolo di legno",
+									"filename": "training-fullwidth-table.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "training-it-gallery",
+							"heading": "Momenti da workshop passati",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=800&fit=crop",
+											"alt": "Ingredienti freschi disposti per un workshop",
+											"filename": "training-gallery-ingredients.jpg"
+										}
+									},
+									"caption": "Mise en place prima di una degustazione"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&h=800&fit=crop",
+											"alt": "Mani che tagliano verdure su un tagliere",
+											"filename": "training-gallery-prep.jpg"
+										}
+									},
+									"caption": "Prep condivisa come icebreaker"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Pasta fresca su una superficie infarinata",
+											"filename": "training-gallery-pasta.jpg"
+										}
+									},
+									"caption": "La pasta come strumento didattico"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-it-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Iniziamo una conversazione",
+											"_key": "training-it-close-s0"
+										}
+									],
+									"_key": "training-it-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Raccontateci chi è il gruppo, dove vi incontrate e cosa volete che le persone portino a casa. Risponderemo con un’agenda abbozzata — questo blocco CTA è copy seed per il layout, non un form di prenotazione live.",
+											"_key": "training-it-close-s1"
+										}
+									],
+									"_key": "training-it-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prossimo passo",
+											"_key": "training-it-close-s2"
+										}
+									],
+									"_key": "training-it-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Scrivete dal canale di contatto che preferite, oppure aprite una breve call. Sostituite questo paragrafo con email o link Calendly reali quando sarà il momento.",
+											"_key": "training-it-close-s3"
+										}
+									],
+									"_key": "training-it-close-b3"
 								}
 							]
 						}
@@ -1918,12 +2320,12 @@
 							"_version": 1,
 							"_key": "about-en-hero",
 							"layout": "split",
-							"subtitle": "Food, stories, and places",
+							"subtitle": "Food, stories, and places — Spaghetti ABC in a few frames.",
 							"image_first": true,
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
-									"alt": "Group at the table, about placeholder",
+									"alt": "Friends sharing a meal outdoors",
 									"filename": "about-cover.jpg"
 								}
 							}
@@ -1931,7 +2333,7 @@
 						{
 							"_type": "editorial_prose",
 							"_version": 1,
-							"_key": "about-en-prose",
+							"_key": "about-en-prose-lead",
 							"body": [
 								{
 									"_type": "block",
@@ -1939,11 +2341,242 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Placeholder about page — replace from the admin when copy is ready.",
-											"_key": "about-en-s0"
+											"text": "Spaghetti ABC is Flavia Giordano’s studio for food culture: tours in Puglia, a book about a land and its ingredients, and training for people who work with hospitality. Seed page — tighten the biography from the admin when ready.",
+											"_key": "about-en-lead-s0"
 										}
 									],
-									"_key": "about-en-b0"
+									"_key": "about-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A practice rooted in Puglia",
+											"_key": "about-en-lead-s1"
+										}
+									],
+									"_key": "about-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The work moves between markets, kitchens, and long tables. We care about how a place tastes, how a story is told, and how guests feel when they sit down. Tours, the Libro, and Formazione are three doors into the same house.",
+											"_key": "about-en-lead-s2"
+										}
+									],
+									"_key": "about-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Nothing here is final copy. It exists so the blocks composer can show rhythm: prose, image beside text, a quote, a gallery, a closing invite.",
+											"_key": "about-en-lead-s3"
+										}
+									],
+									"_key": "about-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "about-en-split",
+							"image_first": false,
+							"image_caption": "Morning light in a working kitchen — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556911220-bff31c28d830?w=1600&h=1067&fit=crop",
+									"alt": "Kitchen counter with bowls and prep tools",
+									"filename": "about-split-kitchen.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "How Flavia works",
+											"_key": "about-en-split-s0"
+										}
+									],
+									"_key": "about-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Research first — producers, seasons, dialects of taste — then a format that guests can inhabit. On a tour that might mean a baker’s courtyard; in training, a guided tasting that unlocks a team conversation.",
+											"_key": "about-en-split-s1"
+										}
+									],
+									"_key": "about-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What stays constant",
+											"_key": "about-en-split-s2"
+										}
+									],
+									"_key": "about-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Curiosity without jargon, respect for the people who grow and cook, and enough structure that a stranger feels welcome by the second course.",
+											"_key": "about-en-split-s3"
+										}
+									],
+									"_key": "about-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 1,
+							"_key": "about-en-quote",
+							"quote": "I want people to leave the table knowing one more story about where their food comes from.",
+							"attribution": "Flavia Giordano — seed quote"
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose-mid",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Three doors, one house",
+											"_key": "about-en-mid-s0"
+										}
+									],
+									"_key": "about-en-mid-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Tour takes you into the streets and tables of Puglia. Libro holds the slower research on paper. Formazione brings the same curiosity into company rooms. Use the nav to open any door — this mid-page prose is here for breathing room between quote and gallery.",
+											"_key": "about-en-mid-s1"
+										}
+									],
+									"_key": "about-en-mid-b1"
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "about-en-gallery",
+							"heading": "Scenes from the practice",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1200&h=800&fit=crop",
+											"alt": "Simple breakfast table with bread and fruit",
+											"filename": "about-gallery-table.jpg"
+										}
+									},
+									"caption": "Everyday tables matter as much as staged ones"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&h=800&fit=crop",
+											"alt": "Colourful plated salad",
+											"filename": "about-gallery-plate.jpg"
+										}
+									},
+									"caption": "Colour as a cue to season"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop",
+											"alt": "Warm restaurant interior with diners",
+											"filename": "about-gallery-room.jpg"
+										}
+									},
+									"caption": "Rooms where stories land"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Say hello",
+											"_key": "about-en-close-s0"
+										}
+									],
+									"_key": "about-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Press, partnerships, and private tables all start with a short note. This closing block is seed CTA copy — swap in the real contact path when the site goes live for Flavia’s voice.",
+											"_key": "about-en-close-s1"
+										}
+									],
+									"_key": "about-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prefer a call?",
+											"_key": "about-en-close-s2"
+										}
+									],
+									"_key": "about-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ask for a twenty-minute introduction. Placeholder only — link it to Calendly or email from the admin later.",
+											"_key": "about-en-close-s3"
+										}
+									],
+									"_key": "about-en-close-b3"
 								}
 							]
 						}
@@ -1964,11 +2597,12 @@
 							"_version": 1,
 							"_key": "about-it-hero",
 							"layout": "split",
-							"subtitle": "Cibo, storie e luoghi",
+							"subtitle": "Cibo, storie e luoghi — Spaghetti ABC in pochi fotogrammi.",
+							"image_first": true,
 							"image": {
 								"$media": {
 									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
-									"alt": "Gruppo a tavola, placeholder chi siamo",
+									"alt": "Amici che condividono un pasto all’aperto",
 									"filename": "about-cover.jpg"
 								}
 							}
@@ -1976,7 +2610,7 @@
 						{
 							"_type": "editorial_prose",
 							"_version": 1,
-							"_key": "about-it-prose",
+							"_key": "about-it-prose-lead",
 							"body": [
 								{
 									"_type": "block",
@@ -1984,11 +2618,242 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Pagina Chi siamo segnaposto — sostituire dall’admin quando il testo è pronto.",
-											"_key": "about-it-s0"
+											"text": "Spaghetti ABC è lo studio di Flavia Giordano sulla cultura del cibo: tour in Puglia, un libro su una terra e i suoi ingredienti, e formazione per chi lavora con l’ospitalità. Pagina seed — raffinate la biografia dall’admin quando sarà pronta.",
+											"_key": "about-it-lead-s0"
 										}
 									],
-									"_key": "about-it-b0"
+									"_key": "about-it-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Una pratica radicata in Puglia",
+											"_key": "about-it-lead-s1"
+										}
+									],
+									"_key": "about-it-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Il lavoro si muove tra mercati, cucine e tavolate lunghe. Ci interessa come sa un luogo, come si racconta una storia e come si sentono gli ospiti quando si siedono. Tour, Libro e Formazione sono tre porte della stessa casa.",
+											"_key": "about-it-lead-s2"
+										}
+									],
+									"_key": "about-it-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Niente di questo testo è definitivo. Serve a far vedere il ritmo del composer: prosa, immagine accanto al testo, una citazione, una galleria, un invito di chiusura.",
+											"_key": "about-it-lead-s3"
+										}
+									],
+									"_key": "about-it-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "about-it-split",
+							"image_first": false,
+							"image_caption": "Luce del mattino in una cucina di lavoro — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556911220-bff31c28d830?w=1600&h=1067&fit=crop",
+									"alt": "Banco cucina con ciotole e utensili di prep",
+									"filename": "about-split-kitchen.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Come lavora Flavia",
+											"_key": "about-it-split-s0"
+										}
+									],
+									"_key": "about-it-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prima la ricerca — produttori, stagioni, dialetti del gusto — poi un formato che gli ospiti possano abitare. In un tour può essere il cortile di un fornaio; in formazione, una degustazione guidata che apre una conversazione di team.",
+											"_key": "about-it-split-s1"
+										}
+									],
+									"_key": "about-it-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cosa resta costante",
+											"_key": "about-it-split-s2"
+										}
+									],
+									"_key": "about-it-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Curiosità senza gergo, rispetto per chi coltiva e cucina, e abbastanza struttura perché un estraneo si senta accolto già alla seconda portata.",
+											"_key": "about-it-split-s3"
+										}
+									],
+									"_key": "about-it-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 1,
+							"_key": "about-it-quote",
+							"quote": "Voglio che le persone lascino il tavolo conoscendo una storia in più su dove arriva il loro cibo.",
+							"attribution": "Flavia Giordano — citazione seed"
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-it-prose-mid",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Tre porte, una casa",
+											"_key": "about-it-mid-s0"
+										}
+									],
+									"_key": "about-it-mid-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Il Tour vi porta nelle strade e ai tavoli della Puglia. Il Libro tiene su carta la ricerca più lenta. La Formazione porta la stessa curiosità nelle sale aziendali. Usate la nav per aprire qualsiasi porta — questa prosa a metà pagina dà respiro tra citazione e galleria.",
+											"_key": "about-it-mid-s1"
+										}
+									],
+									"_key": "about-it-mid-b1"
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "about-it-gallery",
+							"heading": "Scene dalla pratica",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1200&h=800&fit=crop",
+											"alt": "Tavola da colazione semplice con pane e frutta",
+											"filename": "about-gallery-table.jpg"
+										}
+									},
+									"caption": "I tavoli di tutti i giorni contano quanto quelli messi in scena"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&h=800&fit=crop",
+											"alt": "Insalata colorata impiattata",
+											"filename": "about-gallery-plate.jpg"
+										}
+									},
+									"caption": "Il colore come indizio di stagione"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop",
+											"alt": "Interno caldo di ristorante con commensali",
+											"filename": "about-gallery-room.jpg"
+										}
+									},
+									"caption": "Stanze dove le storie atterrano"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-it-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Salutateci",
+											"_key": "about-it-close-s0"
+										}
+									],
+									"_key": "about-it-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stampa, partnership e tavoli privati partono tutti da una nota breve. Questo blocco di chiusura è copy CTA seed — sostituite con il contatto reale quando il sito parlerà con la voce di Flavia.",
+											"_key": "about-it-close-s1"
+										}
+									],
+									"_key": "about-it-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Preferite una call?",
+											"_key": "about-it-close-s2"
+										}
+									],
+									"_key": "about-it-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Chiedete un’introduzione di venti minuti. Solo placeholder — collegatelo a Calendly o email dall’admin più avanti.",
+											"_key": "about-it-close-s3"
+										}
+									],
+									"_key": "about-it-close-b3"
 								}
 							]
 						}
