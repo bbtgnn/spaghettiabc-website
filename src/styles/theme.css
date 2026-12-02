@@ -930,20 +930,6 @@ html[data-shell="site"] {
 			opacity: 1;
 			transform: none;
 		}
-
-		.hero-in {
-			animation: hero-in 950ms var(--ease-out-expo) both;
-			animation-delay: var(--reveal-delay, 0ms);
-		}
-
-		@supports (animation-timeline: view()) {
-			.parallax {
-				animation: parallax linear both;
-				animation-timeline: view();
-				animation-range: entry 0% exit 100%;
-			}
-
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -957,22 +943,5 @@ html[data-shell="site"] {
 			animation-iteration-count: 1 !important;
 			transition-duration: 0.01ms !important;
 		}
-	}
-}
-
-
-@keyframes hero-in {
-	from {
-		opacity: 0;
-		transform: translate3d(0, 1.5rem, 0);
-	}
-}
-
-@keyframes parallax {
-	from {
-		transform: translate3d(0, -3.5%, 0) scale(1.1);
-	}
-	to {
-		transform: translate3d(0, 3.5%, 0) scale(1.1);
 	}
 }

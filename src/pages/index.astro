@@ -1,8 +1,8 @@
 ---
-import { Image } from "emdash/ui";
 import Base from "../layouts/base.astro";
 import SezioneDicono from "../components/sezione-dicono.astro";
 import SezioneFormazione from "../components/sezione-formazione.astro";
+import SezioneHero from "../components/sezione-hero.astro";
 import SezioneLibro from "../components/sezione-libro.astro";
 import SezioneNewsletter from "../components/sezione-newsletter.astro";
 import SezioneTour from "../components/sezione-tour.astro";
@@ -45,9 +45,6 @@ const googleSocialProof = await getTourGoogleSocialProof(
 );
 const pageTitle = home?.data.hero_title ?? siteTitle;
 const pageDescription = home?.data.hero_subtitle ?? siteTagline;
-
-const toursHref = localePath(locale, "/tours");
-const bookHref = `${localePath(locale, "/")}#libro`;
 ---
 
 <Base
@@ -61,42 +58,20 @@ const bookHref = `${localePath(locale, "/")}#libro`;
 	{
 		home ? (
 			<>
-				<section class="shell hero">
-					<div class="hero__copy hero-in">
-						<h1 class="type-hero" {...home.edit.hero_title}>
-							{home.data.hero_title}
-						</h1>
-						{home.data.hero_subtitle && (
-							<p class="type-lead hero__lede" {...home.edit.hero_subtitle}>
-								{home.data.hero_subtitle}
-							</p>
-						)}
-						<div class="hero__actions">
-							{home.data.tour_cta_label && (
-								<a class="btn btn-primary" href={toursHref} {...home.edit.tour_cta_label}>
-									{home.data.tour_cta_label}
-								</a>
-							)}
-							<a class="btn btn-outline" href={bookHref}>
-								{t(locale, "heroBookCta")}
-							</a>
-						</div>
-					</div>
-
-					{home.data.hero_image && (
-						<figure class="hero__figure hero-in" style="--reveal-delay:120ms">
-							<div class="hero__frame">
-								<div class="parallax" {...home.edit.hero_image}>
-									<Image image={home.data.hero_image} />
-								</div>
-							</div>
-							<figcaption class="mono hero__caption">
-								<span>{siteTitle}</span>
-								<span>Puglia · Italia</span>
-							</figcaption>
-						</figure>
-					)}
-				</section>
+				<SezioneHero
+					title={home.data.hero_title}
+					subtitle={home.data.hero_subtitle}
+					image={home.data.hero_image}
+					tourCtaLabel={home.data.tour_cta_label}
+					siteTitle={siteTitle}
+					locale={locale}
+					edit={{
+						hero_title: home.edit.hero_title,
+						hero_subtitle: home.edit.hero_subtitle,
+						hero_image: home.edit.hero_image,
+						tour_cta_label: home.edit.tour_cta_label,
+					}}
+				/>
 
 				<SezioneTour
 					title={home.data.tour_title}
@@ -174,63 +149,3 @@ const bookHref = `${localePath(locale, "/")}#libro`;
 		)
 	}
 </Base>
-
-<style>
-	.hero {
-		display: grid;
-		align-items: center;
-		gap: 2.5rem 3rem;
-		padding-block: 2rem 1rem;
-	}
-
-	@media (min-width: 900px) {
-		.hero {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			padding-block: 3rem 2.5rem;
-		}
-	}
-
-	.hero__lede {
-		margin-top: 1.75rem;
-		max-width: 42ch;
-	}
-
-	.hero__actions {
-		margin-top: 2.25rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
-	.hero__frame {
-		overflow: hidden;
-		background: var(--surface);
-	}
-
-	.hero__frame :global(img) {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-	}
-
-	@media (min-width: 900px) {
-		.hero__frame :global(img) {
-			aspect-ratio: 8 / 7;
-		}
-	}
-
-	.hero__caption {
-		margin-top: 0.75rem;
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		font-size: var(--font-ui-size-sm);
-		letter-spacing: var(--font-ui-tracking);
-		color: var(--muted);
-	}
-
-	/* Casing on each span: parent is flex, so ::first-letter would not apply there */
-	.hero__caption > span {
-		display: inline-block;
-	}
-</style>
