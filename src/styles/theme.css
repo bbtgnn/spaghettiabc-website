@@ -89,7 +89,7 @@ html[data-shell="site"] {
 	--text-xl: clamp(1.375rem, 2.2vw, 1.875rem);
 	--text-2xl: clamp(2rem, 4.6vw, 3.75rem);
 	--text-3xl: clamp(2.75rem, 4.9vw, 4.5rem);
-	--measure: 42rem;
+	--measure: 65ch;
 
 	background-color: var(--canvas);
 	scroll-behavior: smooth;

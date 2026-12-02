@@ -47,6 +47,8 @@ const images = Array.isArray(value.images) ? value.images : [];
 	.editorial-gallery {
 		display: grid;
 		gap: var(--space-4);
+		width: 100%;
+		margin-inline: auto;
 	}
 
 	.editorial-gallery__heading {
@@ -89,6 +91,7 @@ const images = Array.isArray(value.images) ? value.images : [];
 
 	.editorial-gallery__caption {
 		margin: 0;
+		max-width: var(--measure);
 		font-size: var(--text-sm);
 		line-height: 1.45;
 		color: var(--muted);
