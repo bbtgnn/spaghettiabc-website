@@ -683,9 +683,9 @@ html[data-shell="site"] {
 		}
 	}
 
-	/* Homepage Sezione Tour — match other homepage `.section` block padding
-	   (those rules live scoped in index.astro and do not pierce this component). */
-	.sezione-tour.section {
+	/* Homepage Sezione blocks — padding lives here because Astro scoped page
+	   styles do not pierce Sezione modules. */
+	.shell.section {
 		padding-block: 0 2.5rem;
 	}
 

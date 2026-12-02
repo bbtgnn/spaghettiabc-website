@@ -230,9 +230,7 @@ const pageCtx = createPublicPageContext({
 
 			/* Horizontal rails (overflow-x) otherwise trap trackpad vertical scroll. */
 			(() => {
-				const tracks = document.querySelectorAll(
-					".tour-rail__track, .review-rail__track, .sezione-libro__editions",
-				);
+				const tracks = document.querySelectorAll(".h-scroll-track");
 				for (const track of tracks) {
 					track.addEventListener(
 						"wheel",
