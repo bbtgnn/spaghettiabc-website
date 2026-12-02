@@ -1,6 +1,6 @@
 /**
  * Pure phase/height machine for the Prenotazione Calendly embed shell.
- * DOM, widget boot, debounce/animation, and URL theming stay in adapters.
+ * DOM, widget boot, debounce/animation stay in the DOM adapter.
  */
 
 /** Stable shell while Calendly boots / shows its internal spinner. */
