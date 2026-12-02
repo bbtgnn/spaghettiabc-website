@@ -2,11 +2,11 @@
 import { getTranslations } from "emdash";
 import { locales, type Locale } from "../i18n/ui";
 import {
-	contentPublicPath,
 	localePath,
 	resolveLocale,
 	t,
 } from "../i18n/utils";
+import { contentPublicPath } from "../public-routes";
 
 interface MenuItem {
 	label: string;
