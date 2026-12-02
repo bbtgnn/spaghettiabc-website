@@ -7,14 +7,14 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
 - **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; Catalogo Tour body is `catalogo-tour.astro`; Scheda Tour body is `scheda-tour/scheda-tour.astro`; Scheda Edizione body is `scheda-edizione/scheda-edizione.astro`). Homepage, Catalogo, and Schede pages only fetch and SEO; presentation models live under `src/utils/` (`homepage.ts`, `catalogo-tour.ts`, `scheda-tour.ts`, `scheda-edizione.ts`).
 - **Consent Gate:** `src/components/consent-gate.astro` + `src/utils/consent-gate/` + `POST /api/consent` (grant/withdraw). Third-party embeds (Calendly Prenotazione today) wrap the slotted embed behind it; cookie and return-path are not reimplemented per provider ([ADR-0011](adr/0011-consent-gate.md)).
-- **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/components/site-chrome/` (header + footer markup + chrome CSS), and `src/styles/theme.css` for shared tokens and cross-surface layout utilities. Identity + primary nav + footer business details (`site_globals`, `translatable: false`) resolve once in `src/utils/site-chrome/load-frame.ts` (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`). Footer Cookie settings posts `intent=withdraw` to Consent Gate; legal links target reserved `/privacy`, `/cookies`, `/terms` (content still §10). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
+- **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/components/site-chrome/` (header + footer markup + chrome CSS), and `src/styles/theme.css` for shared tokens and cross-surface layout utilities. Identity + primary nav + footer business details (`site_globals`, `translatable: false`) resolve once in `src/utils/site-chrome/load-frame.ts` (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`). Footer Cookie settings posts `intent=withdraw` to Consent Gate; legal links use Public route map `legalPagePath` (`/privacy`, `/cookies`, `/terms` — seed placeholders; real copy still §10). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **Public route map:** `src/public-routes.ts` (collection→path, reserved segments, locale page allowlist, seed `urlPattern` check).
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
 ## Locales
 
-- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, …).
+- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`.
 - The `primary` menu exists once per locale; add a new item to both.
@@ -29,7 +29,7 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
-- Each public collection’s `urlPattern` must match the Public route map in `src/public-routes.ts` (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
+- Each public collection’s `urlPattern` must match the Public route map in `src/public-routes.ts` (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy`, `/cookies`, `/terms`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.

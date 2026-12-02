@@ -4160,6 +4160,189 @@
 						}
 					]
 				}
+			},
+			{
+				"id": "privacy",
+				"slug": "privacy",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Privacy policy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "privacy-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not a privacy notice.",
+											"_key": "privacy-s0"
+										}
+									],
+									"_key": "privacy-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "privacy-it",
+				"slug": "privacy",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Informativa privacy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "privacy-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non è un’informativa privacy.",
+											"_key": "privacy-it-s0"
+										}
+									],
+									"_key": "privacy-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "privacy"
+			},
+			{
+				"id": "cookies",
+				"slug": "cookies",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Cookie policy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "cookies-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not a cookie policy.",
+											"_key": "cookies-s0"
+										}
+									],
+									"_key": "cookies-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "cookies-it",
+				"slug": "cookies",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Informativa cookie",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "cookies-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non è un’informativa cookie.",
+											"_key": "cookies-it-s0"
+										}
+									],
+									"_key": "cookies-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "cookies"
+			},
+			{
+				"id": "terms",
+				"slug": "terms",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Terms of booking",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "terms-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not terms of booking.",
+											"_key": "terms-s0"
+										}
+									],
+									"_key": "terms-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "terms-it",
+				"slug": "terms",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Condizioni di prenotazione",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "terms-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non sono condizioni di prenotazione.",
+											"_key": "terms-it-s0"
+										}
+									],
+									"_key": "terms-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "terms"
 			}
 		],
 		"site_globals": [

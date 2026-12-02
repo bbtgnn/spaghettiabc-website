@@ -1,5 +1,10 @@
 ---
 import { localePath, resolveLocale, t } from "../../i18n/utils";
+import {
+	LEGAL_PAGE_SLUGS,
+	legalPagePath,
+	type LegalPageSlug,
+} from "../../public-routes";
 import { CONSENT_ENDPOINT } from "../../utils/consent-gate/index.ts";
 import type { SiteChromeBusiness } from "../../utils/site-chrome/load-frame";
 
@@ -12,11 +17,18 @@ interface Props {
 const { business, currentPath, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 
-const legalLinks: { href: string; label: string }[] = [
-	{ href: localePath(locale, "/privacy"), label: t(locale, "footerPrivacy") },
-	{ href: localePath(locale, "/cookies"), label: t(locale, "footerCookies") },
-	{ href: localePath(locale, "/terms"), label: t(locale, "footerTerms") },
-];
+const legalLabels: Record<LegalPageSlug, "footerPrivacy" | "footerCookies" | "footerTerms"> = {
+	privacy: "footerPrivacy",
+	cookies: "footerCookies",
+	terms: "footerTerms",
+};
+
+const legalLinks: { href: string; label: string }[] = LEGAL_PAGE_SLUGS.map(
+	(slug) => ({
+		href: localePath(locale, legalPagePath(slug)),
+		label: t(locale, legalLabels[slug]),
+	}),
+);
 
 const hasBusiness =
 	business.businessName ||

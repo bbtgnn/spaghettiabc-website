@@ -22,6 +22,13 @@ const FIXED_RESERVED_SEGMENTS = ["it", "_emdash", "_astro", "api"] as const;
 /** Formazione landing lives as a `pages` entry at this slug (ADR-0003 / 0010). */
 export const TRAINING_PAGE_SLUG = "training";
 
+/**
+ * Legal policy pages live as `pages` entries at these slugs (ADR-0012 / D4–D5).
+ * Ordered for footer nav; not in RESERVED_ROOT_SEGMENTS — `[slug].astro` serves them.
+ */
+export const LEGAL_PAGE_SLUGS = ["privacy", "cookies", "terms"] as const;
+export type LegalPageSlug = (typeof LEGAL_PAGE_SLUGS)[number];
+
 const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 	homepage: {
 		urlPattern: "/",
@@ -94,6 +101,11 @@ export function bookEntryPath(slug: string | null | undefined): string {
 /** Formazione landing path (`pages` entry at {@link TRAINING_PAGE_SLUG}). */
 export function trainingPath(): string {
 	return contentPublicPath("pages", TRAINING_PAGE_SLUG);
+}
+
+/** Legal policy path (`pages` entry at a {@link LEGAL_PAGE_SLUGS} slug). */
+export function legalPagePath(slug: LegalPageSlug): string {
+	return contentPublicPath("pages", slug);
 }
 
 /** Root segments served by dedicated Astro routes or platform prefixes. */

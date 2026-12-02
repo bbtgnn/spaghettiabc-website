@@ -114,7 +114,7 @@ Domains listed only where they appear in code/seed or are vendor-documented for 
 | **Formazione** `/training` | Same | Content media only | None | No form in `src/` |
 | **Admin** `/_emdash/admin` | EmDash UI + APIs | Google OAuth/`mybusiness.googleapis.com` on **sync** (server); not visitor marketing path | Session cookies (**names unknown** in repo); `SESSION` KV | Editor accounts; OAuth secrets |
 
-**Header/footer:** `site-chrome/` — header + footer; legal links to reserved `/privacy` `/cookies` `/terms`; Cookie settings posts Consent Gate withdraw; business details from `site_globals`; no third-party analytics scripts in `src/`.
+**Header/footer:** `site-chrome/` — header + footer; legal links via Public route map `legalPagePath` (`/privacy` `/cookies` `/terms`, seed placeholders); Cookie settings posts Consent Gate withdraw; business details from `site_globals`; no third-party analytics scripts in `src/`.
 
 **EmDashHead / BodyStart / BodyEnd** (`base.astro`): markup from `emdash` package — **not inspectable in this workspace without package sources** → Network/HTML unknown.
 
@@ -203,7 +203,7 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 
 | ID | Priority | Criterion | Score | Legal hook | Repo / ops evidence |
 |---|---|---|---|---|---|
-| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | No privacy routes; Public route map has no dedicated policy pages beyond `pages` catch-all |
+| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | `/privacy` `/cookies` `/terms` seed placeholders exist (ADR-0012); real Art. 13 notice still missing |
 | G2 | Should | Art. 14 for review republication | **0** | Art. 14 | Reviews shown; no notice |
 | G3 | **Must** (if non-tech trackers) | Extended cookie notice + third-party links | **0** | FAQ Q15–Q16 | No cookie policy |
 | G4 | **Must** | No non-exempt trackers before consent | **0** | Art. 122; FAQ Q7 | Calendly loads on Scheda Tour without gate |

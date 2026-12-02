@@ -48,8 +48,8 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Pages and shared layout
 
-10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.
-11. **Site footer.** ~~There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings.~~ **Done (frame, 2026-12-02):** `site-chrome/site-footer.astro` on Base; business fields on `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`); legal links reserved at `/privacy` `/cookies` `/terms`. **Still open:** Flavia must supply real business values ([checklist](flavia-checklist.md) Q1–Q2); legal page bodies are §10.
+10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). ~~Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.~~ **Done (paths + placeholders, 2026-12-02):** ADR-0012; Public route map owns `LEGAL_PAGE_SLUGS` / `legalPagePath`; seed `pages` placeholders at `/privacy` `/cookies` `/terms` (EN+IT). **Still open:** Flavia + counsel replace placeholder bodies with real policy text.
+11. **Site footer.** ~~There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings.~~ **Done (frame, 2026-12-02):** `site-chrome/site-footer.astro` on Base; business fields on `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`); legal links via `legalPagePath`. **Still open:** Flavia must supply real business values ([checklist](flavia-checklist.md) Q1–Q2); legal page bodies are §10.
 12. **Short notice next to the booking embed.** One line saying booking is handled by Calendly, with a link to the privacy policy.
 
 ### Content-driven code
@@ -73,8 +73,8 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 ## Docs to update as items land
 
 - ADR-0005 (Calendly behind consent), ADR-0008 (review storage and photos).
-- ADR-0011 (Consent Gate / D1–D2). New ADRs still needed for D4–D5 (legal pages), D6 (EU jurisdiction).
-- `docs/site-structure.md`: ~~footer,~~ legal pages; rewrite the Newsletter section once Substack ships.
+- ADR-0011 (Consent Gate / D1–D2). ADR-0012 (legal pages / D4–D5). New ADR still needed for D6 (EU jurisdiction).
+- `docs/site-structure.md`: ~~footer,~~ ~~legal pages,~~ rewrite the Newsletter section once Substack ships.
 - `DEPLOY.md`: jurisdiction, staging access, admin accounts, backups.
 
 ## Done means
