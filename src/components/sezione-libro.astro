@@ -2,6 +2,7 @@
 import { Image } from "emdash/ui";
 import { localePath, resolveLocale, t } from "../i18n/utils";
 import { bookEntryPath } from "../public-routes";
+import { parseEdizioneTitle } from "../utils/scheda-edizione";
 
 interface BookEntry {
 	id: string;
@@ -90,6 +91,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 				>
 					{books.map((book) => {
 						const label = book.data.title;
+						const { work, edition } = parseEdizioneTitle(label);
 						const href = localePath(locale, bookEntryPath(book.id));
 						return (
 							<li class="sezione-libro__edition">
@@ -101,7 +103,8 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 									</a>
 								)}
 								<h3 class="sezione-libro__edition-title">
-									{label.split(" – ").flatMap((line, i) => (i === 0 ? [line] : [<br />, line]))}
+									{work}
+									{edition ? [<br />, edition] : null}
 								</h3>
 								<a class="btn btn-primary" href={href}>
 									<span {...edit?.book_cta_label}>{ctaLabel}</span>
