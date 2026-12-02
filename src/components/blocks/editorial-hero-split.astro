@@ -24,60 +24,76 @@ const {
 const hasImage = Boolean(image?.id);
 ---
 
-<section
-	class:list={[
-		"editorial-hero-split",
-		"shell",
-		imageFirst && "editorial-hero-split--image-first",
-	]}
-	id={anchorId}
->
-	<div class="editorial-hero-split__copy">
+<section class="editorial-hero-split shell" id={anchorId}>
+	<div
+		class:list={[
+			"editorial-hero-split__panel",
+			imageFirst && "editorial-hero-split__panel--image-first",
+		]}
+	>
+		<div class="editorial-hero-split__copy">
+			{
+				pageTitle && (
+					<h1 class="editorial-hero-split__title" {...titleEdit}>
+						{pageTitle}
+					</h1>
+				)
+			}
+			{subtitle && <p class="editorial-hero-split__subtitle">{subtitle}</p>}
+		</div>
+
 		{
-			pageTitle && (
-				<h1 class="editorial-hero-split__title" {...titleEdit}>
-					{pageTitle}
-				</h1>
+			hasImage && image && (
+				<figure class="editorial-hero-split__media editorial-media">
+					<div class="editorial-media__frame">
+						<Image image={image} />
+					</div>
+					{imageCaption && (
+						<figcaption class="editorial-media__caption">
+							{imageCaption}
+						</figcaption>
+					)}
+				</figure>
 			)
 		}
-		{subtitle && <p class="editorial-hero-split__subtitle">{subtitle}</p>}
 	</div>
-
-	{
-		hasImage && image && (
-			<figure class="editorial-hero-split__media editorial-media">
-				<div class="editorial-media__frame">
-					<Image image={image} />
-				</div>
-				{imageCaption && (
-					<figcaption class="editorial-media__caption">
-						{imageCaption}
-					</figcaption>
-				)}
-			</figure>
-		)
-	}
 </section>
 
 <style>
+	/* Same shell + rounded stage pattern as .editorial-hero-bleed.
+	   Panel has no padding: media is flush to the card edge; copy carries inset. */
 	.editorial-hero-split {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--space-5);
+		display: grid;
 		width: 100%;
 		margin-inline: auto;
+	}
+
+	.editorial-hero-split__panel {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: color-mix(
+			in oklab,
+			color-mix(in oklab, var(--surface) 90%, var(--accent)) 48%,
+			transparent
+		);
 	}
 
 	.editorial-hero-split__copy {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--space-2);
-		max-width: var(--measure);
+		gap: var(--space-4);
+		box-sizing: border-box;
+		max-width: none;
 		min-width: 0;
 		width: 100%;
-		margin-inline: auto;
+		padding: var(--space-5);
+		margin-inline: 0;
 	}
 
 	.editorial-hero-split__title {
@@ -89,23 +105,25 @@ const hasImage = Boolean(image?.id);
 		font-weight: var(--font-display-weight);
 		color: var(--title);
 		text-wrap: balance;
-		max-width: 100%;
+		max-width: var(--measure);
 	}
 
 	.editorial-hero-split__subtitle {
 		margin: 0;
 		font-size: var(--text-lg);
 		color: var(--muted);
-		max-width: 100%;
+		max-width: var(--measure);
 		text-wrap: balance;
 	}
 
 	.editorial-hero-split__media {
 		width: 100%;
+		margin: 0;
 	}
 
-	/* Hero-only tall cover; frame/caption chrome stays on .editorial-media*. */
+	/* Flush to the card; panel radius clips the outer corners. */
 	.editorial-hero-split__media :global(.editorial-media__frame) {
+		border-radius: 0;
 		min-height: clamp(18rem, 48vh, 32rem);
 	}
 
@@ -115,37 +133,55 @@ const hasImage = Boolean(image?.id);
 		object-fit: cover;
 	}
 
+	.editorial-hero-split__media :global(.editorial-media__caption) {
+		padding: var(--space-2) var(--space-5) var(--space-5);
+	}
+
 	@media (min-width: 768px) {
-		.editorial-hero-split {
+		.editorial-hero-split__panel {
 			flex-direction: row;
-			align-items: center;
+			align-items: stretch;
 			justify-content: flex-end;
-			gap: var(--space-6) var(--space-5);
 		}
 
-		.editorial-hero-split--image-first {
+		.editorial-hero-split__panel--image-first {
 			justify-content: flex-start;
 		}
 
 		.editorial-hero-split__copy {
 			flex: 0 1 auto;
-			max-width: min(var(--measure), 50%);
-			min-width: 0;
+			max-width: min(calc(var(--measure) + 2 * var(--space-6)), 50%);
 			width: auto;
 			align-items: flex-end;
-			margin-inline: 0;
+			justify-content: center;
+			padding: var(--space-6);
 		}
 
 		.editorial-hero-split__media {
 			flex: 1 1 0;
 			min-width: 0;
+			display: flex;
+			flex-direction: column;
 		}
 
-		.editorial-hero-split--image-first .editorial-hero-split__media {
+		.editorial-hero-split__media :global(.editorial-media__frame) {
+			flex: 1 1 auto;
+			min-height: clamp(18rem, 48vh, 32rem);
+		}
+
+		.editorial-hero-split__media :global(.editorial-media__frame img) {
+			min-height: 100%;
+		}
+
+		.editorial-hero-split__media :global(.editorial-media__caption) {
+			padding: var(--space-2) var(--space-6) var(--space-6);
+		}
+
+		.editorial-hero-split__panel--image-first .editorial-hero-split__media {
 			order: -1;
 		}
 
-		.editorial-hero-split--image-first .editorial-hero-split__copy {
+		.editorial-hero-split__panel--image-first .editorial-hero-split__copy {
 			align-items: flex-start;
 		}
 	}
