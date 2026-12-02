@@ -1,0 +1,51 @@
+{
+	"id": "0005_editorial-quote-size",
+	"description": "updateBlockType editorial_quote; activateBlockTypeVersion editorial_quote@2",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_quote",
+			"set": {
+				"fields": [
+					{
+						"slug": "quote",
+						"label": "Citazione",
+						"type": "text",
+						"required": true
+					},
+					{
+						"slug": "attribution",
+						"label": "Attribuzione",
+						"type": "string"
+					},
+					{
+						"slug": "size",
+						"label": "Dimensione",
+						"type": "select",
+						"required": true,
+						"defaultValue": "medium",
+						"validation": {
+							"options": [
+								"small",
+								"medium",
+								"large"
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			},
+			"breaking": true
+		},
+		{
+			"op": "activateBlockTypeVersion",
+			"slug": "editorial_quote",
+			"version": 2
+		}
+	]
+}

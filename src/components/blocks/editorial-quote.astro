@@ -8,10 +8,13 @@ const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
 const quote = value.quote.trim();
 const attribution = value.attribution?.trim();
+const rawSize = "size" in value ? value.size : undefined;
+const size =
+	rawSize === "small" || rawSize === "large" || rawSize === "medium" ? rawSize : "medium";
 ---
 
-<figure class="editorial-quote" id={anchorId}>
-	<blockquote class="editorial-quote__text type-lead">
+<figure class:list={["editorial-quote", `editorial-quote--${size}`]} id={anchorId}>
+	<blockquote class="editorial-quote__text">
 		<p>{quote}</p>
 	</blockquote>
 	{attribution && <figcaption class="editorial-quote__attribution label">{attribution}</figcaption>}
@@ -19,10 +22,12 @@ const attribution = value.attribution?.trim();
 
 <style>
 	.editorial-quote {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--space-3);
 		width: 100%;
 		max-width: var(--measure);
+		margin-block: 0;
 		margin-inline: auto;
 		padding-inline-start: var(--space-4);
 		border-inline-start: 3px solid var(--line-strong);
@@ -30,7 +35,28 @@ const attribution = value.attribution?.trim();
 
 	.editorial-quote__text {
 		margin: 0;
-		color: var(--title);
+		color: var(--ink);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: var(--font-display-weight);
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+
+	.editorial-quote--small .editorial-quote__text {
+		font-size: var(--text-lg);
+		line-height: 1.45;
+	}
+
+	.editorial-quote--medium .editorial-quote__text {
+		font-size: var(--text-xl);
+		line-height: 1.35;
+	}
+
+	.editorial-quote--large .editorial-quote__text {
+		font-size: var(--text-2xl);
+		line-height: 1.2;
+		letter-spacing: -0.03em;
 	}
 
 	.editorial-quote__text p {

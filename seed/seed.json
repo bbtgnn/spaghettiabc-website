@@ -131,13 +131,31 @@
 			"description": "Citazione in evidenza con attribuzione opzionale",
 			"icon": "quotes",
 			"category": "Editoriale",
-			"currentVersion": 1,
+			"currentVersion": 2,
 			"versions": [
 				{
 					"version": 1,
 					"fields": [
 						{ "slug": "quote", "label": "Citazione", "type": "text", "required": true },
 						{ "slug": "attribution", "label": "Attribuzione", "type": "string" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{ "slug": "quote", "label": "Citazione", "type": "text", "required": true },
+						{ "slug": "attribution", "label": "Attribuzione", "type": "string" },
+						{
+							"slug": "size",
+							"label": "Dimensione",
+							"type": "select",
+							"required": true,
+							"defaultValue": "medium",
+							"validation": {
+								"options": ["small", "medium", "large"]
+							}
+						},
 						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
 				}
@@ -1935,10 +1953,11 @@
 						},
 						{
 							"_type": "editorial_quote",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-en-quote",
 							"quote": "Food is a language teams already share — training is learning to speak it with more care.",
-							"attribution": "Flavia Giordano — seed attribution"
+							"attribution": "Flavia Giordano — seed attribution",
+							"size": "medium"
 						},
 						{
 							"_type": "editorial_image",
@@ -2193,10 +2212,11 @@
 						},
 						{
 							"_type": "editorial_quote",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-it-quote",
 							"quote": "Il cibo è una lingua che i team già condividono — formare significa imparare a parlarla con più cura.",
-							"attribution": "Flavia Giordano — attribuzione seed"
+							"attribution": "Flavia Giordano — attribuzione seed",
+							"size": "medium"
 						},
 						{
 							"_type": "editorial_image",
@@ -2393,7 +2413,7 @@
 							"image_caption": "Morning light in a working kitchen — demo",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1556911220-bff31c28d830?w=1600&h=1067&fit=crop",
+									"url": "https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=1600&h=1067&fit=crop",
 									"alt": "Kitchen counter with bowls and prep tools",
 									"filename": "about-split-kitchen.jpg"
 								}
@@ -2451,10 +2471,11 @@
 						},
 						{
 							"_type": "editorial_quote",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-en-quote",
 							"quote": "I want people to leave the table knowing one more story about where their food comes from.",
-							"attribution": "Flavia Giordano — seed quote"
+							"attribution": "Flavia Giordano — seed quote",
+							"size": "large"
 						},
 						{
 							"_type": "editorial_prose",
@@ -2670,7 +2691,7 @@
 							"image_caption": "Luce del mattino in una cucina di lavoro — demo",
 							"image": {
 								"$media": {
-									"url": "https://images.unsplash.com/photo-1556911220-bff31c28d830?w=1600&h=1067&fit=crop",
+									"url": "https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=1600&h=1067&fit=crop",
 									"alt": "Banco cucina con ciotole e utensili di prep",
 									"filename": "about-split-kitchen.jpg"
 								}
@@ -2728,10 +2749,11 @@
 						},
 						{
 							"_type": "editorial_quote",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-it-quote",
 							"quote": "Voglio che le persone lascino il tavolo conoscendo una storia in più su dove arriva il loro cibo.",
-							"attribution": "Flavia Giordano — citazione seed"
+							"attribution": "Flavia Giordano — citazione seed",
+							"size": "large"
 						},
 						{
 							"_type": "editorial_prose",

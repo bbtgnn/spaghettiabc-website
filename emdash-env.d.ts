@@ -121,7 +121,17 @@ export interface LibriComposedBodyEditorialQuoteV1Block {
   "anchor_id"?: string | null;
 }
 
-export type LibriComposedBodyEditorialQuoteBlock = LibriComposedBodyEditorialQuoteV1Block;
+export interface LibriComposedBodyEditorialQuoteV2Block {
+  _type: "editorial_quote";
+  _version: 2;
+  _key: string;
+  "quote": string;
+  "attribution"?: string | null;
+  "size": "small" | "medium" | "large";
+  "anchor_id"?: string | null;
+}
+
+export type LibriComposedBodyEditorialQuoteBlock = LibriComposedBodyEditorialQuoteV1Block | LibriComposedBodyEditorialQuoteV2Block;
 
 export type LibriComposedBodyBlock = LibriComposedBodyEditorialProseBlock | LibriComposedBodyEditorialSplitBlock | LibriComposedBodyEditorialImageBlock | LibriComposedBodyEditorialGalleryBlock | LibriComposedBodyEditorialQuoteBlock;
 
@@ -211,7 +221,17 @@ export interface PageContentEditorialQuoteV1Block {
   "anchor_id"?: string | null;
 }
 
-export type PageContentEditorialQuoteBlock = PageContentEditorialQuoteV1Block;
+export interface PageContentEditorialQuoteV2Block {
+  _type: "editorial_quote";
+  _version: 2;
+  _key: string;
+  "quote": string;
+  "attribution"?: string | null;
+  "size": "small" | "medium" | "large";
+  "anchor_id"?: string | null;
+}
+
+export type PageContentEditorialQuoteBlock = PageContentEditorialQuoteV1Block | PageContentEditorialQuoteV2Block;
 
 export type PageContentBlock = PageContentEditorialHeroBlock | PageContentEditorialProseBlock | PageContentEditorialSplitBlock | PageContentEditorialImageBlock | PageContentEditorialGalleryBlock | PageContentEditorialQuoteBlock;
 
