@@ -29,11 +29,13 @@ const images = Array.isArray(value.images) ? value.images : [];
 					const caption = row.caption?.trim();
 					return (
 						<li class="editorial-gallery__item">
-							<figure class="editorial-gallery__figure">
-								<div class="editorial-gallery__frame">
+							<figure class="editorial-gallery__figure editorial-media">
+								<div class="editorial-gallery__frame editorial-media__frame">
 									<Image image={row.image} />
 								</div>
-								{caption && <figcaption class="editorial-gallery__caption">{caption}</figcaption>}
+								{caption && (
+									<figcaption class="editorial-media__caption">{caption}</figcaption>
+								)}
 							</figure>
 						</li>
 					);
@@ -70,32 +72,12 @@ const images = Array.isArray(value.images) ? value.images : [];
 	}
 
 	.editorial-gallery__figure {
-		margin: 0;
-		display: grid;
-		gap: var(--space-2);
 		height: 100%;
 	}
 
-	.editorial-gallery__frame {
-		overflow: hidden;
-		border-radius: 0.75rem;
-		background: var(--surface);
-	}
-
 	.editorial-gallery__frame :global(img) {
-		display: block;
-		width: 100%;
-		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-	}
-
-	.editorial-gallery__caption {
-		margin: 0;
-		max-width: var(--measure);
-		font-size: var(--text-sm);
-		line-height: 1.45;
-		color: var(--muted);
 	}
 
 	@media (min-width: 768px) {
