@@ -1,17 +1,14 @@
 ---
-/**
- * Scheda Edizione — cover as the hero object | edition copy, buy CTA, description.
- * Mobile: cover → copy → description. ≥560: hero | cover | copy |, description below.
- */
 import {
 	decodeSlug,
 	getSeoMeta,
 	getSiteSettings,
 } from "emdash";
-import { Image, PortableText } from "emdash/ui";
+import { Image } from "emdash/ui";
+import EditorialBlocks from "../../components/editorial-blocks.astro";
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import Base from "../../layouts/Base.astro";
+import Base from "../../layouts/base.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
@@ -63,8 +60,8 @@ const seo = getSeoMeta(book, {
 	image={seo.ogImage}
 	content={{ collection: "libri", id: book.data.id, slug: book.id }}
 >
-	<article class="shell scheda-edizione">
-		<header class="scheda-edizione__hero">
+	<article class="scheda-edizione">
+		<header class="shell scheda-edizione__hero">
 			{
 				book.data.cover && (
 					<figure class="scheda-edizione__cover-col">
@@ -123,17 +120,19 @@ const seo = getSeoMeta(book, {
 		</header>
 
 		{
-			book.data.content && (
+			book.data.composed_body?.length ? (
 				<section
 					class="scheda-edizione__body"
 					aria-label={t(locale, "libroDescription")}
 				>
-					<div class="rule" data-reveal="line" />
-					<div class="scheda-edizione__content" {...book.edit.content}>
-						<PortableText value={book.data.content} />
+					<div class="shell">
+						<div class="rule" data-reveal="line" />
+					</div>
+					<div class="scheda-edizione__composed-body" {...book.edit.composed_body}>
+						<EditorialBlocks mode="body" value={book.data.composed_body} />
 					</div>
 				</section>
-			)
+			) : null
 		}
 	</article>
 </Base>
@@ -158,8 +157,6 @@ const seo = getSeoMeta(book, {
 		gap: 3rem;
 	}
 
-	/* --- Cover: the hero object --- */
-
 	.scheda-edizione__cover-col {
 		margin: 0;
 		display: grid;
@@ -178,8 +175,6 @@ const seo = getSeoMeta(book, {
 		width: 100%;
 		height: auto;
 	}
-
-	/* --- Copy column --- */
 
 	.scheda-edizione__copy {
 		display: grid;
@@ -226,11 +221,8 @@ const seo = getSeoMeta(book, {
 		margin-top: 0.5rem;
 	}
 
-	/* --- Description below the hero --- */
-
 	.scheda-edizione__body {
 		margin: 2rem auto 0;
-		max-width: 65ch;
 	}
 
 	.scheda-edizione__content {
@@ -254,7 +246,6 @@ const seo = getSeoMeta(book, {
 		color: var(--title);
 	}
 
-	/* Hero: | cover | title, subtitle, button | — copy centered on the cover */
 	@media (min-width: 560px) {
 		.scheda-edizione {
 			--hero-gap: 2rem;

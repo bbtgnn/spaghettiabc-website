@@ -6,7 +6,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
 - **Sections and cards:** `src/components/`.
-- **Shell:** `src/layouts/Base.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout.
+- **Shell:** `src/layouts/base.astro`, `src/components/site-header.astro`, `src/components/site-footer.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout. `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
@@ -19,7 +19,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Design
 
-The font and palette pickers in `DevPreviewDock.astro` are dev-only previews. Production `theme.css` still uses the original walnut colours; moving a preview choice into production is a separate, explicit step.
+The font and palette pickers in `dev-preview-dock.astro` are dev-only previews. Production `theme.css` still uses the original walnut colours; moving a preview choice into production is a separate, explicit step.
 
 ## Newsletter
 
@@ -27,9 +27,10 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
+- Each public collection’s `urlPattern` must match its Astro route (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`). Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.
 - A new homepage field goes right after its `form_heading_*` marker in the field array ([ADR-0006](adr/0006-form-headings.md)).
-- On a database that already has content (staging D1), seeding appends new fields at the end of the editor, and flipping `translatable` on an existing field needs a wipe and reseed. Run `npx emdash export-seed` before anything destructive.
+- On a database that already has content (staging D1), seeding appends new fields at the end of the editor, and flipping `translatable` on an existing field needs a wipe and reseed. Run `npx emdash export-seed` before anything destructive. Staging D1 wipe (same DB id): [`ops/wipe-staging.md`](ops/wipe-staging.md).
 - `npx emdash types` writes `.emdash/types.ts`; the root `emdash-env.d.ts` regenerates only when the dev server starts.

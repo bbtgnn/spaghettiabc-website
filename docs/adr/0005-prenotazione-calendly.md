@@ -1,15 +1,17 @@
 # Prenotazione via an embedded Calendly
 
-A Tour is booked as a Calendly request, not bought; payment happens off-site (SumUp) after the request ([#15](https://github.com/bbtgnn/spaghettiabc-website/issues/15), [#22](https://github.com/bbtgnn/spaghettiabc-website/issues/22), [#24](https://github.com/bbtgnn/spaghettiabc-website/issues/24)).
+A Tour is booked through an embedded Calendly; payment is collected by **Stripe inside that Calendly flow**, not by a separate checkout on this site ([#15](https://github.com/bbtgnn/spaghettiabc-website/issues/15), [#22](https://github.com/bbtgnn/spaghettiabc-website/issues/22), [#24](https://github.com/bbtgnn/spaghettiabc-website/issues/24)).
 
 **Decision:**
 
 - The Scheda Tour embeds Calendly directly in its booking column.
 - The effective URL is the Tour's `calendly_url` when it is non-empty, else the default on Impostazioni sito, else no embed. With a default set, every Tour without its own URL is bookable; there is no per-tour opt-out until a real case needs one.
-- The embed server-renders a plain `<iframe>`, so booking works without JavaScript; a component script then swaps in the Calendly widget for sizing and theming. Loading Calendly twice is an accepted cost.
+- Payment runs through Calendly's Stripe integration; this site does not host a cart or its own payment form. Stripe cookies and scripts load with the embed, so any consent gate in front of Calendly also covers Stripe.
+- The embed currently server-renders a plain `<iframe>`, so booking works without JavaScript; a component script then swaps in the Calendly widget for sizing and theming. Loading Calendly twice is an accepted cost until the consent-gated embed ships ([`docs/compliance/website-backlog.md`](../compliance/website-backlog.md)).
 
 **Rejected:**
 
-- A cart, checkout, or on-site payment.
+- A cart, checkout, or payment form on this site.
+- SumUp or a separate post-booking payment link as the primary path.
 - A sheet dialog opened from a «Prenota» button, and an inline embed below the gallery. Both were built and compared on the real Scheda; the embed in the column won.
 - A framework island for the embed.

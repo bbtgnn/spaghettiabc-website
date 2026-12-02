@@ -1,0 +1,152 @@
+---
+import { Image } from "emdash/ui";
+import type { PageContentEditorialHeroBlock } from "../../../emdash-env";
+
+type Props = {
+	anchorId?: string;
+	pageTitle?: string;
+	titleEdit: Record<string, unknown>;
+	subtitle?: string;
+	image?: PageContentEditorialHeroBlock["image"];
+	imageCaption?: string;
+	imageFirst: boolean;
+};
+
+const {
+	anchorId,
+	pageTitle,
+	titleEdit,
+	subtitle,
+	image,
+	imageCaption,
+	imageFirst,
+} = Astro.props;
+const hasImage = Boolean(image?.id);
+---
+
+<section
+	class:list={[
+		"editorial-hero-split",
+		"shell",
+		imageFirst && "editorial-hero-split--image-first",
+	]}
+	id={anchorId}
+>
+	<div class="editorial-hero-split__copy">
+		{
+			pageTitle && (
+				<h1 class="editorial-hero-split__title" {...titleEdit}>
+					{pageTitle}
+				</h1>
+			)
+		}
+		{subtitle && <p class="editorial-hero-split__subtitle">{subtitle}</p>}
+	</div>
+
+	{
+		hasImage && image && (
+			<figure class="editorial-hero-split__media editorial-media">
+				<div class="editorial-media__frame">
+					<Image image={image} />
+				</div>
+				{imageCaption && (
+					<figcaption class="editorial-media__caption">
+						{imageCaption}
+					</figcaption>
+				)}
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.editorial-hero-split {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-5);
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.editorial-hero-split__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-2);
+		max-width: var(--measure);
+		min-width: 0;
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.editorial-hero-split__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 5vw, 3.75rem);
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		font-weight: var(--font-display-weight);
+		color: var(--title);
+		text-wrap: balance;
+		max-width: 100%;
+	}
+
+	.editorial-hero-split__subtitle {
+		margin: 0;
+		font-size: var(--text-lg);
+		color: var(--muted);
+		max-width: 100%;
+		text-wrap: balance;
+	}
+
+	.editorial-hero-split__media {
+		width: 100%;
+	}
+
+	/* Hero-only tall cover; frame/caption chrome stays on .editorial-media*. */
+	.editorial-hero-split__media :global(.editorial-media__frame) {
+		min-height: clamp(18rem, 48vh, 32rem);
+	}
+
+	.editorial-hero-split__media :global(.editorial-media__frame img) {
+		height: 100%;
+		min-height: clamp(18rem, 48vh, 32rem);
+		object-fit: cover;
+	}
+
+	@media (min-width: 768px) {
+		.editorial-hero-split {
+			flex-direction: row;
+			align-items: center;
+			justify-content: flex-end;
+			gap: var(--space-6) var(--space-5);
+		}
+
+		.editorial-hero-split--image-first {
+			justify-content: flex-start;
+		}
+
+		.editorial-hero-split__copy {
+			flex: 0 1 auto;
+			max-width: min(var(--measure), 50%);
+			min-width: 0;
+			width: auto;
+			align-items: flex-end;
+			margin-inline: 0;
+		}
+
+		.editorial-hero-split__media {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+
+		.editorial-hero-split--image-first .editorial-hero-split__media {
+			order: -1;
+		}
+
+		.editorial-hero-split--image-first .editorial-hero-split__copy {
+			align-items: flex-start;
+		}
+	}
+</style>

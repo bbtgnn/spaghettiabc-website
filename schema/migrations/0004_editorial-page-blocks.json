@@ -1,0 +1,304 @@
+{
+	"id": "0004_editorial-page-blocks",
+	"description": "Editorial pages/blocks composer: blockTypes, pages, libri composed_body, delete training",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_gallery",
+				"label": "Galleria",
+				"description": "Serie ordinata di immagini con didascalie",
+				"icon": "images",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "images",
+						"label": "Immagini",
+						"type": "repeater",
+						"required": true,
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Immagine",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "caption",
+									"label": "Didascalia",
+									"type": "string"
+								}
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_hero",
+				"label": "Hero",
+				"description": "Apertura pagina: scegli layout a tutta larghezza o affiancato",
+				"icon": "sparkle",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "layout",
+						"label": "Layout",
+						"type": "select",
+						"required": true,
+						"defaultValue": "bleed",
+						"validation": {
+							"options": [
+								"bleed",
+								"split"
+							]
+						}
+					},
+					{
+						"slug": "subtitle",
+						"label": "Sottotitolo",
+						"type": "string"
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_image",
+				"label": "Immagine",
+				"description": "Immagine a tutta larghezza con didascalia opzionale",
+				"icon": "image",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_prose",
+				"label": "Testo",
+				"description": "Testo lungo a colonna singola",
+				"icon": "article",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_quote",
+				"label": "Citazione",
+				"description": "Citazione in evidenza con attribuzione opzionale",
+				"icon": "quotes",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "quote",
+						"label": "Citazione",
+						"type": "text",
+						"required": true
+					},
+					{
+						"slug": "attribution",
+						"label": "Attribuzione",
+						"type": "string"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_split",
+				"label": "Testo e immagine",
+				"description": "Testo a due colonne con immagine",
+				"icon": "square-half",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "pages",
+				"label": "Pages",
+				"labelSingular": "Page",
+				"icon": "article-medium",
+				"urlPattern": "/{slug}",
+				"titleField": "title",
+				"sortOrder": 40,
+				"supports": [
+					"drafts",
+					"preview",
+					"revisions",
+					"search",
+					"seo"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_hero",
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote"
+						],
+						"maxItems": 40
+					}
+				}
+			]
+		},
+		{
+			"op": "addField",
+			"collection": "libri",
+			"field": {
+				"slug": "composed_body",
+				"label": "Content",
+				"type": "blocks",
+				"validation": {
+					"allowedTypes": [
+						"editorial_prose",
+						"editorial_split",
+						"editorial_image",
+						"editorial_gallery",
+						"editorial_quote"
+					],
+					"maxItems": 40
+				}
+			}
+		},
+		{
+			"op": "removeField",
+			"collection": "libri",
+			"field": "content"
+		},
+		{
+			"op": "deleteCollection",
+			"collection": "training"
+		}
+	],
+	"backfills": [
+		{
+			"id": "libri-composed_body",
+			"collection": "libri",
+			"to": "composed_body",
+			"from": "content",
+			"transform": "module",
+			"locales": "all"
+		}
+	],
+	"emptyBeforeDelete": [
+		"training"
+	]
+}

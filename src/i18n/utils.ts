@@ -1,11 +1,17 @@
 /**
  * Locale helpers for #41. Prefer astro:i18n over EmDash internal localizePath.
- * Wave 2: content entry fallback requested → EN → IT (Astro routing fallback
- * cannot express the full chain; EmDash getFallbackChain follows Astro config
- * which only has it → en because defaultLocale cannot be a fallback key).
+ * Content entry fallback: requested → EN → IT (Astro routing cannot express the
+ * full chain; EmDash getFallbackChain follows Astro config which only has
+ * it → en because defaultLocale cannot be a fallback key).
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { getEmDashEntry } from "emdash";
+import {
+	getEmDashEntry,
+	type EntryResult,
+	type InferCollectionData,
+	type SelectableReferences,
+	type SelectedReferences,
+} from "emdash";
 import {
 	defaultLocale,
 	locales,
@@ -26,11 +32,6 @@ export function resolveLocale(raw: string | undefined | null): Locale {
 	return defaultLocale;
 }
 
-/**
- * Entry lookup chain: requested locale, then EN, then IT (deduped).
- * Complements EmDash/Astro `fallback: { it: "en" }` which cannot list
- * defaultLocale as a fallback key (so EN → IT is not automatic).
- */
 export function contentLocaleChain(
 	locale: string | undefined | null,
 ): Locale[] {
@@ -46,20 +47,32 @@ export function contentLocaleChain(
  * getEmDashEntry with decision fallback: requested → EN → IT.
  * EmDash already walks Astro's it→en chain for a single call; this helper
  * adds the EN→IT safety net and retries when a locale row is absent.
+ *
+ * Generics mirror getEmDashEntry so collection literals keep emdash-env.d.ts
+ * field types (a plain `string` collection widens data to unknown).
  */
-export async function getEmDashEntryWithFallback(
-	collection: string,
+export async function getEmDashEntryWithFallback<
+	T extends string,
+	S extends SelectableReferences<T> = {},
+>(
+	collection: T,
 	slug: string,
-	options?: Parameters<typeof getEmDashEntry>[2],
-) {
+	options?: { locale?: string; references?: S },
+): Promise<EntryResult<InferCollectionData<T>, SelectedReferences<T, S>>> {
 	const chain = contentLocaleChain(options?.locale);
-	let last: Awaited<ReturnType<typeof getEmDashEntry>> | undefined;
+	let last:
+		| EntryResult<InferCollectionData<T>, SelectedReferences<T, S>>
+		| undefined;
 
 	for (const loc of chain) {
-		const result = await getEmDashEntry(collection, slug, {
-			...options,
-			locale: loc,
-		});
+		const result = await getEmDashEntry<T, InferCollectionData<T>, S>(
+			collection,
+			slug,
+			{
+				...options,
+				locale: loc,
+			},
+		);
 		last = result;
 		if (result.entry) return result;
 	}
@@ -131,7 +144,6 @@ export function localePath(
 	return `${base}${suffix}`;
 }
 
-/** Swap locale prefix on the current pathname (same path segments; EN may be unprefixed). */
 export function swapLocalePrefix(
 	pathname: string,
 	targetLocale: string | undefined | null,
@@ -143,17 +155,11 @@ export function swapLocalePrefix(
 	return getRelativeLocaleUrl(resolved, strip);
 }
 
-/**
- * Public path segment after the locale prefix (e.g. `/it/tours/foo` → `tours/foo`).
- */
 export function pathWithoutLocale(pathname: string): string {
 	const stripped = pathname.replace(LOCALE_PREFIX, "") || "/";
 	return stripped.replace(/^\//, "") || "";
 }
 
-/**
- * Strip leading locale folder segments from an EmDash entry id / slug.
- */
 export function entrySlug(raw: string | null | undefined): string {
 	let s = (raw ?? "").replace(/^\/+/, "");
 	const lead = new RegExp(`^(${locales.join("|")})/`, "i");
@@ -176,8 +182,8 @@ export function contentPublicPath(
 			return "";
 		case "libri":
 			return s ? `books/${s}` : "";
-		case "training":
-			return "training";
+		case "pages":
+			return s ?? "";
 		default:
 			return s;
 	}

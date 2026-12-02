@@ -1,0 +1,43 @@
+---
+import { type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialHeroBlock } from "../../../emdash-env";
+import EditorialHeroBleed from "./editorial-hero-bleed.astro";
+import EditorialHeroSplit from "./editorial-hero-split.astro";
+
+type Props = BlockComponentProps<PageContentEditorialHeroBlock> & {
+	pageTitle?: string;
+	pageTitleEdit?: Record<string, unknown>;
+};
+
+const { value, pageTitle, pageTitleEdit } = Astro.props;
+const isSplit = value.layout === "split";
+const anchorId = value.anchor_id?.trim() || undefined;
+const subtitle = value.subtitle?.trim() || undefined;
+const imageCaption = value.image_caption?.trim() || undefined;
+const imageFirst = value.image_first === true;
+const image = value.image?.id ? value.image : undefined;
+const titleEdit = pageTitleEdit ?? {};
+---
+
+{
+	isSplit ? (
+		<EditorialHeroSplit
+			anchorId={anchorId}
+			pageTitle={pageTitle}
+			titleEdit={titleEdit}
+			subtitle={subtitle}
+			image={image}
+			imageCaption={imageCaption}
+			imageFirst={imageFirst}
+		/>
+	) : (
+		<EditorialHeroBleed
+			anchorId={anchorId}
+			pageTitle={pageTitle}
+			titleEdit={titleEdit}
+			subtitle={subtitle}
+			image={image}
+			imageCaption={imageCaption}
+		/>
+	)
+}

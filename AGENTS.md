@@ -6,7 +6,7 @@ Spaghetti ABC is Flavia Giordano's site (Tour, Libro, Formazione) built on EmDas
 
 - **Giovanni** — tech lead and main developer. Owns architecture, toolchain, hosting, schema shape, and public URLs.
 - **Chiara** — designer, second in charge. Works directly in code; drives product decisions through grilling sessions.
-- **Flavia** — the site owner and content editor. Works only in the EmDash admin.
+- **Flavia** — the site owner and content editor. Works only in the EmDash admin. Write anything addressed to her in Italian.
 
 ## Working here
 
@@ -17,10 +17,11 @@ Spaghetti ABC is Flavia Giordano's site (Tour, Libro, Formazione) built on EmDas
 - **Titles:** commits, PRs, and issues use [Conventional Commits](https://www.conventionalcommits.org/): `type(optional-scope): imperative summary`.
 - **Commits:** only when asked. Partition the dirty tree by independent _why_ (separately reviewable or revertable), one commit per concern, each leaving the tree buildable. Leave unrelated dirty work untouched.
 - **Branches:** one branch and PR per GitHub issue; the PR title ends with `(#N)`. In a Cursor worktree, the dev server port is `PORT` in `.env.local`.
-- **Toolchain:** npm only; Node is pinned in `mise.toml`.
+- **Toolchain:** npm only; Node is pinned in `mise.toml` (run commands through mise). Before merging changes to the Worker runtime, bindings, or media paths, run `npm run check:workerd`.
 - **Platform APIs:** verify against the docs MCPs in `.cursor/mcp.json` rather than memory: EmDash (`search_docs`), Astro (`search_astro_docs`), and Cloudflare for Workers, D1, R2, and Wrangler.
 - **Locales:** pages live in root `src/pages/`; `src/pages/it/**` is generated. After adding, removing, or renaming a page, update the allowlist in `scripts/sync-locale-pages.mjs` and run `npm run sync:locale-pages`.
 - **Fields:** on every field you add or change, decide whether it is per-locale copy (`translatable`, the default) or shared across EN/IT (`translatable: false` — URLs, metrics, form headings, references). Set it in `seed/seed.json`; the admin does not expose it.
+- **Schema changes:** `seed/seed.json` collections/fields are the single source of truth. After editing them (or `npm run schema:pull` from your own dev server), run `npm run schema:generate` and commit the seed with the new `schema/migrations/` file; committed migrations are immutable. Run `npm run schema:check` before committing schema or `src/` changes. The generator's STOP codes, the expand pattern for renames/type changes, and the exit-code table are in [`DEPLOY.md`](DEPLOY.md#schema-changes); read it first. Staging's admin is read-only for schema (DRIFT exit 4 means someone edited it: `schema:drift`, never overwrite). `npm run dev` refuses to wipe a `data.db` with unsaved schema edits; use `FORCE_WIPE=1` only when the user asked. Remove a field's `src/**` references before removing the field.
 - **Public pages** are server-rendered and work without JavaScript; add behaviour with a component `<script>`. When a component needs real client state, use a lazily hydrated React island (`client:visible` / `client:idle`). React is already a dependency; add no other UI framework.
 - **Local data:** `npm run dev` regenerates the `it/` pages, wipes, and reseeds `data.db` + `uploads/` on every start. Stop dev before running `npm run seed` or `npm run wipe:local`.
 
@@ -29,10 +30,12 @@ Spaghetti ABC is Flavia Giordano's site (Tour, Libro, Formazione) built on EmDas
 - **Naming a domain concept** → [`GLOSSARY.md`](GLOSSARY.md).
 - **Finding where a surface lives, or editing pages, locale code, or the seed** → [`docs/site-structure.md`](docs/site-structure.md).
 - **Why something is built this way, or before reversing it** → [`docs/adr/`](docs/adr/README.md).
+- **Privacy, cookies, consent, legal pages** → [`docs/compliance/website-backlog.md`](docs/compliance/website-backlog.md); legal reasoning and sources in [`docs/research/gdpr-privacy-cookie-compliance.md`](docs/research/gdpr-privacy-cookie-compliance.md).
 - **Schema, seed, queries, Portable Text, menus** → `building-emdash-site` skill (`.agents/skills/`).
 - **The `plugins/` packages** → `creating-plugins` skill.
 - **EmDash CLI (content, media, types, export)** → `emdash-cli` skill.
-- **Staging, deploy, D1 migrations** → [`DEPLOY.md`](DEPLOY.md).
+- **Staging, deploy, D1 migrations, schema loop** → [`DEPLOY.md`](DEPLOY.md).
+- **Wipe staging D1 / stuck migrate lock** → [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md), [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md).
 
 ## Invariants
 
