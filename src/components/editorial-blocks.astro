@@ -276,4 +276,67 @@ const titleEdit = pageTitleEdit ?? {};
 		width: 100%;
 		margin-inline: auto;
 	}
+
+	/* Shared PT/media chrome for kit leaves — :global so child Astro scopes still match. */
+	.editorial-blocks :global(.editorial-richtext) {
+		font-size: var(--text-base);
+		color: var(--ink);
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(p)) {
+		margin: 0 0 1.1em;
+		line-height: 1.7;
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(p:last-child)) {
+		margin-bottom: 0;
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(h1, h2, h3, h4)) {
+		margin: 1.6em 0 0.5em;
+		color: var(--title);
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(h1, h2, h3, h4):first-child) {
+		margin-top: 0;
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(ul, ol)) {
+		margin: 0 0 1.1em;
+		padding-left: 1.25em;
+	}
+
+	.editorial-blocks :global(.editorial-richtext :is(li + li)) {
+		margin-top: 0.35em;
+	}
+
+	.editorial-blocks :global(.editorial-media) {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	.editorial-blocks :global(.editorial-media__frame) {
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: var(--surface);
+		width: 100%;
+	}
+
+	.editorial-blocks :global(.editorial-media__frame img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.editorial-blocks :global(.editorial-media__caption) {
+		margin: 0;
+		max-width: var(--measure);
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+	}
 </style>
