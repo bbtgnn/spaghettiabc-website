@@ -72,6 +72,10 @@ _Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase); fan-
 URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto del Tour; la decorazione è interna al modulo embed.
 _Avoid_: calendly_url grezzo del Tour; link SumUp
 
+**Modello Homepage**:
+Dati di presentazione assemblati da entry homepage + featured refs + identità sito (`buildHomepage`): bag per ciascuna Sezione e SEO. Lo consumano le Sezioni; la route solo carica e fa SEO.
+_Avoid_: props bag della page; confondere con lo schema CMS di `homepage`; ridisegnare le Sezioni
+
 **Sezione Hero**:
 Blocco di apertura della homepage (titolo, sottotitolo, immagine, CTA verso Catalogo Tour e Sezione Libro). Non è l’`editorial_hero` delle Pages.
 _Avoid_: hero generico; confondere con editorial_hero / SchedaTourHero

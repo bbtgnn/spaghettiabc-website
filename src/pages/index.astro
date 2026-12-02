@@ -12,6 +12,7 @@ import {
 	resolveLocale,
 	t,
 } from "../i18n/utils";
+import { buildHomepage } from "../utils/homepage";
 import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -33,13 +34,18 @@ if (Astro.cache?.enabled) {
 const chromeFrame = await chromeFramePromise;
 const { siteTitle, siteTagline } = chromeFrame.identity;
 
-const featuredTours = home?.references?.featured_tours?.entries ?? [];
-const books = home?.references?.featured_books?.entries ?? [];
-const bookCtaLabel =
-	home?.data.book_cta_label?.trim() || t(locale, "tourDiscover");
-const partnerLogos = home?.data.partner_logos ?? [];
-const pageTitle = home?.data.hero_title ?? siteTitle;
-const pageDescription = home?.data.hero_subtitle ?? siteTagline;
+const homepage = home
+	? buildHomepage(
+			home,
+			home.references?.featured_tours?.entries ?? [],
+			home.references?.featured_books?.entries ?? [],
+			locale,
+			{ siteTitle, siteTagline },
+		)
+	: null;
+
+const pageTitle = homepage?.seo.title ?? siteTitle;
+const pageDescription = homepage?.seo.description ?? siteTagline;
 ---
 
 <Base
@@ -51,87 +57,14 @@ const pageDescription = home?.data.hero_subtitle ?? siteTagline;
 		: undefined}
 >
 	{
-		home ? (
+		homepage ? (
 			<>
-				<SezioneHero
-					title={home.data.hero_title}
-					subtitle={home.data.hero_subtitle}
-					image={home.data.hero_image}
-					tourCtaLabel={home.data.tour_cta_label}
-					siteTitle={siteTitle}
-					locale={locale}
-					edit={{
-						hero_title: home.edit.hero_title,
-						hero_subtitle: home.edit.hero_subtitle,
-						hero_image: home.edit.hero_image,
-						tour_cta_label: home.edit.tour_cta_label,
-					}}
-				/>
-
-				<SezioneTour
-					title={home.data.tour_title}
-					subtitle={home.data.tour_subtitle}
-					ctaLabel={home.data.tour_cta_label}
-					tours={featuredTours}
-					locale={locale}
-					edit={{
-						tour_title: home.edit.tour_title,
-						tour_subtitle: home.edit.tour_subtitle,
-						tour_cta_label: home.edit.tour_cta_label,
-					}}
-				/>
-
-				<SezioneLibro
-					title={home.data.book_title}
-					subtitle={home.data.book_subtitle}
-					ctaLabel={bookCtaLabel}
-					books={books}
-					locale={locale}
-					edit={{
-						book_title: home.edit.book_title,
-						book_subtitle: home.edit.book_subtitle,
-						book_cta_label: home.edit.book_cta_label,
-					}}
-				/>
-
-				<SezioneFormazione
-					title={home.data.training_title}
-					subtitle={home.data.training_subtitle}
-					ctaLabel={home.data.training_cta_label}
-					image={home.data.training_image}
-					locale={locale}
-					edit={{
-						training_title: home.edit.training_title,
-						training_subtitle: home.edit.training_subtitle,
-						training_cta_label: home.edit.training_cta_label,
-						training_image: home.edit.training_image,
-					}}
-				/>
-
-				<SezioneDicono
-					title={home.data.dicono_title}
-					subtitle={home.data.dicono_subtitle}
-					logos={partnerLogos}
-					edit={{
-						dicono_title: home.edit.dicono_title,
-						dicono_subtitle: home.edit.dicono_subtitle,
-						partner_logos: home.edit.partner_logos,
-					}}
-				/>
-
-				<SezioneNewsletter
-					title={home.data.newsletter_title}
-					subtitle={home.data.newsletter_subtitle}
-					emailPlaceholder={home.data.newsletter_email_placeholder}
-					buttonLabel={home.data.newsletter_button_label}
-					locale={locale}
-					edit={{
-						newsletter_title: home.edit.newsletter_title,
-						newsletter_subtitle: home.edit.newsletter_subtitle,
-						newsletter_email_placeholder: home.edit.newsletter_email_placeholder,
-						newsletter_button_label: home.edit.newsletter_button_label,
-					}}
-				/>
+				<SezioneHero {...homepage.hero} />
+				<SezioneTour {...homepage.tour} />
+				<SezioneLibro {...homepage.libro} />
+				<SezioneFormazione {...homepage.formazione} />
+				<SezioneDicono {...homepage.dicono} />
+				<SezioneNewsletter {...homepage.newsletter} />
 			</>
 		) : (
 			<section class="shell section">
