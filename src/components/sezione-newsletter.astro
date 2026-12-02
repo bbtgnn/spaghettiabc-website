@@ -108,6 +108,37 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 		margin-top: 1rem;
 	}
 
+	.newsletter-field {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		border-bottom: 1px solid var(--line-strong);
+		transition: border-color 240ms ease;
+	}
+
+	.newsletter-field:focus-within {
+		border-bottom-color: var(--accent);
+	}
+
+	.newsletter-field input {
+		flex: 1;
+		min-width: 0;
+		padding-block: 0.875rem;
+		border: 0;
+		background: transparent;
+		text-align: center;
+		font-family: var(--font-ui);
+		font-size: 0.875rem;
+	}
+
+	.newsletter-field input:focus {
+		outline: none;
+	}
+
+	.newsletter-field input::placeholder {
+		color: color-mix(in oklab, var(--muted) 55%, transparent);
+	}
+
 	.newsletter-form__status {
 		margin: 0;
 		font-family: var(--font-ui);
