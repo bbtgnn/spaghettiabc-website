@@ -24,7 +24,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const scheda = buildSchedaTour(tour, globals, locale);
 ---
 
-<article class="shell scheda-tour">
+<article class="shell scheda-tour" data-scheda-tour>
 	<SchedaTourHeroPrenotaSplit {...scheda.hero}>
 		{
 			scheda.content && (
@@ -186,56 +186,58 @@ const scheda = buildSchedaTour(tour, globals, locale);
 		"(prefers-reduced-motion: reduce)",
 	).matches;
 
-	document.querySelectorAll(".scheda-tour__faq-item").forEach((node) => {
-		if (!(node instanceof HTMLDetailsElement)) return;
-		const panel = node.querySelector(".scheda-tour__faq-panel");
-		if (!(panel instanceof HTMLElement)) return;
-		if (node.dataset.faqAnim === "1") return;
-		node.dataset.faqAnim = "1";
-		if (reduceMotion) return;
+	document.querySelectorAll("[data-scheda-tour]").forEach((root) => {
+		root.querySelectorAll(".scheda-tour__faq-item").forEach((node) => {
+			if (!(node instanceof HTMLDetailsElement)) return;
+			const panel = node.querySelector(".scheda-tour__faq-panel");
+			if (!(panel instanceof HTMLElement)) return;
+			if (node.dataset.faqAnim === "1") return;
+			node.dataset.faqAnim = "1";
+			if (reduceMotion) return;
 
-		let busy = false;
+			let busy = false;
 
-		node.addEventListener("click", (event) => {
-			const summary = node.querySelector("summary");
-			if (
-				!summary ||
-				!(event.target instanceof Node) ||
-				!summary.contains(event.target)
-			) {
-				return;
-			}
-			event.preventDefault();
-			if (busy) return;
-			busy = true;
+			node.addEventListener("click", (event) => {
+				const summary = node.querySelector("summary");
+				if (
+					!summary ||
+					!(event.target instanceof Node) ||
+					!summary.contains(event.target)
+				) {
+					return;
+				}
+				event.preventDefault();
+				if (busy) return;
+				busy = true;
 
-			if (node.open) {
-				const from = panel.getBoundingClientRect().height;
-				panel.style.height = `${from}px`;
+				if (node.open) {
+					const from = panel.getBoundingClientRect().height;
+					panel.style.height = `${from}px`;
+					animate(panel, {
+						height: "0px",
+						duration: 280,
+						ease: "outQuart",
+						onComplete: () => {
+							node.open = false;
+							panel.style.height = "";
+							busy = false;
+						},
+					});
+					return;
+				}
+
+				node.open = true;
+				const to = panel.scrollHeight;
+				panel.style.height = "0px";
 				animate(panel, {
-					height: "0px",
-					duration: 280,
-					ease: "outQuart",
+					height: `${to}px`,
+					duration: 320,
+					ease: "outExpo",
 					onComplete: () => {
-						node.open = false;
 						panel.style.height = "";
 						busy = false;
 					},
 				});
-				return;
-			}
-
-			node.open = true;
-			const to = panel.scrollHeight;
-			panel.style.height = "0px";
-			animate(panel, {
-				height: `${to}px`,
-				duration: 320,
-				ease: "outExpo",
-				onComplete: () => {
-					panel.style.height = "";
-					busy = false;
-				},
 			});
 		});
 	});
