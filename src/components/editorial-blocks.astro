@@ -26,6 +26,7 @@ const HERO_TYPES = new Set(["editorial_hero"]);
 
 interface Props {
 	value?: readonly EditorialBlock[] | null;
+	/** When set, binds heroes and supplies a leading H1 if the first block is not a hero. */
 	pageTitle?: string;
 	pageTitleEdit?: Record<string, unknown>;
 }
@@ -42,6 +43,7 @@ const components = defineBlockComponents<PageContentBlock>({
 
 const { value, pageTitle, pageTitleEdit } = Astro.props;
 const blocks = (Array.isArray(value) ? value : []) as PageContentBlock[];
+const titleEdit = pageTitleEdit ?? {};
 
 type BlockEntry = {
 	block: PageContentBlock;
@@ -85,9 +87,26 @@ for (const entry of entries) {
 	}
 }
 
+const hasLeadingHero =
+	entries.length > 0 && HERO_TYPES.has(entries[0]!.block._type);
+const showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
 ---
 
-<div class="editorial-blocks">
+<div
+	class:list={[
+		"editorial-blocks",
+		showTitleFallback && "editorial-blocks--titled",
+	]}
+>
+	{
+		showTitleFallback && (
+			<header class="editorial-blocks__title-fallback shell">
+				<h1 class="editorial-blocks__title" {...titleEdit}>
+					{pageTitle}
+				</h1>
+			</header>
+		)
+	}
 	{
 		segments.map((segment) => {
 			if (segment.kind === "hero") {
@@ -121,13 +140,7 @@ for (const entry of entries) {
 							) : null;
 						}
 						return (
-							<Component
-								value={block}
-								index={index}
-								blockKey={block._key}
-								pageTitle={pageTitle}
-								pageTitleEdit={pageTitleEdit}
-							/>
+							<Component value={block} index={index} blockKey={block._key} />
 						);
 					})}
 				</div>
@@ -141,6 +154,22 @@ for (const entry of entries) {
 		display: grid;
 		gap: var(--space-6);
 		padding-block: var(--space-5) var(--space-7);
+	}
+
+	/* Match the old page-route header: space-7 above the H1, not space-5 + space-7. */
+	.editorial-blocks--titled {
+		padding-block-start: var(--space-7);
+	}
+
+	.editorial-blocks__title-fallback {
+		padding-block: 0 var(--space-2);
+	}
+
+	.editorial-blocks__title {
+		font-size: var(--text-3xl);
+		text-wrap: balance;
+		margin: 0;
+		max-width: var(--measure);
 	}
 
 	.editorial-blocks__shell {

@@ -60,8 +60,8 @@ const seo = getSeoMeta(book, {
 	image={seo.ogImage}
 	content={{ collection: "libri", id: book.data.id, slug: book.id }}
 >
-	<article class="shell scheda-edizione">
-		<header class="scheda-edizione__hero">
+	<article class="scheda-edizione">
+		<header class="shell scheda-edizione__hero">
 			{
 				book.data.cover && (
 					<figure class="scheda-edizione__cover-col">
@@ -125,7 +125,9 @@ const seo = getSeoMeta(book, {
 					class="scheda-edizione__body"
 					aria-label={t(locale, "libroDescription")}
 				>
-					<div class="rule" data-reveal="line" />
+					<div class="shell">
+						<div class="rule" data-reveal="line" />
+					</div>
 					<div class="scheda-edizione__composed-body" {...book.edit.composed_body}>
 						<EditorialBlocks value={book.data.composed_body} />
 					</div>
