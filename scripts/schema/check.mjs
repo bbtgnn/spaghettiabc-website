@@ -7,7 +7,7 @@ import {
 	EXIT, checkImmutability, diffPaths, lintRefs, loadSchemaState, validateSeedData,
 } from "./lib/index.mjs";
 import { repoRoot } from "./lib/paths.mjs";
-import { lintSeedPublicRoutes } from "../../src/public-routes.ts";
+import { lintPublicRoutesForRepo } from "./lib/public-routes-lint.mjs";
 
 const args = process.argv.slice(2);
 const unknown = args.filter((a) => a !== "--json");
@@ -28,7 +28,7 @@ const count = state.migrations.length;
 
 if (seed) {
 	errors.push(...(await validateSeedData(seed.seed)));
-	errors.push(...lintSeedPublicRoutes(seed.collections));
+	errors.push(...(await lintPublicRoutesForRepo(root, seed.collections)));
 }
 
 let drift;
