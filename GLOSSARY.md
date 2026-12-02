@@ -41,8 +41,12 @@ Esperienza cibo guidata di Flavia: di solito in un paese pugliese, a volte un fo
 _Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio)
 
 **Catalogo Tour**:
-La pagina che elenca tutti i Tour, con teaser verso le Schede Tour.
+La pagina che elenca tutti i Tour, con teaser verso le Schede Tour. Il body vive in `catalogo-tour.astro`; la route solo carica e fa SEO.
 _Avoid_: lista tour; product listing; «catalogo» per indicare una collection CMS
+
+**Modello Catalogo Tour**:
+Dati di presentazione assemblati da una pagina di Tour + ordine `featured_tours` + locale (`buildCatalogoTour`): ranking featured→resto, intro, empty, pager. Lo consuma il modulo di presentazione Catalogo Tour.
+_Avoid_: sort inline nella route; confondere con Sezione Tour (solo featured, senza catalogo completo)
 
 **Scheda Tour**:
 La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione).
