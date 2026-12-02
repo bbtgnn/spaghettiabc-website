@@ -129,7 +129,7 @@ const seo = getSeoMeta(book, {
 						<div class="rule" data-reveal="line" />
 					</div>
 					<div class="scheda-edizione__composed-body" {...book.edit.composed_body}>
-						<EditorialBlocks value={book.data.composed_body} />
+						<EditorialBlocks mode="body" value={book.data.composed_body} />
 					</div>
 				</section>
 			) : null

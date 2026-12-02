@@ -10,10 +10,14 @@ import EditorialQuote from "./blocks/editorial-quote.astro";
 import EditorialDuo from "./blocks/editorial-duo.astro";
 
 /** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
-export type EditorialBlock = PageContentBlock | LibriComposedBodyBlock;
+export type EditorialKitBlock = LibriComposedBodyBlock;
 
-/** Extra page-title props heroes read; other blocks ignore them. */
-type EditorialBlockComponent = BlockComponent<PageContentBlock> &
+/** Pages content = kit + pages-only `editorial_hero` (ADR-0010). */
+export type EditorialPageBlock = PageContentBlock;
+
+const HERO_TYPE = "editorial_hero" as const;
+
+type PageBlockComponent = BlockComponent<PageContentBlock> &
 	((props: {
 		value: PageContentBlock;
 		index: number;
@@ -22,16 +26,38 @@ type EditorialBlockComponent = BlockComponent<PageContentBlock> &
 		pageTitleEdit?: Record<string, unknown>;
 	}) => unknown);
 
-const HERO_TYPES = new Set(["editorial_hero"]);
+type KitBlockComponent = BlockComponent<EditorialKitBlock> &
+	((props: {
+		value: EditorialKitBlock;
+		index: number;
+		blockKey: string;
+	}) => unknown);
 
-interface Props {
-	value?: readonly EditorialBlock[] | null;
-	/** When set, binds heroes and supplies a leading H1 if the first block is not a hero. */
-	pageTitle?: string;
-	pageTitleEdit?: Record<string, unknown>;
-}
+type Props =
+	| {
+			/** Full-page composition: heroes break out of the shell; optional title fallback. */
+			mode: "page";
+			value?: readonly EditorialPageBlock[] | null;
+			pageTitle?: string;
+			pageTitleEdit?: Record<string, unknown>;
+	  }
+	| {
+			/** Embedded body composition: kit blocks only, always shelled; no title policy. */
+			mode: "body";
+			value?: readonly EditorialKitBlock[] | null;
+	  };
 
-const components = defineBlockComponents<PageContentBlock>({
+const kitComponents = defineBlockComponents<EditorialKitBlock>({
+	editorial_prose: EditorialProse,
+	editorial_split: EditorialSplit,
+	editorial_image: EditorialImage,
+	editorial_gallery: EditorialGallery,
+	editorial_quote: EditorialQuote,
+	editorial_duo: EditorialDuo,
+});
+
+// Page map listed in full (not spread from kit) so `_type` stays a PageContentBlock key.
+const pageComponents = defineBlockComponents<PageContentBlock>({
 	editorial_hero: EditorialHero,
 	editorial_prose: EditorialProse,
 	editorial_split: EditorialSplit,
@@ -41,55 +67,94 @@ const components = defineBlockComponents<PageContentBlock>({
 	editorial_duo: EditorialDuo,
 });
 
-const { value, pageTitle, pageTitleEdit } = Astro.props;
-const blocks = (Array.isArray(value) ? value : []) as PageContentBlock[];
-const titleEdit = pageTitleEdit ?? {};
-
-type BlockEntry = {
+type PageEntry = {
 	block: PageContentBlock;
 	index: number;
-	Component: EditorialBlockComponent | undefined;
+	Component: PageBlockComponent | undefined;
 };
 
-const entries: BlockEntry[] = blocks.map((block, index) => ({
-	block,
-	index,
-	// Map lookup widens to a union of specific components; cast back to the
-	// shared renderer signature so `value={block}` stays a PageContentBlock.
-	Component: components[block._type] as EditorialBlockComponent | undefined,
-}));
+type KitEntry = {
+	block: EditorialKitBlock;
+	index: number;
+	Component: KitBlockComponent | undefined;
+};
 
-if (import.meta.env.DEV) {
-	for (const { block, Component } of entries) {
-		if (!Component) {
-			console.warn(
-				`[emdash] No component was provided for block type "${block._type}".`,
-			);
+type PageSegment =
+	| { kind: "hero"; entry: PageEntry }
+	| { kind: "shell"; entries: PageEntry[] };
+
+const props = Astro.props;
+const isPage = props.mode === "page";
+
+let pageTitle: string | undefined;
+let pageTitleEdit: Record<string, unknown> | undefined;
+let showTitleFallback = false;
+let pageSegments: PageSegment[] = [];
+let bodyEntries: KitEntry[] = [];
+
+if (props.mode === "page") {
+	pageTitle = props.pageTitle;
+	pageTitleEdit = props.pageTitleEdit;
+
+	const blocks: readonly PageContentBlock[] = Array.isArray(props.value)
+		? props.value
+		: [];
+	const entries: PageEntry[] = blocks.map((block, index) => ({
+		block,
+		index,
+		// Map lookup widens to a union of specific components; cast back to the
+		// shared renderer signature so `value={block}` stays a PageContentBlock.
+		Component: pageComponents[block._type] as PageBlockComponent | undefined,
+	}));
+
+	if (import.meta.env.DEV) {
+		for (const { block, Component } of entries) {
+			if (!Component) {
+				console.warn(
+					`[emdash] No component was provided for block type "${block._type}".`,
+				);
+			}
+		}
+	}
+
+	for (const entry of entries) {
+		if (entry.block._type === HERO_TYPE) {
+			pageSegments.push({ kind: "hero", entry });
+			continue;
+		}
+		const last = pageSegments.at(-1);
+		if (last?.kind === "shell") {
+			last.entries.push(entry);
+		} else {
+			pageSegments.push({ kind: "shell", entries: [entry] });
+		}
+	}
+
+	const hasLeadingHero =
+		entries.length > 0 && entries[0]!.block._type === HERO_TYPE;
+	showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
+} else {
+	const blocks: readonly EditorialKitBlock[] = Array.isArray(props.value)
+		? props.value
+		: [];
+	bodyEntries = blocks.map((block, index) => ({
+		block,
+		index,
+		Component: kitComponents[block._type] as KitBlockComponent | undefined,
+	}));
+
+	if (import.meta.env.DEV) {
+		for (const { block, Component } of bodyEntries) {
+			if (!Component) {
+				console.warn(
+					`[emdash] No component was provided for block type "${block._type}".`,
+				);
+			}
 		}
 	}
 }
 
-type Segment =
-	| { kind: "hero"; entry: BlockEntry }
-	| { kind: "shell"; entries: BlockEntry[] };
-
-const segments: Segment[] = [];
-for (const entry of entries) {
-	if (HERO_TYPES.has(entry.block._type)) {
-		segments.push({ kind: "hero", entry });
-		continue;
-	}
-	const last = segments.at(-1);
-	if (last?.kind === "shell") {
-		last.entries.push(entry);
-	} else {
-		segments.push({ kind: "shell", entries: [entry] });
-	}
-}
-
-const hasLeadingHero =
-	entries.length > 0 && HERO_TYPES.has(entries[0]!.block._type);
-const showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
+const titleEdit = pageTitleEdit ?? {};
 ---
 
 <div
@@ -108,30 +173,10 @@ const showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
 		)
 	}
 	{
-		segments.map((segment) => {
-			if (segment.kind === "hero") {
-				const { block, index, Component } = segment.entry;
-				if (!Component) {
-					return import.meta.env.DEV ? (
-						<div role="alert" data-emdash-missing-block={block._type}>
-							No component was provided for block type “{block._type}”.
-						</div>
-					) : null;
-				}
-				return (
-					<Component
-						value={block}
-						index={index}
-						blockKey={block._key}
-						pageTitle={pageTitle}
-						pageTitleEdit={pageTitleEdit}
-					/>
-				);
-			}
-
-			return (
-				<div class="editorial-blocks__shell shell">
-					{segment.entries.map(({ block, index, Component }) => {
+		isPage
+			? pageSegments.map((segment) => {
+					if (segment.kind === "hero") {
+						const { block, index, Component } = segment.entry;
 						if (!Component) {
 							return import.meta.env.DEV ? (
 								<div role="alert" data-emdash-missing-block={block._type}>
@@ -140,12 +185,56 @@ const showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
 							) : null;
 						}
 						return (
-							<Component value={block} index={index} blockKey={block._key} />
+							<Component
+								value={block}
+								index={index}
+								blockKey={block._key}
+								pageTitle={pageTitle}
+								pageTitleEdit={pageTitleEdit}
+							/>
 						);
-					})}
-				</div>
-			);
-		})
+					}
+
+					return (
+						<div class="editorial-blocks__shell shell">
+							{segment.entries.map(({ block, index, Component }) => {
+								if (!Component) {
+									return import.meta.env.DEV ? (
+										<div
+											role="alert"
+											data-emdash-missing-block={block._type}
+										>
+											No component was provided for block type “{block._type}”.
+										</div>
+									) : null;
+								}
+								return (
+									<Component
+										value={block}
+										index={index}
+										blockKey={block._key}
+									/>
+								);
+							})}
+						</div>
+					);
+				})
+			: bodyEntries.length > 0 && (
+					<div class="editorial-blocks__shell shell">
+						{bodyEntries.map(({ block, index, Component }) => {
+							if (!Component) {
+								return import.meta.env.DEV ? (
+									<div role="alert" data-emdash-missing-block={block._type}>
+										No component was provided for block type “{block._type}”.
+									</div>
+								) : null;
+							}
+							return (
+								<Component value={block} index={index} blockKey={block._key} />
+							);
+						})}
+					</div>
+				)
 	}
 </div>
 
