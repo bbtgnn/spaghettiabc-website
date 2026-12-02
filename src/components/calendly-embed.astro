@@ -1,10 +1,11 @@
 ---
+import ConsentGate from "./consent-gate.astro";
 import { resolveLocale, t } from "../i18n/utils";
 import {
-	CALENDLY_EMBED_CONSENT_COOKIE,
-	CALENDLY_EMBED_CONSENT_ENDPOINT,
+	CALENDLY_CONSENT_PURPOSE,
 	hasCalendlyEmbedConsent,
 } from "../utils/calendly-embed/consent";
+import { CONSENT_COOKIE } from "../utils/consent-gate/index.ts";
 import { BASE_HEIGHT_PX } from "../utils/calendly-embed/phase";
 import {
 	buildCalendlyEmbedUrl,
@@ -29,7 +30,7 @@ const consentLoad = t(locale, "calendlyConsentLoad");
 const consentFallback = t(locale, "calendlyConsentFallback");
 
 const consented = hasCalendlyEmbedConsent(
-	Astro.cookies.get(CALENDLY_EMBED_CONSENT_COOKIE)?.value,
+	Astro.cookies.get(CONSENT_COOKIE)?.value,
 );
 const returnPath = `${Astro.url.pathname}${Astro.url.search}`;
 
@@ -50,73 +51,52 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 ---
 
 <!--
-  Progressive enhancement host (#24) behind consent (backlog §7 / D1–D2):
-  - No consent: placeholder + POST form (works without JS) + plain Calendly link.
+  Progressive enhancement host (#24) behind Consent Gate (backlog §6–§7 / D1–D2):
+  - No consent: shared placeholder + POST form (works without JS) + plain Calendly link.
   - With consent, no-JS: real SSR iframe (BASE_HEIGHT_PX; inner scroll OK).
   - With consent + JS: calendly-embed.ts swaps to Calendly.initInlineWidget
     (resize:false) + height/phase/animejs behaviour when mayEnhance is true.
 -->
-{
-	consented ? (
+<ConsentGate
+	consented={consented}
+	purpose={CALENDLY_CONSENT_PURPOSE}
+	title={consentTitle}
+	body={consentBody}
+	loadLabel={consentLoad}
+	fallbackHref={url}
+	fallbackLabel={consentFallback}
+	returnPath={returnPath}
+	id={id}
+	style={`min-width:320px;min-height:${hostHeight};`}
+>
+	<div
+		id={id}
+		class="calendly-embed"
+		data-calendly-embed
+		data-calendly-consent="1"
+		data-url={embedUrl}
+		style={`min-width:320px;height:${hostHeight};--calendly-embed-h:${hostHeight};`}
+	>
+		<iframe
+			class="calendly-embed__ssr"
+			data-calendly-ssr
+			src={embedUrl}
+			title={iframeTitle}
+			loading="lazy"
+			referrerpolicy="no-referrer-when-downgrade"
+		></iframe>
 		<div
-			id={id}
-			class="calendly-embed"
-			data-calendly-embed
-			data-calendly-consent="1"
-			data-url={embedUrl}
-			style={`min-width:320px;height:${hostHeight};--calendly-embed-h:${hostHeight};`}
+			class="calendly-embed__spinner"
+			data-calendly-spinner
+			role="status"
+			hidden
+			aria-hidden="true"
 		>
-			<iframe
-				class="calendly-embed__ssr"
-				data-calendly-ssr
-				src={embedUrl}
-				title={iframeTitle}
-				loading="lazy"
-				referrerpolicy="no-referrer-when-downgrade"
-			></iframe>
-			<div
-				class="calendly-embed__spinner"
-				data-calendly-spinner
-				role="status"
-				hidden
-				aria-hidden="true"
-			>
-				<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>
-				<span class="calendly-embed__spinner-label">{loadingLabel}</span>
-			</div>
+			<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>
+			<span class="calendly-embed__spinner-label">{loadingLabel}</span>
 		</div>
-	) : (
-		<div
-			id={id}
-			class="calendly-embed calendly-embed--gate"
-			style={`min-width:320px;min-height:${hostHeight};`}
-		>
-			<div class="calendly-embed__gate">
-				<p class="calendly-embed__gate-title">{consentTitle}</p>
-				<p class="calendly-embed__gate-body">{consentBody}</p>
-				<form
-					class="calendly-embed__gate-form"
-					method="post"
-					action={CALENDLY_EMBED_CONSENT_ENDPOINT}
-				>
-					<input type="hidden" name="return" value={returnPath} />
-					<button class="btn btn-primary" type="submit">
-						<span class="btn__label">{consentLoad}</span>
-					</button>
-				</form>
-				<p class="calendly-embed__gate-fallback">
-					<a
-						href={url}
-						rel="noopener noreferrer"
-						target="_blank"
-					>
-						{consentFallback}
-					</a>
-				</p>
-			</div>
-		</div>
-	)
-}
+	</div>
+</ConsentGate>
 
 {
 	consented && (
@@ -135,55 +115,6 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 		height: var(--calendly-embed-h, 560px);
 		overflow: hidden;
 		background: #fff;
-	}
-
-	.calendly-embed--gate {
-		height: auto;
-		overflow: visible;
-		background: var(--surface, #eaeae7);
-		border: 1px solid var(--line, rgba(16, 16, 16, 0.13));
-	}
-
-	.calendly-embed__gate {
-		display: grid;
-		gap: 0.75rem;
-		padding: 1.25rem 1.25rem 1.5rem;
-		align-content: start;
-	}
-
-	.calendly-embed__gate-title {
-		margin: 0;
-		font-family: var(--font-ui, inherit);
-		font-size: var(--font-ui-size, 0.6875rem);
-		font-weight: 600;
-		letter-spacing: var(--font-ui-tracking, 0.02em);
-		text-transform: uppercase;
-		color: var(--title, #6b3f18);
-	}
-
-	.calendly-embed__gate-body {
-		margin: 0;
-		max-width: 36ch;
-		font-size: 0.9375rem;
-		line-height: 1.45;
-		color: var(--ink, #101010);
-	}
-
-	.calendly-embed__gate-form {
-		margin: 0;
-	}
-
-	.calendly-embed__gate-fallback {
-		margin: 0;
-		font-size: 0.8125rem;
-		line-height: 1.4;
-		color: var(--muted, #5a5a56);
-	}
-
-	.calendly-embed__gate-fallback a {
-		color: inherit;
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
 	}
 
 	.calendly-embed :global(iframe) {

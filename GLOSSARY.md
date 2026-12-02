@@ -64,8 +64,12 @@ _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config
 Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento resta fuori sito (SumUp), dopo la richiesta.
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
 
+**Consent Gate**:
+Shared first-party gate in front of every third-party embed (`src/utils/consent-gate/`, `consent-gate.astro`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path.
+_Avoid_: CMP; site-wide cookie banner; per-vendor consent modules that reimplement grant/cookie/return-path; inventing a second DOM boot adapter before a second embed exists
+
 **Fase embed Prenotazione**:
-Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter. Il DOM adapter è host-scoped (postMessage → iframe source) e il boot passa da un adapter di consenso cookie-gated (always-allow resta solo come baseline di test).
+Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter. Il DOM adapter è host-scoped (postMessage → iframe source) e il boot passa da un adapter di consenso cookie-gated sul Consent Gate (always-allow resta solo come baseline di test).
 _Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase); fan-out altezza a tutti gli host
 
 **URL embed Prenotazione**:

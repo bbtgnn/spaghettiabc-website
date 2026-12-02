@@ -7,7 +7,7 @@ A Tour is booked through an embedded Calendly; payment is collected by **Stripe 
 - The Scheda Tour embeds Calendly directly in its booking column.
 - The effective URL is the Tour's `calendly_url` when it is non-empty, else the default on Impostazioni sito, else no embed. With a default set, every Tour without its own URL is bookable; there is no per-tour opt-out until a real case needs one.
 - Payment runs through Calendly's Stripe integration; this site does not host a cart or its own payment form. Stripe cookies and scripts load with the embed, so any consent gate in front of Calendly also covers Stripe.
-- The embed loads only after a first-party consent grant (POST → technical cookie ≤6 months, remembered across visits). Before consent the column shows a placeholder (Load + plain Calendly link); after consent, SSR renders the iframe and the component script may swap in the Calendly widget for sizing and theming. `hide_gdpr_banner` is applied only on the post-consent embed URL ([`docs/compliance/website-backlog.md`](../compliance/website-backlog.md) §7 / D1–D3).
+- The embed loads only after a Consent Gate grant for purpose `calendly` (shared cookie + POST endpoint — [ADR-0011](0011-consent-gate.md)). Before consent the column shows the shared placeholder (Load + plain Calendly link); after consent, SSR renders the iframe and the component script may swap in the Calendly widget for sizing and theming. `hide_gdpr_banner` is applied only on the post-consent embed URL ([`docs/compliance/website-backlog.md`](../compliance/website-backlog.md) §7 / D3).
 
 **Rejected:**
 

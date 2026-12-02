@@ -41,7 +41,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Consent gate
 
-6. **Shared consent gate component** (D1, D2): one component in `src/components/` with a consent endpoint. Before consent it renders a placeholder that names the provider, says what loading it means, and offers "Load" plus a direct link. After consent it renders the embed. **Partial (2026-12-02):** Calendly Prenotazione ships its own placeholder + `/api/consent/calendly` on the existing boot-consent seam; extract a shared gate for §8 still open.
+6. **Shared consent gate component** (D1, D2): ~~one component in `src/components/` with a consent endpoint. Before consent it renders a placeholder that names the provider, says what loading it means, and offers "Load" plus a direct link. After consent it renders the embed.~~ **Done (2026-12-02):** `consent-gate.astro` + `src/utils/consent-gate/` + `/api/consent` (grant + withdraw); one `embed_consent` cookie with purpose tokens ≤6 months; Calendly migrated onto it (ADR-0011). §8 still needs editorial embeds to render through this gate; §9 still needs footer Cookie settings UI that posts `intent=withdraw`.
 7. **Calendly behind the gate.** ~~`calendly-embed.astro` and `src/scripts/calendly-embed.ts` must not render the iframe or inject `widget.js` until consent.~~ **Done (2026-12-02):** cookie-gated adapter + SSR placeholder; `hide_gdpr_banner` only post-consent (D3); ADR-0005 updated. The live capture showed the embed pulls Calendly, Stripe (`js.stripe.com`, `m.stripe.network`), Google reCAPTCHA, Segment, Google Analytics and Tag Manager, Facebook, Sprig, Braze, and Datadog — the gate covers that bundle once Load is accepted.
 8. **CMS / editorial third-party embeds behind the same gate.** Today’s `editorial_*` block kit has no YouTube/iframe type, but Portable Text or a future block can still introduce third-party media. Any new embed/iframe/video/HTML block (or prose embed mark) must render through the gate so Flavia cannot load YouTube before consent.
 9. **Footer "Cookie settings" link** that reopens choices and lets visitors withdraw consent.
@@ -73,8 +73,8 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 ## Docs to update as items land
 
 - ADR-0005 (Calendly behind consent), ADR-0008 (review storage and photos).
-- New ADRs for D1–D2 (consent architecture), D4–D5 (legal pages), D6 (EU jurisdiction).
-- `docs/site-structure.md`: footer, consent gate, legal pages; rewrite the Newsletter section once Substack ships.
+- ADR-0011 (Consent Gate / D1–D2). New ADRs still needed for D4–D5 (legal pages), D6 (EU jurisdiction).
+- `docs/site-structure.md`: footer, legal pages; rewrite the Newsletter section once Substack ships.
 - `DEPLOY.md`: jurisdiction, staging access, admin accounts, backups.
 
 ## Done means
