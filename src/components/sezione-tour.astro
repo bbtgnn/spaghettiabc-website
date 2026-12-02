@@ -6,7 +6,7 @@ import { localePath, resolveLocale, t } from "../i18n/utils";
 import { toursCatalogPath } from "../public-routes";
 import {
 	EMPTY_TOUR_GOOGLE_SOCIAL_PROOF,
-	type TourGoogleSocialProof,
+	getTourGoogleSocialProof,
 } from "../utils/tour-google-social-proof";
 import type { TourTeaserEntry } from "./tour-teaser-layout.astro";
 
@@ -15,7 +15,6 @@ interface Props {
 	subtitle?: string | null;
 	ctaLabel?: string | null;
 	tours: TourTeaserEntry[];
-	googleSocialProof?: TourGoogleSocialProof;
 	locale?: string;
 	edit?: {
 		tour_title?: Record<string, unknown>;
@@ -29,13 +28,17 @@ const {
 	subtitle,
 	ctaLabel,
 	tours,
-	googleSocialProof = EMPTY_TOUR_GOOGLE_SOCIAL_PROOF,
 	locale: localeProp,
 	edit,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const toursHref = localePath(locale, toursCatalogPath());
+// Proof only surfaces beside featured tours — skip the plugin call when empty.
+const googleSocialProof =
+	tours.length > 0
+		? await getTourGoogleSocialProof(Astro.locals, Astro.request)
+		: EMPTY_TOUR_GOOGLE_SOCIAL_PROOF;
 ---
 
 <section class="shell section sezione-tour">
