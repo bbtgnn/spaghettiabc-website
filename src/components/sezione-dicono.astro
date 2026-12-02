@@ -1,0 +1,76 @@
+---
+import PartnerLogoMarquee from "./partner-logo-marquee.astro";
+
+type PartnerLogo = {
+	logo?: {
+		id: string;
+		src?: string;
+		alt?: string;
+		width?: number;
+		height?: number;
+		[key: string]: unknown;
+	} | null;
+	name?: string | null;
+};
+
+interface Props {
+	title?: string | null;
+	subtitle?: string | null;
+	logos?: PartnerLogo[];
+	edit?: {
+		dicono_title?: Record<string, unknown>;
+		dicono_subtitle?: Record<string, unknown>;
+		partner_logos?: Record<string, unknown>;
+	};
+}
+
+const { title, subtitle, logos = [], edit } = Astro.props;
+---
+
+<section class="shell section sezione-dicono" aria-labelledby="dicono-heading">
+	<div class="rule" data-reveal="line" />
+	<div class="sezione-dicono__head" data-reveal>
+		{
+			title && (
+				<h2 class="type-h2" id="dicono-heading" {...edit?.dicono_title}>
+					{title}
+				</h2>
+			)
+		}
+	</div>
+	{
+		subtitle && (
+			<p class="type-lead sezione-dicono__lede" data-reveal {...edit?.dicono_subtitle}>
+				{subtitle}
+			</p>
+		)
+	}
+
+	{
+		logos.length > 0 && (
+			<div data-reveal {...edit?.partner_logos}>
+				<PartnerLogoMarquee logos={logos} />
+			</div>
+		)
+	}
+</section>
+
+<style>
+	.sezione-dicono__head {
+		margin-top: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+	}
+
+	.sezione-dicono__head .type-h2 {
+		max-width: 14ch;
+	}
+
+	.sezione-dicono__lede {
+		margin-top: 1.25rem;
+		max-width: 48ch;
+	}
+</style>
