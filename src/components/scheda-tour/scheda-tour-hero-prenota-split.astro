@@ -13,6 +13,7 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
 import CalendlyEmbed from "../calendly-embed.astro";
 import { localePath, resolveLocale, t } from "../../i18n/utils";
+import { toursCatalogPath } from "../../public-routes";
 import type {
 	SchedaTourHero,
 	SchedaTourSpecKey,
@@ -40,7 +41,7 @@ const {
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const toursHref = localePath(locale, "/tours");
+const toursHref = localePath(locale, toursCatalogPath());
 const hasPrenota = Boolean(calendlyUrl);
 const leadImage = galleryImages[0];
 const extraImages = galleryImages.slice(1);

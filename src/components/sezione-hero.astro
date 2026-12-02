@@ -1,6 +1,7 @@
 ---
 import { Image } from "emdash/ui";
 import { localePath, resolveLocale, t } from "../i18n/utils";
+import { toursCatalogPath } from "../public-routes";
 
 interface Props {
 	title?: string | null;
@@ -35,7 +36,7 @@ const {
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const toursHref = localePath(locale, "/tours");
+const toursHref = localePath(locale, toursCatalogPath());
 const bookHref = `${localePath(locale, "/")}#libro`;
 ---
 

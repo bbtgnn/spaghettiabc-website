@@ -4,7 +4,8 @@
  * Sezione Tour and Catalogo Tour compose this; empty-state copy stays with callers.
  */
 import TourLargeCard from "./tour-large-card.astro";
-import { entrySlug, localePath, resolveLocale, t } from "../i18n/utils";
+import { localePath, resolveLocale, t } from "../i18n/utils";
+import { tourEntryPath } from "../public-routes";
 
 export interface TourTeaserEntry {
 	id: string;
@@ -46,7 +47,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const highlightTours = tours.slice(0, FEATURED_COUNT);
 const restTours = tours.slice(FEATURED_COUNT);
 
-const tourHref = (id: string) => localePath(locale, `/tours/${entrySlug(id)}`);
+const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 ---
 
 {

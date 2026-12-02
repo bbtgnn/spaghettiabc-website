@@ -8,6 +8,7 @@ import {
 	resolveLocale,
 	t,
 } from "../../i18n/utils";
+import { toursCatalogPath } from "../../public-routes";
 
 const locale = resolveLocale(Astro.currentLocale);
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
@@ -50,7 +51,7 @@ const tours = [...tourEntries].sort((a, b) => {
 
 const pageTitle = t(locale, "tourCatalogTitle");
 const pageDescription = t(locale, "tourCatalogLede");
-const toursIndexHref = localePath(locale, "/tours");
+const toursIndexHref = localePath(locale, toursCatalogPath());
 ---
 
 <Base title={pageTitle} description={pageDescription}>

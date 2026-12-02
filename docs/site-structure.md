@@ -13,7 +13,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Locales
 
-- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` and `entrySlug()`.
+- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`.
 - The `primary` menu exists once per locale; add a new item to both.
