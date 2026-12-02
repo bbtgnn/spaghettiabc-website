@@ -22,11 +22,7 @@ const RESERVED_ROOT_SEGMENTS = new Set([
 	"_astro",
 ]);
 
-const PAGE_HERO_TYPES = new Set([
-	"editorial_hero",
-	"editorial_hero_bleed",
-	"editorial_hero_split",
-]);
+const PAGE_HERO_TYPES = new Set(["editorial_hero"]);
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);

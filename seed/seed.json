@@ -42,45 +42,6 @@
 			]
 		},
 		{
-			"slug": "editorial_hero_bleed",
-			"label": "Hero a tutta larghezza",
-			"description": "Immagine a tutta larghezza con titolo della pagina e sottotitolo opzionale",
-			"icon": "browser",
-			"category": "Editoriale",
-			"currentVersion": 1,
-			"versions": [
-				{
-					"version": 1,
-					"fields": [
-						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
-						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
-					]
-				}
-			]
-		},
-		{
-			"slug": "editorial_hero_split",
-			"label": "Hero testo e immagine",
-			"description": "Titolo della pagina e immagine affiancati",
-			"icon": "columns",
-			"category": "Editoriale",
-			"currentVersion": 1,
-			"versions": [
-				{
-					"version": 1,
-					"fields": [
-						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
-						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
-						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
-					]
-				}
-			]
-		},
-		{
 			"slug": "editorial_prose",
 			"label": "Testo",
 			"description": "Testo lungo a colonna singola",
@@ -91,7 +52,6 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Titolo", "type": "string" },
 						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
 						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
 					]
@@ -109,7 +69,6 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Titolo", "type": "string" },
 						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
 						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
 						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },

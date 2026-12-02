@@ -22,7 +22,6 @@ export function transform(value, entry) {
 }
 
 function trainingToBlocks(data, locale) {
-	const heading = typeof data?.title === "string" ? data.title : "Formazione";
 	const bodyParts = [];
 	if (typeof data?.subtitle === "string" && data.subtitle.trim()) {
 		bodyParts.push({
@@ -45,12 +44,12 @@ function trainingToBlocks(data, locale) {
 	if (Array.isArray(data?.content)) bodyParts.push(...data.content);
 
 	// Prefer prose-only cutover: cover media refs can fail validation on create.
+	// Page title stays on `pages.title`; body headings live in Portable Text.
 	return [
 		{
 			_type: "editorial_prose",
 			_version: 1,
 			_key: `training-${locale}-prose`,
-			heading,
 			body: bodyParts,
 		},
 	];

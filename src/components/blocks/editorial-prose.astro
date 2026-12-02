@@ -4,23 +4,11 @@ import type { PageContentEditorialProseBlock } from "../../../emdash-env";
 
 type Props = BlockComponentProps<PageContentEditorialProseBlock>;
 
-const { value, blockKey } = Astro.props;
+const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
-const heading = value.heading?.trim();
 ---
 
-<section
-	class="editorial-prose"
-	id={anchorId}
-	aria-labelledby={heading ? `${blockKey}-heading` : undefined}
->
-	{
-		heading && (
-			<h2 class="type-h3 editorial-prose__heading" id={`${blockKey}-heading`}>
-				{heading}
-			</h2>
-		)
-	}
+<section class="editorial-prose" id={anchorId}>
 	<div class="editorial-prose__body type-body">
 		<PortableText value={value.body} />
 	</div>
@@ -33,10 +21,6 @@ const heading = value.heading?.trim();
 		width: 100%;
 		max-width: var(--measure);
 		margin-inline: auto;
-	}
-
-	.editorial-prose__heading {
-		margin: 0;
 	}
 
 	.editorial-prose__body {
@@ -53,6 +37,7 @@ const heading = value.heading?.trim();
 		margin-bottom: 0;
 	}
 
+	.editorial-prose__body :global(h1),
 	.editorial-prose__body :global(h2),
 	.editorial-prose__body :global(h3),
 	.editorial-prose__body :global(h4) {
@@ -60,6 +45,7 @@ const heading = value.heading?.trim();
 		color: var(--title);
 	}
 
+	.editorial-prose__body :global(h1:first-child),
 	.editorial-prose__body :global(h2:first-child),
 	.editorial-prose__body :global(h3:first-child),
 	.editorial-prose__body :global(h4:first-child) {
