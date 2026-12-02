@@ -4,26 +4,20 @@
  * Source of truth is the root `src/pages/` tree (default locale EN).
  * Do not hand-edit files under `src/pages/it/` — re-run this script instead.
  *
- * Allowlist: add/remove/rename paths here when root pages change, then run
- * `npm run sync:locale-pages` (also hooked from predev via --skip-wipe mode).
+ * Allowlist lives in `src/public-routes.ts` (LOCALE_PAGE_ALLOWLIST). After
+ * changing root pages or that map, run `npm run sync:locale-pages` (also
+ * hooked from predev via --skip-wipe mode).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOCALE_PAGE_ALLOWLIST } from "../src/public-routes.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = path.join(root, "src", "pages");
 const itDir = path.join(pagesDir, "it");
 
-/** Relative to src/pages/ — default-locale implementations to mirror under it/. */
-const ALLOWLIST = [
-	"index.astro",
-	"404.astro",
-	"[slug].astro",
-	"tours/index.astro",
-	"tours/[slug].astro",
-	"books/[slug].astro",
-];
+const ALLOWLIST = LOCALE_PAGE_ALLOWLIST;
 
 function relImport(fromFile, toFile) {
 	const fromDir = path.dirname(fromFile);

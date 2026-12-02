@@ -8,6 +8,10 @@ Dominio del sito di Flavia: tour e contenuti editoriali presentati tramite EmDas
 Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue traduzioni dei contenuti e dell’interfaccia. Default pubblico: inglese.
 _Avoid_: confondere con la lingua parlata di un Tour
 
+**Public route map**:
+The single module (`src/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers read derived views; they do not keep their own copies.
+_Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape
+
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.
 _Avoid_: blocco homepage, prodotto, merchandise; non confondere con Edizione

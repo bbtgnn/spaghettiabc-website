@@ -5,9 +5,10 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 ## Map
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
-- **Sections and cards:** `src/components/`.
+- **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; the page only fetches and composes).
 - **Shell:** `src/layouts/base.astro`, `src/components/site-header.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout. `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
+- **Public route map:** `src/public-routes.ts` (collection→path, reserved segments, locale page allowlist, seed `urlPattern` check).
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
 ## Locales
@@ -27,7 +28,7 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
-- Each public collection’s `urlPattern` must match its Astro route (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`). Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
+- Each public collection’s `urlPattern` must match the Public route map in `src/public-routes.ts` (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.

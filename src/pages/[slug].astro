@@ -7,24 +7,13 @@ import {
 	localePath,
 	resolveLocale,
 } from "../i18n/utils";
+import { RESERVED_ROOT_SEGMENTS } from "../public-routes";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
-
-/**
- * Root segments served by dedicated Astro routes, not `pages` entries.
- * Astro usually prefers static/fixed segments, but guard here so a colliding
- * page slug cannot be served as a generic editorial page.
- */
-const RESERVED_ROOT_SEGMENTS = new Set([
-	"tours",
-	"books",
-	"it",
-	"_emdash",
-	"_astro",
-]);
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 
+// Guard so a colliding pages slug cannot shadow dedicated Astro routes.
 if (!slug || RESERVED_ROOT_SEGMENTS.has(slug)) {
 	return Astro.rewrite("/404");
 }
