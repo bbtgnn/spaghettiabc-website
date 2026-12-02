@@ -16,18 +16,20 @@ const hasImage = Boolean(value.image?.id);
 	id={anchorId}
 >
 	<div class="editorial-split__copy">
-		<div class="editorial-split__body type-body">
+		<div class="editorial-split__body type-body editorial-richtext">
 			<PortableText value={value.body} />
 		</div>
 	</div>
 
 	{
 		hasImage && value.image && (
-			<figure class="editorial-split__media">
-				<div class="editorial-split__figure">
+			<figure class="editorial-split__media editorial-media">
+				<div class="editorial-media__frame">
 					<Image image={value.image} />
 				</div>
-				{imageCaption && <figcaption class="editorial-split__caption">{imageCaption}</figcaption>}
+				{imageCaption && (
+					<figcaption class="editorial-media__caption">{imageCaption}</figcaption>
+				)}
 			</figure>
 		)
 	}
@@ -52,64 +54,12 @@ const hasImage = Boolean(value.image?.id);
 		width: 100%;
 	}
 
-	.editorial-split__body {
-		font-size: var(--text-base);
-		color: var(--ink);
-	}
-
-	.editorial-split__body :global(p) {
-		margin: 0 0 1.1em;
-		line-height: 1.7;
-	}
-
-	.editorial-split__body :global(p:last-child) {
-		margin-bottom: 0;
-	}
-
-	.editorial-split__body :global(h1),
-	.editorial-split__body :global(h2),
-	.editorial-split__body :global(h3),
-	.editorial-split__body :global(h4) {
-		margin: 1.6em 0 0.5em;
-		color: var(--title);
-	}
-
-	.editorial-split__body :global(h1:first-child),
-	.editorial-split__body :global(h2:first-child),
-	.editorial-split__body :global(h3:first-child),
-	.editorial-split__body :global(h4:first-child) {
-		margin-top: 0;
-	}
-
 	.editorial-split__media {
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		gap: var(--space-2);
-		min-width: 0;
 		width: 100%;
 	}
 
-	.editorial-split__figure {
-		overflow: hidden;
-		border-radius: 0.75rem;
-		background: var(--surface);
-		width: 100%;
-	}
-
-	.editorial-split__figure :global(img) {
-		display: block;
-		width: 100%;
-		height: auto;
+	.editorial-split__media :global(.editorial-media__frame img) {
 		object-fit: cover;
-	}
-
-	.editorial-split__caption {
-		margin: 0;
-		font-size: var(--text-sm);
-		line-height: 1.45;
-		color: var(--muted);
 	}
 
 	@media (min-width: 768px) {
