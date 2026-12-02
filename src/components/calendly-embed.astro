@@ -1,5 +1,6 @@
 ---
 import { resolveLocale, t } from "../i18n/utils";
+import { BASE_HEIGHT_PX } from "../utils/calendly-embed/phase";
 import {
 	buildCalendlyEmbedUrl,
 	CALENDLY_FALLBACK_PRIMARY_COLOR,
@@ -27,20 +28,23 @@ const embedUrl = buildCalendlyEmbedUrl(url, {
 	primaryColor: CALENDLY_FALLBACK_PRIMARY_COLOR,
 	textColor: CALENDLY_FALLBACK_TEXT_COLOR,
 });
+/** Same shell as phase BASE / client boot — one height source of truth. */
+const hostHeight = `${BASE_HEIGHT_PX}px`;
 ---
 
 <!--
   Progressive enhancement host (#24):
-  - No-JS: real SSR iframe (fixed ~700px; inner scroll OK).
+  - No-JS: real SSR iframe (BASE_HEIGHT_PX; inner scroll OK).
   - With JS: keep iframe until widget.js ready, then calendly-embed.ts swaps to
     Calendly.initInlineWidget (resize:false) + height/phase/animejs behaviour.
+  - Boot enhance is consent-adapter-gated (always-allow until backlog §7).
 -->
 <div
 	id={id}
 	class="calendly-embed"
 	data-calendly-embed
 	data-url={embedUrl}
-	style="min-width:320px;height:700px;"
+	style={`min-width:320px;height:${hostHeight};--calendly-embed-h:${hostHeight};`}
 >
 	<iframe
 		class="calendly-embed__ssr"
@@ -67,7 +71,8 @@ const embedUrl = buildCalendlyEmbedUrl(url, {
 		position: relative;
 		width: 100%;
 		min-width: 320px;
-		height: 700px;
+		/* Inline --calendly-embed-h from BASE_HEIGHT_PX; fallback matches phase. */
+		height: var(--calendly-embed-h, 560px);
 		overflow: hidden;
 		background: #fff;
 	}
