@@ -12,7 +12,7 @@ import {
 	EXIT, UsageError, backfillModuleName, buildPositions, describeOp, diffSchemas, loadSchemaState,
 	migrationsDir, repoRoot, validateMigrationDoc, validateSeedData,
 } from "./lib/index.mjs";
-import { lintSeedPublicRoutes } from "../../src/public-routes.ts";
+import { lintPublicRoutesForRepo } from "./lib/public-routes-lint.mjs";
 
 const USAGE = `node scripts/schema/generate.mjs [name] [--rename coll.old=new ...] [--resolve drop-add:coll.old,coll.new ...] [--allow-destructive] [--description "..."]`;
 const usage = `usage: ${USAGE}`;
@@ -97,7 +97,7 @@ if (!seed) {
 const problems = [
 	...state.errors,
 	...(await validateSeedData(seed.seed)),
-	...lintSeedPublicRoutes(seed.collections),
+	...(await lintPublicRoutesForRepo(root, seed.collections)),
 ];
 if (problems.length) {
 	console.error("schema:generate: cannot diff, fix these first (npm run schema:check):");
