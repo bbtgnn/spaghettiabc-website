@@ -159,12 +159,3 @@ export function pathWithoutLocale(pathname: string): string {
 	const stripped = pathname.replace(LOCALE_PREFIX, "") || "/";
 	return stripped.replace(/^\//, "") || "";
 }
-
-export function entrySlug(raw: string | null | undefined): string {
-	let s = (raw ?? "").replace(/^\/+/, "");
-	const lead = new RegExp(`^(${locales.join("|")})/`, "i");
-	while (lead.test(s)) {
-		s = s.replace(lead, "");
-	}
-	return s;
-}

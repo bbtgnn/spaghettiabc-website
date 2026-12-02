@@ -1,6 +1,7 @@
 ---
 import { Image } from "emdash/ui";
-import { entrySlug, localePath, resolveLocale, t } from "../i18n/utils";
+import { localePath, resolveLocale, t } from "../i18n/utils";
+import { bookEntryPath } from "../public-routes";
 
 interface BookEntry {
 	id: string;
@@ -89,7 +90,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 				>
 					{books.map((book) => {
 						const label = book.data.title;
-						const href = localePath(locale, `/books/${entrySlug(book.id)}`);
+						const href = localePath(locale, bookEntryPath(book.id));
 						return (
 							<li class="sezione-libro__edition">
 								{book.data.cover && (

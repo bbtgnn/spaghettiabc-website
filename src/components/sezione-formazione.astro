@@ -2,6 +2,7 @@
 import { Image } from "emdash/ui";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { localePath, resolveLocale, t } from "../i18n/utils";
+import { trainingPath } from "../public-routes";
 
 interface Props {
 	title?: string | null;
@@ -33,7 +34,7 @@ const {
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const trainingHref = localePath(locale, "/training");
+const trainingHref = localePath(locale, trainingPath());
 ---
 
 <section class="shell section sezione-formazione sezione-formazione--flip">

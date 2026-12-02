@@ -7,7 +7,7 @@ import {
 	localePath,
 	resolveLocale,
 } from "../i18n/utils";
-import { RESERVED_ROOT_SEGMENTS } from "../public-routes";
+import { contentPublicPath, RESERVED_ROOT_SEGMENTS } from "../public-routes";
 import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -34,7 +34,7 @@ if (!page) {
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const chromeFrame = await chromeFramePromise;
-const path = localePath(locale, `/${slug}`);
+const path = localePath(locale, contentPublicPath("pages", slug));
 
 const seo = getSeoMeta(page, {
 	siteTitle: chromeFrame.identity.siteTitle,

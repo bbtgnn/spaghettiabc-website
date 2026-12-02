@@ -1,7 +1,8 @@
 /**
  * Public route map — single source for collection→path, reserved root
  * segments, locale page allowlist, and the urlPatterns seed must match.
- * Keep free of other src imports so Node scripts (sync-locale-pages,
+ * Call-site helpers (catalog, entry, training) build the same paths;
+ * keep free of other src imports so Node scripts (sync-locale-pages,
  * schema:check) can load this file under type-stripping without extension
  * resolution games.
  */
@@ -17,6 +18,9 @@ type PublicCollectionRoute = {
 
 const FIXED_LOCALE_PAGES = ["index.astro", "404.astro"] as const;
 const FIXED_RESERVED_SEGMENTS = ["it", "_emdash", "_astro"] as const;
+
+/** Formazione landing lives as a `pages` entry at this slug (ADR-0003 / 0010). */
+export const TRAINING_PAGE_SLUG = "training";
 
 const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 	homepage: {
@@ -47,7 +51,12 @@ const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 // ui here (Node ESM cannot resolve extensionless .ts from this graph).
 const LOCALE_CODES = ["en", "it"] as const;
 
-function normalizeEntrySlug(raw: string | null | undefined): string {
+/**
+ * Strip leading slashes and accidental locale prefixes from an entry id/slug
+ * before joining a public path. Owned here so call sites and contentPublicPath
+ * share one normalizer (formerly duplicated as i18n `entrySlug`).
+ */
+export function entrySlug(raw: string | null | undefined): string {
 	let s = (raw ?? "").replace(/^\/+/, "");
 	const lead = new RegExp(`^(${LOCALE_CODES.join("|")})/`, "i");
 	while (lead.test(s)) {
@@ -61,10 +70,30 @@ export function contentPublicPath(
 	collection: string,
 	slug: string | null | undefined,
 ): string {
-	const s = normalizeEntrySlug(slug);
+	const s = entrySlug(slug);
 	const route = PUBLIC_COLLECTIONS[collection];
 	if (!route) return s;
 	return route.path(s);
+}
+
+/** Catalogo Tour index path (no leading slash; pass through `localePath`). */
+export function toursCatalogPath(): string {
+	return contentPublicPath("tours", "");
+}
+
+/** Scheda Tour path for an entry id or slug. */
+export function tourEntryPath(slug: string | null | undefined): string {
+	return contentPublicPath("tours", slug);
+}
+
+/** Scheda Edizione path for an entry id or slug. */
+export function bookEntryPath(slug: string | null | undefined): string {
+	return contentPublicPath("libri", slug);
+}
+
+/** Formazione landing path (`pages` entry at {@link TRAINING_PAGE_SLUG}). */
+export function trainingPath(): string {
+	return contentPublicPath("pages", TRAINING_PAGE_SLUG);
 }
 
 /** Root segments served by dedicated Astro routes or platform prefixes. */
