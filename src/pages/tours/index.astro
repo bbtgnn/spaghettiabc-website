@@ -1,10 +1,9 @@
 ---
 import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/base.astro";
-import TourLargeCard from "../../components/tour-large-card.astro";
+import TourTeaserLayout from "../../components/tour-teaser-layout.astro";
 import {
 	getEmDashEntryWithFallback,
-	entrySlug,
 	localePath,
 	resolveLocale,
 	t,
@@ -49,9 +48,6 @@ const tours = [...tourEntries].sort((a, b) => {
 	);
 });
 
-const highlightTours = tours.slice(0, 2);
-const gridTours = tours.slice(2);
-
 const pageTitle = t(locale, "tourCatalogTitle");
 const pageDescription = t(locale, "tourCatalogLede");
 const toursIndexHref = localePath(locale, "/tours");
@@ -74,39 +70,12 @@ const toursIndexHref = localePath(locale, "/tours");
 					.
 				</p>
 			) : (
-				<>
-					{highlightTours.length > 0 && (
-						<div class="tour-highlight">
-							{highlightTours.map((tour, index) => (
-								<TourLargeCard
-									href={localePath(locale, `/tours/${entrySlug(tour.id)}`)}
-									title={tour.data.title}
-									excerpt={tour.data.excerpt}
-									image={tour.data.featured_image}
-									showCta={false}
-									index={index}
-									locale={locale}
-								/>
-							))}
-						</div>
-					)}
-
-					{gridTours.length > 0 && (
-						<div class="tour-grid">
-							{gridTours.map((tour, index) => (
-								<TourLargeCard
-									href={localePath(locale, `/tours/${entrySlug(tour.id)}`)}
-									title={tour.data.title}
-									excerpt={tour.data.excerpt}
-									image={tour.data.featured_image}
-									showCta={false}
-									index={index + highlightTours.length}
-									locale={locale}
-								/>
-							))}
-						</div>
-					)}
-				</>
+				<TourTeaserLayout
+					tours={tours}
+					rest="grid"
+					showCta={false}
+					locale={locale}
+				/>
 			)
 		}
 
@@ -165,42 +134,5 @@ const toursIndexHref = localePath(locale, "/tours");
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem 2rem;
-	}
-
-	.tour-highlight {
-		--tour-highlight-h: auto;
-		margin-top: 2.25rem;
-		display: grid;
-		gap: 1rem;
-		grid-template-columns: 1fr;
-	}
-
-	/* Same first step as `.tour-highlight` (560); then three-up */
-	.tour-grid {
-		margin-top: 3rem;
-		display: grid;
-		gap: 1.75rem 1.25rem;
-		grid-template-columns: 1fr;
-	}
-
-	@media (min-width: 560px) {
-		.tour-highlight {
-			--tour-highlight-h: 25rem;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 1.25rem;
-			align-items: stretch;
-		}
-
-		.tour-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 1.75rem 1.25rem;
-		}
-	}
-
-	@media (min-width: 768px) {
-		.tour-grid {
-			margin-top: 3.5rem;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 	}
 </style>
