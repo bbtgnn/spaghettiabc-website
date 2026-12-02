@@ -13,7 +13,6 @@ import {
 	t,
 } from "../i18n/utils";
 import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
-import { getTourGoogleSocialProof } from "../utils/tour-google-social-proof";
 
 const locale = resolveLocale(Astro.currentLocale);
 const chromeFramePromise = loadSiteChromeFrame(locale, {
@@ -39,10 +38,6 @@ const books = home?.references?.featured_books?.entries ?? [];
 const bookCtaLabel =
 	home?.data.book_cta_label?.trim() || t(locale, "tourDiscover");
 const partnerLogos = home?.data.partner_logos ?? [];
-const googleSocialProof = await getTourGoogleSocialProof(
-	Astro.locals,
-	Astro.request,
-);
 const pageTitle = home?.data.hero_title ?? siteTitle;
 const pageDescription = home?.data.hero_subtitle ?? siteTagline;
 ---
@@ -78,7 +73,6 @@ const pageDescription = home?.data.hero_subtitle ?? siteTagline;
 					subtitle={home.data.tour_subtitle}
 					ctaLabel={home.data.tour_cta_label}
 					tours={featuredTours}
-					googleSocialProof={googleSocialProof}
 					locale={locale}
 					edit={{
 						tour_title: home.edit.tour_title,
