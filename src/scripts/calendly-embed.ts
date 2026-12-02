@@ -1,28 +1,20 @@
 import { waapi } from "animejs";
+import {
+	BASE_HEIGHT_PX,
+	initialCalendlyEmbedPhaseState,
+	MIN_CONTENT_HEIGHT_PX,
+	transition,
+	type CalendlyEmbedHeightPolicy,
+	type CalendlyEmbedPhaseCommand,
+	type CalendlyEmbedPhaseEvent,
+	type CalendlyEmbedPhaseState,
+} from "../utils/calendly-embed-phase.ts";
 
 const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
-/** Stable shell while Calendly boots / shows its internal spinner. */
-const BASE_HEIGHT_PX = 560;
-/**
- * Ignore page_height below this until ready — spinner/empty frames are short
- * and caused the collapse-to-zero / too-short transitions.
- */
-const MIN_CONTENT_HEIGHT_PX = 500;
-/** Month calendar shell (event_type_viewed). */
-const CALENDAR_HEIGHT_PX = 500;
-/**
- * Time-slot list shell. Calendly has no named time-select event — we enter this
- * phase when page_height grows vs the first calendar report.
- */
-const TIME_SELECT_HEIGHT_PX = 400;
-/** Reported growth over the calendar baseline ⇒ time list opened. */
-const TIME_SELECT_GROWTH_PX = 50;
 /** Wait for Calendly height to settle before animating. */
 const HEIGHT_DEBOUNCE_MS = 160;
 /** Extra px so the iframe never undershoots and shows an inner scrollbar. */
 const HEIGHT_BUFFER_PX = 8;
-
-type CalendlyPhase = "boot" | "calendar" | "time_select" | "invitee";
 
 const reduceMotion = window.matchMedia(
 	"(prefers-reduced-motion: reduce)",
@@ -37,17 +29,14 @@ type HeightAnim = {
 
 type HostState = HTMLElement & {
 	__calendlyHeightAnim?: HeightAnim;
-	__calendlyReady?: boolean;
 	/** True after the first successful reveal — never show spinner again. */
 	__calendlyRevealed?: boolean;
 	__calendlyPendingHeight?: number | null;
+	__calendlyPendingPolicy?: CalendlyEmbedHeightPolicy | null;
 	__calendlyHeightTimer?: ReturnType<typeof setTimeout> | null;
 	__calendlyTargetHeight?: number | null;
 	__calendlyHeightGen?: number;
-	/** boot → calendar → time_select → invitee (form after time picked). */
-	__calendlyPhase?: CalendlyPhase;
-	/** First page_height while on the month calendar — baseline for growth detect. */
-	__calendlyCalendarReported?: number | null;
+	__calendlyPhaseState?: CalendlyEmbedPhaseState;
 };
 
 declare global {
@@ -199,31 +188,23 @@ function applyHostHeight(host: HostState, heightPx: number) {
 	anim.then?.(() => finish());
 }
 
-function resolveAppliedHeight(host: HostState, reportedPx: number) {
-	if (host.__calendlyPhase === "calendar") return CALENDAR_HEIGHT_PX;
-	if (host.__calendlyPhase === "time_select") return TIME_SELECT_HEIGHT_PX;
-	return reportedPx;
-}
-
-function isForcedShellHeight(host: HostState, target: number) {
-	return (
-		(host.__calendlyPhase === "calendar" && target === CALENDAR_HEIGHT_PX) ||
-		(host.__calendlyPhase === "time_select" &&
-			target === TIME_SELECT_HEIGHT_PX)
-	);
-}
-
 /** Debounce rapid page_height bursts; animate once to the latest value. */
-function scheduleHostHeight(host: HostState, heightPx: number) {
-	const applied = resolveAppliedHeight(host, heightPx);
-	host.__calendlyPendingHeight = applied;
+function scheduleHostHeight(
+	host: HostState,
+	heightPx: number,
+	policy: CalendlyEmbedHeightPolicy,
+) {
+	host.__calendlyPendingHeight = heightPx;
+	host.__calendlyPendingPolicy = policy;
 	clearHeightDebounce(host);
 	host.__calendlyHeightTimer = setTimeout(() => {
 		host.__calendlyHeightTimer = null;
 		const target = host.__calendlyPendingHeight;
+		const pendingPolicy = host.__calendlyPendingPolicy ?? "content";
 		host.__calendlyPendingHeight = null;
+		host.__calendlyPendingPolicy = null;
 		if (target == null) return;
-		if (!isForcedShellHeight(host, target) && target < MIN_CONTENT_HEIGHT_PX) {
+		if (pendingPolicy === "content" && target < MIN_CONTENT_HEIGHT_PX) {
 			return;
 		}
 		if (host.__calendlyTargetHeight === target) {
@@ -234,67 +215,20 @@ function scheduleHostHeight(host: HostState, heightPx: number) {
 	}, HEIGHT_DEBOUNCE_MS);
 }
 
-function markReady(host: HostState) {
-	host.__calendlyReady = true;
-	host.__calendlyPhase = "calendar";
-	host.__calendlyCalendarReported = null;
-	scheduleHostHeight(host, CALENDAR_HEIGHT_PX);
-}
-
-function markInvitee(host: HostState) {
-	host.__calendlyPhase = "invitee";
-}
-
-function handlePageHeight(host: HostState, heightPx: number) {
-	if (
-		host.__calendlyPhase === "calendar" ||
-		host.__calendlyPhase === "time_select"
-	) {
-		if (!host.__calendlyReady) {
-			host.style.height = `${BASE_HEIGHT_PX}px`;
-			return;
-		}
-
-		if (host.__calendlyPhase === "calendar") {
-			if (host.__calendlyCalendarReported == null) {
-				host.__calendlyCalendarReported = heightPx;
-			} else if (
-				heightPx >=
-				host.__calendlyCalendarReported + TIME_SELECT_GROWTH_PX
-			) {
-				host.__calendlyPhase = "time_select";
-				scheduleHostHeight(host, TIME_SELECT_HEIGHT_PX);
-				return;
-			}
-			scheduleHostHeight(host, CALENDAR_HEIGHT_PX);
-			return;
-		}
-
-		// time_select: shrink back to calendar if Calendly reports near baseline.
-		const baseline = host.__calendlyCalendarReported;
-		if (
-			baseline != null &&
-			heightPx <= baseline + TIME_SELECT_GROWTH_PX / 2
-		) {
-			host.__calendlyPhase = "calendar";
-			scheduleHostHeight(host, CALENDAR_HEIGHT_PX);
-			return;
-		}
-		scheduleHostHeight(host, TIME_SELECT_HEIGHT_PX);
-		return;
-	}
-
-	// Never collapse — skip zero/tiny frames from Calendly boot.
-	if (heightPx < MIN_CONTENT_HEIGHT_PX) return;
-
-	if (!host.__calendlyReady) {
-		// Hold the shell at BASE until event_type_viewed; remember target.
-		host.__calendlyPendingHeight = heightPx;
+function applyPhaseCommand(host: HostState, command: CalendlyEmbedPhaseCommand) {
+	if (command.type === "noop") return;
+	if (command.type === "hold_base") {
 		host.style.height = `${BASE_HEIGHT_PX}px`;
 		return;
 	}
+	scheduleHostHeight(host, command.heightPx, command.policy);
+}
 
-	scheduleHostHeight(host, heightPx);
+function dispatchPhaseEvent(host: HostState, event: CalendlyEmbedPhaseEvent) {
+	const current = host.__calendlyPhaseState ?? initialCalendlyEmbedPhaseState;
+	const { state, command } = transition(current, event);
+	host.__calendlyPhaseState = state;
+	applyPhaseCommand(host, command);
 }
 
 /** CSS color → Calendly hex (no #). Supports #rgb / #rrggbb / rgb[a](). */
@@ -384,11 +318,10 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 		clearHeightDebounce(host);
 		host.classList.add("is-enhancing");
 		host.classList.remove("is-ready");
-		host.__calendlyReady = false;
 		host.__calendlyRevealed = false;
-		host.__calendlyPhase = "boot";
-		host.__calendlyCalendarReported = null;
+		host.__calendlyPhaseState = { ...initialCalendlyEmbedPhaseState };
 		host.__calendlyPendingHeight = null;
+		host.__calendlyPendingPolicy = null;
 		host.__calendlyTargetHeight = null;
 		host.__calendlyHeightGen = (host.__calendlyHeightGen ?? 0) + 1;
 		host.style.height = `${BASE_HEIGHT_PX}px`;
@@ -431,14 +364,22 @@ if (!window.__spaghettiCalendlyMsgBound) {
 
 		if (eventName === "calendly.event_type_viewed") {
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
-				if (node instanceof HTMLElement) markReady(node as HostState);
+				if (node instanceof HTMLElement) {
+					dispatchPhaseEvent(node as HostState, {
+						type: "event_type_viewed",
+					});
+				}
 			});
 			return;
 		}
 
 		if (eventName === "calendly.date_and_time_selected") {
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
-				if (node instanceof HTMLElement) markInvitee(node as HostState);
+				if (node instanceof HTMLElement) {
+					dispatchPhaseEvent(node as HostState, {
+						type: "date_and_time_selected",
+					});
+				}
 			});
 			return;
 		}
@@ -448,7 +389,10 @@ if (!window.__spaghettiCalendlyMsgBound) {
 			if (!heightPx) return;
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 				if (node instanceof HTMLElement) {
-					handlePageHeight(node as HostState, heightPx);
+					dispatchPhaseEvent(node as HostState, {
+						type: "page_height",
+						heightPx,
+					});
 				}
 			});
 		}

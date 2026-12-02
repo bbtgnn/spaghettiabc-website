@@ -44,6 +44,10 @@ _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config
 Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento resta fuori sito (SumUp), dopo la richiesta.
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
 
+**Fase embed Prenotazione**:
+Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Logica pura in `calendly-embed-phase`; DOM, widget e theming URL restano adapter.
+_Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase)
+
 **Sezione Tour**:
 Blocco della homepage che presenta i Tour in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour.
 _Avoid_: lista tour; chiamare questo blocco «Catalogo Tour»; product grid
