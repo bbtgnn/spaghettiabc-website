@@ -5,7 +5,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 ## Map
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
-- **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; the page only fetches and composes).
+- **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; Scheda Tour body is `scheda-tour/scheda-tour.astro`; those pages only fetch and compose).
 - **Shell:** `src/layouts/base.astro`, `src/components/site-header.astro`, and `src/styles/theme.css`, which holds the tokens and every shared layout. `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **Public route map:** `src/public-routes.ts` (collection→path, reserved segments, locale page allowlist, seed `urlPattern` check).

@@ -41,7 +41,7 @@ La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna 
 _Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
 
 **Modello Scheda Tour**:
-Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. La route carica e renderizza; non assembla.
+Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. Lo consuma il modulo di presentazione Scheda Tour; la route solo carica e fa SEO.
 _Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
 
 **Impostazioni sito**:
