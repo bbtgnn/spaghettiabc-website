@@ -1,6 +1,6 @@
 import { waapi } from "animejs";
 import {
-	alwaysAllowCalendlyEmbedBoot,
+	cookieGatedCalendlyEmbedBoot,
 	type CalendlyEmbedBootConsent,
 } from "../utils/calendly-embed/consent.ts";
 import {
@@ -24,8 +24,8 @@ import {
 	cssColorToCalendlyHex,
 } from "../utils/calendly-embed/url.ts";
 
-/** Production boot consent — swap when the gated embed ships (ADR-0005 / backlog §7). */
-const bootConsent: CalendlyEmbedBootConsent = alwaysAllowCalendlyEmbedBoot;
+/** Production boot consent — cookie-gated after SSR stamp (backlog §7). */
+const bootConsent: CalendlyEmbedBootConsent = cookieGatedCalendlyEmbedBoot;
 
 const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
 /** Wait for Calendly height to settle before animating. */
@@ -389,14 +389,28 @@ if (!messageListenerBound) {
 	});
 }
 
-const existing = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
-if (existing) {
-	if (window.Calendly) bootEmbeds();
-	else existing.addEventListener("load", () => bootEmbeds());
-} else {
-	const script = document.createElement("script");
-	script.src = SCRIPT_SRC;
-	script.async = true;
-	script.addEventListener("load", () => bootEmbeds());
-	document.head.appendChild(script);
+function anyHostMayEnhance(root: ParentNode = document): boolean {
+	let found = false;
+	root.querySelectorAll("[data-calendly-embed]").forEach((node) => {
+		if (found) return;
+		if (node instanceof HTMLElement && bootConsent.mayEnhance(node)) {
+			found = true;
+		}
+	});
+	return found;
+}
+
+/** Do not fetch widget.js until at least one host is consented. */
+if (anyHostMayEnhance()) {
+	const existing = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
+	if (existing) {
+		if (window.Calendly) bootEmbeds();
+		else existing.addEventListener("load", () => bootEmbeds());
+	} else {
+		const script = document.createElement("script");
+		script.src = SCRIPT_SRC;
+		script.async = true;
+		script.addEventListener("load", () => bootEmbeds());
+		document.head.appendChild(script);
+	}
 }

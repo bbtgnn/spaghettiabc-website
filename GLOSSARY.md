@@ -65,7 +65,7 @@ Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
 
 **Fase embed Prenotazione**:
-Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter. Il DOM adapter è host-scoped (postMessage → iframe source) e il boot passa da un adapter di consenso (oggi always-allow, finché non arriva il gate in backlog §7).
+Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter. Il DOM adapter è host-scoped (postMessage → iframe source) e il boot passa da un adapter di consenso cookie-gated (always-allow resta solo come baseline di test).
 _Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase); fan-out altezza a tutti gli host
 
 **URL embed Prenotazione**:

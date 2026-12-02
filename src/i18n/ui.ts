@@ -39,6 +39,11 @@ export const ui = {
 		calendlyLoading: "Loading booking…",
 		calendlyIframeTitle: "Booking",
 		calendlyButtonText: "Book tour",
+		calendlyConsentTitle: "Book with Calendly",
+		calendlyConsentBody:
+			"Loading the booking calendar connects you to Calendly (and Stripe for payment). Calendly sets its own cookies.",
+		calendlyConsentLoad: "Load booking calendar",
+		calendlyConsentFallback: "Open booking on Calendly",
 		faqHeading: "Frequently asked questions",
 		reviewGoogleList: "Google reviews",
 		reviewSeeOnGoogle: "See on Google",
@@ -107,6 +112,11 @@ export const ui = {
 		calendlyLoading: "Caricamento prenotazione…",
 		calendlyIframeTitle: "Prenotazione",
 		calendlyButtonText: "Prenota tour",
+		calendlyConsentTitle: "Prenota con Calendly",
+		calendlyConsentBody:
+			"Caricando il calendario di prenotazione ti colleghi a Calendly (e a Stripe per il pagamento). Calendly imposta i propri cookie.",
+		calendlyConsentLoad: "Carica il calendario",
+		calendlyConsentFallback: "Apri la prenotazione su Calendly",
 		faqHeading: "Domande frequenti",
 		reviewGoogleList: "Recensioni Google",
 		reviewSeeOnGoogle: "Vedi su Google",
