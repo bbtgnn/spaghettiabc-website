@@ -182,8 +182,8 @@ export function contentPublicPath(
 			return "";
 		case "libri":
 			return s ? `books/${s}` : "";
-		case "training":
-			return "training";
+		case "pages":
+			return s ?? "";
 		default:
 			return s;
 	}

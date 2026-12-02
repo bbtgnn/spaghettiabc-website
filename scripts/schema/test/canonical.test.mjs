@@ -11,7 +11,43 @@ test("canonical from the seed equals canonical from the live dump (fixture)", ()
 	const fromLive = canonicalFromLive(liveFixture());
 	assert.deepEqual(diffPaths(fromSeed, fromLive), []);
 	assert.equal(hashSchema(fromSeed), hashSchema(fromLive));
-	assert.equal(hashSchema(fromSeed).slice(0, 12), "347671ecdbe6", "hash recorded by the spike");
+	assert.equal(hashSchema(fromSeed).slice(0, 12), "f19d35ea8e74", "hash recorded with blockTypes:[] in canonical");
+});
+
+test("canonical includes blockTypes; live volatiles are stripped", () => {
+	const seed = {
+		collections: [],
+		blockTypes: [{
+			slug: "hero",
+			label: "Hero",
+			description: "A hero",
+			icon: "sparkle",
+			category: "Layout",
+			currentVersion: 1,
+			id: "live-id",
+			source: "user",
+			createdAt: "x",
+			versions: [{
+				version: 1,
+				fields: [{ slug: "heading", label: "Heading", type: "string", required: true }],
+				id: "ver-id",
+				blockTypeId: "live-id",
+				fingerprint: "block-type:v1:sha256:deadbeef",
+				active: true,
+				unsupportedTypes: [],
+				createdAt: "x",
+				updatedAt: "y",
+			}],
+		}],
+	};
+	const fromSeed = canonicalFromSeed(seed);
+	assert.deepEqual(fromSeed.blockTypes.map((bt) => bt.slug), ["hero"]);
+	assert.equal(fromSeed.blockTypes[0].id, undefined);
+	assert.equal(fromSeed.blockTypes[0].versions[0].fingerprint, undefined);
+	assert.equal(fromSeed.blockTypes[0].versions[0].active, undefined);
+	const fromLive = canonicalFromLive({ collections: [], blockTypes: seed.blockTypes });
+	assert.equal(hashSchema(fromSeed), hashSchema(fromLive));
+	assert.notEqual(hashSchema(fromSeed), hashSchema(canonicalFromSeed({ collections: [], blockTypes: [] })));
 });
 
 test("canonical is deterministic and independent of collection order and key order", () => {

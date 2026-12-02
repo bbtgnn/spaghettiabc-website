@@ -18,8 +18,12 @@ const upd = (collection, field, set) => ({ op: "updateField", collection, field,
 test("phases: removeField/deleteCollection are post, everything else pre", () => {
 	assert.equal(phaseOf({ op: "removeField" }), "post");
 	assert.equal(phaseOf({ op: "deleteCollection" }), "post");
-	for (const op of ["createCollection", "updateCollection", "reorderCollections", "addField", "updateField", "reorderFields"]) assert.equal(phaseOf({ op }), "pre");
+	for (const op of [
+		"createBlockType", "updateBlockType", "activateBlockTypeVersion",
+		"createCollection", "updateCollection", "reorderCollections", "addField", "updateField", "reorderFields",
+	]) assert.equal(phaseOf({ op }), "pre");
 	assert.ok(isDestructive({ op: "removeField" }) && !isDestructive({ op: "addField" }));
+	assert.ok(!isDestructive({ op: "createBlockType" }));
 	const split = splitOps([{ op: "addField" }, { op: "removeField" }, { op: "updateField" }]);
 	assert.equal(split.ordered, false);
 	assert.equal(splitOps([{ op: "addField" }, { op: "removeField" }]).ordered, true);
@@ -109,4 +113,83 @@ test("applyOps is pure", () => {
 	const snapshot = JSON.stringify(canon);
 	applyOps(canon, [{ op: "removeField", collection: "tours", field: "included" }]);
 	assert.equal(JSON.stringify(canon), snapshot);
+});
+
+const proseFields = [
+	{ slug: "heading", label: "Heading", type: "string" },
+	{ slug: "body", label: "Body", type: "portableText", required: true },
+];
+
+test("createBlockType / updateBlockType / activateBlockTypeVersion semantics", () => {
+	const created = applyOps(base(), [{
+		op: "createBlockType",
+		blockType: { slug: "editorial_prose", label: "Text", category: "Editorial", fields: proseFields },
+	}]);
+	assert.deepEqual(created.blockTypes.map((bt) => bt.slug), ["editorial_prose"]);
+	assert.equal(created.blockTypes[0].currentVersion, 1);
+	assert.equal(created.blockTypes[0].versions.length, 1);
+
+	const compatibleFields = [...proseFields, { slug: "anchor_id", label: "Anchor ID", type: "string" }];
+	const amended = applyOps(created, [{
+		op: "updateBlockType",
+		slug: "editorial_prose",
+		set: { label: "Prose", fields: compatibleFields },
+	}]);
+	assert.equal(amended.blockTypes[0].label, "Prose");
+	assert.equal(amended.blockTypes[0].versions.length, 1);
+	assert.equal(amended.blockTypes[0].versions[0].fields.length, 3);
+
+	// breaking:true with a compatible delta still appends an inactive version (matches live REST).
+	const forcedBreak = applyOps(created, [{
+		op: "updateBlockType",
+		slug: "editorial_prose",
+		set: { fields: compatibleFields },
+		breaking: true,
+	}]);
+	assert.equal(forcedBreak.blockTypes[0].versions.length, 2);
+	assert.equal(forcedBreak.blockTypes[0].currentVersion, 1);
+	assert.equal(forcedBreak.blockTypes[0].versions[0].fields.length, 2);
+	assert.equal(forcedBreak.blockTypes[0].versions[1].version, 2);
+	assert.equal(forcedBreak.blockTypes[0].versions[1].fields.length, 3);
+
+	assert.equal(code([{
+		op: "updateBlockType",
+		slug: "editorial_prose",
+		set: { fields: [{ slug: "title", label: "Title", type: "string", required: true }] },
+	}], created), "BLOCK_TYPE_BREAKING_CHANGE");
+
+	const broken = applyOps(created, [{
+		op: "updateBlockType",
+		slug: "editorial_prose",
+		set: { fields: [{ slug: "title", label: "Title", type: "string", required: true }] },
+		breaking: true,
+	}]);
+	assert.equal(broken.blockTypes[0].versions.length, 2);
+	assert.equal(broken.blockTypes[0].currentVersion, 1);
+
+	const activated = applyOps(broken, [{ op: "activateBlockTypeVersion", slug: "editorial_prose", version: 2 }]);
+	assert.equal(activated.blockTypes[0].currentVersion, 2);
+	assert.equal(code([{ op: "activateBlockTypeVersion", slug: "editorial_prose", version: 9 }], broken), "BLOCK_TYPE_VERSION_CONFLICT");
+	assert.equal(code([{
+		op: "createBlockType",
+		blockType: { slug: "editorial_prose", label: "Text", fields: proseFields },
+	}], created), "BLOCK_TYPE_EXISTS");
+});
+
+test("blocks allowedTypes must name known blockTypes", () => {
+	assert.equal(code([{
+		op: "addField",
+		collection: "tours",
+		field: { slug: "layout", label: "Layout", type: "blocks", validation: { allowedTypes: ["ghost"] } },
+	}]), "BLOCK_TYPE_NOT_FOUND");
+
+	const withType = applyOps(base(), [{
+		op: "createBlockType",
+		blockType: { slug: "editorial_prose", label: "Text", fields: proseFields },
+	}]);
+	assert.equal(code([{
+		op: "addField",
+		collection: "tours",
+		field: { slug: "layout", label: "Layout", type: "blocks", validation: { allowedTypes: ["editorial_prose"] } },
+	}], withType), null);
 });

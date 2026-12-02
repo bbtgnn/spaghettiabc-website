@@ -4,7 +4,8 @@ import {
 	getSeoMeta,
 	getSiteSettings,
 } from "emdash";
-import { Image, PortableText } from "emdash/ui";
+import { Image } from "emdash/ui";
+import EditorialBlocks from "../../components/editorial-blocks.astro";
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Base from "../../layouts/base.astro";
@@ -119,17 +120,17 @@ const seo = getSeoMeta(book, {
 		</header>
 
 		{
-			book.data.content && (
+			book.data.composed_body?.length ? (
 				<section
 					class="scheda-edizione__body"
 					aria-label={t(locale, "libroDescription")}
 				>
 					<div class="rule" data-reveal="line" />
-					<div class="scheda-edizione__content" {...book.edit.content}>
-						<PortableText value={book.data.content} />
+					<div class="scheda-edizione__composed-body" {...book.edit.composed_body}>
+						<EditorialBlocks value={book.data.composed_body} />
 					</div>
 				</section>
-			)
+			) : null
 		}
 	</article>
 </Base>
@@ -220,7 +221,6 @@ const seo = getSeoMeta(book, {
 
 	.scheda-edizione__body {
 		margin: 2rem auto 0;
-		max-width: 65ch;
 	}
 
 	.scheda-edizione__content {

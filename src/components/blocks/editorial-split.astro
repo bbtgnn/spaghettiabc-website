@@ -1,0 +1,134 @@
+---
+import { Image, PortableText, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialSplitBlock } from "../../../emdash-env";
+
+type Props = BlockComponentProps<PageContentEditorialSplitBlock>;
+
+const { value } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const imageCaption = value.image_caption?.trim();
+const imageFirst = value.image_first === true;
+const hasImage = Boolean(value.image?.id);
+---
+
+<section
+	class:list={["editorial-split", imageFirst && "editorial-split--image-first"]}
+	id={anchorId}
+>
+	<div class="editorial-split__copy">
+		<div class="editorial-split__body type-body">
+			<PortableText value={value.body} />
+		</div>
+	</div>
+
+	{
+		hasImage && value.image && (
+			<figure class="editorial-split__media">
+				<div class="editorial-split__figure">
+					<Image image={value.image} />
+				</div>
+				{imageCaption && <figcaption class="editorial-split__caption">{imageCaption}</figcaption>}
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.editorial-split {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-5);
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.editorial-split__copy {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		max-width: var(--measure);
+		min-width: 0;
+		width: 100%;
+	}
+
+	.editorial-split__body {
+		font-size: var(--text-base);
+		color: var(--ink);
+	}
+
+	.editorial-split__body :global(p) {
+		margin: 0 0 1.1em;
+		line-height: 1.7;
+	}
+
+	.editorial-split__body :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.editorial-split__body :global(h1),
+	.editorial-split__body :global(h2),
+	.editorial-split__body :global(h3),
+	.editorial-split__body :global(h4) {
+		margin: 1.6em 0 0.5em;
+		color: var(--title);
+	}
+
+	.editorial-split__body :global(h1:first-child),
+	.editorial-split__body :global(h2:first-child),
+	.editorial-split__body :global(h3:first-child),
+	.editorial-split__body :global(h4:first-child) {
+		margin-top: 0;
+	}
+
+	.editorial-split__media {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-2);
+		min-width: 0;
+		width: 100%;
+	}
+
+	.editorial-split__figure {
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: var(--surface);
+		width: 100%;
+	}
+
+	.editorial-split__figure :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+	}
+
+	.editorial-split__caption {
+		margin: 0;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+	}
+
+	@media (min-width: 768px) {
+		.editorial-split {
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-5) calc(var(--space-6) * 0.75);
+		}
+
+		.editorial-split__copy,
+		.editorial-split__media {
+			flex: 1 1 0;
+			min-width: 0;
+			max-width: var(--measure);
+		}
+
+		.editorial-split--image-first .editorial-split__media {
+			order: -1;
+		}
+	}
+</style>

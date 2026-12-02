@@ -7,20 +7,47 @@
  *  - `null` in `set` means "clear": the value to send is CLEARABLE_*;
  *  - removing a reference field also deletes its relation (`?deleteRelation=true`);
  *  - deleteCollection never sends `force`: a collection with content is refused (COLLECTION_HAS_CONTENT).
+ *  - block-type fingerprints are resolved live (never stored in migration JSON).
  *
  * REST body projection lives in project.mjs; this module only sequences HTTP calls.
  */
 import { EXIT, LoopError } from "./errors.mjs";
 import {
-	collectionCreateBodies, collectionUpdateBody, fieldCreateBody, fieldUpdateBody,
+	blockTypeCreateBody, blockTypeUpdateBody, collectionCreateBodies, collectionUpdateBody, fieldCreateBody,
+	fieldUpdateBody,
 } from "./project.mjs";
 
 const enc = encodeURIComponent;
+
+/** Active-version fingerprint for `slug` (live GET; never stored in migration JSON). */
+async function activeBlockTypeFingerprint(server, slug) {
+	const bt = await server.client.blockType(slug);
+	const active = bt?.versions?.find((v) => v.version === bt.currentVersion);
+	if (!active?.fingerprint) {
+		throw new LoopError(EXIT.REMOTE, "BLOCK_TYPE_FINGERPRINT", `no active fingerprint for block type "${slug}"`);
+	}
+	return active.fingerprint;
+}
 
 /** apply one op over HTTP. Throws EmDashApiError (server refusal) or LoopError. */
 export async function applyOpLive(server, op) {
 	const r = server.request;
 	switch (op.op) {
+		case "createBlockType":
+			await r("POST", "/schema/block-types", blockTypeCreateBody(op.blockType));
+			return;
+		case "updateBlockType": {
+			const expectedFingerprint = await activeBlockTypeFingerprint(server, op.slug);
+			const body = { expectedFingerprint, ...blockTypeUpdateBody(op.set ?? {}) };
+			if (op.breaking === true) body.breaking = true;
+			await r("PUT", `/schema/block-types/${enc(op.slug)}`, body);
+			return;
+		}
+		case "activateBlockTypeVersion": {
+			const expectedFingerprint = await activeBlockTypeFingerprint(server, op.slug);
+			await r("POST", `/schema/block-types/${enc(op.slug)}/versions/${op.version}/activate`, { expectedFingerprint });
+			return;
+		}
 		case "createCollection": {
 			const { create, follow } = collectionCreateBodies(op);
 			await r("POST", "/schema/collections", create);

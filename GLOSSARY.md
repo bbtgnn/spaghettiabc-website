@@ -49,7 +49,7 @@ Blocco della homepage che presenta i Tour in evidenza, con Punteggio e Recension
 _Avoid_: lista tour; chiamare questo blocco «Catalogo Tour»; product grid
 
 **Formazione**:
-L’offerta B2B di Flavia: percorsi e incontri per aziende e professionisti intorno alla cultura del cibo, presentata come una sola landing. I singoli percorsi non sono entry separate finché non si decide un catalogo.
+L’offerta B2B di Flavia: percorsi e incontri per aziende e professionisti intorno alla cultura del cibo, presentata come una sola landing (`pages` entry con slug `training`). I singoli percorsi non sono entry separate finché non si decide un catalogo.
 _Avoid_: corso, workshop (come nome di entità), education
 
 **Sezione Formazione**:

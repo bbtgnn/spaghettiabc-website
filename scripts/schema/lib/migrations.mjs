@@ -5,7 +5,7 @@ import { migrationsDir, repoRoot } from "./paths.mjs";
 
 const JSON_FILE = /^(\d{4})_([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
 const BACKFILL_FILE = /^(\d{4}_[a-z0-9]+(?:-[a-z0-9]+)*)\.backfill\.mjs$/;
-const MIGRATION_KEYS = ["id", "description", "destructive", "ops", "backfills"];
+const MIGRATION_KEYS = ["id", "description", "destructive", "ops", "backfills", "emptyBeforeDelete"];
 const BACKFILL_KEYS = ["id", "collection", "to", "from", "transform", "locales"];
 /** a generated stub that was never filled in */
 export const TODO_STUB = /throw\s+new\s+Error\(\s*["'`]TODO/;
@@ -58,6 +58,10 @@ export function validateMigrationDoc(doc, id, { hasModule, moduleSource } = {}) 
 		if (!/export\s+(async\s+)?function\s+transform\b|export\s+(const|let)\s+transform\b|export\s*\{[^}]*\btransform\b/.test(moduleSource ?? ""))
 			err("BACKFILL_MODULE_INVALID", `${backfillModuleName(id)} must export transform(value, entry)`);
 	}
+	if (doc.emptyBeforeDelete !== undefined) {
+		if (!Array.isArray(doc.emptyBeforeDelete) || doc.emptyBeforeDelete.some((s) => typeof s !== "string" || !s))
+			err("MIGRATION_INVALID", `"emptyBeforeDelete" must be an array of non-empty strings`);
+	}
 	return errors;
 }
 
@@ -98,7 +102,9 @@ export function loadMigrations(root = repoRoot()) {
 		const { pre, post } = splitOps(doc.ops);
 		migrations.push({
 			id, seq: Number(m[1]), name: m[2], file: path.join(dir, f), description: doc.description,
-			destructive: doc.destructive, ops: doc.ops, backfills: doc.backfills ?? [], preOps: pre, postOps: post,
+			destructive: doc.destructive, ops: doc.ops, backfills: doc.backfills ?? [],
+			emptyBeforeDelete: doc.emptyBeforeDelete ?? [],
+			preOps: pre, postOps: post,
 		});
 	}
 	for (const id of modules.keys()) if (!seen.has(id)) errors.push({ code: "BACKFILL_MODULE_ORPHAN", migration: id, message: `${backfillModuleName(id)} has no matching ${id}.json` });

@@ -1,0 +1,48 @@
+---
+import { Image, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialImageBlock } from "../../../emdash-env";
+
+type Props = BlockComponentProps<PageContentEditorialImageBlock>;
+
+const { value } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const imageCaption = value.image_caption?.trim();
+---
+
+<figure class="editorial-image" id={anchorId}>
+	<div class="editorial-image__frame">
+		<Image image={value.image} />
+	</div>
+	{imageCaption && <figcaption class="editorial-image__caption">{imageCaption}</figcaption>}
+</figure>
+
+<style>
+	.editorial-image {
+		display: grid;
+		gap: var(--space-2);
+		width: 100%;
+		max-width: min(100%, 52rem);
+		margin-block: 0;
+		margin-inline: auto;
+	}
+
+	.editorial-image__frame {
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: var(--surface);
+	}
+
+	.editorial-image__frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.editorial-image__caption {
+		margin: 0;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--muted);
+		max-width: var(--measure);
+	}
+</style>

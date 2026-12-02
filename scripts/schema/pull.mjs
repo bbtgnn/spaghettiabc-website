@@ -6,18 +6,21 @@
  * checkout (lsof cwd inside the repo root; a default port can be shared across worktrees), otherwise exit 2. If ownership cannot be determined
  * (Windows / no lsof) an explicit --url is required. Non-local URLs (staging) are not checked.
  *
- * Writes the LIVE collections/fields back into seed/seed.json. Only `collections` is touched; every other key and all
- * content stay byte-for-byte as they were (same indentation, trailing newline). Collections and fields that already
- * match the live schema (canonically) are left exactly as written in the seed, so a pull against an unchanged server
- * produces a byte-identical file. Changed ones are edited key by key (existing key order kept); new ones are appended.
+ * Writes the LIVE collections/fields and blockTypes back into seed/seed.json. Only `collections` and
+ * `blockTypes` are touched; every other key and all content stay byte-for-byte as they were (same
+ * indentation, trailing newline). Entries that already match the live schema (canonically) are left
+ * exactly as written in the seed, so a pull against an unchanged server produces a byte-identical file.
+ * Changed ones are edited key by key (existing key order kept); new ones are appended.
+ * Live-only volatiles (ids, fingerprints, source, timestamps, active flags) are never written.
  * After a pull run `npm run schema:generate` to turn the seed change into a migration.
  * Exit 0 ok · 2 usage · 6 API error.
  */
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-	EXIT, SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, canonicalFromLive, deepEqual, minimizeCollection, minimizeField,
-	normalizeCollection, normalizeField, repoRoot, seedPath,
+	EXIT, SEED_BLOCK_TYPE_KEYS, SEED_COLLECTION_KEYS, SEED_FIELD_KEYS, canonicalFromLive, deepEqual,
+	minimizeBlockField, minimizeCollection, minimizeField, normalizeBlockType, normalizeCollection,
+	normalizeField, repoRoot, seedPath,
 } from "./lib/index.mjs";
 import { devPort } from "../lib/dev-port.mjs";
 import { listenerCwds, ownershipVerdict } from "../lib/port-owner.mjs";
@@ -39,6 +42,58 @@ function syncKeys(target, curCanon, wantedCanon, wantedMin, keys, changes, where
 		else target[k] = wantedMin[k];
 		changes.push(`${where}.${k}: ${JSON.stringify(curCanon[k])} -> ${JSON.stringify(wantedCanon[k])}`);
 	}
+}
+
+/**
+ * Canonical block type -> seed-shaped with versions (model.minimizeBlockType is create-op shaped:
+ * metadata + top-level fields only).
+ */
+function seedShapeBlockType(bt) {
+	const n = normalizeBlockType(bt);
+	const out = {};
+	for (const k of SEED_BLOCK_TYPE_KEYS) {
+		if (k === "versions") continue;
+		if (n[k] !== undefined) out[k] = n[k];
+	}
+	out.versions = n.versions.map((v) => ({
+		version: v.version,
+		fields: v.fields.map(minimizeBlockField),
+	}));
+	return out;
+}
+
+export function mergeLiveBlockTypes(seedBlockTypes, liveBlockTypes) {
+	const changes = [];
+	const live = new Map(liveBlockTypes.map((bt) => {
+		const shaped = seedShapeBlockType(bt);
+		return [shaped.slug, shaped];
+	}));
+	const out = [];
+	for (const sb of seedBlockTypes) {
+		const lb = live.get(sb.slug);
+		if (!lb) {
+			changes.push(`blockType ${sb.slug}: removed`);
+			continue;
+		}
+		const cur = seedShapeBlockType(sb);
+		if (deepEqual(cur, lb)) {
+			out.push(sb);
+			continue;
+		}
+		const next = { ...sb };
+		syncKeys(next, cur, lb, lb, SEED_BLOCK_TYPE_KEYS.filter((k) => k !== "slug" && k !== "versions"), changes, `blockType ${sb.slug}`);
+		if (!deepEqual(cur.versions, lb.versions)) {
+			next.versions = lb.versions;
+			changes.push(`blockType ${sb.slug}.versions: updated`);
+		}
+		out.push(next);
+	}
+	for (const lb of live.values()) {
+		if (seedBlockTypes.some((sb) => sb.slug === lb.slug)) continue;
+		out.push(lb);
+		changes.push(`blockType ${lb.slug}: added`);
+	}
+	return { blockTypes: out, changes };
 }
 
 export function mergeLive(seedCollections, liveCanonical) {
@@ -115,6 +170,12 @@ function assertOwnLocalServer(url, explicitUrl, root, ownership) {
 	if (verdict.action === "warn") console.error(verdict.message);
 }
 
+function liveCanonicalFromRead(live) {
+	const collections = Array.isArray(live) ? live : (live.collections ?? []);
+	const blockTypes = Array.isArray(live) ? [] : (live.blockTypes ?? []);
+	return { collections, blockTypes, canonical: canonicalFromLive({ collections, blockTypes }) };
+}
+
 /**
  * Pull the live schema of `url` into `<root>/seed/seed.json`. Programmatic entry point (the CLI wraps it).
  * `ownership` is injectable here only so in-process tests can stub the listener lookup; the CLI never overrides it.
@@ -129,13 +190,22 @@ export async function runPull({ url, root = repoRoot(), ownership = listenerCwds
 	const indent = detectIndent(text);
 	const eol = text.endsWith("\n") ? "\n" : "";
 	const live = await server.readLive();
-	const merged = mergeLive(seed.collections ?? [], canonicalFromLive(live));
+	const { collections, blockTypes, canonical } = liveCanonicalFromRead(live);
+	const merged = mergeLive(seed.collections ?? [], canonical);
 	seed.collections = merged.collections;
+	const changes = [...merged.changes];
+	const unseedable = [...merged.unseedable];
+	const liveBlockTypes = Array.isArray(canonical.blockTypes) ? canonical.blockTypes : blockTypes;
+	const btMerged = mergeLiveBlockTypes(seed.blockTypes ?? [], liveBlockTypes);
+	if (btMerged.blockTypes.length || (seed.blockTypes ?? []).length) {
+		seed.blockTypes = btMerged.blockTypes;
+	}
+	changes.push(...btMerged.changes);
 	const next = JSON.stringify(seed, null, indent) + eol;
 	const formatPreserved = JSON.stringify(JSON.parse(text), null, indent) + eol === text;
 	const changed = next !== text;
 	if (changed && !dryRun) writeFileSync(file, next);
-	return { baseUrl: server.baseUrl, file, changed, written: changed && !dryRun, changes: merged.changes, unseedable: merged.unseedable, formatPreserved };
+	return { baseUrl: server.baseUrl, file, changed, written: changed && !dryRun, changes, unseedable, formatPreserved };
 }
 
 /** CLI: always the real lsof-based ownership resolver */

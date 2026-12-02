@@ -15,7 +15,7 @@ import { stubServer } from "./stub-server.mjs";
 import { fakeContent } from "./fake-content.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { runPull } from "../pull.mjs";
+import { mergeLiveBlockTypes, runPull } from "../pull.mjs";
 
 /** sync run without EMDASH_TOKEN in the environment (a CI token must not leak into these tests) */
 function run(script, args, root) {
@@ -309,6 +309,88 @@ test("pull: unchanged server leaves seed.json byte-identical; new live field is 
 		await stub.close();
 		t.cleanup();
 	}
+});
+
+test("pull: live blockTypes merge into seed without fingerprints/ids", async () => {
+	const t = tempRepo();
+	const liveBlock = {
+		id: "bt_editorial_prose",
+		slug: "editorial_prose",
+		label: "Text",
+		description: "Single-column long-form copy",
+		icon: "article",
+		category: "Editorial",
+		currentVersion: 1,
+		source: "user",
+		versions: [{
+			id: "v1",
+			blockTypeId: "bt_editorial_prose",
+			version: 1,
+			fields: [
+				{ slug: "heading", label: "Heading", type: "string" },
+				{ slug: "body", label: "Body", type: "portableText", required: true },
+			],
+			fingerprint: "deadbeef",
+			active: true,
+			createdAt: "2026-01-01T00:00:00.000Z",
+			updatedAt: "2026-01-01T00:00:00.000Z",
+		}],
+		createdAt: "2026-01-01T00:00:00.000Z",
+		updatedAt: "2026-01-01T00:00:00.000Z",
+	};
+	const stub = await stubServer(liveFixture(), { blockTypes: [liveBlock] });
+	try {
+		const pulled = await runPull({
+			url: stub.url,
+			root: t.root,
+			token: stub.token,
+			ownership: listenerAt(t.root),
+		});
+		assert.equal(pulled.written, true);
+		assert.ok(pulled.changes.some((c) => c.includes("blockType editorial_prose")));
+		const seed = t.seed();
+		assert.equal(seed.blockTypes.length, 1);
+		assert.equal(seed.blockTypes[0].slug, "editorial_prose");
+		assert.equal(seed.blockTypes[0].label, "Text");
+		assert.equal(seed.blockTypes[0].currentVersion, 1);
+		assert.deepEqual(seed.blockTypes[0].versions, [{
+			version: 1,
+			fields: [
+				{ slug: "heading", label: "Heading", type: "string" },
+				{ slug: "body", label: "Body", type: "portableText", required: true },
+			],
+		}]);
+		assert.equal(seed.blockTypes[0].id, undefined);
+		assert.equal(seed.blockTypes[0].source, undefined);
+		assert.equal(seed.blockTypes[0].versions[0].fingerprint, undefined);
+
+		const again = await runPull({
+			url: stub.url,
+			root: t.root,
+			token: stub.token,
+			ownership: listenerAt(t.root),
+		});
+		assert.equal(again.changed, false, "second pull is a no-op once seed matches");
+	} finally {
+		await stub.close();
+		t.cleanup();
+	}
+});
+
+test("mergeLiveBlockTypes: preserves unchanged seed shape and reports removals", () => {
+	const seed = [{
+		slug: "editorial_prose",
+		label: "Text",
+		currentVersion: 1,
+		versions: [{ version: 1, fields: [{ slug: "body", label: "Body", type: "portableText", required: true }] }],
+	}];
+	const same = mergeLiveBlockTypes(seed, seed);
+	assert.equal(same.changes.length, 0);
+	assert.equal(same.blockTypes[0], seed[0]);
+
+	const removed = mergeLiveBlockTypes(seed, []);
+	assert.deepEqual(removed.blockTypes, []);
+	assert.ok(removed.changes.some((c) => c.includes("removed")));
 });
 
 const toursContent = () =>

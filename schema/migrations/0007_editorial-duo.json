@@ -1,0 +1,99 @@
+{
+	"id": "0007_editorial-duo",
+	"description": "createBlockType editorial_duo; updateField libri.composed_body; updateField pages.content",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createBlockType",
+			"blockType": {
+				"slug": "editorial_duo",
+				"label": "Due colonne",
+				"description": "Colonna immagine + colonna immagine e testo",
+				"icon": "columns",
+				"category": "Editoriale",
+				"fields": [
+					{
+						"slug": "solo_image",
+						"label": "Immagine sola",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "solo_image_caption",
+						"label": "Didascalia immagine sola",
+						"type": "string"
+					},
+					{
+						"slug": "stack_image",
+						"label": "Immagine in colonna",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "stack_image_caption",
+						"label": "Didascalia immagine in colonna",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image_column_first",
+						"label": "Colonna immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "stack_image_first",
+						"label": "Immagine sopra il testo",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "libri",
+			"field": "composed_body",
+			"set": {
+				"validation": {
+					"allowedTypes": [
+						"editorial_prose",
+						"editorial_split",
+						"editorial_image",
+						"editorial_gallery",
+						"editorial_quote",
+						"editorial_duo"
+					],
+					"maxItems": 40
+				}
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "pages",
+			"field": "content",
+			"set": {
+				"validation": {
+					"allowedTypes": [
+						"editorial_hero",
+						"editorial_prose",
+						"editorial_split",
+						"editorial_image",
+						"editorial_gallery",
+						"editorial_quote",
+						"editorial_duo"
+					],
+					"maxItems": 40
+				}
+			}
+		}
+	]
+}

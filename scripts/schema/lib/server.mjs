@@ -116,15 +116,16 @@ export async function connect({ url, token = process.env.EMDASH_TOKEN } = {}) {
 			const list = await client.collections();
 			const collections = [];
 			for (const c of list) collections.push(await client.collection(c.slug));
-			return collections;
+			const blockTypes = await client.blockTypes();
+			return { collections, blockTypes };
 		} catch (e) {
 			throw asLoopError(e, `reading live schema from ${baseUrl}`);
 		}
 	}
 	async function readLiveSchema() {
-		const collections = await readLive();
-		const canonical = canonicalFromLive(collections);
-		return { collections, canonical, hash: hashSchema(canonical) };
+		const { collections, blockTypes } = await readLive();
+		const canonical = canonicalFromLive({ collections, blockTypes });
+		return { collections, blockTypes, canonical, hash: hashSchema(canonical) };
 	}
 	return { baseUrl, auth, local, request, client, readLive, readLiveSchema };
 }

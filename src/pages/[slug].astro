@@ -1,0 +1,97 @@
+---
+import { decodeSlug, getSeoMeta, getSiteSettings } from "emdash";
+import Base from "../layouts/base.astro";
+import EditorialBlocks from "../components/editorial-blocks.astro";
+import {
+	getEmDashEntryWithFallback,
+	localePath,
+	resolveLocale,
+} from "../i18n/utils";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+/**
+ * Root segments served by dedicated Astro routes, not `pages` entries.
+ * Astro usually prefers static/fixed segments, but guard here so a colliding
+ * page slug cannot be served as a generic editorial page.
+ */
+const RESERVED_ROOT_SEGMENTS = new Set([
+	"tours",
+	"books",
+	"it",
+	"_emdash",
+	"_astro",
+]);
+
+const PAGE_HERO_TYPES = new Set(["editorial_hero"]);
+
+const locale = resolveLocale(Astro.currentLocale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug || RESERVED_ROOT_SEGMENTS.has(slug)) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: page, cacheHint } = await getEmDashEntryWithFallback(
+	"pages",
+	slug,
+	{ locale },
+);
+
+if (!page) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const path = localePath(locale, `/${slug}`);
+
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path,
+});
+
+const firstBlockType = page.data.content?.[0]?._type;
+const hasLeadingHero =
+	typeof firstBlockType === "string" && PAGE_HERO_TYPES.has(firstBlockType);
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<article class="editorial-page">
+		{
+			!hasLeadingHero && (
+				<header class="editorial-page__header shell">
+					<h1 class="editorial-page__title" {...page.edit.title}>
+						{page.data.title}
+					</h1>
+				</header>
+			)
+		}
+		<EditorialBlocks
+			value={page.data.content}
+			pageTitle={page.data.title}
+			pageTitleEdit={page.edit.title}
+		/>
+	</article>
+</Base>
+
+<style>
+	.editorial-page__header {
+		padding-block: var(--space-7) var(--space-2);
+	}
+
+	.editorial-page__title {
+		font-size: var(--text-3xl);
+		text-wrap: balance;
+		margin: 0;
+		max-width: var(--measure);
+	}
+</style>

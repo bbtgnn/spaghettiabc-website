@@ -1,0 +1,156 @@
+---
+import { defineBlockComponents, type BlockComponent } from "emdash/ui";
+import type { LibriComposedBodyBlock, PageContentBlock } from "../../emdash-env";
+import EditorialHero from "./blocks/editorial-hero.astro";
+import EditorialProse from "./blocks/editorial-prose.astro";
+import EditorialSplit from "./blocks/editorial-split.astro";
+import EditorialImage from "./blocks/editorial-image.astro";
+import EditorialGallery from "./blocks/editorial-gallery.astro";
+import EditorialQuote from "./blocks/editorial-quote.astro";
+import EditorialDuo from "./blocks/editorial-duo.astro";
+
+/** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
+export type EditorialBlock = PageContentBlock | LibriComposedBodyBlock;
+
+/** Extra page-title props heroes read; other blocks ignore them. */
+type EditorialBlockComponent = BlockComponent<PageContentBlock> &
+	((props: {
+		value: PageContentBlock;
+		index: number;
+		blockKey: string;
+		pageTitle?: string;
+		pageTitleEdit?: Record<string, unknown>;
+	}) => unknown);
+
+const HERO_TYPES = new Set(["editorial_hero"]);
+
+interface Props {
+	value?: readonly EditorialBlock[] | null;
+	pageTitle?: string;
+	pageTitleEdit?: Record<string, unknown>;
+}
+
+const components = defineBlockComponents<PageContentBlock>({
+	editorial_hero: EditorialHero,
+	editorial_prose: EditorialProse,
+	editorial_split: EditorialSplit,
+	editorial_image: EditorialImage,
+	editorial_gallery: EditorialGallery,
+	editorial_quote: EditorialQuote,
+	editorial_duo: EditorialDuo,
+});
+
+const { value, pageTitle, pageTitleEdit } = Astro.props;
+const blocks = (Array.isArray(value) ? value : []) as PageContentBlock[];
+
+type BlockEntry = {
+	block: PageContentBlock;
+	index: number;
+	Component: EditorialBlockComponent | undefined;
+};
+
+const entries: BlockEntry[] = blocks.map((block, index) => ({
+	block,
+	index,
+	// Map lookup widens to a union of specific components; cast back to the
+	// shared renderer signature so `value={block}` stays a PageContentBlock.
+	Component: components[block._type] as EditorialBlockComponent | undefined,
+}));
+
+if (import.meta.env.DEV) {
+	for (const { block, Component } of entries) {
+		if (!Component) {
+			console.warn(
+				`[emdash] No component was provided for block type "${block._type}".`,
+			);
+		}
+	}
+}
+
+type Segment =
+	| { kind: "hero"; entry: BlockEntry }
+	| { kind: "shell"; entries: BlockEntry[] };
+
+const segments: Segment[] = [];
+for (const entry of entries) {
+	if (HERO_TYPES.has(entry.block._type)) {
+		segments.push({ kind: "hero", entry });
+		continue;
+	}
+	const last = segments.at(-1);
+	if (last?.kind === "shell") {
+		last.entries.push(entry);
+	} else {
+		segments.push({ kind: "shell", entries: [entry] });
+	}
+}
+
+---
+
+<div class="editorial-blocks">
+	{
+		segments.map((segment) => {
+			if (segment.kind === "hero") {
+				const { block, index, Component } = segment.entry;
+				if (!Component) {
+					return import.meta.env.DEV ? (
+						<div role="alert" data-emdash-missing-block={block._type}>
+							No component was provided for block type “{block._type}”.
+						</div>
+					) : null;
+				}
+				return (
+					<Component
+						value={block}
+						index={index}
+						blockKey={block._key}
+						pageTitle={pageTitle}
+						pageTitleEdit={pageTitleEdit}
+					/>
+				);
+			}
+
+			return (
+				<div class="editorial-blocks__shell shell">
+					{segment.entries.map(({ block, index, Component }) => {
+						if (!Component) {
+							return import.meta.env.DEV ? (
+								<div role="alert" data-emdash-missing-block={block._type}>
+									No component was provided for block type “{block._type}”.
+								</div>
+							) : null;
+						}
+						return (
+							<Component
+								value={block}
+								index={index}
+								blockKey={block._key}
+								pageTitle={pageTitle}
+								pageTitleEdit={pageTitleEdit}
+							/>
+						);
+					})}
+				</div>
+			);
+		})
+	}
+</div>
+
+<style>
+	.editorial-blocks {
+		display: grid;
+		gap: var(--space-6);
+		padding-block: var(--space-5) var(--space-7);
+	}
+
+	.editorial-blocks__shell {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.editorial-blocks__shell :global(> *) {
+		min-width: 0;
+		width: 100%;
+		margin-inline: auto;
+	}
+</style>

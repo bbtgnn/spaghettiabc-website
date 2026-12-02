@@ -61,6 +61,9 @@ function deriveName(ops, backfills) {
 		return kebab(`rename-${b.collection}-${b.from}-to-${b.to}`);
 	}
 	const label = (op) => {
+		if (op.op === "createBlockType") return `create-${op.blockType?.slug}`;
+		if (op.op === "updateBlockType") return `update-${op.slug}`;
+		if (op.op === "activateBlockTypeVersion") return `activate-${op.slug}-v${op.version}`;
 		const verb = { createCollection: "create", updateCollection: "update", deleteCollection: "delete", reorderCollections: "reorder", addField: "add", updateField: "update", removeField: "remove", reorderFields: "reorder" }[op.op];
 		const target = op.op === "createCollection" ? op.collection.slug : op.op === "reorderCollections" ? "collections" : [op.collection, typeof op.field === "string" ? op.field : op.field?.slug].filter(Boolean).join("-");
 		return `${verb}-${target}`;
