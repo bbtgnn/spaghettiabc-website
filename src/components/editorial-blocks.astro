@@ -1,6 +1,7 @@
 ---
 import { defineBlockComponents, type BlockComponent } from "emdash/ui";
 import type { LibriComposedBodyBlock, PageContentBlock } from "../../emdash-env";
+import EditorialHero from "./blocks/editorial-hero.astro";
 import EditorialHeroBleed from "./blocks/editorial-hero-bleed.astro";
 import EditorialHeroSplit from "./blocks/editorial-hero-split.astro";
 import EditorialProse from "./blocks/editorial-prose.astro";
@@ -22,7 +23,11 @@ type EditorialBlockComponent = BlockComponent<PageContentBlock> &
 		pageTitleEdit?: Record<string, unknown>;
 	}) => unknown);
 
-const HERO_TYPES = new Set(["editorial_hero_bleed", "editorial_hero_split"]);
+const HERO_TYPES = new Set([
+	"editorial_hero",
+	"editorial_hero_bleed",
+	"editorial_hero_split",
+]);
 
 interface Props {
 	value?: readonly EditorialBlock[] | null;
@@ -31,6 +36,7 @@ interface Props {
 }
 
 const components = defineBlockComponents<PageContentBlock>({
+	editorial_hero: EditorialHero,
 	editorial_hero_bleed: EditorialHeroBleed,
 	editorial_hero_split: EditorialHeroSplit,
 	editorial_prose: EditorialProse,
@@ -160,5 +166,7 @@ const startsWithHero = segments[0]?.kind === "hero";
 
 	.editorial-blocks__shell :global(> *) {
 		min-width: 0;
+		width: 100%;
+		margin-inline: auto;
 	}
 </style>

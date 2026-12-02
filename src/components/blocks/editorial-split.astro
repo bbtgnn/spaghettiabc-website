@@ -6,7 +6,7 @@ type Props = BlockComponentProps<PageContentEditorialSplitBlock>;
 
 const { value, blockKey } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
-const heading = value.heading.trim();
+const heading = value.heading?.trim();
 const imageCaption = value.image_caption?.trim();
 const imageFirst = value.image_first === true;
 const hasImage = Boolean(value.image?.id);
@@ -15,12 +15,16 @@ const hasImage = Boolean(value.image?.id);
 <section
 	class:list={["editorial-split", imageFirst && "editorial-split--image-first"]}
 	id={anchorId}
-	aria-labelledby={`${blockKey}-heading`}
+	aria-labelledby={heading ? `${blockKey}-heading` : undefined}
 >
 	<div class="editorial-split__copy">
-		<h2 class="type-h3 editorial-split__heading" id={`${blockKey}-heading`}>
-			{heading}
-		</h2>
+		{
+			heading && (
+				<h2 class="type-h3 editorial-split__heading" id={`${blockKey}-heading`}>
+					{heading}
+				</h2>
+			)
+		}
 		<div class="editorial-split__body type-body">
 			<PortableText value={value.body} />
 		</div>
@@ -43,6 +47,8 @@ const hasImage = Boolean(value.image?.id);
 		display: grid;
 		gap: var(--space-5);
 		align-items: start;
+		width: 100%;
+		margin-inline: auto;
 	}
 
 	.editorial-split__copy {

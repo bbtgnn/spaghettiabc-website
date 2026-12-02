@@ -1,0 +1,47 @@
+{
+	"id": "0008_optional-editorial-split-heading",
+	"description": "Make editorial_split heading optional",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_split",
+			"set": {
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		}
+	]
+}

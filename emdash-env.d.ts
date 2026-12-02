@@ -82,7 +82,7 @@ export interface LibriComposedBodyEditorialSplitV1Block {
   _type: "editorial_split";
   _version: 1;
   _key: string;
-  "heading": string;
+  "heading"?: string | null;
   "body": PortableTextBlock[];
   "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   "image_caption"?: string | null;
@@ -145,22 +145,11 @@ export interface Libri {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface PageContentEditorialHeroBleedV1Block {
-  _type: "editorial_hero_bleed";
+export interface PageContentEditorialHeroV1Block {
+  _type: "editorial_hero";
   _version: 1;
   _key: string;
-  "subtitle"?: string | null;
-  "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  "image_caption"?: string | null;
-  "anchor_id"?: string | null;
-}
-
-export type PageContentEditorialHeroBleedBlock = PageContentEditorialHeroBleedV1Block;
-
-export interface PageContentEditorialHeroSplitV1Block {
-  _type: "editorial_hero_split";
-  _version: 1;
-  _key: string;
+  "layout": "bleed" | "split";
   "subtitle"?: string | null;
   "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   "image_caption"?: string | null;
@@ -168,7 +157,7 @@ export interface PageContentEditorialHeroSplitV1Block {
   "anchor_id"?: string | null;
 }
 
-export type PageContentEditorialHeroSplitBlock = PageContentEditorialHeroSplitV1Block;
+export type PageContentEditorialHeroBlock = PageContentEditorialHeroV1Block;
 
 export interface PageContentEditorialProseV1Block {
   _type: "editorial_prose";
@@ -185,7 +174,7 @@ export interface PageContentEditorialSplitV1Block {
   _type: "editorial_split";
   _version: 1;
   _key: string;
-  "heading": string;
+  "heading"?: string | null;
   "body": PortableTextBlock[];
   "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   "image_caption"?: string | null;
@@ -228,7 +217,7 @@ export interface PageContentEditorialQuoteV1Block {
 
 export type PageContentEditorialQuoteBlock = PageContentEditorialQuoteV1Block;
 
-export type PageContentBlock = PageContentEditorialHeroBleedBlock | PageContentEditorialHeroSplitBlock | PageContentEditorialProseBlock | PageContentEditorialSplitBlock | PageContentEditorialImageBlock | PageContentEditorialGalleryBlock | PageContentEditorialQuoteBlock;
+export type PageContentBlock = PageContentEditorialHeroBlock | PageContentEditorialProseBlock | PageContentEditorialSplitBlock | PageContentEditorialImageBlock | PageContentEditorialGalleryBlock | PageContentEditorialQuoteBlock;
 
 export interface Page {
   id: string;

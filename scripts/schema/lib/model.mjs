@@ -130,9 +130,10 @@ function normValidation(v) {
 export function normalizeField(f) {
 	let validation = normValidation(f.validation);
 	// EmDash fills blocks defaults on write; strip so seed/live/model hashes agree.
+	// `retiredTypes` is server-managed (removing from allowedTypes retires them) — never seedable.
 	if (f.type === "blocks" && validation && typeof validation === "object") {
 		validation = { ...validation };
-		if (Array.isArray(validation.retiredTypes) && validation.retiredTypes.length === 0) delete validation.retiredTypes;
+		delete validation.retiredTypes;
 		if (validation.minItems === 0) delete validation.minItems;
 		if (Object.keys(validation).length === 0) validation = undefined;
 	}

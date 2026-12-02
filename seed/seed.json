@@ -12,6 +12,36 @@
 	},
 	"blockTypes": [
 		{
+			"slug": "editorial_hero",
+			"label": "Hero",
+			"description": "Apertura pagina: scegli layout a tutta larghezza o affiancato",
+			"icon": "sparkle",
+			"category": "Editoriale",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "layout",
+							"label": "Layout",
+							"type": "select",
+							"required": true,
+							"defaultValue": "bleed",
+							"validation": {
+								"options": ["bleed", "split"]
+							}
+						},
+						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
+						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
+						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
+						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
+						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+					]
+				}
+			]
+		},
+		{
 			"slug": "editorial_hero_bleed",
 			"label": "Hero a tutta larghezza",
 			"description": "Immagine a tutta larghezza con titolo della pagina e sottotitolo opzionale",
@@ -79,7 +109,7 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Titolo", "type": "string", "required": true },
+						{ "slug": "heading", "label": "Titolo", "type": "string" },
 						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
 						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
 						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
@@ -552,8 +582,7 @@
 					"type": "blocks",
 					"validation": {
 						"allowedTypes": [
-							"editorial_hero_bleed",
-							"editorial_hero_split",
+							"editorial_hero",
 							"editorial_prose",
 							"editorial_split",
 							"editorial_image",
@@ -1813,9 +1842,10 @@
 					"title": "Training for companies",
 					"content": [
 						{
-							"_type": "editorial_hero_bleed",
+							"_type": "editorial_hero",
 							"_version": 1,
-							"_key": "training-en-hero-bleed",
+							"_key": "training-en-hero",
+							"layout": "bleed",
 							"subtitle": "Food culture for teams and professionals. Paths and meetings built around food culture — placeholder to replace.",
 							"image": {
 								"$media": {
@@ -1869,9 +1899,10 @@
 					"title": "Formazione per aziende",
 					"content": [
 						{
-							"_type": "editorial_hero_bleed",
+							"_type": "editorial_hero",
 							"_version": 1,
-							"_key": "training-it-hero-bleed",
+							"_key": "training-it-hero",
+							"layout": "bleed",
 							"subtitle": "Cultura del cibo per team e professionisti. Percorsi e incontri costruiti intorno alla cultura del cibo — placeholder da sostituire.",
 							"image": {
 								"$media": {
@@ -1924,9 +1955,10 @@
 					"title": "About",
 					"content": [
 						{
-							"_type": "editorial_hero_split",
+							"_type": "editorial_hero",
 							"_version": 1,
-							"_key": "about-en-hero-split",
+							"_key": "about-en-hero",
+							"layout": "split",
 							"subtitle": "Food, stories, and places",
 							"image_first": true,
 							"image": {
@@ -1969,9 +2001,10 @@
 					"title": "Chi siamo",
 					"content": [
 						{
-							"_type": "editorial_hero_split",
+							"_type": "editorial_hero",
 							"_version": 1,
-							"_key": "about-it-hero-split",
+							"_key": "about-it-hero",
+							"layout": "split",
 							"subtitle": "Cibo, storie e luoghi",
 							"image": {
 								"$media": {
