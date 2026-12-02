@@ -4,17 +4,13 @@ import {
 	decodeSlug,
 	getSiteSettings,
 } from "emdash";
-import { PortableText } from "emdash/ui";
-import ChevronDown from "@lucide/astro/icons/chevron-down";
 import Base from "../../layouts/base.astro";
-import SchedaTourHeroPrenotaSplit from "../../components/scheda-tour/scheda-tour-hero-prenota-split.astro";
+import SchedaTour from "../../components/scheda-tour/scheda-tour.astro";
 import {
 	getEmDashEntryWithFallback,
 	resolveLocale,
-	t,
 } from "../../i18n/utils";
 import { resolveStarterSiteIdentity } from "../../utils/site-identity";
-import { buildSchedaTour } from "../../utils/scheda-tour";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -47,8 +43,6 @@ const seo = getSeoMeta(tour, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
-
-const scheda = buildSchedaTour(tour, siteGlobals, locale);
 ---
 
 <Base
@@ -59,220 +53,5 @@ const scheda = buildSchedaTour(tour, siteGlobals, locale);
 	image={seo.ogImage}
 	content={{ collection: "tours", id: tour.data.id, slug }}
 >
-	<article class="shell scheda-tour">
-		<SchedaTourHeroPrenotaSplit {...scheda.hero}>
-			{
-				scheda.content && (
-					<section
-						class="scheda-tour__content"
-						aria-labelledby="tour-content-heading"
-						{...scheda.content.edit}
-					>
-						<h2 id="tour-content-heading" class="type-h3 scheda-tour__content-title">
-							{t(locale, "tourBodyHeading")}
-						</h2>
-						<PortableText value={scheda.content.value} />
-					</section>
-				)
-			}
-			{
-				scheda.faq && (
-					<section
-						class="scheda-tour__faq"
-						aria-labelledby="tour-faq-heading"
-						{...scheda.faq.edit}
-					>
-						<h2 id="tour-faq-heading" class="type-h3 scheda-tour__faq-title">
-							{t(locale, "faqHeading")}
-						</h2>
-						<div class="scheda-tour__faq-list">
-							{scheda.faq.items.map((item) => (
-								<details class="scheda-tour__faq-item">
-									<summary>
-										<span>{item.question}</span>
-										<ChevronDown
-											class="scheda-tour__faq-icon"
-											size={16}
-											stroke-width={1.75}
-											aria-hidden="true"
-										/>
-									</summary>
-									<div class="scheda-tour__faq-panel">
-										<p class="type-body">{item.answer}</p>
-									</div>
-								</details>
-							))}
-						</div>
-					</section>
-				)
-			}
-		</SchedaTourHeroPrenotaSplit>
-	</article>
+	<SchedaTour tour={tour} globals={siteGlobals} />
 </Base>
-
-<style>
-	.scheda-tour {
-		padding-block: 0 4rem;
-	}
-
-	.scheda-tour__content {
-		margin-top: 4rem;
-		max-width: var(--measure);
-		font-size: 1rem;
-		color: var(--muted);
-	}
-
-	.scheda-tour__content-title,
-	.scheda-tour__faq-title {
-		margin: 0;
-		color: var(--title);
-	}
-
-	/* Content body has no top padding; FAQ summary has 1rem — compensate so gaps match. */
-	.scheda-tour__content-title {
-		margin-bottom: 1.25rem;
-	}
-
-	.scheda-tour__faq-title {
-		margin-bottom: 0.25rem;
-	}
-
-	.scheda-tour__content :global(p) {
-		margin-bottom: 1.1em;
-	}
-
-	.scheda-tour__content :global(h2:not(.scheda-tour__content-title)),
-	.scheda-tour__content :global(h3) {
-		color: var(--title);
-		margin: 1.6em 0 0.5em;
-	}
-
-	.scheda-tour__faq {
-		margin-top: 4rem;
-		max-width: var(--measure);
-	}
-
-	.scheda-tour__faq-list {
-		display: grid;
-		gap: 0;
-	}
-
-	.scheda-tour__faq-item {
-		border-bottom: 1px solid var(--line);
-	}
-
-	.scheda-tour__faq-item:last-child {
-		border-bottom: 0;
-	}
-
-	.scheda-tour__faq-item summary {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		cursor: pointer;
-		list-style: none;
-		padding-block: 1rem;
-		font-family: var(--font-body);
-		font-size: 1rem;
-		letter-spacing: 0;
-		color: var(--ink);
-	}
-
-	.scheda-tour__faq-item summary:hover > span {
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
-	}
-
-	.scheda-tour__faq-item summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.scheda-tour__faq-icon {
-		flex-shrink: 0;
-		color: var(--muted);
-		transition: transform 200ms ease;
-	}
-
-	.scheda-tour__faq-item[open] .scheda-tour__faq-icon {
-		transform: rotate(180deg);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.scheda-tour__faq-icon {
-			transition: none;
-		}
-	}
-
-	.scheda-tour__faq-panel {
-		overflow: hidden;
-	}
-
-	.scheda-tour__faq-item p {
-		margin: 0 0 1.25rem;
-		font-size: 1rem;
-		color: var(--muted);
-	}
-</style>
-
-<script>
-	import { animate } from "animejs";
-
-	const reduceMotion = window.matchMedia(
-		"(prefers-reduced-motion: reduce)",
-	).matches;
-
-	document.querySelectorAll(".scheda-tour__faq-item").forEach((node) => {
-		if (!(node instanceof HTMLDetailsElement)) return;
-		const panel = node.querySelector(".scheda-tour__faq-panel");
-		if (!(panel instanceof HTMLElement)) return;
-		if (node.dataset.faqAnim === "1") return;
-		node.dataset.faqAnim = "1";
-		if (reduceMotion) return;
-
-		let busy = false;
-
-		node.addEventListener("click", (event) => {
-			const summary = node.querySelector("summary");
-			if (
-				!summary ||
-				!(event.target instanceof Node) ||
-				!summary.contains(event.target)
-			) {
-				return;
-			}
-			event.preventDefault();
-			if (busy) return;
-			busy = true;
-
-			if (node.open) {
-				const from = panel.getBoundingClientRect().height;
-				panel.style.height = `${from}px`;
-				animate(panel, {
-					height: "0px",
-					duration: 280,
-					ease: "outQuart",
-					onComplete: () => {
-						node.open = false;
-						panel.style.height = "";
-						busy = false;
-					},
-				});
-				return;
-			}
-
-			node.open = true;
-			const to = panel.scrollHeight;
-			panel.style.height = "0px";
-			animate(panel, {
-				height: `${to}px`,
-				duration: 320,
-				ease: "outExpo",
-				onComplete: () => {
-					panel.style.height = "";
-					busy = false;
-				},
-			});
-		});
-	});
-</script>

@@ -1,6 +1,7 @@
 /**
  * Modello Scheda Tour: assemble gallery, specs, Prenotazione URL, body, and FAQ
- * from a Tour + Impostazioni sito + locale. The route loads and renders only.
+ * from a Tour + Impostazioni sito + locale. The presentation module consumes it;
+ * the route loads and does SEO only.
  */
 import type { SiteGlobal, Tour } from "../../emdash-env";
 import {
