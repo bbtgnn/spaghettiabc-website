@@ -40,6 +40,10 @@ _Avoid_: lista tour; product listing; «catalogo» per indicare una collection C
 La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione).
 _Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
 
+**Modello Scheda Tour**:
+Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. La route carica e renderizza; non assembla.
+_Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
+
 **Impostazioni sito**:
 Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, e simili). Non è una pagina pubblica.
 _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config
