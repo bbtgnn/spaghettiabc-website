@@ -1,11 +1,14 @@
 import {
-	getEmDashEntry,
 	getMenuWithCacheHint,
 	getSiteSettingsWithCacheHint,
 	type CacheHint,
 	type MenuItem,
 } from "emdash";
 import type { Locale } from "../../i18n/ui.ts";
+import {
+	loadImpostazioniSito,
+	toSiteChromeGlobalsSource,
+} from "../impostazioni-sito/load.ts";
 import {
 	resolveStarterSiteIdentity,
 	type SiteIdentity,
@@ -82,8 +85,7 @@ async function defaultLoadSiteGlobals(locale: Locale): Promise<{
 	data?: SiteGlobalsBusinessSource | null;
 	cacheHint: CacheHint;
 }> {
-	const result = await getEmDashEntry("site_globals", "site", { locale });
-	return { data: result.entry?.data ?? null, cacheHint: result.cacheHint };
+	return toSiteChromeGlobalsSource(await loadImpostazioniSito(locale));
 }
 
 function trimOrNull(value: string | null | undefined): string | null {
