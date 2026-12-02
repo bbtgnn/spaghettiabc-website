@@ -1,6 +1,14 @@
 ---
-import { defineBlockComponents, type BlockComponent } from "emdash/ui";
+import {
+	defineBlockComponents,
+	type BlockComponent,
+	type BlockComponents,
+} from "emdash/ui";
 import type { LibriComposedBodyBlock, PageContentBlock } from "../../emdash-env";
+import {
+	EDITORIAL_HERO_TYPE,
+	type EditorialKitType,
+} from "./editorial-kit-membership";
 import EditorialHero from "./blocks/editorial-hero.astro";
 import EditorialProse from "./blocks/editorial-prose.astro";
 import EditorialSplit from "./blocks/editorial-split.astro";
@@ -14,8 +22,6 @@ export type EditorialKitBlock = LibriComposedBodyBlock;
 
 /** Pages content = kit + pages-only `editorial_hero` (ADR-0010). */
 export type EditorialPageBlock = PageContentBlock;
-
-const HERO_TYPE = "editorial_hero" as const;
 
 type PageBlockComponent = BlockComponent<PageContentBlock> &
 	((props: {
@@ -47,25 +53,24 @@ type Props =
 			value?: readonly EditorialKitBlock[] | null;
 	  };
 
-const kitComponents = defineBlockComponents<EditorialKitBlock>({
+// One kit registry → both maps; membership types come from editorial-kit-membership.
+const kitRegistry = {
 	editorial_prose: EditorialProse,
 	editorial_split: EditorialSplit,
 	editorial_image: EditorialImage,
 	editorial_gallery: EditorialGallery,
 	editorial_quote: EditorialQuote,
 	editorial_duo: EditorialDuo,
-});
+} satisfies Record<EditorialKitType, unknown>;
 
-// Page map listed in full (not spread from kit) so `_type` stays a PageContentBlock key.
+const kitComponents = defineBlockComponents<EditorialKitBlock>(kitRegistry);
+
+// Page = pages-only hero + kit. Cast: Page* / Libri* block shapes are parallel
+// aliases from emdash-env; components are shared across both fields.
 const pageComponents = defineBlockComponents<PageContentBlock>({
-	editorial_hero: EditorialHero,
-	editorial_prose: EditorialProse,
-	editorial_split: EditorialSplit,
-	editorial_image: EditorialImage,
-	editorial_gallery: EditorialGallery,
-	editorial_quote: EditorialQuote,
-	editorial_duo: EditorialDuo,
-});
+	[EDITORIAL_HERO_TYPE]: EditorialHero,
+	...kitRegistry,
+} as BlockComponents<PageContentBlock>);
 
 type PageEntry = {
 	block: PageContentBlock;
@@ -118,7 +123,7 @@ if (props.mode === "page") {
 	}
 
 	for (const entry of entries) {
-		if (entry.block._type === HERO_TYPE) {
+		if (entry.block._type === EDITORIAL_HERO_TYPE) {
 			pageSegments.push({ kind: "hero", entry });
 			continue;
 		}
@@ -131,7 +136,7 @@ if (props.mode === "page") {
 	}
 
 	const hasLeadingHero =
-		entries.length > 0 && entries[0]!.block._type === HERO_TYPE;
+		entries.length > 0 && entries[0]!.block._type === EDITORIAL_HERO_TYPE;
 	showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
 } else {
 	const blocks: readonly EditorialKitBlock[] = Array.isArray(props.value)
