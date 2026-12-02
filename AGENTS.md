@@ -35,6 +35,7 @@ Spaghetti ABC is Flavia Giordano's site (Tour, Libro, Formazione) built on EmDas
 - **The `plugins/` packages** → `creating-plugins` skill.
 - **EmDash CLI (content, media, types, export)** → `emdash-cli` skill.
 - **Staging, deploy, D1 migrations, schema loop** → [`DEPLOY.md`](DEPLOY.md).
+- **Wipe staging D1 / stuck migrate lock** → [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md), [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md).
 
 ## Invariants
 

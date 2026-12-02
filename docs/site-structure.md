@@ -32,5 +32,5 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.
 - A new homepage field goes right after its `form_heading_*` marker in the field array ([ADR-0006](adr/0006-form-headings.md)).
-- On a database that already has content (staging D1), seeding appends new fields at the end of the editor, and flipping `translatable` on an existing field needs a wipe and reseed. Run `npx emdash export-seed` before anything destructive.
+- On a database that already has content (staging D1), seeding appends new fields at the end of the editor, and flipping `translatable` on an existing field needs a wipe and reseed. Run `npx emdash export-seed` before anything destructive. Staging D1 wipe (same DB id): [`ops/wipe-staging.md`](ops/wipe-staging.md).
 - `npx emdash types` writes `.emdash/types.ts`; the root `emdash-env.d.ts` regenerates only when the dev server starts.

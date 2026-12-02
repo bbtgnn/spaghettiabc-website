@@ -229,6 +229,8 @@ After that, every push to `main` deploys the same way.
 | CI deploy | push to `main` or workflow_dispatch |
 | Admin (staging) | `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin` |
 | Pull content to local | `emdash site export` from staging → `site import` into an **empty** local content area |
+| Wipe staging D1 | [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md) (same DB id; then Sito vuoto) |
+| Stuck migrate lock | [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) (`--take-over-lock`) |
 
 ### Content pull (staging → local)
 
@@ -323,6 +325,8 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 | Zone resource required on API token | Include → **All zones** |
 | `CLOUDFLARE_API_TOKEN is required for D1 migrations` | Export token in shell; OAuth login alone is not enough |
 | CI migrate fingerprint mismatch | Re-run `--status`, update `EMDASH_TARGET_FINGERPRINT` |
+| Migration lock has been held since… | No other migrate running → [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) |
+| Site package import: target not empty / cannot receive import | Wipe or empty content; if only seed relations remain, see [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md#site-import-after-wipe) |
 | Install scripts warning (esbuild/workerd/fsevents) | Repo `package.json` → `allowScripts` (shared); re-approve pins after upgrades |
 
 ---
