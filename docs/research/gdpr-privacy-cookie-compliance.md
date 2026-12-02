@@ -114,7 +114,7 @@ Domains listed only where they appear in code/seed or are vendor-documented for 
 | **Formazione** `/training` | Same | Content media only | None | No form in `src/` |
 | **Admin** `/_emdash/admin` | EmDash UI + APIs | Google OAuth/`mybusiness.googleapis.com` on **sync** (server); not visitor marketing path | Session cookies (**names unknown** in repo); `SESSION` KV | Editor accounts; OAuth secrets |
 
-**Header/footer:** `site-header.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
+**Header/footer:** `site-chrome/site-chrome.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
 
 **EmDashHead / BodyStart / BodyEnd** (`base.astro`): markup from `emdash` package — **not inspectable in this workspace without package sources** → Network/HTML unknown.
 
