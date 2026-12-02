@@ -1,5 +1,4 @@
 ---
-import { getSiteSettings } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../layouts/base.astro";
 import SezioneDicono from "../components/sezione-dicono.astro";
@@ -13,10 +12,13 @@ import {
 	resolveLocale,
 	t,
 } from "../i18n/utils";
+import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
 import { getTourGoogleSocialProof } from "../utils/tour-google-social-proof";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
 const locale = resolveLocale(Astro.currentLocale);
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: home, cacheHint } = await getEmDashEntryWithFallback(
 	"homepage",
 	"home",
@@ -29,9 +31,8 @@ if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 }
 
-const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
-	await getSiteSettings(),
-);
+const chromeFrame = await chromeFramePromise;
+const { siteTitle, siteTagline } = chromeFrame.identity;
 
 const featuredTours = home?.references?.featured_tours?.entries ?? [];
 const books = home?.references?.featured_books?.entries ?? [];
@@ -52,6 +53,7 @@ const bookHref = `${localePath(locale, "/")}#libro`;
 <Base
 	title={pageTitle}
 	description={pageDescription}
+	chromeFrame={chromeFrame}
 	content={home
 		? { collection: "homepage", id: home.data.id, slug: home.id }
 		: undefined}

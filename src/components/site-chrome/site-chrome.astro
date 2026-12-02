@@ -1,12 +1,15 @@
 ---
-import { getMenuWithCacheHint, getTranslations } from "emdash";
+import { getTranslations } from "emdash";
 import { locales, type Locale } from "../../i18n/ui";
 import { localePath, resolveLocale, t } from "../../i18n/utils";
 import { localeSwitchHref } from "../../utils/site-chrome/locale-switch-href";
+import type { SiteChromeNavItem } from "../../utils/site-chrome/load-frame";
 
 interface Props {
 	siteTitle: string;
 	siteLogo?: { url?: string; alt?: string | null } | null;
+	/** Primary nav from loadSiteChromeFrame (paired with identity at that seam). */
+	navItems: SiteChromeNavItem[];
 	currentPath: string;
 	locale?: string;
 	/** When set, switcher prefers paired translation slug (ADR 0007). */
@@ -16,21 +19,12 @@ interface Props {
 const {
 	siteTitle,
 	siteLogo,
+	navItems,
 	currentPath,
 	locale: localeProp,
 	content,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-
-const menuResult = await getMenuWithCacheHint("primary", { locale });
-if (Astro.cache?.enabled) {
-	Astro.cache.set(menuResult.cacheHint);
-}
-
-const navItems = (menuResult.data?.items ?? []).map((item) => ({
-	...item,
-	url: localePath(locale, item.url),
-}));
 const homeHref = localePath(locale, "/");
 
 const isActive = (url: string) => {

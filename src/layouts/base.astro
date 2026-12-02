@@ -1,11 +1,13 @@
 ---
-import { getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import DevPreviewDock from "../components/dev-preview-dock.astro";
 import SiteChrome from "../components/site-chrome/site-chrome.astro";
-import { resolveLocale, t } from "../i18n/utils";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { localePath, resolveLocale, t } from "../i18n/utils";
+import {
+	loadSiteChromeFrame,
+	type SiteChromeFrame,
+} from "../utils/site-chrome/load-frame";
 import "../styles/theme.css";
 
 const isDev = import.meta.env.DEV;
@@ -24,6 +26,11 @@ interface Props {
 	overlayHeader?: boolean;
 	/** Content ref for plugin page contributions and Site Chrome locale switch. */
 	content?: { collection: string; id: string; slug?: string | null };
+	/**
+	 * Preloaded shell frame (identity + primary nav). Pages that need siteTitle
+	 * for SEO should load once and pass it so Base does not fetch again.
+	 */
+	chromeFrame?: SiteChromeFrame;
 }
 
 const {
@@ -33,16 +40,19 @@ const {
 	image,
 	canonical,
 	content,
+	chromeFrame: chromeFrameProp,
 } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const settingsResult = await getSiteSettingsWithCacheHint();
+const chromeFrame =
+	chromeFrameProp ??
+	(await loadSiteChromeFrame(locale, { localizePath: localePath }));
 if (Astro.cache?.enabled) {
-	Astro.cache.set(settingsResult.cacheHint);
+	for (const hint of chromeFrame.cacheHints) {
+		Astro.cache.set(hint);
+	}
 }
 
-const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
-	settingsResult.data,
-);
+const { siteTitle, siteTagline, siteLogo } = chromeFrame.identity;
 const titleIncludesSiteName =
 	title === siteTitle ||
 	title.endsWith(` | ${siteTitle}`) ||
@@ -188,6 +198,7 @@ const pageCtx = createPublicPageContext({
 		<SiteChrome
 			siteTitle={siteTitle}
 			siteLogo={siteLogo}
+			navItems={chromeFrame.navItems}
 			currentPath={currentPath}
 			locale={locale}
 			content={content}

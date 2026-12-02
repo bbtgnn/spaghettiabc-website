@@ -1,9 +1,5 @@
 ---
-import {
-	decodeSlug,
-	getSeoMeta,
-	getSiteSettings,
-} from "emdash";
+import { decodeSlug, getSeoMeta } from "emdash";
 import { Image } from "emdash/ui";
 import EditorialBlocks from "../../components/editorial-blocks.astro";
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
@@ -15,7 +11,7 @@ import {
 	resolveLocale,
 	t,
 } from "../../i18n/utils";
-import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -24,6 +20,9 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: book, cacheHint } = await getEmDashEntryWithFallback(
 	"libri",
 	slug,
@@ -43,10 +42,10 @@ const buyUrl = book.data.buy_url?.trim();
 const buyLabel = book.data.buy_label?.trim() || t(locale, "libroBuyDefault");
 const libroHref = `${localePath(locale, "/")}#libro`;
 
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const chromeFrame = await chromeFramePromise;
 const path = Astro.url.pathname.replace(/\/$/, "");
 const seo = getSeoMeta(book, {
-	siteTitle,
+	siteTitle: chromeFrame.identity.siteTitle,
 	siteUrl: Astro.url.origin,
 	path,
 });
@@ -58,6 +57,7 @@ const seo = getSeoMeta(book, {
 	description={seo.description}
 	canonical={seo.canonical}
 	image={seo.ogImage}
+	chromeFrame={chromeFrame}
 	content={{ collection: "libri", id: book.data.id, slug: book.id }}
 >
 	<article class="scheda-edizione">
