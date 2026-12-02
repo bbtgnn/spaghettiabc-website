@@ -7,7 +7,7 @@ import {
 	TIME_SELECT_HEIGHT_PX,
 	transition,
 	type CalendlyEmbedPhaseState,
-} from "./calendly-embed-phase.ts";
+} from "./phase.ts";
 
 function calendarReady(
 	calendarReported: number | null = null,
@@ -19,7 +19,7 @@ function calendarReady(
 	};
 }
 
-describe("calendly-embed-phase transition", () => {
+describe("calendly-embed phase transition", () => {
 	it("event_type_viewed → calendar shell at forced height", () => {
 		const { state, command } = transition(initialCalendlyEmbedPhaseState, {
 			type: "event_type_viewed",

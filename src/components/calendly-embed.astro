@@ -1,5 +1,10 @@
 ---
 import { resolveLocale, t } from "../i18n/utils";
+import {
+	buildCalendlyEmbedUrl,
+	CALENDLY_FALLBACK_PRIMARY_COLOR,
+	CALENDLY_FALLBACK_TEXT_COLOR,
+} from "../utils/calendly-embed/url";
 
 interface Props {
 	url: string;
@@ -14,33 +19,14 @@ const iframeTitle = t(locale, "calendlyIframeTitle");
 const loadingLabel = t(locale, "calendlyLoading");
 
 /**
- * SSR fallback only — client boot overwrites from live `--accent` / `--ink`.
- * Hex without #. https://calendly.com/help/how-to-customize-your-embed
- */
-const CALENDLY_TEXT_COLOR = "101010";
-const CALENDLY_PRIMARY_COLOR = "c43c2c";
-
-/**
- * Event-type + landing/team hide flags so either URL shape drops chrome details.
- * Colors are refreshed from CSS tokens on the client before initInlineWidget.
+ * SSR fallback colors only — client boot overwrites from live `--accent` / `--ink`.
  * https://calendly.com/help/how-to-customize-your-embed
  */
-function withCalendlyEmbedParams(raw: string, label: string): string {
-	try {
-		const parsed = new URL(raw);
-		parsed.searchParams.set("hide_event_type_details", "1");
-		parsed.searchParams.set("hide_landing_page_details", "1");
-		parsed.searchParams.set("hide_gdpr_banner", "1");
-		parsed.searchParams.set("text_color", CALENDLY_TEXT_COLOR);
-		parsed.searchParams.set("primary_color", CALENDLY_PRIMARY_COLOR);
-		parsed.searchParams.set("button_text", label);
-		return parsed.toString();
-	} catch {
-		return raw;
-	}
-}
-
-const embedUrl = withCalendlyEmbedParams(url, buttonText);
+const embedUrl = buildCalendlyEmbedUrl(url, {
+	buttonText,
+	primaryColor: CALENDLY_FALLBACK_PRIMARY_COLOR,
+	textColor: CALENDLY_FALLBACK_TEXT_COLOR,
+});
 ---
 
 <!--

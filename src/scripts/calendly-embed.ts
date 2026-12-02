@@ -8,7 +8,13 @@ import {
 	type CalendlyEmbedPhaseCommand,
 	type CalendlyEmbedPhaseEvent,
 	type CalendlyEmbedPhaseState,
-} from "../utils/calendly-embed-phase.ts";
+} from "../utils/calendly-embed/phase.ts";
+import {
+	buildCalendlyEmbedUrl,
+	CALENDLY_FALLBACK_PRIMARY_COLOR,
+	CALENDLY_FALLBACK_TEXT_COLOR,
+	cssColorToCalendlyHex,
+} from "../utils/calendly-embed/url.ts";
 
 const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
 /** Wait for Calendly height to settle before animating. */
@@ -27,17 +33,29 @@ type HeightAnim = {
 	then?: (onFulfilled?: () => void) => Promise<unknown>;
 };
 
-type HostState = HTMLElement & {
-	__calendlyHeightAnim?: HeightAnim;
+/** Per-host runtime — kept off the element so the DOM adapter owns the state. */
+type HostRuntime = {
+	heightAnim?: HeightAnim;
 	/** True after the first successful reveal — never show spinner again. */
-	__calendlyRevealed?: boolean;
-	__calendlyPendingHeight?: number | null;
-	__calendlyPendingPolicy?: CalendlyEmbedHeightPolicy | null;
-	__calendlyHeightTimer?: ReturnType<typeof setTimeout> | null;
-	__calendlyTargetHeight?: number | null;
-	__calendlyHeightGen?: number;
-	__calendlyPhaseState?: CalendlyEmbedPhaseState;
+	revealed?: boolean;
+	pendingHeight?: number | null;
+	pendingPolicy?: CalendlyEmbedHeightPolicy | null;
+	heightTimer?: ReturnType<typeof setTimeout> | null;
+	targetHeight?: number | null;
+	heightGen?: number;
+	phaseState?: CalendlyEmbedPhaseState;
 };
+
+const hostRuntime = new WeakMap<HTMLElement, HostRuntime>();
+
+function runtimeOf(host: HTMLElement): HostRuntime {
+	let runtime = hostRuntime.get(host);
+	if (!runtime) {
+		runtime = {};
+		hostRuntime.set(host, runtime);
+	}
+	return runtime;
+}
 
 declare global {
 	interface Window {
@@ -48,14 +66,12 @@ declare global {
 				resize?: boolean;
 			}) => void;
 		};
-		__spaghettiBootCalendly?: (
-			root?: ParentNode,
-			opts?: { force?: boolean },
-		) => void;
-		__spaghettiCalendlyMsgBound?: boolean;
-		__spaghettiCalendlyColorWatch?: boolean;
 	}
 }
+
+/** Module-scoped boot guards (ES module is a singleton). */
+let messageListenerBound = false;
+let colorWatchBound = false;
 
 function isCalendlyOrigin(origin: string) {
 	if (!origin) return false;
@@ -123,8 +139,9 @@ function lockIframeScroll(host: HTMLElement) {
 	});
 }
 
-function revealReady(host: HostState) {
-	host.__calendlyRevealed = true;
+function revealReady(host: HTMLElement) {
+	const runtime = runtimeOf(host);
+	runtime.revealed = true;
 	host.classList.add("is-ready");
 	host.classList.remove("is-enhancing");
 	hideSpinner(host);
@@ -137,30 +154,32 @@ function parseHeightPx(raw: string | undefined) {
 	return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-function clearHeightDebounce(host: HostState) {
-	if (host.__calendlyHeightTimer) {
-		clearTimeout(host.__calendlyHeightTimer);
-		host.__calendlyHeightTimer = null;
+function clearHeightDebounce(host: HTMLElement) {
+	const runtime = runtimeOf(host);
+	if (runtime.heightTimer) {
+		clearTimeout(runtime.heightTimer);
+		runtime.heightTimer = null;
 	}
 }
 
-function applyHostHeight(host: HostState, heightPx: number) {
+function applyHostHeight(host: HTMLElement, heightPx: number) {
+	const runtime = runtimeOf(host);
 	const target = Math.ceil(heightPx + HEIGHT_BUFFER_PX);
 	const from = host.getBoundingClientRect().height || BASE_HEIGHT_PX;
 
 	// Capture current height before cancel — WAAPI cancel can revert styles.
-	const prev = host.__calendlyHeightAnim;
+	const prev = runtime.heightAnim;
 	prev?.commitStyles?.();
 	prev?.pause?.();
 	prev?.cancel?.();
 
-	host.__calendlyTargetHeight = heightPx;
-	const gen = (host.__calendlyHeightGen ?? 0) + 1;
-	host.__calendlyHeightGen = gen;
-	const firstReveal = !host.__calendlyRevealed;
+	runtime.targetHeight = heightPx;
+	const gen = (runtime.heightGen ?? 0) + 1;
+	runtime.heightGen = gen;
+	const firstReveal = !runtime.revealed;
 
 	const finish = () => {
-		if (host.__calendlyHeightGen !== gen) return;
+		if (runtime.heightGen !== gen) return;
 		host.style.height = `${target}px`;
 		revealReady(host);
 	};
@@ -184,30 +203,31 @@ function applyHostHeight(host: HostState, heightPx: number) {
 		ease: "inOutQuad",
 		onComplete: finish,
 	}) as HeightAnim;
-	host.__calendlyHeightAnim = anim;
+	runtime.heightAnim = anim;
 	anim.then?.(() => finish());
 }
 
 /** Debounce rapid page_height bursts; animate once to the latest value. */
 function scheduleHostHeight(
-	host: HostState,
+	host: HTMLElement,
 	heightPx: number,
 	policy: CalendlyEmbedHeightPolicy,
 ) {
-	host.__calendlyPendingHeight = heightPx;
-	host.__calendlyPendingPolicy = policy;
+	const runtime = runtimeOf(host);
+	runtime.pendingHeight = heightPx;
+	runtime.pendingPolicy = policy;
 	clearHeightDebounce(host);
-	host.__calendlyHeightTimer = setTimeout(() => {
-		host.__calendlyHeightTimer = null;
-		const target = host.__calendlyPendingHeight;
-		const pendingPolicy = host.__calendlyPendingPolicy ?? "content";
-		host.__calendlyPendingHeight = null;
-		host.__calendlyPendingPolicy = null;
+	runtime.heightTimer = setTimeout(() => {
+		runtime.heightTimer = null;
+		const target = runtime.pendingHeight;
+		const pendingPolicy = runtime.pendingPolicy ?? "content";
+		runtime.pendingHeight = null;
+		runtime.pendingPolicy = null;
 		if (target == null) return;
 		if (pendingPolicy === "content" && target < MIN_CONTENT_HEIGHT_PX) {
 			return;
 		}
-		if (host.__calendlyTargetHeight === target) {
+		if (runtime.targetHeight === target) {
 			revealReady(host);
 			return;
 		}
@@ -215,7 +235,7 @@ function scheduleHostHeight(
 	}, HEIGHT_DEBOUNCE_MS);
 }
 
-function applyPhaseCommand(host: HostState, command: CalendlyEmbedPhaseCommand) {
+function applyPhaseCommand(host: HTMLElement, command: CalendlyEmbedPhaseCommand) {
 	if (command.type === "noop") return;
 	if (command.type === "hold_base") {
 		host.style.height = `${BASE_HEIGHT_PX}px`;
@@ -224,66 +244,26 @@ function applyPhaseCommand(host: HostState, command: CalendlyEmbedPhaseCommand) 
 	scheduleHostHeight(host, command.heightPx, command.policy);
 }
 
-function dispatchPhaseEvent(host: HostState, event: CalendlyEmbedPhaseEvent) {
-	const current = host.__calendlyPhaseState ?? initialCalendlyEmbedPhaseState;
+function dispatchPhaseEvent(host: HTMLElement, event: CalendlyEmbedPhaseEvent) {
+	const runtime = runtimeOf(host);
+	const current = runtime.phaseState ?? initialCalendlyEmbedPhaseState;
 	const { state, command } = transition(current, event);
-	host.__calendlyPhaseState = state;
+	runtime.phaseState = state;
 	applyPhaseCommand(host, command);
-}
-
-/** CSS color → Calendly hex (no #). Supports #rgb / #rrggbb / rgb[a](). */
-function cssColorToCalendlyHex(raw: string, fallback: string) {
-	const value = raw.trim();
-	if (!value) return fallback;
-
-	const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-	if (hex) {
-		const body = hex[1];
-		if (body.length === 3) {
-			return body
-				.split("")
-				.map((ch) => `${ch}${ch}`)
-				.join("")
-				.toLowerCase();
-		}
-		return body.toLowerCase();
-	}
-
-	const rgb = value.match(
-		/^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)/i,
-	);
-	if (rgb) {
-		const toHex = (n: string) =>
-			Math.max(0, Math.min(255, Math.round(Number(n))))
-				.toString(16)
-				.padStart(2, "0");
-		return `${toHex(rgb[1])}${toHex(rgb[2])}${toHex(rgb[3])}`;
-	}
-
-	return fallback;
 }
 
 function liveSiteColors() {
 	const styles = getComputedStyle(document.documentElement);
 	return {
-		primary: cssColorToCalendlyHex(
+		primaryColor: cssColorToCalendlyHex(
 			styles.getPropertyValue("--accent"),
-			"c43c2c",
+			CALENDLY_FALLBACK_PRIMARY_COLOR,
 		),
-		text: cssColorToCalendlyHex(styles.getPropertyValue("--ink"), "101010"),
+		textColor: cssColorToCalendlyHex(
+			styles.getPropertyValue("--ink"),
+			CALENDLY_FALLBACK_TEXT_COLOR,
+		),
 	};
-}
-
-function withLiveCalendlyColors(raw: string) {
-	try {
-		const parsed = new URL(raw);
-		const { primary, text } = liveSiteColors();
-		parsed.searchParams.set("primary_color", primary);
-		parsed.searchParams.set("text_color", text);
-		return parsed.toString();
-	} catch {
-		return raw;
-	}
 }
 
 /**
@@ -298,48 +278,48 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 
 	root.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 		if (!(node instanceof HTMLElement)) return;
-		const host = node as HostState;
-		const baseUrl = host.dataset.url;
+		const baseUrl = node.dataset.url;
 		if (!baseUrl) return;
 
-		if (!opts.force && host.dataset.calendlyBooted === "1") return;
+		if (!opts.force && node.dataset.calendlyBooted === "1") return;
 
-		const embedUrl = withLiveCalendlyColors(baseUrl);
-		host.dataset.url = embedUrl;
+		const embedUrl = buildCalendlyEmbedUrl(baseUrl, liveSiteColors());
+		node.dataset.url = embedUrl;
 
-		const spinner = host.querySelector("[data-calendly-spinner]");
+		const spinner = node.querySelector("[data-calendly-spinner]");
 
-		host.replaceChildren();
+		node.replaceChildren();
 		if (spinner instanceof HTMLElement) {
-			host.appendChild(spinner);
+			node.appendChild(spinner);
 		}
-		showSpinner(host);
+		showSpinner(node);
 
-		clearHeightDebounce(host);
-		host.classList.add("is-enhancing");
-		host.classList.remove("is-ready");
-		host.__calendlyRevealed = false;
-		host.__calendlyPhaseState = { ...initialCalendlyEmbedPhaseState };
-		host.__calendlyPendingHeight = null;
-		host.__calendlyPendingPolicy = null;
-		host.__calendlyTargetHeight = null;
-		host.__calendlyHeightGen = (host.__calendlyHeightGen ?? 0) + 1;
-		host.style.height = `${BASE_HEIGHT_PX}px`;
+		const runtime = runtimeOf(node);
+		clearHeightDebounce(node);
+		node.classList.add("is-enhancing");
+		node.classList.remove("is-ready");
+		runtime.revealed = false;
+		runtime.phaseState = { ...initialCalendlyEmbedPhaseState };
+		runtime.pendingHeight = null;
+		runtime.pendingPolicy = null;
+		runtime.targetHeight = null;
+		runtime.heightGen = (runtime.heightGen ?? 0) + 1;
+		node.style.height = `${BASE_HEIGHT_PX}px`;
 
 		// resize:false — we own height; avoid Calendly’s instant snaps.
 		calendly.initInlineWidget({
 			url: embedUrl,
-			parentElement: host,
+			parentElement: node,
 			resize: false,
 		});
-		lockIframeScroll(host);
-		host.dataset.calendlyBooted = "1";
+		lockIframeScroll(node);
+		node.dataset.calendlyBooted = "1";
 	});
 }
 
 /** DEV palette / ink changes → rebuild embed with new Calendly colors. */
-if (!window.__spaghettiCalendlyColorWatch) {
-	window.__spaghettiCalendlyColorWatch = true;
+if (!colorWatchBound) {
+	colorWatchBound = true;
 	const root = document.documentElement;
 	let lastKey = `${root.getAttribute("data-palette")}|${root.getAttribute("data-ink")}`;
 	new MutationObserver(() => {
@@ -347,15 +327,15 @@ if (!window.__spaghettiCalendlyColorWatch) {
 		if (nextKey === lastKey) return;
 		lastKey = nextKey;
 		if (!document.querySelector("[data-calendly-embed]")) return;
-		window.__spaghettiBootCalendly?.(document, { force: true });
+		bootEmbeds(document, { force: true });
 	}).observe(root, {
 		attributes: true,
 		attributeFilter: ["data-palette", "data-ink"],
 	});
 }
 
-if (!window.__spaghettiCalendlyMsgBound) {
-	window.__spaghettiCalendlyMsgBound = true;
+if (!messageListenerBound) {
+	messageListenerBound = true;
 	window.addEventListener("message", (e) => {
 		if (!isCalendlyOrigin(e.origin)) return;
 		if (!isCalendlyEvent(e.data)) return;
@@ -365,9 +345,7 @@ if (!window.__spaghettiCalendlyMsgBound) {
 		if (eventName === "calendly.event_type_viewed") {
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node as HostState, {
-						type: "event_type_viewed",
-					});
+					dispatchPhaseEvent(node, { type: "event_type_viewed" });
 				}
 			});
 			return;
@@ -376,9 +354,7 @@ if (!window.__spaghettiCalendlyMsgBound) {
 		if (eventName === "calendly.date_and_time_selected") {
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node as HostState, {
-						type: "date_and_time_selected",
-					});
+					dispatchPhaseEvent(node, { type: "date_and_time_selected" });
 				}
 			});
 			return;
@@ -389,17 +365,12 @@ if (!window.__spaghettiCalendlyMsgBound) {
 			if (!heightPx) return;
 			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node as HostState, {
-						type: "page_height",
-						heightPx,
-					});
+					dispatchPhaseEvent(node, { type: "page_height", heightPx });
 				}
 			});
 		}
 	});
 }
-
-window.__spaghettiBootCalendly = bootEmbeds;
 
 const existing = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
 if (existing) {
