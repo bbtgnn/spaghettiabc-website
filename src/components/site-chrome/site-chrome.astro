@@ -77,8 +77,8 @@ const brandParts = [...siteTitle].map((char) => {
 });
 ---
 
-<header class="site-header">
-	<div class="site-header__inner">
+<header class="site-chrome">
+	<div class="site-chrome__inner">
 		<a
 			class="site-brand"
 			href={homeHref}
@@ -104,7 +104,7 @@ const brandParts = [...siteTitle].map((char) => {
 			}
 		</a>
 
-		<div class="site-header__end">
+		<div class="site-chrome__end">
 			<nav class="site-nav" aria-label={t(locale, "navPrimary")}>
 				{
 					navItems.map((item) => (
@@ -150,14 +150,14 @@ const brandParts = [...siteTitle].map((char) => {
 
 			<button
 				type="button"
-				class="site-header__menu-toggle"
+				class="site-chrome__menu-toggle"
 				aria-controls="mobile-menu"
 				aria-expanded="false"
 				aria-haspopup="dialog"
 				data-mobile-menu-open
 			>
 				<span class="sr-only">{t(locale, "openMenu")}</span>
-				<span class="site-header__burger" aria-hidden="true">
+				<span class="site-chrome__burger" aria-hidden="true">
 					<span></span>
 					<span></span>
 				</span>
@@ -251,13 +251,104 @@ const brandParts = [...siteTitle].map((char) => {
 </div>
 
 <style>
-	.site-header__end {
+	.site-chrome {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background-color: var(--canvas);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.site-chrome__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		height: 4.5rem;
+		max-width: var(--shell);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+
+	.site-brand {
+		display: inline-block;
+		width: fit-content;
+		max-width: 100%;
+		font-family: var(--font-display);
+		font-size: 1.1875rem;
+		font-weight: var(--font-brand-weight);
+		letter-spacing: -0.01em;
+		text-decoration: none;
+		color: var(--title);
+		background-image: linear-gradient(currentColor, currentColor);
+		background-repeat: no-repeat;
+		background-position: 0 100%;
+		background-size: 0% 1px;
+		transition:
+			background-size 380ms var(--ease-out-expo),
+			color 240ms ease;
+	}
+
+	.site-brand:hover,
+	.site-brand:focus-visible {
+		background-size: 100% 1px;
+		color: var(--accent);
+	}
+
+	.site-brand__abc {
+		display: inline-block;
+		transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+	}
+
+	.site-brand img {
+		height: 1.75rem;
+		width: auto;
+	}
+
+	.site-chrome__end {
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
-		/* Match .site-nav row gap (theme.css) between nav and lang */
+		/* Same row gap as .site-nav between nav and lang */
 		gap: 2.25rem;
 		min-width: 0;
+	}
+
+	.site-nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.75rem 2.25rem;
+	}
+
+	/* Body face + size — not UI chrome; ignores --font-ui / data-font-ui-case */
+	.site-nav a {
+		display: inline-block;
+		font-family: var(--font-body);
+		font-size: 1rem;
+		letter-spacing: -0.006em;
+		text-transform: lowercase;
+		text-decoration: none;
+		color: var(--muted);
+		background-image: linear-gradient(currentColor, currentColor);
+		background-repeat: no-repeat;
+		background-position: 0 100%;
+		background-size: 0% 1px;
+		transition:
+			background-size 380ms var(--ease-out-expo),
+			color 240ms ease;
+	}
+
+	.site-nav a::first-letter {
+		text-transform: uppercase;
+	}
+
+	.site-nav a:hover,
+	.site-nav a:focus-visible,
+	.site-nav a[aria-current="page"] {
+		background-size: 100% 1px;
+		color: var(--title);
 	}
 
 	.site-lang,
@@ -273,7 +364,7 @@ const brandParts = [...siteTitle].map((char) => {
 		padding-top: 1.5rem;
 	}
 
-	/* Match .site-nav a (theme.css): body face, muted → title + underline */
+	/* Same underline link treatment as .site-nav a (sentence case for lang labels) */
 	.site-lang a,
 	.mobile-menu__lang a {
 		display: inline-flex;
@@ -315,7 +406,7 @@ const brandParts = [...siteTitle].map((char) => {
 		user-select: none;
 	}
 
-	.site-header__menu-toggle {
+	.site-chrome__menu-toggle {
 		display: none;
 		align-items: center;
 		justify-content: center;
@@ -330,24 +421,24 @@ const brandParts = [...siteTitle].map((char) => {
 		transition: color 220ms ease;
 	}
 
-	.site-header__menu-toggle:hover {
+	.site-chrome__menu-toggle:hover {
 		color: var(--accent);
 	}
 
-	.site-header__menu-toggle:focus-visible {
+	.site-chrome__menu-toggle:focus-visible {
 		color: var(--accent);
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
 
-	.site-header__burger {
+	.site-chrome__burger {
 		display: flex;
 		width: 1.125rem;
 		flex-direction: column;
 		gap: 5px;
 	}
 
-	.site-header__burger span {
+	.site-chrome__burger span {
 		display: block;
 		height: 1px;
 		width: 100%;
@@ -355,11 +446,11 @@ const brandParts = [...siteTitle].map((char) => {
 	}
 
 	@media (max-width: 767px) {
-		.site-header__menu-toggle {
+		.site-chrome__menu-toggle {
 			display: inline-flex;
 		}
 
-		.site-header__inner :global(.site-nav) {
+		.site-nav {
 			display: none;
 		}
 	}
@@ -476,6 +567,27 @@ const brandParts = [...siteTitle].map((char) => {
 	@media (min-width: 768px) {
 		.mobile-menu {
 			display: none !important;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) {
+			.site-chrome {
+				animation: site-chrome-settle linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 96px;
+			}
+		}
+	}
+
+	@keyframes site-chrome-settle {
+		from {
+			background-color: transparent;
+			border-bottom-color: transparent;
+		}
+		to {
+			background-color: var(--canvas);
+			border-bottom-color: var(--line);
 		}
 	}
 </style>
