@@ -7,6 +7,7 @@ import EditorialSplit from "./blocks/editorial-split.astro";
 import EditorialImage from "./blocks/editorial-image.astro";
 import EditorialGallery from "./blocks/editorial-gallery.astro";
 import EditorialQuote from "./blocks/editorial-quote.astro";
+import EditorialDuo from "./blocks/editorial-duo.astro";
 
 /** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
 export type EditorialBlock = PageContentBlock | LibriComposedBodyBlock;
@@ -36,6 +37,7 @@ const components = defineBlockComponents<PageContentBlock>({
 	editorial_image: EditorialImage,
 	editorial_gallery: EditorialGallery,
 	editorial_quote: EditorialQuote,
+	editorial_duo: EditorialDuo,
 });
 
 const { value, pageTitle, pageTitleEdit } = Astro.props;

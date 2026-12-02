@@ -29,14 +29,38 @@
 							"required": true,
 							"defaultValue": "bleed",
 							"validation": {
-								"options": ["bleed", "split"]
+								"options": [
+									"bleed",
+									"split"
+								]
 							}
 						},
-						{ "slug": "subtitle", "label": "Sottotitolo", "type": "string" },
-						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
-						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "subtitle",
+							"label": "Sottotitolo",
+							"type": "string"
+						},
+						{
+							"slug": "image",
+							"label": "Immagine",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "image_caption",
+							"label": "Didascalia",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Immagine per prima",
+							"type": "boolean"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -52,8 +76,17 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "body",
+							"label": "Testo",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -69,11 +102,33 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "body", "label": "Testo", "type": "portableText", "required": true },
-						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
-						{ "slug": "image_first", "label": "Immagine per prima", "type": "boolean" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "body",
+							"label": "Testo",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "image",
+							"label": "Immagine",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "image_caption",
+							"label": "Didascalia",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Immagine per prima",
+							"type": "boolean"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -89,9 +144,22 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-						{ "slug": "image_caption", "label": "Didascalia", "type": "string" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "image",
+							"label": "Immagine",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "image_caption",
+							"label": "Didascalia",
+							"type": "string"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -107,7 +175,11 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "heading", "label": "Titolo", "type": "string" },
+						{
+							"slug": "heading",
+							"label": "Titolo",
+							"type": "string"
+						},
 						{
 							"slug": "images",
 							"label": "Immagini",
@@ -115,12 +187,25 @@
 							"required": true,
 							"validation": {
 								"subFields": [
-									{ "slug": "image", "label": "Immagine", "type": "image", "required": true },
-									{ "slug": "caption", "label": "Didascalia", "type": "string" }
+									{
+										"slug": "image",
+										"label": "Immagine",
+										"type": "image",
+										"required": true
+									},
+									{
+										"slug": "caption",
+										"label": "Didascalia",
+										"type": "string"
+									}
 								]
 							}
 						},
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -136,16 +221,38 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "quote", "label": "Citazione", "type": "text", "required": true },
-						{ "slug": "attribution", "label": "Attribuzione", "type": "string" },
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "quote",
+							"label": "Citazione",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "attribution",
+							"label": "Attribuzione",
+							"type": "string"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				},
 				{
 					"version": 2,
 					"fields": [
-						{ "slug": "quote", "label": "Citazione", "type": "text", "required": true },
-						{ "slug": "attribution", "label": "Attribuzione", "type": "string" },
+						{
+							"slug": "quote",
+							"label": "Citazione",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "attribution",
+							"label": "Attribuzione",
+							"type": "string"
+						},
 						{
 							"slug": "size",
 							"label": "Dimensione",
@@ -153,10 +260,76 @@
 							"required": true,
 							"defaultValue": "medium",
 							"validation": {
-								"options": ["small", "medium", "large"]
+								"options": [
+									"small",
+									"medium",
+									"large"
+								]
 							}
 						},
-						{ "slug": "anchor_id", "label": "ID ancora", "type": "string" }
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "editorial_duo",
+			"label": "Due colonne",
+			"description": "Colonna immagine + colonna immagine e testo",
+			"icon": "columns",
+			"category": "Editoriale",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "solo_image",
+							"label": "Immagine sola",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "solo_image_caption",
+							"label": "Didascalia immagine sola",
+							"type": "string"
+						},
+						{
+							"slug": "stack_image",
+							"label": "Immagine in colonna",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "stack_image_caption",
+							"label": "Didascalia immagine in colonna",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Testo",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "image_column_first",
+							"label": "Colonna immagine per prima",
+							"type": "boolean"
+						},
+						{
+							"slug": "stack_image_first",
+							"label": "Immagine sopra il testo",
+							"type": "boolean"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -522,7 +695,8 @@
 							"editorial_split",
 							"editorial_image",
 							"editorial_gallery",
-							"editorial_quote"
+							"editorial_quote",
+							"editorial_duo"
 						],
 						"maxItems": 40
 					}
@@ -531,9 +705,9 @@
 		},
 		{
 			"slug": "pages",
-			"label": "Pages",
-			"labelSingular": "Page",
-			"icon": "article-medium",
+			"label": "Pagine",
+			"labelSingular": "Pagina",
+			"icon": "files",
 			"sortOrder": 40,
 			"routable": true,
 			"urlPattern": "/{slug}",
@@ -564,7 +738,8 @@
 							"editorial_split",
 							"editorial_image",
 							"editorial_gallery",
-							"editorial_quote"
+							"editorial_quote",
+							"editorial_duo"
 						],
 						"maxItems": 40
 					}
@@ -1418,11 +1593,23 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "This is the International edition page for the Libro. The text is a placeholder: replace it from the admin with the definitive description of the volume.",
-											"_key": "libro-intl-en-s0"
+											"text": "The International edition of Puglia is a culinary journey through a land and its unique ingredients — written for readers who want the research in English without losing the texture of the place.",
+											"_key": "libro-intl-en-lead-s0"
 										}
 									],
-									"_key": "libro-intl-en-b0"
+									"_key": "libro-intl-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What this volume holds",
+											"_key": "libro-intl-en-lead-s1"
+										}
+									],
+									"_key": "libro-intl-en-lead-b1"
 								},
 								{
 									"_type": "block",
@@ -1430,11 +1617,263 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Chapters, previews, and publication details will go here.",
-											"_key": "libro-intl-en-s1"
+											"text": "Chapters move from markets and mills to the table: olive oil, bread, vegetables from the coast, and the people who grow and cook them. This seed page shows how the editorial blocks compose a book landing — replace the copy from the admin when the manuscript is final.",
+											"_key": "libro-intl-en-lead-s2"
 										}
 									],
-									"_key": "libro-intl-en-b1"
+									"_key": "libro-intl-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Expect short essays, producer portraits, and tasting notes that travel well for guests who discover Puglia from abroad.",
+											"_key": "libro-intl-en-lead-s3"
+										}
+									],
+									"_key": "libro-intl-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-intl-en-split",
+							"image_first": true,
+							"image_caption": "Bread as a chapter, not only a side — demo photograph",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "libro-intl-split-bread.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ingredients as characters",
+											"_key": "libro-intl-en-split-s0"
+										}
+									],
+									"_key": "libro-intl-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Each section follows one product long enough to show season, craft, and a recipe that guests can actually cook at home. The International edition keeps names bilingual where it helps — dialect beside clear English.",
+											"_key": "libro-intl-en-split-s1"
+										}
+									],
+									"_key": "libro-intl-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Who it is for",
+											"_key": "libro-intl-en-split-s2"
+										}
+									],
+									"_key": "libro-intl-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Travellers, cooks, and hospitality teams who want a portable companion after a tour — or a first map before they land in Puglia.",
+											"_key": "libro-intl-en-split-s3"
+										}
+									],
+									"_key": "libro-intl-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-intl-en-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "Open pages from the research stack — demo",
+							"stack_image_caption": "A glass on the table beside the reading",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1600&h=1067&fit=crop",
+									"alt": "Open hardcover book on a table",
+									"filename": "libro-intl-duo-solo-book.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&h=1067&fit=crop",
+									"alt": "Wine glasses and a bottle on a table",
+									"filename": "libro-intl-duo-stack-wine.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Two columns, one story",
+											"_key": "libro-intl-en-duo-s0"
+										}
+									],
+									"_key": "libro-intl-en-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The duo block pairs a full-height image with a stack of photograph and prose — useful when a chapter needs atmosphere beside a short reading note. Seed layout: image column first, text above the stack image.",
+											"_key": "libro-intl-en-duo-s1"
+										}
+									],
+									"_key": "libro-intl-en-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Swap these photographs for spreads from the finished book when print files are ready.",
+											"_key": "libro-intl-en-duo-s2"
+										}
+									],
+									"_key": "libro-intl-en-duo-b2"
+								}
+							],
+							"anchor_id": "preview"
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-intl-en-quote",
+							"quote": "A land becomes readable when you can name its ingredients out loud.",
+							"attribution": "Flavia Giordano — seed attribution",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-intl-en-image",
+							"image_caption": "Pasta as teaching material — full-width demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of pasta with tomato sauce",
+									"filename": "libro-intl-fullwidth-pasta.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-intl-en-gallery",
+							"heading": "Inside the chapters",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&h=800&fit=crop",
+											"alt": "Assorted cheeses on a board",
+											"filename": "libro-intl-gallery-cheese.jpg"
+										}
+									},
+									"caption": "Dairy from inland producers"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&h=800&fit=crop",
+											"alt": "Fresh mixed vegetables",
+											"filename": "libro-intl-gallery-veg.jpg"
+										}
+									},
+									"caption": "Market colour as a season cue"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop",
+											"alt": "Wood-fired pizza",
+											"filename": "libro-intl-gallery-pizza.jpg"
+										}
+									},
+									"caption": "Everyday tables after the essays"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Get the International edition",
+											"_key": "libro-intl-en-close-s0"
+										}
+									],
+									"_key": "libro-intl-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Use the buy button above for the shop link (placeholder URL in seed). This closing prose is layout filler — replace with shipping notes, ISBN, and language details when the edition ships.",
+											"_key": "libro-intl-en-close-s1"
+										}
+									],
+									"_key": "libro-intl-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Also available",
+											"_key": "libro-intl-en-close-s2"
+										}
+									],
+									"_key": "libro-intl-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Look for the Special edition if you want the collector format — same research, different object.",
+											"_key": "libro-intl-en-close-s3"
+										}
+									],
+									"_key": "libro-intl-en-close-b3"
 								}
 							]
 						}
@@ -1471,11 +1910,23 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Questa è la Scheda Edizione internazionale del Libro. Il testo è un placeholder: sostituiscilo dall’admin con la descrizione definitiva del volume.",
-											"_key": "libro-intl-it-s0"
+											"text": "L’edizione internazionale di Puglia è un viaggio di cucina attraverso una terra e i suoi ingredienti unici — scritta per chi vuole la ricerca in inglese senza perdere la texture del luogo.",
+											"_key": "libro-intl-it-lead-s0"
 										}
 									],
-									"_key": "libro-intl-it-b0"
+									"_key": "libro-intl-it-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cosa contiene il volume",
+											"_key": "libro-intl-it-lead-s1"
+										}
+									],
+									"_key": "libro-intl-it-lead-b1"
 								},
 								{
 									"_type": "block",
@@ -1483,11 +1934,263 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Qui andranno capitoli, anteprime e dettagli di pubblicazione.",
-											"_key": "libro-intl-it-s1"
+											"text": "I capitoli vanno dai mercati e dai frantoi alla tavola: olio, pane, ortaggi di costa e le persone che coltivano e cucinano. Questa scheda seed mostra come i blocchi editoriali compongono la landing del libro — sostituisci i testi dall’admin quando il manoscritto è definitivo.",
+											"_key": "libro-intl-it-lead-s2"
 										}
 									],
-									"_key": "libro-intl-it-b1"
+									"_key": "libro-intl-it-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Troverai saggi brevi, ritratti di produttori e note di degustazione pensate per chi scopre la Puglia dall’estero.",
+											"_key": "libro-intl-it-lead-s3"
+										}
+									],
+									"_key": "libro-intl-it-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-intl-it-split",
+							"image_first": true,
+							"image_caption": "Il pane come capitolo, non solo come contorno — foto demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Pani freschi su un tagliere di legno",
+									"filename": "libro-intl-split-bread.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Gli ingredienti come personaggi",
+											"_key": "libro-intl-it-split-s0"
+										}
+									],
+									"_key": "libro-intl-it-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ogni sezione segue un prodotto abbastanza a lungo da mostrare stagione, mestiere e una ricetta che gli ospiti possono davvero cucinare a casa. L’edizione internazionale tiene i nomi bilingui dove serve — dialetto accanto a un inglese chiaro.",
+											"_key": "libro-intl-it-split-s1"
+										}
+									],
+									"_key": "libro-intl-it-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A chi è destinata",
+											"_key": "libro-intl-it-split-s2"
+										}
+									],
+									"_key": "libro-intl-it-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Viaggiatori, cuochi e team dell’ospitalità che vogliono un compagno portatile dopo un tour — o una prima mappa prima di arrivare in Puglia.",
+											"_key": "libro-intl-it-split-s3"
+										}
+									],
+									"_key": "libro-intl-it-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-intl-it-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "Pagine aperte dalla ricerca — demo",
+							"stack_image_caption": "Un bicchiere in tavola accanto alla lettura",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1600&h=1067&fit=crop",
+									"alt": "Libro cartonato aperto su un tavolo",
+									"filename": "libro-intl-duo-solo-book.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&h=1067&fit=crop",
+									"alt": "Bicchieri e bottiglia di vino sul tavolo",
+									"filename": "libro-intl-duo-stack-wine.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Due colonne, una storia",
+											"_key": "libro-intl-it-duo-s0"
+										}
+									],
+									"_key": "libro-intl-it-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Il blocco duo affianca un’immagine a tutta altezza a una colonna con fotografia e testo — utile quando un capitolo vuole atmosfera accanto a una nota di lettura breve. Layout seed: colonna immagine per prima, testo sopra l’immagine in stack.",
+											"_key": "libro-intl-it-duo-s1"
+										}
+									],
+									"_key": "libro-intl-it-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Sostituisci queste fotografie con le pagine del libro finito quando i file di stampa sono pronti.",
+											"_key": "libro-intl-it-duo-s2"
+										}
+									],
+									"_key": "libro-intl-it-duo-b2"
+								}
+							],
+							"anchor_id": "anteprima"
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-intl-it-quote",
+							"quote": "Una terra diventa leggibile quando sai nominare ad alta voce i suoi ingredienti.",
+							"attribution": "Flavia Giordano — attribuzione seed",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-intl-it-image",
+							"image_caption": "La pasta come materiale didattico — demo a tutta larghezza",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Ciotola di pasta al pomodoro",
+									"filename": "libro-intl-fullwidth-pasta.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-intl-it-gallery",
+							"heading": "Dentro i capitoli",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&h=800&fit=crop",
+											"alt": "Formaggi assortiti su un tagliere",
+											"filename": "libro-intl-gallery-cheese.jpg"
+										}
+									},
+									"caption": "Latticini dai produttori dell’interno"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&h=800&fit=crop",
+											"alt": "Verdure fresche miste",
+											"filename": "libro-intl-gallery-veg.jpg"
+										}
+									},
+									"caption": "Il colore del mercato come segnale di stagione"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop",
+											"alt": "Pizza cotta al forno a legna",
+											"filename": "libro-intl-gallery-pizza.jpg"
+										}
+									},
+									"caption": "Tavole di tutti i giorni dopo i saggi"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-it-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prendi l’edizione internazionale",
+											"_key": "libro-intl-it-close-s0"
+										}
+									],
+									"_key": "libro-intl-it-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Usa il pulsante Acquista qui sopra per il link allo shop (URL placeholder nel seed). Questo testo di chiusura è riempitivo di layout — sostituiscilo con note di spedizione, ISBN e dettagli di lingua quando l’edizione esce.",
+											"_key": "libro-intl-it-close-s1"
+										}
+									],
+									"_key": "libro-intl-it-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Disponibile anche",
+											"_key": "libro-intl-it-close-s2"
+										}
+									],
+									"_key": "libro-intl-it-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cerca l’edizione speciale se vuoi il formato da collezione — stessa ricerca, oggetto diverso.",
+											"_key": "libro-intl-it-close-s3"
+										}
+									],
+									"_key": "libro-intl-it-close-b3"
 								}
 							]
 						}
@@ -1523,11 +2226,287 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "This is the Special edition page. Placeholder: replace title and content from the admin when the edition is ready.",
-											"_key": "libro-spec-en-s0"
+											"text": "The Special edition is the collector’s object: the same research on Puglia’s ingredients, bound for readers who want paper, ink, and a slower keep.",
+											"_key": "libro-spec-en-lead-s0"
 										}
 									],
-									"_key": "libro-spec-en-b0"
+									"_key": "libro-spec-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A volume to hold",
+											"_key": "libro-spec-en-lead-s1"
+										}
+									],
+									"_key": "libro-spec-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stories of cooking and territory sit beside photographs and short recipes. This seed page exercises the editorial kit — including the duo block with a different column order than the International edition — so designers can see both layouts.",
+											"_key": "libro-spec-en-lead-s2"
+										}
+									],
+									"_key": "libro-spec-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Replace titles, captions, and shop details from the admin when the print run is confirmed.",
+											"_key": "libro-spec-en-lead-s3"
+										}
+									],
+									"_key": "libro-spec-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-spec-en-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Tomato and oil still life — solo column demo",
+							"stack_image_caption": "Prep before a long table",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Fresh tomatoes with herbs and oil",
+									"filename": "libro-spec-duo-solo-tomatoes.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "libro-spec-duo-stack-prep.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stack first, image column second",
+											"_key": "libro-spec-en-duo-s0"
+										}
+									],
+									"_key": "libro-spec-en-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Here the duo flips: the text-and-image stack leads, and the solo photograph sits in the second column. Useful when a captioned process shot should introduce the reading before a quiet still life.",
+											"_key": "libro-spec-en-duo-s1"
+										}
+									],
+									"_key": "libro-spec-en-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Seed flags: image_column_first false, stack_image_first true — the inverse of the International edition demo.",
+											"_key": "libro-spec-en-duo-s2"
+										}
+									],
+									"_key": "libro-spec-en-duo-b2"
+								}
+							],
+							"anchor_id": "special-preview"
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-spec-en-split",
+							"image_first": false,
+							"image_caption": "A finished plate as chapter close — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=1600&h=1067&fit=crop",
+									"alt": "Grilled vegetables and protein on a plate",
+									"filename": "libro-spec-split-plate.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Paper as hospitality",
+											"_key": "libro-spec-en-split-s0"
+										}
+									],
+									"_key": "libro-spec-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The Special edition treats the book like a guest at the table: generous margins, room for notes, and images that reward a second look. Text leads in this split so the plate arrives after the argument.",
+											"_key": "libro-spec-en-split-s1"
+										}
+									],
+									"_key": "libro-spec-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Print details (seed)",
+											"_key": "libro-spec-en-split-s2"
+										}
+									],
+									"_key": "libro-spec-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Format, paper stock, and signed copies will live here — placeholder only until production locks.",
+											"_key": "libro-spec-en-split-s3"
+										}
+									],
+									"_key": "libro-spec-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-spec-en-quote",
+							"quote": "Some stories need a shelf, not a feed — this edition is for the ones you keep.",
+							"attribution": "Flavia Giordano — seed quote",
+							"size": "large"
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-spec-en-gallery",
+							"heading": "Mood from the special run",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1478144592103-25e218a04891?w=1600&h=1067&fit=crop",
+											"alt": "Brunch plate with eggs and greens",
+											"filename": "libro-spec-gallery-brunch.jpg"
+										}
+									},
+									"caption": "Morning light on a test table"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "libro-spec-gallery-salad.jpg"
+										}
+									},
+									"caption": "Colour proofs for chapter openers"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=1200&h=800&fit=crop",
+											"alt": "Spiced bowl with herbs",
+											"filename": "libro-spec-gallery-bowl.jpg"
+										}
+									},
+									"caption": "Warm tones for inland chapters"
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-spec-en-image",
+							"image_caption": "Soup as a winter chapter — full-bleed demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of soup with herbs",
+									"filename": "libro-spec-fullwidth-soup.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Reserve the Special edition",
+											"_key": "libro-spec-en-close-s0"
+										}
+									],
+									"_key": "libro-spec-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The buy button above points at a placeholder shop URL. Swap this closing copy for preorder windows, edition numbers, and gift wrapping notes when the run opens.",
+											"_key": "libro-spec-en-close-s1"
+										}
+									],
+									"_key": "libro-spec-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prefer the travel edition?",
+											"_key": "libro-spec-en-close-s2"
+										}
+									],
+									"_key": "libro-spec-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The International edition carries the same research in a format meant to move — see that page for the lighter object.",
+											"_key": "libro-spec-en-close-s3"
+										}
+									],
+									"_key": "libro-spec-en-close-b3"
 								}
 							]
 						}
@@ -1564,11 +2543,287 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Questa è la Scheda Edizione speciale. Placeholder: sostituisci titolo e contenuto dall’admin quando l’edizione è pronta.",
-											"_key": "libro-spec-it-s0"
+											"text": "L’edizione speciale è l’oggetto da collezione: la stessa ricerca sugli ingredienti della Puglia, rilegata per chi vuole carta, inchiostro e una lettura più lenta.",
+											"_key": "libro-spec-it-lead-s0"
 										}
 									],
-									"_key": "libro-spec-it-b0"
+									"_key": "libro-spec-it-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Un volume da tenere in mano",
+											"_key": "libro-spec-it-lead-s1"
+										}
+									],
+									"_key": "libro-spec-it-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Storie di cucina e territorio stanno accanto a fotografie e ricette brevi. Questa scheda seed esercita il kit editoriale — incluso il blocco duo con un ordine di colonne diverso dall’edizione internazionale — così il design può vedere entrambi i layout.",
+											"_key": "libro-spec-it-lead-s2"
+										}
+									],
+									"_key": "libro-spec-it-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Sostituisci titoli, didascalie e dettagli shop dall’admin quando la tiratura è confermata.",
+											"_key": "libro-spec-it-lead-s3"
+										}
+									],
+									"_key": "libro-spec-it-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-spec-it-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Natura morta di pomodori e olio — colonna sola demo",
+							"stack_image_caption": "Prep prima di una tavola lunga",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Pomodori freschi con erbe e olio",
+									"filename": "libro-spec-duo-solo-tomatoes.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Mani che preparano cibo sul banco di cucina",
+									"filename": "libro-spec-duo-stack-prep.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prima lo stack, poi la colonna immagine",
+											"_key": "libro-spec-it-duo-s0"
+										}
+									],
+									"_key": "libro-spec-it-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Qui il duo si inverte: guida lo stack testo-e-immagine, e la fotografia sola sta nella seconda colonna. Utile quando uno scatto di processo con didascalia deve introdurre la lettura prima di una natura morta quieta.",
+											"_key": "libro-spec-it-duo-s1"
+										}
+									],
+									"_key": "libro-spec-it-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Flag seed: image_column_first false, stack_image_first true — l’inverso della demo dell’edizione internazionale.",
+											"_key": "libro-spec-it-duo-s2"
+										}
+									],
+									"_key": "libro-spec-it-duo-b2"
+								}
+							],
+							"anchor_id": "anteprima-speciale"
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-spec-it-split",
+							"image_first": false,
+							"image_caption": "Un piatto finito come chiusura di capitolo — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=1600&h=1067&fit=crop",
+									"alt": "Verdure e proteine grigliate sul piatto",
+									"filename": "libro-spec-split-plate.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "La carta come ospitalità",
+											"_key": "libro-spec-it-split-s0"
+										}
+									],
+									"_key": "libro-spec-it-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "L’edizione speciale tratta il libro come un ospite a tavola: margini generosi, spazio per appunti e immagini che meritano un secondo sguardo. In questo split il testo guida, così il piatto arriva dopo l’argomento.",
+											"_key": "libro-spec-it-split-s1"
+										}
+									],
+									"_key": "libro-spec-it-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Dettagli di stampa (seed)",
+											"_key": "libro-spec-it-split-s2"
+										}
+									],
+									"_key": "libro-spec-it-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Formato, carta e copie firmate vivranno qui — solo placeholder finché la produzione non è chiusa.",
+											"_key": "libro-spec-it-split-s3"
+										}
+									],
+									"_key": "libro-spec-it-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-spec-it-quote",
+							"quote": "Alcune storie hanno bisogno di uno scaffale, non di un feed — questa edizione è per quelle che tieni.",
+							"attribution": "Flavia Giordano — citazione seed",
+							"size": "large"
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-spec-it-gallery",
+							"heading": "Atmosfera della tiratura speciale",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1478144592103-25e218a04891?w=1600&h=1067&fit=crop",
+											"alt": "Piatto brunch con uova e verdure",
+											"filename": "libro-spec-gallery-brunch.jpg"
+										}
+									},
+									"caption": "Luce del mattino su un tavolo di prova"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Ciotola di insalata verde fresca",
+											"filename": "libro-spec-gallery-salad.jpg"
+										}
+									},
+									"caption": "Prove colore per le aperture di capitolo"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=1200&h=800&fit=crop",
+											"alt": "Ciotola speziata con erbe",
+											"filename": "libro-spec-gallery-bowl.jpg"
+										}
+									},
+									"caption": "Toni caldi per i capitoli dell’interno"
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-spec-it-image",
+							"image_caption": "La zuppa come capitolo d’inverno — demo a tutta larghezza",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=1600&h=1067&fit=crop",
+									"alt": "Ciotola di zuppa con erbe",
+									"filename": "libro-spec-fullwidth-soup.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-it-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prenota l’edizione speciale",
+											"_key": "libro-spec-it-close-s0"
+										}
+									],
+									"_key": "libro-spec-it-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Il pulsante Acquista qui sopra punta a un URL shop placeholder. Sostituisci questo testo di chiusura con finestre di preordine, numeri di edizione e note sul packaging quando la tiratura apre.",
+											"_key": "libro-spec-it-close-s1"
+										}
+									],
+									"_key": "libro-spec-it-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Preferisci l’edizione da viaggio?",
+											"_key": "libro-spec-it-close-s2"
+										}
+									],
+									"_key": "libro-spec-it-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "L’edizione internazionale porta la stessa ricerca in un formato pensato per muoversi — vedi quella scheda per l’oggetto più leggero.",
+											"_key": "libro-spec-it-close-s3"
+										}
+									],
+									"_key": "libro-spec-it-close-b3"
 								}
 							]
 						}

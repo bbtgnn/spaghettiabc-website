@@ -133,7 +133,23 @@ export interface LibriComposedBodyEditorialQuoteV2Block {
 
 export type LibriComposedBodyEditorialQuoteBlock = LibriComposedBodyEditorialQuoteV1Block | LibriComposedBodyEditorialQuoteV2Block;
 
-export type LibriComposedBodyBlock = LibriComposedBodyEditorialProseBlock | LibriComposedBodyEditorialSplitBlock | LibriComposedBodyEditorialImageBlock | LibriComposedBodyEditorialGalleryBlock | LibriComposedBodyEditorialQuoteBlock;
+export interface LibriComposedBodyEditorialDuoV1Block {
+  _type: "editorial_duo";
+  _version: 1;
+  _key: string;
+  "solo_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "solo_image_caption"?: string | null;
+  "stack_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "stack_image_caption"?: string | null;
+  "body": PortableTextBlock[];
+  "image_column_first"?: boolean | null;
+  "stack_image_first"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type LibriComposedBodyEditorialDuoBlock = LibriComposedBodyEditorialDuoV1Block;
+
+export type LibriComposedBodyBlock = LibriComposedBodyEditorialProseBlock | LibriComposedBodyEditorialSplitBlock | LibriComposedBodyEditorialImageBlock | LibriComposedBodyEditorialGalleryBlock | LibriComposedBodyEditorialQuoteBlock | LibriComposedBodyEditorialDuoBlock;
 
 export interface Libri {
   id: string;
@@ -233,7 +249,23 @@ export interface PageContentEditorialQuoteV2Block {
 
 export type PageContentEditorialQuoteBlock = PageContentEditorialQuoteV1Block | PageContentEditorialQuoteV2Block;
 
-export type PageContentBlock = PageContentEditorialHeroBlock | PageContentEditorialProseBlock | PageContentEditorialSplitBlock | PageContentEditorialImageBlock | PageContentEditorialGalleryBlock | PageContentEditorialQuoteBlock;
+export interface PageContentEditorialDuoV1Block {
+  _type: "editorial_duo";
+  _version: 1;
+  _key: string;
+  "solo_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "solo_image_caption"?: string | null;
+  "stack_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "stack_image_caption"?: string | null;
+  "body": PortableTextBlock[];
+  "image_column_first"?: boolean | null;
+  "stack_image_first"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentEditorialDuoBlock = PageContentEditorialDuoV1Block;
+
+export type PageContentBlock = PageContentEditorialHeroBlock | PageContentEditorialProseBlock | PageContentEditorialSplitBlock | PageContentEditorialImageBlock | PageContentEditorialGalleryBlock | PageContentEditorialQuoteBlock | PageContentEditorialDuoBlock;
 
 export interface Page {
   id: string;

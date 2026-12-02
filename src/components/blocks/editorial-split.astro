@@ -116,15 +116,15 @@ const hasImage = Boolean(value.image?.id);
 		.editorial-split {
 			flex-direction: row;
 			align-items: center;
+			justify-content: center;
 			gap: var(--space-5) calc(var(--space-6) * 0.75);
 		}
 
-		.editorial-split__copy {
-			flex: 1 1 0;
-		}
-
+		.editorial-split__copy,
 		.editorial-split__media {
 			flex: 1 1 0;
+			min-width: 0;
+			max-width: var(--measure);
 		}
 
 		.editorial-split--image-first .editorial-split__media {

@@ -1,0 +1,16 @@
+{
+	"id": "0006_update-pages",
+	"description": "updateCollection pages",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateCollection",
+			"collection": "pages",
+			"set": {
+				"label": "Pagine",
+				"labelSingular": "Pagina",
+				"icon": "files"
+			}
+		}
+	]
+}
