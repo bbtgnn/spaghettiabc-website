@@ -1,16 +1,13 @@
 ---
-import {
-	getSeoMeta,
-	decodeSlug,
-	getSiteSettings,
-} from "emdash";
+import { getSeoMeta, decodeSlug } from "emdash";
 import Base from "../../layouts/base.astro";
 import SchedaTour from "../../components/scheda-tour/scheda-tour.astro";
 import {
 	getEmDashEntryWithFallback,
+	localePath,
 	resolveLocale,
 } from "../../i18n/utils";
-import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -19,6 +16,9 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: tour, cacheHint } = await getEmDashEntryWithFallback(
 	"tours",
 	slug,
@@ -29,17 +29,19 @@ if (!tour) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: siteGlobals, cacheHint: siteGlobalsCacheHint } =
-	await getEmDashEntryWithFallback("site_globals", "site", { locale });
+const [{ entry: siteGlobals, cacheHint: siteGlobalsCacheHint }, chromeFrame] =
+	await Promise.all([
+		getEmDashEntryWithFallback("site_globals", "site", { locale }),
+		chromeFramePromise,
+	]);
 
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 	Astro.cache.set(siteGlobalsCacheHint);
 }
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 
 const seo = getSeoMeta(tour, {
-	siteTitle,
+	siteTitle: chromeFrame.identity.siteTitle,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
@@ -51,6 +53,7 @@ const seo = getSeoMeta(tour, {
 	description={seo.description}
 	canonical={seo.canonical}
 	image={seo.ogImage}
+	chromeFrame={chromeFrame}
 	content={{ collection: "tours", id: tour.data.id, slug }}
 >
 	<SchedaTour tour={tour} globals={siteGlobals} />

@@ -14,7 +14,15 @@ export interface StarterSiteIdentitySettings {
 const DEFAULT_SITE_TITLE = "My Site";
 const DEFAULT_SITE_TAGLINE = "Built with EmDash";
 
-export function resolveStarterSiteIdentity(settings?: StarterSiteIdentitySettings) {
+export type SiteIdentity = {
+	siteTitle: string;
+	siteTagline: string;
+	siteLogo: MediaReference | null;
+};
+
+export function resolveStarterSiteIdentity(
+	settings?: StarterSiteIdentitySettings,
+): SiteIdentity {
 	return {
 		siteTitle: settings?.title ?? DEFAULT_SITE_TITLE,
 		siteTagline: settings?.tagline ?? DEFAULT_SITE_TAGLINE,

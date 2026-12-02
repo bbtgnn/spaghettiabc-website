@@ -1,5 +1,5 @@
 ---
-import { decodeSlug, getSeoMeta, getSiteSettings } from "emdash";
+import { decodeSlug, getSeoMeta } from "emdash";
 import Base from "../layouts/base.astro";
 import EditorialBlocks from "../components/editorial-blocks.astro";
 import {
@@ -8,7 +8,7 @@ import {
 	resolveLocale,
 } from "../i18n/utils";
 import { RESERVED_ROOT_SEGMENTS } from "../public-routes";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -18,6 +18,9 @@ if (!slug || RESERVED_ROOT_SEGMENTS.has(slug)) {
 	return Astro.rewrite("/404");
 }
 
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: page, cacheHint } = await getEmDashEntryWithFallback(
 	"pages",
 	slug,
@@ -30,11 +33,11 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const chromeFrame = await chromeFramePromise;
 const path = localePath(locale, `/${slug}`);
 
 const seo = getSeoMeta(page, {
-	siteTitle,
+	siteTitle: chromeFrame.identity.siteTitle,
 	siteUrl: Astro.url.origin,
 	path,
 });
@@ -46,6 +49,7 @@ const seo = getSeoMeta(page, {
 	description={seo.description}
 	canonical={seo.canonical}
 	image={seo.ogImage}
+	chromeFrame={chromeFrame}
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 >
 	<article class="editorial-page">
