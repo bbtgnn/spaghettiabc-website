@@ -45,3 +45,4 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0008 — Recensioni Google via Business Profile plugin](0008-google-reviews-plugin.md)
 - [0009 — Node for local dev, Workers for production](0009-node-dev-workers-prod.md)
 - [0010 — Composable Pages live in a `pages` collection](0010-pages-blocks-composer.md)
+- [0012 — Legal pages are `pages` entries at fixed public slugs](0012-legal-pages.md)

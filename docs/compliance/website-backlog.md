@@ -25,7 +25,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 | D2 | Consent without JavaScript | The gate is a `<form method="post">` to a small endpoint that sets the consent cookie and redirects back, so consent works without JS. Fallback link always visible. | Public pages must work without JS (AGENTS.md). Today the no-JS path is an SSR iframe, which loads Calendly before any choice. |
 | D3 | Calendly cookie banner | Keep `hide_gdpr_banner=1` only once the site's gate runs before load. Otherwise drop the parameter. | Calendly says cookies run even when its banner is hidden, and loading should wait for consent. |
 | D4 | Where legal text lives | Prefer `pages` entries (ADR-0010) with editorial blocks so Flavia and the lawyer can update wording without a deploy. Hard-coded Astro pages only if counsel needs a frozen layout. | `#62` already routes freeform pages through `[slug].astro`; policies change when vendors change. |
-| D5 | Legal page URLs | `/privacy`, `/cookies`, `/terms` as `pages` slugs (IT mirrors via existing `[slug].astro` allowlist). Reserve those slugs; do not collide with `tours` / `books` / `it` / `_emdash`. | Public URLs are hard to change once linked from Calendly, Substack, and emails. |
+| D5 | Legal page URLs | `/privacy-policy`, `/cookies-policy`, and `/terms-of-service` as `pages` slugs (IT mirrors via existing `[slug].astro`). Own the slugs in the Public route map as `LEGAL_PAGE_SLUGS` + `legalPagePath` (ADR-0012); do **not** add them to `RESERVED_ROOT_SEGMENTS` — the catch-all must serve them. Avoid collisions with `tours` / `books` / `it` / `_emdash`. | Public URLs are hard to change once linked from Calendly, Substack, and emails. |
 | D6 | Production data location | Create the production D1 database and R2 bucket with the `eu` jurisdiction. Check what staging was created with. | Cloudflare only lets you set the jurisdiction at creation; it cannot be changed later. |
 | D7 | Staging exposure | Put staging behind Cloudflare Access, or treat it as fully in scope (same gate, same policies). | Staging loads the real Calendly event and is publicly reachable. |
 
@@ -48,7 +48,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Pages and shared layout
 
-10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.
+10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). **Done (ADR-0012):** public paths `/privacy-policy`, `/cookies-policy`, `/terms-of-service` and seed placeholders Flavia can edit via `pages`. **Still open:** counsel-ready policy bodies (Flavia + lawyer). `[slug].astro` is on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.
 11. **Site footer.** There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings. Italian law requires the P.IVA on the site's home page (DPR 633/1972 art. 35) and the business details on any information-society service (D.Lgs. 70/2003 art. 7). Store the details on `site_globals` with `translatable: false`; follow the schema change loop in `DEPLOY.md`.
 12. **Short notice next to the booking embed.** One line saying booking is handled by Calendly, with a link to the privacy policy.
 
@@ -72,9 +72,10 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ## Docs to update as items land
 
+- ADR-0012 landed (D4–D5 legal page paths + `LEGAL_PAGE_SLUGS` / `legalPagePath`).
 - ADR-0005 (Calendly behind consent), ADR-0008 (review storage and photos).
-- New ADRs for D1–D2 (consent architecture), D4–D5 (legal pages), D6 (EU jurisdiction).
-- `docs/site-structure.md`: footer, consent gate, legal pages; rewrite the Newsletter section once Substack ships.
+- New ADRs still needed: D1–D2 (consent architecture), D6 (EU jurisdiction).
+- `docs/site-structure.md`: footer, consent gate; rewrite the Newsletter section once Substack ships.
 - `DEPLOY.md`: jurisdiction, staging access, admin accounts, backups.
 
 ## Done means
