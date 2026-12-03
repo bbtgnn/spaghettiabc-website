@@ -1,0 +1,93 @@
+---
+interface Props {
+	siteTitle: string;
+	siteLogo?: { url?: string; alt?: string | null } | null;
+	href: string;
+	ariaLabel: string;
+	/** Softer brand for footer (same glyphs/transforms). */
+	muted?: boolean;
+}
+
+const { siteTitle, siteLogo = null, href, ariaLabel, muted = false } =
+	Astro.props;
+
+const abcTransforms: Record<string, { r: string; x: string; y: string } | null> =
+	{
+		A: null,
+		B: { r: "-8deg", x: "0", y: "0.12em" },
+		C: { r: "6deg", x: "0", y: "-0.1em" },
+	};
+
+const brandParts = [...siteTitle].map((char) => {
+	if (!(char in abcTransforms)) return { kind: "text" as const, char };
+	const transform = abcTransforms[char];
+	if (!transform) return { kind: "text" as const, char };
+	return { kind: "abc" as const, char, ...transform };
+});
+---
+
+<a
+	class:list={["site-brand", muted && "site-brand--muted"]}
+	href={href}
+	aria-label={ariaLabel}
+>
+	{
+		siteLogo?.url ? (
+			<img src={siteLogo.url} alt={siteLogo.alt || siteTitle} />
+		) : (
+			brandParts.map((part) =>
+				part.kind === "abc" ? (
+					<span
+						class="site-brand__abc"
+						style={`--r: ${part.r}; --x: ${part.x}; --y: ${part.y}`}
+					>
+						{part.char}
+					</span>
+				) : (
+					part.char
+				),
+			)
+		)
+	}
+</a>
+
+<style>
+	.site-brand {
+		display: inline-block;
+		width: fit-content;
+		max-width: 100%;
+		font-family: var(--font-display);
+		font-size: 1.1875rem;
+		font-weight: var(--font-brand-weight);
+		letter-spacing: -0.01em;
+		text-decoration: none;
+		color: var(--title);
+		background-image: linear-gradient(currentColor, currentColor);
+		background-repeat: no-repeat;
+		background-position: 0 100%;
+		background-size: 0% 1px;
+		transition:
+			background-size 380ms var(--ease-out-expo),
+			color 240ms ease;
+	}
+
+	.site-brand:hover,
+	.site-brand:focus-visible {
+		background-size: 100% 1px;
+		color: var(--accent);
+	}
+
+	.site-brand--muted {
+		color: var(--muted);
+	}
+
+	.site-brand__abc {
+		display: inline-block;
+		transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+	}
+
+	.site-brand img {
+		height: 1.75rem;
+		width: auto;
+	}
+</style>
