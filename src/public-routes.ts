@@ -17,7 +17,13 @@ type PublicCollectionRoute = {
 };
 
 const FIXED_LOCALE_PAGES = ["index.astro", "404.astro"] as const;
-const FIXED_RESERVED_SEGMENTS = ["it", "_emdash", "_astro"] as const;
+const FIXED_RESERVED_SEGMENTS = [
+	"it",
+	"_emdash",
+	"_astro",
+	"_server-islands",
+	"api",
+] as const;
 
 /** Formazione landing lives as a `pages` entry at this slug (ADR-0003 / 0010). */
 export const TRAINING_PAGE_SLUG = "training";

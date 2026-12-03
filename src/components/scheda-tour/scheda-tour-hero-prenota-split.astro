@@ -11,7 +11,7 @@ import Users from "@lucide/astro/icons/users";
 import Languages from "@lucide/astro/icons/languages";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
-import CalendlyEmbed from "../calendly-embed.astro";
+import PrenotazioneEmbed from "../prenotazione-embed.astro";
 import { localePath, resolveLocale, t } from "../../i18n/utils";
 import { toursCatalogPath } from "../../public-routes";
 import type {
@@ -164,7 +164,7 @@ const extraImages = galleryImages.slice(1);
 				}
 				{
 					hasPrenota ? (
-						<CalendlyEmbed url={calendlyUrl} locale={locale} />
+						<PrenotazioneEmbed url={calendlyUrl} locale={locale} />
 					) : (
 						<p class="mono sth-prenota__empty">
 							{t(locale, "schedaBookingUnavailable")}
