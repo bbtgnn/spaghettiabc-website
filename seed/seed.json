@@ -8,7 +8,7 @@
 	},
 	"settings": {
 		"title": "Spaghetti ABC",
-		"tagline": "Travel and tours"
+		"tagline": "Small-group tours, a book, and training — Italian food culture shaped by hand, shared on the road."
 	},
 	"blockTypes": [
 		{
@@ -759,6 +759,15 @@
 			],
 			"fields": [
 				{
+					"slug": "form_heading_tour_settings",
+					"label": "Impostazioni Tour",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
 					"slug": "calendly_url",
 					"label": "URL Calendly predefinito",
 					"type": "url",
@@ -784,6 +793,39 @@
 							}
 						]
 					}
+				},
+				{
+					"slug": "form_heading_legal",
+					"label": "Informazioni legali",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "business_name",
+					"label": "Ragione sociale",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "business_address",
+					"label": "Sede legale",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "vat_number",
+					"label": "P.IVA",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "contact_email",
+					"label": "Email / PEC",
+					"type": "string",
+					"translatable": false
 				}
 			]
 		}
@@ -844,6 +886,103 @@
 					"type": "custom",
 					"label": "Formazione",
 					"url": "/it/training"
+				}
+			]
+		},
+		{
+			"id": "menu-footer-en",
+			"name": "footer",
+			"label": "Footer",
+			"locale": "en",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Explore",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Tours",
+							"url": "/tours"
+						},
+						{
+							"type": "custom",
+							"label": "The book",
+							"url": "/#libro"
+						},
+						{
+							"type": "custom",
+							"label": "Training",
+							"url": "/training"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Elsewhere",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
+						{
+							"type": "custom",
+							"label": "Instagram",
+							"url": "https://instagram.com/",
+							"target": "_blank"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "menu-footer-it",
+			"name": "footer",
+			"label": "Footer",
+			"locale": "it",
+			"translationOf": "menu-footer-en",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Scopri",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Tour",
+							"url": "/it/tours"
+						},
+						{
+							"type": "custom",
+							"label": "Il libro",
+							"url": "/it/#libro"
+						},
+						{
+							"type": "custom",
+							"label": "Formazione",
+							"url": "/it/training"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "Altrove",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
+						{
+							"type": "custom",
+							"label": "Instagram",
+							"url": "https://instagram.com/",
+							"target": "_blank"
+						}
+					]
 				}
 			]
 		}
@@ -4329,6 +4468,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
+					"business_name": "Flavia Giordano",
+					"business_address": "Bari (BA), Italy",
+					"vat_number": "IT00000000000",
+					"contact_email": "hello@example.com",
 					"faq": [
 						{
 							"question": "What happens if it rains?",
@@ -4357,6 +4500,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
+					"business_name": "Flavia Giordano",
+					"business_address": "Bari (BA), Italy",
+					"vat_number": "IT00000000000",
+					"contact_email": "hello@example.com",
 					"faq": [
 						{
 							"question": "Cosa succede in caso di pioggia?",

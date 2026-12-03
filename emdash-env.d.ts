@@ -285,8 +285,14 @@ export interface SiteGlobal {
   id: string;
   slug: string | null;
   status: string;
+  form_heading_tour_settings?: boolean;
   calendly_url?: string;
   faq?: { "question": string; "answer": string }[];
+  form_heading_legal?: boolean;
+  business_name?: string;
+  business_address?: string;
+  vat_number?: string;
+  contact_email?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

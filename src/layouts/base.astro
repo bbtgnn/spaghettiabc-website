@@ -3,6 +3,7 @@ import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import DevPreviewDock from "../components/dev-preview-dock.astro";
 import SiteChrome from "../components/site-chrome/site-chrome.astro";
+import SiteFooter from "../components/site-chrome/site-footer.astro";
 import { localePath, resolveLocale, t } from "../i18n/utils";
 import {
 	loadSiteChromeFrame,
@@ -27,8 +28,9 @@ interface Props {
 	/** Content ref for plugin page contributions and Site Chrome locale switch. */
 	content?: { collection: string; id: string; slug?: string | null };
 	/**
-	 * Preloaded shell frame (identity + primary nav). Pages that need siteTitle
-	 * for SEO should load once and pass it so Base does not fetch again.
+	 * Preloaded shell frame (identity + primary/footer nav + business).
+	 * Pages that need siteTitle for SEO should load once and pass it so Base
+	 * does not fetch again.
 	 */
 	chromeFrame?: SiteChromeFrame;
 }
@@ -207,6 +209,15 @@ const pageCtx = createPublicPageContext({
 		<main class="site-main" id="main-content">
 			<slot />
 		</main>
+
+		<SiteFooter
+			siteTitle={siteTitle}
+			siteLogo={siteLogo}
+			siteTagline={siteTagline}
+			items={chromeFrame.footerItems}
+			business={chromeFrame.business}
+			locale={locale}
+		/>
 
 		<EmDashBodyEnd page={pageCtx} />
 

@@ -1,4 +1,5 @@
 import {
+	getEmDashEntry,
 	getMenuWithCacheHint,
 	getSiteSettingsWithCacheHint,
 	type CacheHint,
@@ -12,11 +13,23 @@ import {
 } from "../site-identity.ts";
 
 export type SiteChromeNavItem = Pick<MenuItem, "label" | "url" | "target"> &
-	Partial<Omit<MenuItem, "label" | "url" | "target">>;
+	Partial<Omit<MenuItem, "label" | "url" | "target" | "children">> & {
+		children?: SiteChromeNavItem[];
+	};
+
+/** Shared business identity for the public footer (P.IVA / D.Lgs. 70/2003). */
+export type SiteChromeBusiness = {
+	businessName: string | null;
+	businessAddress: string | null;
+	vatNumber: string | null;
+	contactEmail: string | null;
+};
 
 export type SiteChromeFrame = {
 	identity: SiteIdentity;
 	navItems: SiteChromeNavItem[];
+	footerItems: SiteChromeNavItem[];
+	business: SiteChromeBusiness;
 	cacheHints: CacheHint[];
 };
 
@@ -30,6 +43,20 @@ export type LoadPrimaryMenu = (locale: Locale) => Promise<{
 	cacheHint: CacheHint;
 }>;
 
+export type LoadFooterMenu = LoadPrimaryMenu;
+
+export type SiteGlobalsBusinessSource = {
+	business_name?: string | null;
+	business_address?: string | null;
+	vat_number?: string | null;
+	contact_email?: string | null;
+};
+
+export type LoadSiteGlobals = (locale: Locale) => Promise<{
+	data?: SiteGlobalsBusinessSource | null;
+	cacheHint: CacheHint;
+}>;
+
 export type LocalizePath = (locale: Locale, path?: string) => string;
 
 export type LoadSiteChromeFrameOptions = {
@@ -37,6 +64,8 @@ export type LoadSiteChromeFrameOptions = {
 	localizePath: LocalizePath;
 	loadSettings?: LoadSettings;
 	loadMenu?: LoadPrimaryMenu;
+	loadFooterMenu?: LoadFooterMenu;
+	loadSiteGlobals?: LoadSiteGlobals;
 };
 
 async function defaultLoadSettings(): Promise<{
@@ -55,9 +84,57 @@ async function defaultLoadMenu(locale: Locale): Promise<{
 	return { data: result.data, cacheHint: result.cacheHint };
 }
 
+async function defaultLoadFooterMenu(locale: Locale): Promise<{
+	data?: { items?: MenuItem[] } | null;
+	cacheHint: CacheHint;
+}> {
+	const result = await getMenuWithCacheHint("footer", { locale });
+	return { data: result.data, cacheHint: result.cacheHint };
+}
+
+async function defaultLoadSiteGlobals(locale: Locale): Promise<{
+	data?: SiteGlobalsBusinessSource | null;
+	cacheHint: CacheHint;
+}> {
+	const result = await getEmDashEntry("site_globals", "site", { locale });
+	return { data: result.entry?.data ?? null, cacheHint: result.cacheHint };
+}
+
+function trimOrNull(value: string | null | undefined): string | null {
+	if (typeof value !== "string") return null;
+	const trimmed = value.trim();
+	return trimmed.length > 0 ? trimmed : null;
+}
+
+/** Normalize site_globals business fields for the footer (empty → omitted). */
+export function resolveSiteChromeBusiness(
+	source: SiteGlobalsBusinessSource | null | undefined,
+): SiteChromeBusiness {
+	return {
+		businessName: trimOrNull(source?.business_name),
+		businessAddress: trimOrNull(source?.business_address),
+		vatNumber: trimOrNull(source?.vat_number),
+		contactEmail: trimOrNull(source?.contact_email),
+	};
+}
+
+function localizeNavItem(
+	item: MenuItem,
+	locale: Locale,
+	localizePath: LocalizePath,
+): SiteChromeNavItem {
+	return {
+		...item,
+		url: localizePath(locale, item.url),
+		children: item.children?.map((child) =>
+			localizeNavItem(child, locale, localizePath),
+		),
+	};
+}
+
 /**
- * One shell-side resolve: site identity + primary nav in parallel, so SEO and
- * Site Chrome share identity and the menu does not wait behind a second settings fetch.
+ * One shell-side resolve: site identity + primary nav + footer menu + business
+ * details in parallel, so SEO and Site Chrome share one frame fetch.
  */
 export async function loadSiteChromeFrame(
 	locale: Locale,
@@ -65,22 +142,36 @@ export async function loadSiteChromeFrame(
 ): Promise<SiteChromeFrame> {
 	const loadSettings = options.loadSettings ?? defaultLoadSettings;
 	const loadMenu = options.loadMenu ?? defaultLoadMenu;
+	const loadFooterMenu = options.loadFooterMenu ?? defaultLoadFooterMenu;
+	const loadSiteGlobals = options.loadSiteGlobals ?? defaultLoadSiteGlobals;
 	const { localizePath } = options;
 
-	const [settingsResult, menuResult] = await Promise.all([
-		loadSettings(),
-		loadMenu(locale),
-	]);
+	const [settingsResult, menuResult, footerMenuResult, globalsResult] =
+		await Promise.all([
+			loadSettings(),
+			loadMenu(locale),
+			loadFooterMenu(locale),
+			loadSiteGlobals(locale),
+		]);
 
 	const identity = resolveStarterSiteIdentity(settingsResult.data ?? undefined);
-	const navItems = (menuResult.data?.items ?? []).map((item) => ({
-		...item,
-		url: localizePath(locale, item.url),
-	}));
+	const navItems = (menuResult.data?.items ?? []).map((item) =>
+		localizeNavItem(item, locale, localizePath),
+	);
+	const footerItems = (footerMenuResult.data?.items ?? []).map((item) =>
+		localizeNavItem(item, locale, localizePath),
+	);
 
 	return {
 		identity,
 		navItems,
-		cacheHints: [settingsResult.cacheHint, menuResult.cacheHint],
+		footerItems,
+		business: resolveSiteChromeBusiness(globalsResult.data),
+		cacheHints: [
+			settingsResult.cacheHint,
+			menuResult.cacheHint,
+			footerMenuResult.cacheHint,
+			globalsResult.cacheHint,
+		],
 	};
 }
