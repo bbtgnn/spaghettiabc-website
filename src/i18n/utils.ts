@@ -159,32 +159,3 @@ export function pathWithoutLocale(pathname: string): string {
 	const stripped = pathname.replace(LOCALE_PREFIX, "") || "/";
 	return stripped.replace(/^\//, "") || "";
 }
-
-export function entrySlug(raw: string | null | undefined): string {
-	let s = (raw ?? "").replace(/^\/+/, "");
-	const lead = new RegExp(`^(${locales.join("|")})/`, "i");
-	while (lead.test(s)) {
-		s = s.replace(lead, "");
-	}
-	return s;
-}
-
-/** Map EmDash collection → public path under a locale for the language switcher. */
-export function contentPublicPath(
-	collection: string,
-	slug: string | null | undefined,
-): string {
-	const s = entrySlug(slug);
-	switch (collection) {
-		case "tours":
-			return s ? `tours/${s}` : "tours";
-		case "homepage":
-			return "";
-		case "libri":
-			return s ? `books/${s}` : "";
-		case "pages":
-			return s ?? "";
-		default:
-			return s;
-	}
-}

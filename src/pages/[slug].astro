@@ -1,5 +1,5 @@
 ---
-import { decodeSlug, getSeoMeta, getSiteSettings } from "emdash";
+import { decodeSlug, getSeoMeta } from "emdash";
 import Base from "../layouts/base.astro";
 import EditorialBlocks from "../components/editorial-blocks.astro";
 import {
@@ -7,28 +7,20 @@ import {
 	localePath,
 	resolveLocale,
 } from "../i18n/utils";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
-
-/**
- * Root segments served by dedicated Astro routes, not `pages` entries.
- * Astro usually prefers static/fixed segments, but guard here so a colliding
- * page slug cannot be served as a generic editorial page.
- */
-const RESERVED_ROOT_SEGMENTS = new Set([
-	"tours",
-	"books",
-	"it",
-	"_emdash",
-	"_astro",
-]);
+import { contentPublicPath, RESERVED_ROOT_SEGMENTS } from "../public-routes";
+import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 
+// Guard so a colliding pages slug cannot shadow dedicated Astro routes.
 if (!slug || RESERVED_ROOT_SEGMENTS.has(slug)) {
 	return Astro.rewrite("/404");
 }
 
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: page, cacheHint } = await getEmDashEntryWithFallback(
 	"pages",
 	slug,
@@ -41,11 +33,11 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
-const path = localePath(locale, `/${slug}`);
+const chromeFrame = await chromeFramePromise;
+const path = localePath(locale, contentPublicPath("pages", slug));
 
 const seo = getSeoMeta(page, {
-	siteTitle,
+	siteTitle: chromeFrame.identity.siteTitle,
 	siteUrl: Astro.url.origin,
 	path,
 });
@@ -57,6 +49,7 @@ const seo = getSeoMeta(page, {
 	description={seo.description}
 	canonical={seo.canonical}
 	image={seo.ogImage}
+	chromeFrame={chromeFrame}
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 >
 	<article class="editorial-page">

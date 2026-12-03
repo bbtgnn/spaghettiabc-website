@@ -80,7 +80,7 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | **B** | EmDash admin `/_emdash/admin` | `DEPLOY.md`; `SESSION` KV `wrangler.jsonc:22-26`; no cookie **names** in repo | Auth sessions, editor IDs, drafts, OAuth secrets (Google plugin) | CMS | Art. 6(1)(b)/(f); session cookies → requested admin service | CF D1/R2/KV; EmDash | Same as hosting |
 | **C** | Calendly booking embed | `calendly-embed.astro:28-66` (`hide_gdpr_banner=1`); `calendly-embed.ts:3`, `460-469` (`widget.js`); used from `scheda-tour-hero-prenota-split.astro`; ADR-0005 | Name, email, phone, event fields **in Calendly**; payment card data via **Stripe inside Calendly**; Calendly cookies/similar even with banner hidden ([vendor](https://calendly.com/help/calendly-cookie-management-and-banner)); live jars include Stripe + reCAPTCHA; DPA Exhibit D: embed **Cookie Data** = independent controllers | Schedule tour + take payment in Calendly/Stripe | Booking fields: Art. 6(1)(b); **terminal tech: consent unless strictly necessary after explicit request** — pre-click embed **fails** by-default test (B1) | Calendly; Stripe (payment) | Calendly DPF [#6050](https://dataprivacyframework.gov/participant/6050) + SCCs in DPA; Stripe DPF/SCCs via Stripe terms |
 | **D** | Google reviews display | SSR `getTourGoogleSocialProof` → public `featured` (`plugins/google-reviews`); `compact-review-rail.astro` avatars/links; ADR-0008 | Author name, quote, rating, `authorPhotoUri`, Maps URIs; OAuth tokens **admin-only** | Social proof on Tour section | Display: Art. 6(1)(f) candidate + Art. **14** duties; sync: map roles under EDPB 07/2020 | Google (platform); site as republisher | Google infra; Cloud DPA if API processor |
-| **E** | Homepage newsletter | `index.astro:272-289`, `720-731`; `docs/site-structure.md:24-26`; `ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
+| **E** | Homepage newsletter | `sezione-newsletter.astro`; `docs/site-structure.md` Newsletter; `ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
 | **G** | Contact forms | Grep: **no** enquiry form in `src/` beyond newsletter | — | — | — | — | — |
 
@@ -114,7 +114,7 @@ Domains listed only where they appear in code/seed or are vendor-documented for 
 | **Formazione** `/training` | Same | Content media only | None | No form in `src/` |
 | **Admin** `/_emdash/admin` | EmDash UI + APIs | Google OAuth/`mybusiness.googleapis.com` on **sync** (server); not visitor marketing path | Session cookies (**names unknown** in repo); `SESSION` KV | Editor accounts; OAuth secrets |
 
-**Header/footer:** `site-header.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
+**Header/footer:** `site-chrome/site-chrome.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
 
 **EmDashHead / BodyStart / BodyEnd** (`base.astro`): markup from `emdash` package — **not inspectable in this workspace without package sources** → Network/HTML unknown.
 
@@ -161,7 +161,7 @@ Publisher must not defeat by-default by loading non-essential third-party tech b
 **Art. 14:** Google review republication (categories, source, timing ≤1 month / first disclosure).  
 **Cookie extended notice:** taxonomy + third-party links ([FAQ Q15–Q16](https://www.garanteprivacy.it/faq/cookie)).  
 **Placement:** footer every page; banner → extended; forms/booking adjacency; separate admin/staff note.  
-**Locale:** add pages to `scripts/sync-locale-pages.mjs` ALLOWLIST + `npm run sync:locale-pages`.
+**Locale:** update the Public route map in `src/public-routes.ts` + `npm run sync:locale-pages`.
 
 Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy email/PEC, DPO yes/no, processors, retention schedule.
 
@@ -203,7 +203,7 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 
 | ID | Priority | Criterion | Score | Legal hook | Repo / ops evidence |
 |---|---|---|---|---|---|
-| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | No privacy routes; ALLOWLIST has no policy pages (`sync-locale-pages.mjs:19-26`) |
+| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | No privacy routes; Public route map has no dedicated policy pages beyond `pages` catch-all |
 | G2 | Should | Art. 14 for review republication | **0** | Art. 14 | Reviews shown; no notice |
 | G3 | **Must** (if non-tech trackers) | Extended cookie notice + third-party links | **0** | FAQ Q15–Q16 | No cookie policy |
 | G4 | **Must** | No non-exempt trackers before consent | **0** | Art. 122; FAQ Q7 | Calendly loads on Scheda Tour without gate |
@@ -254,7 +254,7 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 ### Must before public marketing go-live
 
 1. **Human decisions** §13 (entity, Calendly A/B/Hybrid, analytics plans).  
-2. **Bilingual Privacy (+ Cookie) pages** under `src/pages/` → update `scripts/sync-locale-pages.mjs` ALLOWLIST → `npm run sync:locale-pages`. Propose ADR if new public URL patterns matter.  
+2. **Bilingual Privacy (+ Cookie) pages** under `src/pages/` → update `src/public-routes.ts` if new Astro files are needed → `npm run sync:locale-pages`. Propose ADR if new public URL patterns matter.  
 3. **Footer links** EN/IT on shared layout (`base` / footer component — create if missing).  
 4. **Calendly remediation** (A/Hybrid/B) + ADR-0005 note; remove unsafe `hide_gdpr_banner` unless gated.  
 5. **Live cookie/tracker inventory** on staging/prod (CF products, Calendly, EmDashHead, avatar hosts).  
@@ -394,10 +394,10 @@ Some of those may set cookies under domains not listed in the Cookies sidebar un
 ### Repo ground truth
 
 - `src/components/calendly-embed.astro`, `src/scripts/calendly-embed.ts`  
-- `src/pages/index.astro` (newsletter inert)  
+- `src/components/sezione-newsletter.astro` (newsletter inert)  
 - `plugins/google-reviews/**`, `src/utils/tour-google-social-proof.ts`, `src/components/compact-review-rail.astro`  
 - `wrangler.jsonc`, `astro.config.mjs`, `src/worker.ts`, `src/layouts/base.astro`  
-- `scripts/sync-locale-pages.mjs` (ALLOWLIST)  
+- `src/public-routes.ts` (locale page allowlist)  
 - `docs/adr/0005-prenotazione-calendly.md`, `0008-google-reviews-plugin.md`, `0009-node-dev-workers-prod.md`  
 - `docs/site-structure.md`  
 

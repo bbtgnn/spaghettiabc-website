@@ -48,7 +48,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Pages and shared layout
 
-10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the locale ALLOWLIST — no new Astro route files unless D4 picks hard-coded pages.
+10. **Legal pages** (D4, D5), EN and IT: Privacy policy, Cookie policy, Terms of booking (price including VAT, how booking and payment work via Calendly+Stripe, cancellation policy, and the statement that the 14-day withdrawal right does not apply to leisure services on a set date, Codice del Consumo art. 59(1)(n)). Ship as `pages` seed entries at those slugs (or placeholders Flavia can edit). `[slug].astro` is already on the Public route map locale allowlist — no new Astro route files unless D4 picks hard-coded pages.
 11. **Site footer.** There is no footer today. Add a shared `site-footer.astro` to `src/layouts/base.astro` with business name, address, VAT number (P.IVA), email or PEC, legal page links, and Cookie settings. Italian law requires the P.IVA on the site's home page (DPR 633/1972 art. 35) and the business details on any information-society service (D.Lgs. 70/2003 art. 7). Store the details on `site_globals` with `translatable: false`; follow the schema change loop in `DEPLOY.md`.
 12. **Short notice next to the booking embed.** One line saying booking is handled by Calendly, with a link to the privacy policy.
 

@@ -1,0 +1,342 @@
+---
+import { Image } from "emdash/ui";
+import { localePath, resolveLocale, t } from "../i18n/utils";
+import { bookEntryPath } from "../public-routes";
+import { parseEdizioneTitle } from "../utils/scheda-edizione";
+
+interface BookEntry {
+	id: string;
+	data: {
+		title: string;
+		cover?: {
+			id: string;
+			src?: string;
+			alt?: string;
+			width?: number;
+			height?: number;
+		} | null;
+	};
+	edit: {
+		cover?: Record<string, unknown>;
+	};
+}
+
+interface Props {
+	title?: string | null;
+	subtitle?: string | null;
+	ctaLabel: string;
+	books: BookEntry[];
+	locale?: string;
+	edit?: {
+		book_title?: Record<string, unknown>;
+		book_subtitle?: Record<string, unknown>;
+		book_cta_label?: Record<string, unknown>;
+	};
+}
+
+const {
+	title,
+	subtitle,
+	ctaLabel,
+	books,
+	locale: localeProp,
+	edit,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+---
+
+<section
+	id="libro"
+	class="shell section sezione-libro"
+	aria-labelledby="book-heading"
+>
+	<div class="rule" data-reveal="line" />
+	<div class="sezione-libro__layout">
+		<div class="sezione-libro__intro" data-reveal>
+			<div class="sezione-libro__stack">
+				{
+					title && (
+						<h2 class="type-h2" id="book-heading" {...edit?.book_title}>
+							{title}
+						</h2>
+					)
+				}
+				{
+					subtitle && (
+						<p class="type-lead sezione-libro__lede" {...edit?.book_subtitle}>
+							{subtitle}
+						</p>
+					)
+				}
+				<div class="sezione-libro__illust" aria-hidden="true">
+					<img
+						class="sezione-libro__illust-img"
+						src="/illustrations/pomodori.svg"
+						alt=""
+						width="373"
+						height="160"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+			</div>
+		</div>
+
+		{
+			books.length > 0 && (
+				<ul
+					class="sezione-libro__editions h-scroll-track"
+					aria-label={t(locale, "libroEditionsList")}
+				>
+					{books.map((book) => {
+						const label = book.data.title;
+						const { work, edition } = parseEdizioneTitle(label);
+						const href = localePath(locale, bookEntryPath(book.id));
+						return (
+							<li class="sezione-libro__edition">
+								{book.data.cover && (
+									<a class="sezione-libro__cover-link" href={href} aria-label={label}>
+										<div class="sezione-libro__cover" {...book.edit.cover}>
+											<Image image={book.data.cover} />
+										</div>
+									</a>
+								)}
+								<h3 class="sezione-libro__edition-title">
+									{work}
+									{edition ? [<br />, edition] : null}
+								</h3>
+								<a class="btn btn-primary" href={href}>
+									<span {...edit?.book_cta_label}>{ctaLabel}</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.sezione-libro {
+		scroll-margin-top: 5rem;
+		position: relative;
+		overflow: visible;
+	}
+
+	.sezione-libro__layout {
+		margin-top: 2.5rem;
+		display: grid;
+		gap: 2.5rem;
+		align-items: start;
+		position: relative;
+		z-index: 1;
+		overflow: visible;
+	}
+
+	@media (min-width: 900px) {
+		.sezione-libro__layout {
+			grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 2.1fr);
+			gap: 3rem 2.5rem;
+			align-items: stretch;
+		}
+	}
+
+	.sezione-libro__intro {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+	}
+
+	.sezione-libro__stack {
+		display: grid;
+		gap: 1rem;
+		justify-items: center;
+	}
+
+	.sezione-libro__intro .type-h2 {
+		color: var(--title);
+	}
+
+	.sezione-libro__lede {
+		max-width: 22rem;
+		text-wrap: balance;
+		color: var(--muted);
+	}
+
+	.sezione-libro__illust {
+		display: none;
+	}
+
+	.sezione-libro__illust-img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/*
+	 * Desktop: center title + lede + vine as one block.
+	 * Vine is absolute (width must not grow the intro column);
+	 * stack padding-bottom reserves its height for the middle align.
+	 */
+	@media (min-width: 900px) {
+		.sezione-libro__intro {
+			justify-items: start;
+			align-content: center;
+			text-align: left;
+			min-height: 100%;
+			overflow: visible;
+		}
+
+		.sezione-libro__stack {
+			position: relative;
+			width: 100%;
+			justify-items: start;
+			/* gap (3rem) + vine height: 27rem × (160/373) */
+			padding-bottom: calc(3rem + 27rem * 160 / 373);
+		}
+
+		.sezione-libro__illust {
+			display: block;
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			width: 27rem;
+			max-width: none;
+			margin: 0;
+			pointer-events: none;
+			transform: rotate(-8deg);
+			transform-origin: right center;
+		}
+	}
+
+	/*
+	 * Default: full-bleed horizontal rail (shell gutter breakout).
+	 * Two-up from 768 — not at 560 like tour-grid (editions need more width).
+	 */
+	.sezione-libro__editions {
+		--sezione-libro-peek: var(--gutter);
+		--sezione-libro-card: clamp(12.5rem, 42vw, 20rem);
+		/* Room for cover rotate + drop-shadow (overflow-x makes y clip too) */
+		--sezione-libro-shadow-pad: 1.1rem;
+		margin: 0;
+		margin-inline: calc(var(--gutter) * -1);
+		list-style: none;
+		display: flex;
+		align-items: start;
+		justify-content: safe center;
+		gap: 1.25rem;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--sezione-libro-peek);
+		padding-block: var(--sezione-libro-shadow-pad);
+		padding-inline: var(--sezione-libro-peek);
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		touch-action: pan-x;
+		min-width: 0;
+		width: auto;
+		max-width: none;
+	}
+
+	.sezione-libro__editions::-webkit-scrollbar {
+		display: none;
+	}
+
+	.sezione-libro__edition {
+		flex: 0 0 var(--sezione-libro-card);
+		width: var(--sezione-libro-card);
+		scroll-snap-align: start;
+		display: grid;
+		justify-items: center;
+		align-content: start;
+		gap: 1rem;
+		text-align: center;
+		box-sizing: border-box;
+	}
+
+	@media (min-width: 768px) {
+		.sezione-libro__editions {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			gap: 2rem 2.5rem;
+			margin-inline: 0;
+			overflow: visible;
+			scroll-snap-type: none;
+			scroll-padding-inline: 0;
+			padding-inline: 0;
+			padding-block: var(--sezione-libro-shadow-pad);
+			touch-action: auto;
+		}
+
+		.sezione-libro__edition {
+			flex: none;
+			width: auto;
+			scroll-snap-align: none;
+		}
+	}
+
+	.sezione-libro__cover-link {
+		display: block;
+		width: 100%;
+		max-width: 22rem;
+		margin-bottom: 0.35rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	@media (min-width: 900px) {
+		.sezione-libro__cover-link {
+			max-width: min(100%, 26rem);
+		}
+	}
+
+	.sezione-libro__cover {
+		transform: rotate(-5deg);
+		filter: drop-shadow(-0.3rem 0.4rem 0.45rem color-mix(in oklab, var(--ink) 16%, transparent));
+		transition:
+			transform 700ms var(--ease-out-expo),
+			filter 700ms var(--ease-out-quart);
+	}
+
+	/* Second / bianca: tilt the other way */
+	.sezione-libro__edition:nth-child(2) .sezione-libro__cover {
+		transform: rotate(5deg);
+	}
+
+	.sezione-libro__cover :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.sezione-libro__cover-link:hover .sezione-libro__cover,
+	.sezione-libro__cover-link:focus-visible .sezione-libro__cover {
+		transform: rotate(-2deg) translateY(-0.25rem);
+		filter: drop-shadow(-0.35rem 0.5rem 0.55rem color-mix(in oklab, var(--ink) 20%, transparent));
+	}
+
+	.sezione-libro__edition:nth-child(2) .sezione-libro__cover-link:hover .sezione-libro__cover,
+	.sezione-libro__edition:nth-child(2)
+		.sezione-libro__cover-link:focus-visible
+		.sezione-libro__cover {
+		transform: rotate(2deg) translateY(-0.25rem);
+	}
+
+	.sezione-libro__edition-title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: var(--font-display-weight);
+		font-size: clamp(1.15rem, 1rem + 0.6vw, 1.55rem);
+		line-height: 1.2;
+		color: var(--title);
+	}
+
+	.sezione-libro__edition .btn {
+		margin-top: 0.35rem;
+	}
+</style>

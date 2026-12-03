@@ -12,6 +12,7 @@ import {
 	EXIT, UsageError, backfillModuleName, buildPositions, describeOp, diffSchemas, loadSchemaState,
 	migrationsDir, repoRoot, validateMigrationDoc, validateSeedData,
 } from "./lib/index.mjs";
+import { lintPublicRoutesForRepo } from "./lib/public-routes-lint.mjs";
 
 const USAGE = `node scripts/schema/generate.mjs [name] [--rename coll.old=new ...] [--resolve drop-add:coll.old,coll.new ...] [--allow-destructive] [--description "..."]`;
 const usage = `usage: ${USAGE}`;
@@ -93,7 +94,11 @@ if (!seed) {
 	const seedErr = state.errors.find((e) => e.code === "SEED_INVALID");
 	die(seedErr?.message ?? "seed/seed.json is unreadable", EXIT.CHECK_FAILED);
 }
-const problems = [...state.errors, ...(await validateSeedData(seed.seed))];
+const problems = [
+	...state.errors,
+	...(await validateSeedData(seed.seed)),
+	...(await lintPublicRoutesForRepo(root, seed.collections)),
+];
 if (problems.length) {
 	console.error("schema:generate: cannot diff, fix these first (npm run schema:check):");
 	for (const p of problems) console.error(`  ${p.code}: ${p.message}`);

@@ -13,11 +13,13 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
 import CalendlyEmbed from "../calendly-embed.astro";
 import { localePath, resolveLocale, t } from "../../i18n/utils";
+import { toursCatalogPath } from "../../public-routes";
+import type {
+	SchedaTourHero,
+	SchedaTourSpecKey,
+} from "../../utils/scheda-tour";
 
-const SPEC_ICONS: Record<
-	"place" | "duration" | "group" | "language" | "included" | "price",
-	typeof MapPin
-> = {
+const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 	place: MapPin,
 	duration: Clock,
 	group: Users,
@@ -26,48 +28,7 @@ const SPEC_ICONS: Record<
 	price: Tag,
 };
 
-type TourImage = {
-	id: string;
-	src?: string;
-	alt?: string;
-	caption?: string;
-	width?: number;
-	height?: number;
-	filename?: string;
-	mimeType?: string;
-	blurhash?: string;
-	dominantColor?: string;
-	focalX?: number;
-	focalY?: number;
-	provider?: string;
-	previewUrl?: string;
-	meta?: Record<string, unknown>;
-};
-
-interface Props {
-	title: string;
-	destination?: string | null;
-	price?: string | null;
-	excerpt?: string | null;
-	galleryImages: TourImage[];
-	specs: Array<{
-		key: "place" | "duration" | "group" | "language" | "included" | "price";
-		term: string;
-		value: string;
-		edit?: Record<string, unknown>;
-	}>;
-	/** Empty string = muted empty state (no embed). */
-	calendlyUrl: string;
-	locale?: string;
-	edit: {
-		title?: Record<string, unknown>;
-		destination?: Record<string, unknown>;
-		price?: Record<string, unknown>;
-		excerpt?: Record<string, unknown>;
-		featured_image?: Record<string, unknown>;
-		calendly_url?: Record<string, unknown>;
-	};
-}
+type Props = SchedaTourHero;
 
 const {
 	title,
@@ -80,7 +41,7 @@ const {
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const toursHref = localePath(locale, "/tours");
+const toursHref = localePath(locale, toursCatalogPath());
 const hasPrenota = Boolean(calendlyUrl);
 const leadImage = galleryImages[0];
 const extraImages = galleryImages.slice(1);

@@ -8,6 +8,14 @@ Dominio del sito di Flavia: tour e contenuti editoriali presentati tramite EmDas
 Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue traduzioni dei contenuti e dell’interfaccia. Default pubblico: inglese.
 _Avoid_: confondere con la lingua parlata di un Tour
 
+**Public route map**:
+The single module (`src/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/tours`/`/books`/`/training` or re-normalizing slugs.
+_Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`
+
+**Site Chrome**:
+Brand, primary nav, language switcher, and mobile menu — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only.
+_Avoid_: Base owning menu fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile into pass-through Astro files; inventing a full public-routes unification for the switcher
+
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.
 _Avoid_: blocco homepage, prodotto, merchandise; non confondere con Edizione
@@ -24,17 +32,29 @@ _Avoid_: elenco automatico di tutte le Edizioni; CTA di acquisto (sta sulla Sche
 La pagina dettaglio di una Edizione, l’unico punto da cui la si acquista. Il link indietro torna alla Sezione Libro.
 _Avoid_: product page; pagina del Libro (come se l’opera avesse una sola pagina); pagina hub dei libri
 
+**Modello Scheda Edizione**:
+Dati di presentazione assemblati da Edizione + locale (`buildSchedaEdizione`): parti del titolo (opera / edizione), copertina, CTA di acquisto, body. Lo consuma il modulo di presentazione Scheda Edizione; la route solo carica e fa SEO. Il parse del titolo (`parseEdizioneTitle`) è condiviso con la Sezione Libro.
+_Avoid_: props bag della page; confondere con lo schema CMS di `libri`
+
 **Tour**:
 Esperienza cibo guidata di Flavia: di solito in un paese pugliese, a volte un formato speciale senza singolo paese (cena narrativa, MICE, su misura). Non è un itinerario di viaggio plurigiornaliero in Italia.
 _Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio)
 
 **Catalogo Tour**:
-La pagina che elenca tutti i Tour, con teaser verso le Schede Tour.
+La pagina che elenca tutti i Tour, con teaser verso le Schede Tour. Il body vive in `catalogo-tour.astro`; la route solo carica e fa SEO.
 _Avoid_: lista tour; product listing; «catalogo» per indicare una collection CMS
+
+**Modello Catalogo Tour**:
+Dati di presentazione assemblati da una pagina di Tour + ordine `featured_tours` + locale (`buildCatalogoTour`): ranking featured→resto, intro, empty, pager. Lo consuma il modulo di presentazione Catalogo Tour.
+_Avoid_: sort inline nella route; confondere con Sezione Tour (solo featured, senza catalogo completo)
 
 **Scheda Tour**:
 La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione).
 _Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
+
+**Modello Scheda Tour**:
+Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. Lo consuma il modulo di presentazione Scheda Tour; la route solo carica e fa SEO.
+_Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
 
 **Impostazioni sito**:
 Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, e simili). Non è una pagina pubblica.
@@ -43,6 +63,22 @@ _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config
 **Prenotazione**:
 Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento resta fuori sito (SumUp), dopo la richiesta.
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
+
+**Fase embed Prenotazione**:
+Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter.
+_Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase)
+
+**URL embed Prenotazione**:
+URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto del Tour; la decorazione è interna al modulo embed.
+_Avoid_: calendly_url grezzo del Tour; link SumUp
+
+**Modello Homepage**:
+Dati di presentazione assemblati da entry homepage + featured refs + identità sito (`buildHomepage`): bag per ciascuna Sezione e SEO. Lo consumano le Sezioni; la route solo carica e fa SEO.
+_Avoid_: props bag della page; confondere con lo schema CMS di `homepage`; ridisegnare le Sezioni
+
+**Sezione Hero**:
+Blocco di apertura della homepage (titolo, sottotitolo, immagine, CTA verso Catalogo Tour e Sezione Libro). Non è l’`editorial_hero` delle Pages.
+_Avoid_: hero generico; confondere con editorial_hero / SchedaTourHero
 
 **Sezione Tour**:
 Blocco della homepage che presenta i Tour in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour.

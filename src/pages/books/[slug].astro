@@ -1,21 +1,13 @@
 ---
-import {
-	decodeSlug,
-	getSeoMeta,
-	getSiteSettings,
-} from "emdash";
-import { Image } from "emdash/ui";
-import EditorialBlocks from "../../components/editorial-blocks.astro";
-import ArrowLeft from "@lucide/astro/icons/arrow-left";
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import { decodeSlug, getSeoMeta } from "emdash";
+import SchedaEdizione from "../../components/scheda-edizione/scheda-edizione.astro";
 import Base from "../../layouts/base.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
-	t,
 } from "../../i18n/utils";
-import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -24,6 +16,9 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const { entry: book, cacheHint } = await getEmDashEntryWithFallback(
 	"libri",
 	slug,
@@ -36,17 +31,10 @@ if (!book) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-/** "Puglia – Edizione internazionale" → work "Puglia", edition "Edizione internazionale". */
-const [work, ...editionParts] = book.data.title.split(" – ");
-const edition = editionParts.join(" – ");
-const buyUrl = book.data.buy_url?.trim();
-const buyLabel = book.data.buy_label?.trim() || t(locale, "libroBuyDefault");
-const libroHref = `${localePath(locale, "/")}#libro`;
-
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const chromeFrame = await chromeFramePromise;
 const path = Astro.url.pathname.replace(/\/$/, "");
 const seo = getSeoMeta(book, {
-	siteTitle,
+	siteTitle: chromeFrame.identity.siteTitle,
 	siteUrl: Astro.url.origin,
 	path,
 });
@@ -58,230 +46,8 @@ const seo = getSeoMeta(book, {
 	description={seo.description}
 	canonical={seo.canonical}
 	image={seo.ogImage}
+	chromeFrame={chromeFrame}
 	content={{ collection: "libri", id: book.data.id, slug: book.id }}
 >
-	<article class="scheda-edizione">
-		<header class="shell scheda-edizione__hero">
-			{
-				book.data.cover && (
-					<figure class="scheda-edizione__cover-col">
-						<div class="scheda-edizione__cover" {...book.edit.cover}>
-							<Image image={book.data.cover} />
-						</div>
-					</figure>
-				)
-			}
-
-			<div class="scheda-edizione__copy">
-				<nav class="scheda-edizione__back" aria-label={t(locale, "libroBackHome")}>
-					<a class="text-link scheda-edizione__back-link" href={libroHref}>
-						<ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
-						{t(locale, "libroHomeLink")}
-					</a>
-				</nav>
-
-				<h1 class="scheda-edizione__title" {...book.edit.title}>
-					<span class="scheda-edizione__work">{work}</span>
-					{edition && <span class="scheda-edizione__edition">{edition}</span>}
-				</h1>
-
-				{
-					book.data.subtitle && (
-						<p class="type-lead scheda-edizione__subtitle" {...book.edit.subtitle}>
-							{book.data.subtitle}
-						</p>
-					)
-				}
-
-				{
-					buyUrl && (
-						<div class="scheda-edizione__actions">
-							<a
-								class="btn btn-primary btn--arrow"
-								href={buyUrl}
-								target="_blank"
-								rel="noopener"
-								{...book.edit.buy_url}
-							>
-								<span class="btn__label" {...book.edit.buy_label}>
-									{buyLabel}
-								</span>
-								<ArrowUpRight
-									class="btn__icon"
-									size={16}
-									stroke-width={1.75}
-									aria-hidden="true"
-								/>
-							</a>
-						</div>
-					)
-				}
-			</div>
-		</header>
-
-		{
-			book.data.composed_body?.length ? (
-				<section
-					class="scheda-edizione__body"
-					aria-label={t(locale, "libroDescription")}
-				>
-					<div class="shell">
-						<div class="rule" data-reveal="line" />
-					</div>
-					<div class="scheda-edizione__composed-body" {...book.edit.composed_body}>
-						<EditorialBlocks mode="body" value={book.data.composed_body} />
-					</div>
-				</section>
-			) : null
-		}
-	</article>
+	<SchedaEdizione edition={book} />
 </Base>
-
-<style>
-	.scheda-edizione {
-		padding-block: 2rem 5rem;
-	}
-
-	.scheda-edizione__back {
-		margin: 0;
-	}
-
-	.scheda-edizione__back-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-	}
-
-	.scheda-edizione__hero {
-		display: grid;
-		gap: 3rem;
-	}
-
-	.scheda-edizione__cover-col {
-		margin: 0;
-		display: grid;
-		justify-items: center;
-		padding-block: 1rem;
-	}
-
-	.scheda-edizione__cover {
-		width: min(72%, 20rem);
-		transform: rotate(-3deg);
-		filter: drop-shadow(-0.35rem 0.5rem 0.6rem color-mix(in oklab, var(--ink) 18%, transparent));
-	}
-
-	.scheda-edizione__cover :global(img) {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.scheda-edizione__copy {
-		display: grid;
-		align-content: start;
-		gap: 1.5rem;
-		max-width: var(--measure);
-	}
-
-	.scheda-edizione__title {
-		display: grid;
-		gap: 0.6rem;
-		margin: 0;
-	}
-
-	.scheda-edizione__work {
-		font-family: var(--font-display);
-		font-size: clamp(3rem, 7vw, 5.5rem);
-		line-height: 0.9;
-		letter-spacing: -0.04em;
-		color: var(--title);
-	}
-
-	.scheda-edizione__edition {
-		font-family: var(--font-display);
-		font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-		line-height: 1.05;
-		letter-spacing: -0.025em;
-		color: var(--title);
-	}
-
-	.scheda-edizione__subtitle {
-		margin: 0;
-		max-width: 34rem;
-		color: var(--muted);
-	}
-
-	.scheda-edizione__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
-	.scheda-edizione__actions .btn {
-		margin-top: 0.5rem;
-	}
-
-	.scheda-edizione__body {
-		margin: 2rem auto 0;
-	}
-
-	.scheda-edizione__content {
-		margin: 1.5rem 0 0;
-		font-size: 1.0625rem;
-		color: var(--ink);
-	}
-
-	.scheda-edizione__content :global(p) {
-		margin: 0 0 1.1em;
-		line-height: 1.7;
-	}
-
-	.scheda-edizione__content :global(p:last-child) {
-		margin-bottom: 0;
-	}
-
-	.scheda-edizione__content :global(h2),
-	.scheda-edizione__content :global(h3) {
-		margin: 1.6em 0 0.5em;
-		color: var(--title);
-	}
-
-	@media (min-width: 560px) {
-		.scheda-edizione {
-			--hero-gap: 2rem;
-		}
-
-		.scheda-edizione__hero {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-			gap: var(--hero-gap);
-			align-items: center;
-		}
-
-		.scheda-edizione__cover-col {
-			padding-block: 1.5rem;
-		}
-
-		/* < 100% so the -3deg tilt stays inside the shell gutter */
-		.scheda-edizione__cover {
-			width: min(88%, 26rem);
-		}
-
-	}
-
-	@media (min-width: 768px) {
-		.scheda-edizione {
-			--hero-gap: 4rem;
-			padding-block: 2.5rem 6rem;
-		}
-
-		.scheda-edizione__body {
-			margin-top: 2.5rem;
-		}
-	}
-
-	@media (min-width: 1100px) {
-		.scheda-edizione {
-			--hero-gap: 6rem;
-		}
-	}
-</style>
