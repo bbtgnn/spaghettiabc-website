@@ -2,14 +2,20 @@
 interface Props {
 	siteTitle: string;
 	siteLogo?: { url?: string; alt?: string | null } | null;
-	href: string;
-	ariaLabel: string;
+	/** When set, brand is a home link; omit for static mark (footer). */
+	href?: string;
+	ariaLabel?: string;
 	/** Softer brand for footer (same glyphs/transforms). */
 	muted?: boolean;
 }
 
-const { siteTitle, siteLogo = null, href, ariaLabel, muted = false } =
-	Astro.props;
+const {
+	siteTitle,
+	siteLogo = null,
+	href,
+	ariaLabel,
+	muted = false,
+} = Astro.props;
 
 const abcTransforms: Record<string, { r: string; x: string; y: string } | null> =
 	{
@@ -24,12 +30,14 @@ const brandParts = [...siteTitle].map((char) => {
 	if (!transform) return { kind: "text" as const, char };
 	return { kind: "abc" as const, char, ...transform };
 });
+
+const Tag = href ? "a" : "p";
 ---
 
-<a
+<Tag
 	class:list={["site-brand", muted && "site-brand--muted"]}
 	href={href}
-	aria-label={ariaLabel}
+	aria-label={href ? ariaLabel : undefined}
 >
 	{
 		siteLogo?.url ? (
@@ -49,13 +57,14 @@ const brandParts = [...siteTitle].map((char) => {
 			)
 		)
 	}
-</a>
+</Tag>
 
 <style>
 	.site-brand {
 		display: inline-block;
 		width: fit-content;
 		max-width: 100%;
+		margin: 0;
 		font-family: var(--font-display);
 		font-size: 1.1875rem;
 		font-weight: var(--font-brand-weight);
@@ -71,14 +80,15 @@ const brandParts = [...siteTitle].map((char) => {
 			color 240ms ease;
 	}
 
-	.site-brand:hover,
-	.site-brand:focus-visible {
+	a.site-brand:hover,
+	a.site-brand:focus-visible {
 		background-size: 100% 1px;
 		color: var(--accent);
 	}
 
 	.site-brand--muted {
 		color: var(--muted);
+		background-image: none;
 	}
 
 	.site-brand__abc {

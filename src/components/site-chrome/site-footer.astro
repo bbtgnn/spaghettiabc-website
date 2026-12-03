@@ -1,5 +1,5 @@
 ---
-import { localePath, resolveLocale, t } from "../../i18n/utils";
+import { resolveLocale, t } from "../../i18n/utils";
 import type {
 	SiteChromeBusiness,
 	SiteChromeNavItem,
@@ -27,7 +27,6 @@ const {
 	locale: localeProp,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const homeHref = localePath(locale, "/");
 const year = new Date().getFullYear();
 
 const columns = (items ?? [])
@@ -80,8 +79,6 @@ if (business.contactEmail) {
 				<SiteBrand
 					siteTitle={siteTitle}
 					siteLogo={siteLogo}
-					href={homeHref}
-					ariaLabel={`${siteTitle}, ${t(locale, "brandHome")}`}
 					muted
 				/>
 				{
