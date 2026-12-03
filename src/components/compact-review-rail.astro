@@ -31,6 +31,9 @@ const show = hasScore || reviews.length > 0;
 								})}
 							>
 								{score.toFixed(1)}
+								<span class="review-rail__score-denom" aria-hidden="true">
+									/5
+								</span>
 							</p>
 						)}
 						{reviewCount > 0 && (
@@ -124,6 +127,10 @@ const show = hasScore || reviews.length > 0;
 		line-height: 1;
 		letter-spacing: -0.03em;
 		color: color-mix(in oklab, var(--muted) 88%, transparent);
+	}
+
+	.review-rail__score-denom {
+		opacity: 0.55;
 	}
 
 	.review-rail__score-count,
