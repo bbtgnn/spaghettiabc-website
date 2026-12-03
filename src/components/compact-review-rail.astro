@@ -94,7 +94,7 @@ const show = hasScore || reviews.length > 0;
 
 <style>
 	.review-rail {
-		margin-top: 1rem;
+		margin-top: 2rem;
 		padding-top: 1.25rem;
 	}
 
@@ -173,8 +173,9 @@ const show = hasScore || reviews.length > 0;
 	}
 
 	.review-rail__card {
-		display: grid;
-		gap: 0.65rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
 		height: 100%;
 		padding: 0.15rem 0.15rem 0.25rem;
 		color: color-mix(in oklab, var(--muted) 78%, transparent);
@@ -183,6 +184,8 @@ const show = hasScore || reviews.length > 0;
 	.review-rail__card-stars.star-row {
 		display: flex;
 		gap: 0.12rem;
+		/* Keep stars→quote near the old 0.65rem; quote→name uses the tighter card gap. */
+		margin-bottom: 0.25rem;
 		color: color-mix(in oklab, var(--muted) 28%, transparent);
 	}
 
@@ -210,10 +213,6 @@ const show = hasScore || reviews.length > 0;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
-	}
-
-	.review-rail__author {
-		margin-top: auto;
 	}
 
 	.review-rail__name {
