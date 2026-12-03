@@ -13,7 +13,9 @@ import {
 } from "../site-identity.ts";
 
 export type SiteChromeNavItem = Pick<MenuItem, "label" | "url" | "target"> &
-	Partial<Omit<MenuItem, "label" | "url" | "target">>;
+	Partial<Omit<MenuItem, "label" | "url" | "target" | "children">> & {
+		children?: SiteChromeNavItem[];
+	};
 
 /** Shared business identity for the public footer (P.IVA / D.Lgs. 70/2003). */
 export type SiteChromeBusiness = {
