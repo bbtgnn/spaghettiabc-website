@@ -9,12 +9,6 @@ export type TourGoogleReview = {
 	quote: string;
 	rating: number;
 	reviewUrl?: string | null;
-	/**
-	 * First-party avatar URL only. Never a Google CDN / remote `authorPhotoUri`
-	 * (visitor IP must not hit Google — compliance backlog §13 / ADR-0008).
-	 * Until media-copy lands (#75), the rail shows a local user icon instead.
-	 */
-	avatarSrc?: string | null;
 };
 
 /**
@@ -54,9 +48,8 @@ export function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 			quote: review.text?.trim() || "",
 			rating: Number(review.rating) || 5,
 			reviewUrl: review.mapsUri ?? profileUrl,
-			// Media-copy into site storage is deferred (#75).
-			// Never forward authorPhotoUri even if a caller forgot to strip it.
-			avatarSrc: null,
+			// authorPhotoUri intentionally omitted — never reach the page
+			// (compliance backlog §13 / ADR-0008; first-party media later #75).
 		})),
 	};
 }

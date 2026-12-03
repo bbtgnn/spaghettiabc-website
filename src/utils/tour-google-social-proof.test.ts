@@ -24,7 +24,7 @@ function review(overrides: Partial<StoredReview> = {}): StoredReview {
 }
 
 describe("fromPlugin", () => {
-	it("never forwards Google authorPhotoUri as avatarSrc", () => {
+	it("maps reviews without forwarding authorPhotoUri", () => {
 		const payload: FeaturedResponse = {
 			place: {
 				accountId: "1",
@@ -38,8 +38,12 @@ describe("fromPlugin", () => {
 
 		const proof = fromPlugin(payload);
 		assert.equal(proof.reviews.length, 1);
-		assert.equal(proof.reviews[0]!.avatarSrc, null);
 		assert.equal(proof.reviews[0]!.author, "Maria Rossi");
+		assert.equal("avatarSrc" in proof.reviews[0]!, false);
+		assert.equal(
+			JSON.stringify(proof).includes("googleusercontent"),
+			false,
+		);
 		assert.equal(proof.score, 4.9);
 		assert.equal(proof.reviewCount, 120);
 	});
