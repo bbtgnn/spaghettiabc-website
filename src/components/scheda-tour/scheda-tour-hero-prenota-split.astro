@@ -14,6 +14,7 @@ import Tag from "@lucide/astro/icons/tag";
 import PrenotazioneEmbed from "../prenotazione-embed.astro";
 import { localePath, resolveLocale, t } from "../../i18n/utils";
 import { toursCatalogPath } from "../../public-routes";
+import { PRENOTAZIONE_BOOKING_ANCHOR } from "../../utils/calendly-embed/booking-anchor";
 import type {
 	SchedaTourHero,
 	SchedaTourSpecKey,
@@ -129,7 +130,7 @@ const extraImages = galleryImages.slice(1);
 			</div>
 
 			<aside
-				id={hasPrenota ? "prenota-calendly" : undefined}
+				id={hasPrenota ? PRENOTAZIONE_BOOKING_ANCHOR : undefined}
 				class="sth-prenota__book"
 				aria-label={t(locale, "schedaBook")}
 				aria-live={hasPrenota ? undefined : "polite"}
@@ -329,6 +330,8 @@ const extraImages = galleryImages.slice(1);
 		gap: 0.75rem;
 		width: 100%;
 		max-width: none;
+		/* Sticky header offset when Consent Gate returns with #prenota-calendly. */
+		scroll-margin-top: 7rem;
 	}
 
 	.sth-prenota__body {
@@ -339,7 +342,9 @@ const extraImages = galleryImages.slice(1);
 		min-width: 0;
 	}
 
-	.sth-prenota__book :global(.calendly-embed) {
+	/* Same card chrome as .sth-prenota__data for gate + post-consent embed. */
+	.sth-prenota__book :global(.calendly-embed),
+	.sth-prenota__book :global(.consent-gate) {
 		margin: 0;
 		width: 100%;
 		max-width: none;

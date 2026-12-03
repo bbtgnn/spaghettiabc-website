@@ -5,6 +5,7 @@ import {
 	legalPagePath,
 	type LegalPageSlug,
 } from "../../public-routes";
+import Cookie from "@lucide/astro/icons/cookie";
 import { CONSENT_ENDPOINT } from "../../utils/consent-gate/index.ts";
 import type {
 	SiteChromeBusiness,
@@ -160,8 +161,17 @@ if (business.contactEmail) {
 										>
 											<input type="hidden" name="intent" value="withdraw" />
 											<input type="hidden" name="return" value={currentPath} />
-											<button type="submit" class="site-footer__cookie-btn">
-												{t(locale, "footerCookieSettings")}
+											<button
+												type="submit"
+												class="link site-footer__link site-footer__cookie-btn"
+											>
+												<Cookie
+													class="site-footer__cookie-icon"
+													size={14}
+													stroke-width={1.75}
+													aria-hidden="true"
+												/>
+												<span>{t(locale, "footerCookieSettings")}</span>
 											</button>
 										</form>
 									</li>
@@ -290,21 +300,29 @@ if (business.contactEmail) {
 		gap: 0.625rem;
 	}
 
-	.site-footer__link,
-	.site-footer__cookie-btn {
+	.site-footer__link {
 		font-size: 0.9375rem;
 		color: var(--muted);
 		text-decoration: none;
 	}
 
 	.site-footer__cookie-btn {
-		display: inline;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
 		padding: 0;
 		border: 0;
 		background: none;
 		font: inherit;
+		font-family: var(--font-ui);
+		font-size: 0.9375rem;
+		color: var(--muted);
 		cursor: pointer;
 		text-align: inherit;
+	}
+
+	.site-footer__cookie-icon {
+		flex: none;
 	}
 
 	.site-footer__cookie-form {
@@ -313,9 +331,7 @@ if (business.contactEmail) {
 	}
 
 	.site-footer__link:hover,
-	.site-footer__link:focus-visible,
-	.site-footer__cookie-btn:hover,
-	.site-footer__cookie-btn:focus-visible {
+	.site-footer__link:focus-visible {
 		color: var(--accent);
 	}
 

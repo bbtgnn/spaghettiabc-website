@@ -7,8 +7,8 @@
 import CalendlyEmbed from "./calendly-embed.astro";
 import ConsentGate from "./consent-gate.astro";
 import { resolveLocale, t } from "../i18n/utils";
+import { PRENOTAZIONE_BOOKING_ANCHOR } from "../utils/calendly-embed/booking-anchor";
 import { CALENDLY_CONSENT_PURPOSE } from "../utils/calendly-embed/consent";
-import { BASE_HEIGHT_PX } from "../utils/calendly-embed/phase";
 import { safeConsentReturnPath } from "../utils/consent-gate/index.ts";
 
 interface Props {
@@ -19,11 +19,11 @@ interface Props {
 
 const { url, id, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+/** Hash keeps the column in view after the no-JS POST → 303 round trip. */
 const returnPath = safeConsentReturnPath(
-	`${Astro.url.pathname}${Astro.url.search}`,
+	`${Astro.url.pathname}${Astro.url.search}#${PRENOTAZIONE_BOOKING_ANCHOR}`,
 	"/",
 );
-const hostHeight = `${BASE_HEIGHT_PX}px`;
 const consentTitle = t(locale, "calendlyConsentTitle");
 const consentBody = t(locale, "calendlyConsentBody");
 const consentLoad = t(locale, "calendlyConsentLoad");
@@ -48,6 +48,5 @@ const consentFallback = t(locale, "calendlyConsentFallback");
 		fallbackLabel={consentFallback}
 		returnPath={returnPath}
 		id={id}
-		style={`min-width:320px;min-height:${hostHeight};`}
 	/>
 </CalendlyEmbed>

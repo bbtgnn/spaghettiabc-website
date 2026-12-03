@@ -76,14 +76,17 @@ const {
 	.consent-gate {
 		position: relative;
 		width: 100%;
-		background: var(--surface, #eaeae7);
-		border: 1px solid var(--line, rgba(16, 16, 16, 0.13));
+		overflow: hidden;
+		box-sizing: border-box;
+		border-radius: 0.75rem;
+		border: 1px solid var(--title, #6b3f18);
+		background: #fff;
 	}
 
 	.consent-gate__panel {
 		display: grid;
 		gap: 0.75rem;
-		padding: 1.25rem 1.25rem 1.5rem;
+		padding: 1rem 1rem 1.25rem 1.25rem;
 		align-content: start;
 	}
 
@@ -99,7 +102,6 @@ const {
 
 	.consent-gate__body {
 		margin: 0;
-		max-width: 36ch;
 		font-size: 0.9375rem;
 		line-height: 1.45;
 		color: var(--ink, #101010);

@@ -82,6 +82,10 @@ describe("safeConsentReturnPath", () => {
 	it("keeps same-origin relative paths", () => {
 		assert.equal(safeConsentReturnPath("/tours/foo"), "/tours/foo");
 		assert.equal(safeConsentReturnPath("/it/tours/foo?x=1"), "/it/tours/foo?x=1");
+		assert.equal(
+			safeConsentReturnPath("/tours/foo#prenota-calendly"),
+			"/tours/foo#prenota-calendly",
+		);
 	});
 
 	it("rejects open redirects", () => {
