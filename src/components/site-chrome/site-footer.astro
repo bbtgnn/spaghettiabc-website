@@ -20,7 +20,7 @@ interface Props {
 	locale?: string;
 }
 
-const CHIARA_URL = "https://example.com/chiara";
+const CHIARA_URL = "https://www.instagram.com/chiarabob_/";
 const GIO_URL = "https://bbtgnn.net";
 
 const {
@@ -320,5 +320,8 @@ if (business.contactEmail) {
 
 	.site-footer__credit .link {
 		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+		text-underline-offset: 0.18em;
 	}
 </style>
