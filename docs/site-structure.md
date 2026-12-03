@@ -6,7 +6,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated.
 - **Sections and cards:** `src/components/` (homepage Sezioni are `sezione-*.astro`; Catalogo Tour body is `catalogo-tour.astro`; Scheda Tour body is `scheda-tour/scheda-tour.astro`; Scheda Edizione body is `scheda-edizione/scheda-edizione.astro`). Homepage, Catalogo, and Schede pages only fetch and SEO; presentation models live under `src/utils/` (`homepage.ts`, `catalogo-tour.ts`, `scheda-tour.ts`, `scheda-edizione.ts`).
-- **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/components/site-chrome/` (frame markup + chrome CSS), and `src/styles/theme.css` for shared tokens and cross-surface layout utilities. Identity + primary nav resolve once in `src/utils/site-chrome/load-frame.ts` (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
+- **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/components/site-chrome/` (header + footer markup + chrome CSS), and `src/styles/theme.css` for shared tokens and cross-surface layout utilities. Identity + primary nav + footer menu + footer business details (`site_globals`, `translatable: false`) resolve once in `src/utils/site-chrome/load-frame.ts` (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **Locale helpers and UI strings:** `src/i18n/`.
 - **Public route map:** `src/public-routes.ts` (collection→path, reserved segments, locale page allowlist, seed `urlPattern` check).
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
@@ -15,8 +15,8 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 - Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
-- Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`.
-- The `primary` menu exists once per locale; add a new item to both.
+- Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`. The tagline is also the footer brand blurb.
+- The `primary` and `footer` menus each exist once per locale; add a new item to both locales of the same menu.
 
 ## Design
 

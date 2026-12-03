@@ -1,0 +1,259 @@
+---
+import { resolveLocale, t } from "../../i18n/utils";
+import type {
+	SiteChromeBusiness,
+	SiteChromeNavItem,
+} from "../../utils/site-chrome/load-frame";
+
+interface Props {
+	siteTitle: string;
+	siteTagline?: string | null;
+	items?: SiteChromeNavItem[] | null;
+	business: SiteChromeBusiness;
+	locale?: string;
+}
+
+const CHIARA_URL = "https://example.com/chiara";
+const GIO_URL = "https://example.com/gio";
+
+const {
+	siteTitle,
+	siteTagline = "",
+	items = [],
+	business,
+	locale: localeProp,
+} = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const year = new Date().getFullYear();
+
+const columns = (items ?? [])
+	.filter((item) => (item.children?.length ?? 0) > 0)
+	.map((item) => ({
+		heading: item.label,
+		links: (item.children ?? []).map((child) => ({
+			label: child.label,
+			url: child.url,
+			target: child.target ?? undefined,
+		})),
+	}));
+
+const hasBusiness =
+	business.businessName ||
+	business.businessAddress ||
+	business.vatNumber ||
+	business.contactEmail;
+---
+
+<footer class="site-footer">
+	<div class="shell site-footer__inner">
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<p class="site-footer__title">{siteTitle}</p>
+				{
+					siteTagline && (
+						<p class="site-footer__blurb type-body">{siteTagline}</p>
+					)
+				}
+				{
+					hasBusiness && (
+						<address class="site-footer__business">
+							{business.businessName && (
+								<p class="site-footer__name">{business.businessName}</p>
+							)}
+							{business.businessAddress && (
+								<p class="site-footer__line">{business.businessAddress}</p>
+							)}
+							{business.vatNumber && (
+								<p class="site-footer__line">
+									{t(locale, "footerVatLabel")}: {business.vatNumber}
+								</p>
+							)}
+							{business.contactEmail && (
+								<p class="site-footer__line">
+									<a href={`mailto:${business.contactEmail}`}>
+										{business.contactEmail}
+									</a>
+								</p>
+							)}
+						</address>
+					)
+				}
+			</div>
+
+			{
+				columns.map((column) => (
+					<nav class="site-footer__column" aria-label={column.heading}>
+						<h2 class="label site-footer__heading">{column.heading}</h2>
+						<ul class="site-footer__list">
+							{column.links.map((link) => (
+								<li>
+									<a
+										href={link.url}
+										class="link site-footer__link"
+										target={link.target}
+										rel={
+											link.target === "_blank"
+												? "noopener noreferrer"
+												: undefined
+										}
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+		</div>
+
+		<div class="site-footer__rule" aria-hidden="true"></div>
+
+		<p class="site-footer__credit">
+			© {year}{" "}{siteTitle} – Made with love by{" "}
+			<a class="link" href={CHIARA_URL}>Chiara</a>
+			{" & "}
+			<a class="link" href={GIO_URL}>Gio</a>
+		</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: 6rem;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 768px) {
+		.site-footer {
+			margin-top: 9rem;
+		}
+	}
+
+	.site-footer__inner {
+		padding-top: 4rem;
+		padding-bottom: 0;
+	}
+
+	.site-footer__grid {
+		display: grid;
+		gap: 2.5rem 1.25rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.site-footer__brand {
+		grid-column: 1 / -1;
+	}
+
+	@media (min-width: 768px) {
+		.site-footer__grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: 2rem;
+		}
+
+		.site-footer__brand {
+			grid-column: span 5;
+		}
+
+		.site-footer__column {
+			grid-column: span 2;
+		}
+
+		.site-footer__column:last-child {
+			grid-column: span 3;
+		}
+	}
+
+	.site-footer__title {
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		color: var(--title);
+	}
+
+	.site-footer__blurb {
+		margin: 1rem 0 0;
+		max-width: 34ch;
+		font-size: 0.9375rem;
+		color: var(--muted);
+	}
+
+	.site-footer__business {
+		font-style: normal;
+		margin: 1.25rem 0 0;
+		max-width: 34ch;
+		color: var(--muted);
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		line-height: 1.55;
+	}
+
+	.site-footer__name {
+		margin: 0 0 0.35rem;
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.site-footer__line {
+		margin: 0;
+		white-space: pre-line;
+	}
+
+	.site-footer__line + .site-footer__line {
+		margin-top: 0.2rem;
+	}
+
+	.site-footer__line a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.site-footer__line a:hover,
+	.site-footer__line a:focus-visible {
+		color: var(--accent);
+	}
+
+	.site-footer__heading {
+		margin: 0;
+	}
+
+	.site-footer__list {
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+	}
+
+	.site-footer__link {
+		font-size: 0.9375rem;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.site-footer__rule {
+		margin-top: 5rem;
+		height: 1px;
+		width: 100%;
+		background: var(--line);
+	}
+
+	.site-footer__credit {
+		margin: 0;
+		padding-block: 2rem;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.site-footer__credit .link {
+		color: inherit;
+	}
+</style>

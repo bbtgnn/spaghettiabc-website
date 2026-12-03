@@ -13,8 +13,12 @@ The single module (`src/public-routes.ts`) that owns how EmDash collections beco
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
-Brand, primary nav, language switcher, and mobile menu — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only.
-_Avoid_: Base owning menu fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile into pass-through Astro files; inventing a full public-routes unification for the switcher
+Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + `site_globals` business details load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only (places header before `<main>`, footer after).
+_Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher
+
+**Footer**:
+Site Chrome bottom frame: brand title + tagline, nested EmDash `footer` menu columns, optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
+_Avoid_: legal nav strip or Cookie settings bolted into the footer before Consent Gate; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
 
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.
