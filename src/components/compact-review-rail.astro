@@ -79,18 +79,7 @@ const show = hasScore || reviews.length > 0;
 											<p>{item.quote}</p>
 										</blockquote>
 										<div class="review-rail__author">
-											{item.reviewUrl ? (
-												<a
-													class="review-rail__name"
-													href={item.reviewUrl}
-													target="_blank"
-													rel="noopener noreferrer"
-												>
-													{item.author}
-												</a>
-											) : (
-												<span class="review-rail__name">{item.author}</span>
-											)}
+											<span class="review-rail__name">{item.author}</span>
 										</div>
 									</div>
 								</div>
@@ -105,7 +94,7 @@ const show = hasScore || reviews.length > 0;
 
 <style>
 	.review-rail {
-		margin-top: 2rem;
+		margin-top: 1rem;
 		padding-top: 1.25rem;
 	}
 
@@ -234,12 +223,6 @@ const show = hasScore || reviews.length > 0;
 		font-weight: 500;
 		min-width: 0;
 		color: color-mix(in oklab, var(--muted) 70%, transparent);
-		text-decoration: none;
-	}
-
-	a.review-rail__name:hover,
-	a.review-rail__name:focus-visible {
-		color: var(--ink);
 	}
 
 	@media (max-width: 479px) {
