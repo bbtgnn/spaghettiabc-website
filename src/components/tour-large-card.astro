@@ -134,7 +134,9 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 		transform: scale(1.04);
 	}
 
-	.tour-card__cta {
+	/* Beat theme `html[data-shell="site"] .btn { position: relative }` — scoped
+	   `.tour-card__cta` alone loses after colocation out of theme.css. */
+	:global(html[data-shell="site"]) .btn.tour-card__cta {
 		position: absolute;
 		top: calc(var(--tour-card-media-pad) + 0.5rem);
 		right: calc(var(--tour-card-media-pad) + 0.5rem);
