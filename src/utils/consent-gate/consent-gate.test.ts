@@ -1,0 +1,103 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+	CONSENT_COOKIE,
+	CONSENT_MAX_AGE_SEC,
+	consentCookieClearOptions,
+	consentCookieSetOptions,
+	consentGrantsFromCookieHeader,
+	encodeConsentGrants,
+	grantConsentPurpose,
+	hasConsentGrant,
+	isConsentPurpose,
+	parseConsentGrants,
+	safeConsentReturnPath,
+} from "./index.ts";
+
+describe("consent purpose allowlist", () => {
+	it("accepts known purposes only", () => {
+		assert.equal(isConsentPurpose("calendly"), true);
+		assert.equal(isConsentPurpose("youtube"), false);
+		assert.equal(isConsentPurpose(""), false);
+		assert.equal(isConsentPurpose(undefined), false);
+	});
+});
+
+describe("consent grants cookie", () => {
+	it("parses and encodes sorted purpose tokens", () => {
+		assert.deepEqual([...parseConsentGrants("calendly")], ["calendly"]);
+		assert.deepEqual([...parseConsentGrants("")], []);
+		assert.deepEqual([...parseConsentGrants(undefined)], []);
+		assert.deepEqual([...parseConsentGrants("evil.calendly")], ["calendly"]);
+		assert.equal(encodeConsentGrants(["calendly"]), "calendly");
+		assert.equal(encodeConsentGrants(new Set(["calendly"])), "calendly");
+	});
+
+	it("hasConsentGrant checks one purpose", () => {
+		assert.equal(hasConsentGrant("calendly", "calendly"), true);
+		assert.equal(hasConsentGrant("", "calendly"), false);
+		assert.equal(hasConsentGrant(undefined, "calendly"), false);
+	});
+
+	it("grantConsentPurpose is idempotent", () => {
+		assert.equal(grantConsentPurpose(undefined, "calendly"), "calendly");
+		assert.equal(grantConsentPurpose("calendly", "calendly"), "calendly");
+	});
+
+	it("parses Cookie header for the shared grant", () => {
+		assert.deepEqual(
+			[...consentGrantsFromCookieHeader(
+				`session=abc; ${CONSENT_COOKIE}=calendly; other=1`,
+			)],
+			["calendly"],
+		);
+		assert.deepEqual(
+			[...consentGrantsFromCookieHeader(`${CONSENT_COOKIE}=0`)],
+			[],
+		);
+		assert.deepEqual([...consentGrantsFromCookieHeader(null)], []);
+	});
+
+	it("cookie set options stay ≤6 months and httpOnly", () => {
+		const opts = consentCookieSetOptions(true);
+		assert.equal(opts.maxAge, CONSENT_MAX_AGE_SEC);
+		assert.ok(opts.maxAge <= 60 * 60 * 24 * 183);
+		assert.equal(opts.httpOnly, true);
+		assert.equal(opts.sameSite, "lax");
+		assert.equal(opts.path, "/");
+		assert.equal(opts.secure, true);
+		assert.equal(consentCookieSetOptions(false).secure, false);
+	});
+
+	it("clear options expire the cookie immediately", () => {
+		const opts = consentCookieClearOptions(true);
+		assert.equal(opts.maxAge, 0);
+		assert.equal(opts.httpOnly, true);
+		assert.equal(opts.path, "/");
+		assert.equal(opts.secure, true);
+	});
+});
+
+describe("safeConsentReturnPath", () => {
+	it("keeps same-origin relative paths", () => {
+		assert.equal(safeConsentReturnPath("/tours/foo"), "/tours/foo");
+		assert.equal(safeConsentReturnPath("/it/tours/foo?x=1"), "/it/tours/foo?x=1");
+		assert.equal(
+			safeConsentReturnPath("/tours/foo#prenota-calendly"),
+			"/tours/foo#prenota-calendly",
+		);
+	});
+
+	it("rejects open redirects", () => {
+		assert.equal(safeConsentReturnPath("//evil.test"), "/");
+		assert.equal(safeConsentReturnPath("https://evil.test/"), "/");
+		assert.equal(safeConsentReturnPath("/\\evil"), "/");
+		assert.equal(safeConsentReturnPath("tours/foo"), "/");
+		assert.equal(safeConsentReturnPath("/ok\nLocation: https://evil.test"), "/");
+	});
+
+	it("uses custom fallback when raw is empty", () => {
+		assert.equal(safeConsentReturnPath(null, "/tours"), "/tours");
+		assert.equal(safeConsentReturnPath("  ", "/tours"), "/tours");
+	});
+});

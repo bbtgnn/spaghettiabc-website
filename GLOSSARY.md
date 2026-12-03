@@ -13,12 +13,12 @@ The single module (`src/public-routes.ts`) that owns how EmDash collections beco
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
-Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + footer business load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Impostazioni sito arrives through that frame's globals adapter (`loadImpostazioniSito`), not a second `site_globals` fetch. Base is the document shell only (places header before `<main>`, footer after).
-_Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher
+Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + footer business load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Impostazioni sito arrives through that frame's globals adapter (`loadImpostazioniSito`), not a second `site_globals` fetch. Base is the document shell only (places header before `<main>`, footer after). Cookie settings posts Consent Gate withdraw; it does not invent a second cookie API.
+_Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher; bolting consent policy into layout markup outside Consent Gate
 
 **Footer**:
-Site Chrome bottom frame: brand title + tagline, EmDash `footer` menu columns (Explore / Elsewhere), a hardcoded Legal column via `legalPagePath` / `LEGAL_PAGE_SLUGS`, optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
-_Avoid_: inventing legal URLs in the EmDash footer menu; Cookie settings before Consent Gate; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
+Site Chrome bottom frame: brand title + tagline, EmDash `footer` menu columns (Explore / Elsewhere), a hardcoded Legal column via `legalPagePath` / `LEGAL_PAGE_SLUGS` plus Cookie settings (Consent Gate withdraw), optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
+_Avoid_: inventing legal URLs in the EmDash footer menu; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
 
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.
@@ -65,15 +65,19 @@ Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly p
 _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome
 
 **Prenotazione**:
-Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento resta fuori sito (SumUp), dopo la richiesta.
+Richiesta su Calendly dalla colonna prenotazione della Scheda Tour, dietro Consent Gate. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento passa da Stripe dentro Calendly.
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
 
+**Consent Gate**:
+Shared first-party gate in front of every third-party embed (`src/utils/consent-gate/`, `consent-gate.astro`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda mounts the cookie-aware Calendly host as a server island (`prenotazione-embed.astro`) so route caching can share the tour shell.
+_Avoid_: CMP; site-wide cookie banner; per-vendor consent modules that reimplement grant/cookie/return-path; inventing a second DOM boot adapter before a second embed exists; baking grant state into a shared cached Scheda HTML
+
 **Fase embed Prenotazione**:
-Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter.
-_Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase)
+Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` → `time_select` → `invitee`) che guida l’altezza dell’host. Fase e URL embed sono pura; DOM e widget restano adapter. Il DOM adapter è host-scoped (postMessage → iframe source) e il boot passa da un adapter di consenso cookie-gated sul Consent Gate (always-allow resta solo come baseline di test).
+_Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase); fan-out altezza a tutti gli host
 
 **URL embed Prenotazione**:
-URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto del Tour; la decorazione è interna al modulo embed.
+URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto del Tour; la decorazione è interna al modulo embed. `hide_gdpr_banner` solo dopo grant Consent Gate.
 _Avoid_: calendly_url grezzo del Tour; link SumUp
 
 **Modello Homepage**:

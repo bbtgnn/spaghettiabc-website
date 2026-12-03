@@ -5,11 +5,14 @@ import DevPreviewDock from "../components/dev-preview-dock.astro";
 import SiteChrome from "../components/site-chrome/site-chrome.astro";
 import SiteFooter from "../components/site-chrome/site-footer.astro";
 import { localePath, resolveLocale, t } from "../i18n/utils";
+import { PRENOTAZIONE_BOOKING_ANCHOR } from "../utils/calendly-embed/booking-anchor";
 import {
 	loadSiteChromeFrame,
 	type SiteChromeFrame,
 } from "../utils/site-chrome/load-frame";
 import "../styles/theme.css";
+
+const bookingHash = `#${PRENOTAZIONE_BOOKING_ANCHOR}`;
 
 const isDev = import.meta.env.DEV;
 if (isDev) {
@@ -99,6 +102,13 @@ const pageCtx = createPublicPageContext({
 				} catch {
 					/* no-op */
 				}
+			})();
+		</script>
+		{/* Consent Gate return uses #prenota-calendly — skip theme smooth scroll. */}
+		<script is:inline define:vars={{ bookingHash }}>
+			(() => {
+				if (location.hash !== bookingHash) return;
+				document.documentElement.style.setProperty("scroll-behavior", "auto");
 			})();
 		</script>
 		{
@@ -216,6 +226,7 @@ const pageCtx = createPublicPageContext({
 			siteTagline={siteTagline}
 			items={chromeFrame.footerItems}
 			business={chromeFrame.business}
+			currentPath={currentPath}
 			locale={locale}
 		/>
 

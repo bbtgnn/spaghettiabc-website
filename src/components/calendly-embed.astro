@@ -1,5 +1,15 @@
 ---
+import ConsentGate from "./consent-gate.astro";
 import { resolveLocale, t } from "../i18n/utils";
+import {
+	CALENDLY_CONSENT_PURPOSE,
+	hasCalendlyEmbedConsent,
+} from "../utils/calendly-embed/consent";
+import {
+	CONSENT_COOKIE,
+	safeConsentReturnPath,
+} from "../utils/consent-gate/index.ts";
+import { BASE_HEIGHT_PX } from "../utils/calendly-embed/phase";
 import {
 	buildCalendlyEmbedUrl,
 	CALENDLY_FALLBACK_PRIMARY_COLOR,
@@ -8,66 +18,112 @@ import {
 
 interface Props {
 	url: string;
+	/**
+	 * Page path for Consent Gate POST return. Required: under `server:defer`
+	 * `Astro.url` is the island endpoint, not the Scheda Tour.
+	 */
+	returnPath: string;
 	id?: string;
 	locale?: string;
 }
 
-const { url, id, locale: localeProp } = Astro.props;
+const { url, id, locale: localeProp, returnPath: returnPathProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const buttonText = t(locale, "calendlyButtonText");
 const iframeTitle = t(locale, "calendlyIframeTitle");
 const loadingLabel = t(locale, "calendlyLoading");
+const consentTitle = t(locale, "calendlyConsentTitle");
+const consentBody = t(locale, "calendlyConsentBody");
+const consentLoad = t(locale, "calendlyConsentLoad");
+const consentFallback = t(locale, "calendlyConsentFallback");
+
+const consented = hasCalendlyEmbedConsent(
+	Astro.cookies.get(CONSENT_COOKIE)?.value,
+);
+const returnPath = safeConsentReturnPath(returnPathProp, "/");
+
+/** Cookie-personalized HTML — never share this island response in a public CDN cache. */
+Astro.response.headers.set("Cache-Control", "private, no-store");
 
 /**
  * SSR fallback colors only — client boot overwrites from live `--accent` / `--ink`.
  * https://calendly.com/help/how-to-customize-your-embed
+ * Built only after consent so `hide_gdpr_banner` never runs before the site gate (D3).
  */
-const embedUrl = buildCalendlyEmbedUrl(url, {
-	buttonText,
-	primaryColor: CALENDLY_FALLBACK_PRIMARY_COLOR,
-	textColor: CALENDLY_FALLBACK_TEXT_COLOR,
-});
+const embedUrl = consented
+	? buildCalendlyEmbedUrl(url, {
+			buttonText,
+			primaryColor: CALENDLY_FALLBACK_PRIMARY_COLOR,
+			textColor: CALENDLY_FALLBACK_TEXT_COLOR,
+		})
+	: "";
+/** Same shell as phase BASE / client boot — one height source of truth. */
+const hostHeight = `${BASE_HEIGHT_PX}px`;
 ---
 
 <!--
-  Progressive enhancement host (#24):
-  - No-JS: real SSR iframe (fixed ~700px; inner scroll OK).
-  - With JS: keep iframe until widget.js ready, then calendly-embed.ts swaps to
-    Calendly.initInlineWidget (resize:false) + height/phase/animejs behaviour.
+  Progressive enhancement host (#24) behind Consent Gate (backlog §6–§7 / D1–D2):
+  Loaded as a server island from prenotazione-embed.astro so the Scheda shell
+  can be route-cached without baking grant state into the shared HTML.
+  - No consent: shared placeholder + POST form + plain Calendly link.
+  - With consent: SSR iframe; calendly-embed.ts may swap to initInlineWidget.
+  - No-JS: island fallback on the parent keeps the grant form + plain link (D2).
 -->
-<div
+<ConsentGate
+	consented={consented}
+	purpose={CALENDLY_CONSENT_PURPOSE}
+	title={consentTitle}
+	body={consentBody}
+	loadLabel={consentLoad}
+	fallbackHref={url}
+	fallbackLabel={consentFallback}
+	returnPath={returnPath}
 	id={id}
-	class="calendly-embed"
-	data-calendly-embed
-	data-url={embedUrl}
-	style="min-width:320px;height:700px;"
 >
-	<iframe
-		class="calendly-embed__ssr"
-		data-calendly-ssr
-		src={embedUrl}
-		title={iframeTitle}
-		loading="lazy"
-		referrerpolicy="no-referrer-when-downgrade"
-	></iframe>
 	<div
-		class="calendly-embed__spinner"
-		data-calendly-spinner
-		role="status"
-		hidden
-		aria-hidden="true"
+		id={id}
+		class="calendly-embed"
+		data-calendly-embed
+		data-calendly-consent="1"
+		data-url={embedUrl}
+		style={`min-width:320px;height:${hostHeight};--calendly-embed-h:${hostHeight};`}
 	>
-		<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>
-		<span class="calendly-embed__spinner-label">{loadingLabel}</span>
+		<iframe
+			class="calendly-embed__ssr"
+			data-calendly-ssr
+			src={embedUrl}
+			title={iframeTitle}
+			loading="lazy"
+			referrerpolicy="no-referrer-when-downgrade"
+		></iframe>
+		<div
+			class="calendly-embed__spinner"
+			data-calendly-spinner
+			role="status"
+			hidden
+			aria-hidden="true"
+		>
+			<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>
+			<span class="calendly-embed__spinner-label">{loadingLabel}</span>
+		</div>
 	</div>
-</div>
+</ConsentGate>
+
+{
+	consented && (
+		<script>
+			import "../scripts/calendly-embed.ts";
+		</script>
+	)
+}
 
 <style>
 	.calendly-embed {
 		position: relative;
 		width: 100%;
 		min-width: 320px;
-		height: 700px;
+		/* Inline --calendly-embed-h from BASE_HEIGHT_PX; fallback matches phase. */
+		height: var(--calendly-embed-h, 560px);
 		overflow: hidden;
 		background: #fff;
 	}
@@ -153,7 +209,3 @@ const embedUrl = buildCalendlyEmbedUrl(url, {
 		border: 0;
 	}
 </style>
-
-<script>
-	import "../scripts/calendly-embed.ts";
-</script>

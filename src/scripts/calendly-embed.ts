@@ -1,5 +1,13 @@
 import { waapi } from "animejs";
 import {
+	cookieGatedCalendlyEmbedBoot,
+	type CalendlyEmbedBootConsent,
+} from "../utils/calendly-embed/consent.ts";
+import {
+	resolveCalendlyEmbedHost,
+	type CalendlyEmbedHostFrame,
+} from "../utils/calendly-embed/host.ts";
+import {
 	BASE_HEIGHT_PX,
 	initialCalendlyEmbedPhaseState,
 	MIN_CONTENT_HEIGHT_PX,
@@ -15,6 +23,9 @@ import {
 	CALENDLY_FALLBACK_TEXT_COLOR,
 	cssColorToCalendlyHex,
 } from "../utils/calendly-embed/url.ts";
+
+/** Production boot consent — cookie-gated after SSR stamp (backlog §7). */
+const bootConsent: CalendlyEmbedBootConsent = cookieGatedCalendlyEmbedBoot;
 
 const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
 /** Wait for Calendly height to settle before animating. */
@@ -252,6 +263,20 @@ function dispatchPhaseEvent(host: HTMLElement, event: CalendlyEmbedPhaseEvent) {
 	applyPhaseCommand(host, command);
 }
 
+/** Snapshot hosts + their iframe windows for source-scoped message routing. */
+function listEmbedHostFrames(root: ParentNode = document): CalendlyEmbedHostFrame[] {
+	const frames: CalendlyEmbedHostFrame[] = [];
+	root.querySelectorAll("[data-calendly-embed]").forEach((node) => {
+		if (!(node instanceof HTMLElement)) return;
+		const iframe = node.querySelector("iframe");
+		frames.push({
+			host: node,
+			frameWindow: iframe?.contentWindow ?? null,
+		});
+	});
+	return frames;
+}
+
 function liveSiteColors() {
 	const styles = getComputedStyle(document.documentElement);
 	return {
@@ -282,6 +307,7 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 		if (!baseUrl) return;
 
 		if (!opts.force && node.dataset.calendlyBooted === "1") return;
+		if (!bootConsent.mayEnhance(node)) return;
 
 		const embedUrl = buildCalendlyEmbedUrl(baseUrl, liveSiteColors());
 		node.dataset.url = embedUrl;
@@ -340,46 +366,51 @@ if (!messageListenerBound) {
 		if (!isCalendlyOrigin(e.origin)) return;
 		if (!isCalendlyEvent(e.data)) return;
 
+		const host = resolveCalendlyEmbedHost(listEmbedHostFrames(), e.source);
+		if (!host) return;
+
 		const eventName = e.data.event;
 
 		if (eventName === "calendly.event_type_viewed") {
-			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
-				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node, { type: "event_type_viewed" });
-				}
-			});
+			dispatchPhaseEvent(host, { type: "event_type_viewed" });
 			return;
 		}
 
 		if (eventName === "calendly.date_and_time_selected") {
-			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
-				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node, { type: "date_and_time_selected" });
-				}
-			});
+			dispatchPhaseEvent(host, { type: "date_and_time_selected" });
 			return;
 		}
 
 		if (eventName === "calendly.page_height") {
 			const heightPx = parseHeightPx(e.data.payload?.height);
 			if (!heightPx) return;
-			document.querySelectorAll("[data-calendly-embed]").forEach((node) => {
-				if (node instanceof HTMLElement) {
-					dispatchPhaseEvent(node, { type: "page_height", heightPx });
-				}
-			});
+			dispatchPhaseEvent(host, { type: "page_height", heightPx });
 		}
 	});
 }
 
-const existing = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
-if (existing) {
-	if (window.Calendly) bootEmbeds();
-	else existing.addEventListener("load", () => bootEmbeds());
-} else {
-	const script = document.createElement("script");
-	script.src = SCRIPT_SRC;
-	script.async = true;
-	script.addEventListener("load", () => bootEmbeds());
-	document.head.appendChild(script);
+function anyHostMayEnhance(root: ParentNode = document): boolean {
+	let found = false;
+	root.querySelectorAll("[data-calendly-embed]").forEach((node) => {
+		if (found) return;
+		if (node instanceof HTMLElement && bootConsent.mayEnhance(node)) {
+			found = true;
+		}
+	});
+	return found;
+}
+
+/** Do not fetch widget.js until at least one host is consented. */
+if (anyHostMayEnhance()) {
+	const existing = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
+	if (existing) {
+		if (window.Calendly) bootEmbeds();
+		else existing.addEventListener("load", () => bootEmbeds());
+	} else {
+		const script = document.createElement("script");
+		script.src = SCRIPT_SRC;
+		script.async = true;
+		script.addEventListener("load", () => bootEmbeds());
+		document.head.appendChild(script);
+	}
 }
