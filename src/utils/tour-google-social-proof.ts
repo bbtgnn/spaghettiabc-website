@@ -9,7 +9,11 @@ export type TourGoogleReview = {
 	quote: string;
 	rating: number;
 	reviewUrl?: string | null;
-	/** External photo URL from plugin sync (Google author avatar). */
+	/**
+	 * First-party avatar URL only. Never a Google CDN / remote `authorPhotoUri`
+	 * (visitor IP must not hit Google — compliance backlog §13 / ADR-0008).
+	 * Until media-copy lands (#75), the rail shows a local user icon instead.
+	 */
 	avatarSrc?: string | null;
 };
 
@@ -36,7 +40,7 @@ function isFeaturedResponse(data: unknown): data is FeaturedResponse {
 	return "place" in data && Array.isArray((data as FeaturedResponse).reviews);
 }
 
-function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
+export function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 	const place = payload.place ?? null;
 	const profileUrl = place?.googleMapsUri ?? null;
 
@@ -50,7 +54,9 @@ function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 			quote: review.text?.trim() || "",
 			rating: Number(review.rating) || 5,
 			reviewUrl: review.mapsUri ?? profileUrl,
-			avatarSrc: review.authorPhotoUri ?? null,
+			// Media-copy into site storage is deferred (#75).
+			// Never forward authorPhotoUri even if a caller forgot to strip it.
+			avatarSrc: null,
 		})),
 	};
 }
