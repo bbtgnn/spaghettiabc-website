@@ -1,6 +1,6 @@
 # Compliance backlog: website, code, infrastructure
 
-Everything the site needs before and shortly after public launch to meet EU and Italian privacy, cookie, and consumer rules. Evidence, citations, and the legal reasoning live in [`docs/research/gdpr-privacy-cookie-compliance.md`](../research/gdpr-privacy-cookie-compliance.md); what Flavia must check, decide, and produce is in [`flavia-checklist.md`](flavia-checklist.md).
+Everything the site needs before and shortly after public launch to meet EU and Italian privacy, cookie, and consumer rules. Evidence, citations, and the legal reasoning live in [`docs/research/gdpr-privacy-cookie-compliance.md`](../research/gdpr-privacy-cookie-compliance.md); what Flavia must check, decide, and produce is in [`flavia-checklist.md`](flavia-checklist.md). Owner-split go-live status (Dev / Legal / Flavia) vs current `main` is in [`go-live-checklist.md`](go-live-checklist.md).
 
 This is not legal advice. Policy text and the legal judgement calls marked below need a lawyer.
 

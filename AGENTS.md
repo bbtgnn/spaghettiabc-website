@@ -30,7 +30,7 @@ Spaghetti ABC is Flavia Giordano's site (Tour, Libro, Formazione) built on EmDas
 - **Naming a domain concept** → [`GLOSSARY.md`](GLOSSARY.md).
 - **Finding where a surface lives, or editing pages, locale code, or the seed** → [`docs/site-structure.md`](docs/site-structure.md).
 - **Why something is built this way, or before reversing it** → [`docs/adr/`](docs/adr/README.md).
-- **Privacy, cookies, consent, legal pages** → [`docs/compliance/website-backlog.md`](docs/compliance/website-backlog.md); legal reasoning and sources in [`docs/research/gdpr-privacy-cookie-compliance.md`](docs/research/gdpr-privacy-cookie-compliance.md).
+- **Privacy, cookies, consent, legal pages** → go-live owner checklist [`docs/compliance/go-live-checklist.md`](docs/compliance/go-live-checklist.md); engineering backlog [`docs/compliance/website-backlog.md`](docs/compliance/website-backlog.md); Flavia Italian checklist [`docs/compliance/flavia-checklist.md`](docs/compliance/flavia-checklist.md); legal reasoning and sources in [`docs/research/gdpr-privacy-cookie-compliance.md`](docs/research/gdpr-privacy-cookie-compliance.md).
 - **Schema, seed, queries, Portable Text, menus** → `building-emdash-site` skill (`.agents/skills/`).
 - **The `plugins/` packages** → `creating-plugins` skill.
 - **EmDash CLI (content, media, types, export)** → `emdash-cli` skill.

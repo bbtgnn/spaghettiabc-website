@@ -1,6 +1,6 @@
 # Checklist privacy e legale per Flavia
 
-Flavia, come titolare di Spaghetti ABC sei responsabile per legge di come il sito tratta i dati personali di visitatori e clienti (per il GDPR sei il *titolare del trattamento*). Giovanni si occupa della parte tecnica. Questa lista raccoglie le cose che solo tu puoi rispondere, verificare o firmare. Il piano tecnico è in [`website-backlog.md`](website-backlog.md) e la ricerca completa con le fonti normative è in [`docs/research/gdpr-privacy-cookie-compliance.md`](../research/gdpr-privacy-cookie-compliance.md); entrambi sono documenti tecnici in inglese.
+Flavia, come titolare di Spaghetti ABC sei responsabile per legge di come il sito tratta i dati personali di visitatori e clienti (per il GDPR sei il *titolare del trattamento*). Giovanni si occupa della parte tecnica. Questa lista raccoglie le cose che solo tu puoi rispondere, verificare o firmare. Il piano tecnico è in [`website-backlog.md`](website-backlog.md), lo stato go-live diviso per responsabili è in [`go-live-checklist.md`](go-live-checklist.md), e la ricerca completa con le fonti normative è in [`docs/research/gdpr-privacy-cookie-compliance.md`](../research/gdpr-privacy-cookie-compliance.md); questi ultimi sono documenti tecnici in inglese.
 
 **Stato:** definita il 1° dicembre 2026. Niente di quanto scritto qui è una consulenza legale. Un avvocato o un consulente privacy deve rivedere i documenti finali, e il tuo commercialista deve confermare tutto ciò che riguarda fatture e conservazione delle scritture contabili.
 
