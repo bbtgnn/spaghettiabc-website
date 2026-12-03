@@ -1,14 +1,6 @@
-/// <reference types="@cloudflare/workers-types" />
-import handler, {
-	createScheduledHandler,
+export {
+	EmDashWorker as default,
 	EmDashRoom,
 	EmDashRoomSite,
 	PluginBridge,
 } from "@emdash-cms/cloudflare/worker";
-
-export { EmDashRoom, EmDashRoomSite, PluginBridge };
-
-export default {
-	...handler,
-	scheduled: createScheduledHandler(),
-} satisfies ExportedHandler;

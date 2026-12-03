@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
@@ -24,6 +25,9 @@ try {
 export default defineConfig({
 	output: "server",
 	adapter: isProd ? cloudflare() : node({ mode: "standalone" }),
+	// Prod-only: pages already Astro.cache.set() content + chrome hints; TTL
+	// lives in base.astro. Node local / astro dev never use Workers Cache.
+	...(isProd ? { cache: { provider: cacheCloudflare() } } : {}),
 	i18n: {
 		defaultLocale: "en",
 		locales: ["en", "it"],
@@ -52,6 +56,8 @@ export default defineConfig({
 						directory: localUploadsDir,
 						baseUrl: "/_emdash/api/media/file",
 					}),
+			// Shared edge cache: client toolbar so editors still get the edit pill.
+			toolbar: "client",
 			plugins: [
 				formHeadingsPlugin(),
 				googleReviewsPlugin(),

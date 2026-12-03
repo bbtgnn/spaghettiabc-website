@@ -52,6 +52,10 @@ const chromeFrame =
 	chromeFrameProp ??
 	(await loadSiteChromeFrame(locale, { localizePath: localePath }));
 if (Astro.cache?.enabled) {
+	// TTL once for every public page on Base. EmDash invalidates by the tags
+	// pages already set (entry/collection/chrome); maxAge bounds stale HTML if
+	// a purge is rate-limited. Keep short for Google reviews (no route tag).
+	Astro.cache.set({ maxAge: 300, swr: 86_400 });
 	for (const hint of chromeFrame.cacheHints) {
 		Astro.cache.set(hint);
 	}
