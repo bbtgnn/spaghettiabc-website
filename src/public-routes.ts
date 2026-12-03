@@ -1,7 +1,7 @@
 /**
  * Public route map — single source for collection→path, reserved root
  * segments, locale page allowlist, and the urlPatterns seed must match.
- * Call-site helpers (catalog, entry, training) build the same paths;
+ * Call-site helpers (catalog, entry, training, legal) build the same paths;
  * keep free of other src imports so Node scripts (sync-locale-pages,
  * schema:check) can load this file under type-stripping without extension
  * resolution games.
@@ -21,6 +21,17 @@ const FIXED_RESERVED_SEGMENTS = ["it", "_emdash", "_astro"] as const;
 
 /** Formazione landing lives as a `pages` entry at this slug (ADR-0003 / 0010). */
 export const TRAINING_PAGE_SLUG = "training";
+
+/**
+ * Legal policy pages live as `pages` entries at these slugs (ADR-0012 / D4–D5).
+ * Ordered for future footer nav; not in RESERVED_ROOT_SEGMENTS — `[slug].astro` serves them.
+ */
+export const LEGAL_PAGE_SLUGS = [
+	"privacy-policy",
+	"cookies-policy",
+	"terms-of-service",
+] as const;
+export type LegalPageSlug = (typeof LEGAL_PAGE_SLUGS)[number];
 
 const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 	homepage: {
@@ -94,6 +105,11 @@ export function bookEntryPath(slug: string | null | undefined): string {
 /** Formazione landing path (`pages` entry at {@link TRAINING_PAGE_SLUG}). */
 export function trainingPath(): string {
 	return contentPublicPath("pages", TRAINING_PAGE_SLUG);
+}
+
+/** Legal policy path (`pages` entry at a {@link LEGAL_PAGE_SLUGS} slug). */
+export function legalPagePath(slug: LegalPageSlug): string {
+	return contentPublicPath("pages", slug);
 }
 
 /** Root segments served by dedicated Astro routes or platform prefixes. */

@@ -3583,6 +3583,189 @@
 				}
 			},
 			{
+				"id": "privacy-policy",
+				"slug": "privacy-policy",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Privacy policy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "privacy-policy-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not a privacy notice.",
+											"_key": "privacy-policy-s0"
+										}
+									],
+									"_key": "privacy-policy-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "privacy-policy-it",
+				"slug": "privacy-policy",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Informativa privacy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "privacy-policy-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non è un’informativa privacy.",
+											"_key": "privacy-policy-it-s0"
+										}
+									],
+									"_key": "privacy-policy-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "privacy-policy"
+			},
+			{
+				"id": "cookies-policy",
+				"slug": "cookies-policy",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Cookie policy",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "cookies-policy-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not a cookie policy.",
+											"_key": "cookies-policy-s0"
+										}
+									],
+									"_key": "cookies-policy-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "cookies-policy-it",
+				"slug": "cookies-policy",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Informativa cookie",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "cookies-policy-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non è un’informativa cookie.",
+											"_key": "cookies-policy-it-s0"
+										}
+									],
+									"_key": "cookies-policy-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "cookies-policy"
+			},
+			{
+				"id": "terms-of-service",
+				"slug": "terms-of-service",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Terms of booking",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "terms-of-service-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Placeholder — Flavia and counsel will replace this from the admin. Not terms of booking.",
+											"_key": "terms-of-service-s0"
+										}
+									],
+									"_key": "terms-of-service-b0"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "terms-of-service-it",
+				"slug": "terms-of-service",
+				"locale": "it",
+				"status": "published",
+				"data": {
+					"title": "Condizioni di prenotazione",
+					"content": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "terms-of-service-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Segnaposto — Flavia e il consulente lo sostituiranno dall’admin. Non sono condizioni di prenotazione.",
+											"_key": "terms-of-service-it-s0"
+										}
+									],
+									"_key": "terms-of-service-it-b0"
+								}
+							]
+						}
+					]
+				},
+				"translationOf": "terms-of-service"
+			},
+			{
 				"id": "about",
 				"slug": "about",
 				"locale": "en",

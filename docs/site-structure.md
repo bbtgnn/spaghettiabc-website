@@ -13,7 +13,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Locales
 
-- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, …).
+- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`.
 - The `primary` menu exists once per locale; add a new item to both.
@@ -28,7 +28,7 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
-- Each public collection’s `urlPattern` must match the Public route map in `src/public-routes.ts` (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
+- Each public collection’s `urlPattern` must match the Public route map in `src/public-routes.ts` (`/` homepage, `/tours/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.

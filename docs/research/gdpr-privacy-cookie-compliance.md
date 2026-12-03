@@ -33,7 +33,7 @@
 
 “Compliant enough” for this site means: (1) bilingual **informativa** covering **verified** processing; (2) **no non-essential terminal access** before valid opt-in where Art. 122 requires it; (3) **Art. 28 DPAs** + transfer tools for Cloudflare, Calendly, Google (as applicable), future ESP; (4) **ops** for DSAR (1 month) and breach (≤72h); (5) newsletter only with Art. 130(2) consent and demonstrable proof (Garante practice → double opt-in).
 
-**Round-2 highest-risk finding (unchanged, now evidence-hardened):** Scheda Tour embeds Calendly with `hide_gdpr_banner=1`, SSR iframe + immediate `widget.js`, **without** a site consent gate — while Calendly states cookies still run when the banner is hidden and recommends delaying load until performance cookies are accepted. There are still **no** Privacy/Cookie routes under `src/pages/` and none in the locale allowlist.
+**Round-2 highest-risk finding (unchanged, now evidence-hardened):** Scheda Tour embeds Calendly with `hide_gdpr_banner=1`, SSR iframe + immediate `widget.js`, **without** a site consent gate — while Calendly states cookies still run when the banner is hidden and recommends delaying load until performance cookies are accepted. Legal policy **paths and seed placeholders** exist at `/privacy-policy`, `/cookies-policy`, and `/terms-of-service` (ADR-0012); **real** Privacy/Cookie notice text is still missing.
 
 Honest limits: research maps requirements and gaps. It cannot certify “100% compliance.” Final legal bases, retention, controller identity, Calendly cookie classification, Google role mapping, and signed DPAs need the **titolare** (with counsel).
 
@@ -84,7 +84,7 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
 | **G** | Contact forms | Grep: **no** enquiry form in `src/` beyond newsletter | — | — | — | — | — |
 
-**Confirmed absences (repo):** GA4/Plausible/Hotjar/pixels; `fonts.googleapis.com` (fonts via `@fontsource` in `theme.css`); privacy/cookie **pages**; production `document.cookie` / marketing localStorage (dev-only dock keys gated `import.meta.env.DEV`).
+**Confirmed absences (repo):** GA4/Plausible/Hotjar/pixels; `fonts.googleapis.com` (fonts via `@fontsource` in `theme.css`); counsel-ready privacy/cookie **policy text** (placeholder `pages` at ADR-0012 slugs only); production `document.cookie` / marketing localStorage (dev-only dock keys gated `import.meta.env.DEV`).
 
 **Not in inventory yet (flag if added):** analytics, ad pixels, chat, A/B tools, CAPTCHA with tracking.
 
@@ -203,9 +203,9 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 
 | ID | Priority | Criterion | Score | Legal hook | Repo / ops evidence |
 |---|---|---|---|---|---|
-| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | No privacy routes; Public route map has no dedicated policy pages beyond `pages` catch-all |
+| G1 | **Must** | Bilingual Art. 13 notice matching live processing | **0** | Arts. 12–13 | `pages` seed placeholders at `/privacy-policy`, `/cookies-policy`, `/terms-of-service` (EN/IT; ADR-0012 + `LEGAL_PAGE_SLUGS` / `legalPagePath`) — **no** counsel-ready Art. 13 body yet |
 | G2 | Should | Art. 14 for review republication | **0** | Art. 14 | Reviews shown; no notice |
-| G3 | **Must** (if non-tech trackers) | Extended cookie notice + third-party links | **0** | FAQ Q15–Q16 | No cookie policy |
+| G3 | **Must** (if non-tech trackers) | Extended cookie notice + third-party links | **0** | FAQ Q15–Q16 | Placeholder `pages` slug `/cookies-policy` (ADR-0012); no extended cookie notice body |
 | G4 | **Must** | No non-exempt trackers before consent | **0** | Art. 122; FAQ Q7 | Calendly loads on Scheda Tour without gate |
 | G5 | **Must** | Calendly gated **or** outbound-only + fallback | **0** | Art. 122; Calendly help + Exhibit D | `hide_gdpr_banner=1` + immediate iframe/`widget.js` |
 | G6 | **Must** | Executed Art. 28 DPAs + vendor register | **0–1** | Art. 28 | CF Self-Serve may incorporate DPA by terms — **confirm account**; Calendly/Google acceptance **unknown** |
@@ -254,7 +254,7 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 ### Must before public marketing go-live
 
 1. **Human decisions** §13 (entity, Calendly A/B/Hybrid, analytics plans).  
-2. **Bilingual Privacy (+ Cookie) pages** under `src/pages/` → update `src/public-routes.ts` if new Astro files are needed → `npm run sync:locale-pages`. Propose ADR if new public URL patterns matter.  
+2. **Bilingual Privacy (+ Cookie) pages** — ADR-0012 paths and seed placeholders wired; ship counsel-ready bodies in `pages` (no new Astro files unless D4 picks hard-coded pages).  
 3. **Footer links** EN/IT on shared layout (`base` / footer component — create if missing).  
 4. **Calendly remediation** (A/Hybrid/B) + ADR-0005 note; remove unsafe `hide_gdpr_banner` unless gated.  
 5. **Live cookie/tracker inventory** on staging/prod (CF products, Calendly, EmDashHead, avatar hosts).  
