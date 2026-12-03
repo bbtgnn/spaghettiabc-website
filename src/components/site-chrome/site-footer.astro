@@ -42,6 +42,31 @@ const hasBusiness =
 	business.businessAddress ||
 	business.vatNumber ||
 	business.contactEmail;
+
+const businessParts: {
+	key: string;
+	text: string;
+	href?: string;
+}[] = [];
+if (business.businessName) {
+	businessParts.push({ key: "name", text: business.businessName });
+}
+if (business.businessAddress) {
+	businessParts.push({ key: "address", text: business.businessAddress });
+}
+if (business.vatNumber) {
+	businessParts.push({
+		key: "vat",
+		text: `${t(locale, "footerVatLabel")}: ${business.vatNumber}`,
+	});
+}
+if (business.contactEmail) {
+	businessParts.push({
+		key: "email",
+		text: business.contactEmail,
+		href: `mailto:${business.contactEmail}`,
+	});
+}
 ---
 
 <footer class="site-footer">
@@ -52,30 +77,6 @@ const hasBusiness =
 				{
 					siteTagline && (
 						<p class="site-footer__blurb type-body">{siteTagline}</p>
-					)
-				}
-				{
-					hasBusiness && (
-						<address class="site-footer__business">
-							{business.businessName && (
-								<p class="site-footer__name">{business.businessName}</p>
-							)}
-							{business.businessAddress && (
-								<p class="site-footer__line">{business.businessAddress}</p>
-							)}
-							{business.vatNumber && (
-								<p class="site-footer__line">
-									{t(locale, "footerVatLabel")}: {business.vatNumber}
-								</p>
-							)}
-							{business.contactEmail && (
-								<p class="site-footer__line">
-									<a href={`mailto:${business.contactEmail}`}>
-										{business.contactEmail}
-									</a>
-								</p>
-							)}
-						</address>
 					)
 				}
 			</div>
@@ -109,12 +110,34 @@ const hasBusiness =
 
 		<div class="site-footer__rule" aria-hidden="true"></div>
 
-		<p class="site-footer__credit">
-			© {year}{" "}{siteTitle} – Made with love by{" "}
-			<a class="link" href={CHIARA_URL}>Chiara</a>
-			{" & "}
-			<a class="link" href={GIO_URL}>Gio</a>
-		</p>
+		<div class="site-footer__bottom">
+			{
+				hasBusiness && (
+					<address class="site-footer__business">
+						{businessParts.map((part, index) => (
+							<span class="site-footer__part">
+								{index > 0 && (
+									<span class="site-footer__sep" aria-hidden="true">
+										{" · "}
+									</span>
+								)}
+								{part.href ? (
+									<a href={part.href}>{part.text}</a>
+								) : (
+									part.text
+								)}
+							</span>
+						))}
+					</address>
+				)
+			}
+			<p class="site-footer__credit">
+				© {year}{" "}{siteTitle} – Made with love by{" "}
+				<a class="link" href={CHIARA_URL}>Chiara</a>
+				{" & "}
+				<a class="link" href={GIO_URL}>Gio</a>
+			</p>
+		</div>
 	</div>
 </footer>
 
@@ -180,43 +203,6 @@ const hasBusiness =
 		color: var(--muted);
 	}
 
-	.site-footer__business {
-		font-style: normal;
-		margin: 1.25rem 0 0;
-		max-width: 34ch;
-		color: var(--muted);
-		font-family: var(--font-ui);
-		font-size: var(--font-ui-size);
-		letter-spacing: var(--font-ui-tracking);
-		line-height: 1.55;
-	}
-
-	.site-footer__name {
-		margin: 0 0 0.35rem;
-		color: var(--ink);
-		font-weight: 600;
-	}
-
-	.site-footer__line {
-		margin: 0;
-		white-space: pre-line;
-	}
-
-	.site-footer__line + .site-footer__line {
-		margin-top: 0.2rem;
-	}
-
-	.site-footer__line a {
-		color: inherit;
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
-	}
-
-	.site-footer__line a:hover,
-	.site-footer__line a:focus-visible {
-		color: var(--accent);
-	}
-
 	.site-footer__heading {
 		margin: 0;
 	}
@@ -243,9 +229,37 @@ const hasBusiness =
 		background: var(--line);
 	}
 
+	.site-footer__bottom {
+		padding-block: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.site-footer__business {
+		margin: 0;
+		font-style: normal;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		text-transform: uppercase;
+		color: var(--muted);
+		line-height: 1.45;
+	}
+
+	.site-footer__business a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.site-footer__business a:hover,
+	.site-footer__business a:focus-visible {
+		color: var(--accent);
+	}
+
 	.site-footer__credit {
 		margin: 0;
-		padding-block: 2rem;
 		font-family: var(--font-ui);
 		font-size: var(--font-ui-size);
 		letter-spacing: var(--font-ui-tracking);
