@@ -81,7 +81,7 @@ Wrangler / the Astro adapter will create or bind:
 | Images | `IMAGES` | (platform) |
 | Durable Object | `EMDASH_ROOMS` | `EmDashRoom` |
 
-**Workers Cache (route cache):** production builds enable it through `cacheCloudflare()` and public `routeRules` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Wrangler config). `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
+**Workers Cache (route cache):** production builds enable `cacheCloudflare()` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Wrangler config). Public pages opt in via existing `Astro.cache.set` hints; TTL is set once in `base.astro`. `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
 
 **If SESSION KV already exists** (“namespace with this title already exists”):
 

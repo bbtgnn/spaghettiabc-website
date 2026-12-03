@@ -22,38 +22,12 @@ try {
 	process.loadEnvFile(".env.local");
 } catch {}
 
-// Workers Cache TTLs for public HTML. EmDash invalidates by tag on publish;
-// maxAge also bounds stale pages if a purge is rate-limited. Keep short enough
-// that homepage/tour Google reviews (plugin fetch, no route-cache tag) refresh.
-const PUBLIC_HTML_CACHE = {
-	maxAge: 300,
-	swr: 86_400,
-};
-
 export default defineConfig({
 	output: "server",
 	adapter: isProd ? cloudflare() : node({ mode: "standalone" }),
-	// Prod-only: Node local adapter has no Workers Cache. `astro dev` never caches.
-	...(isProd
-		? {
-				cache: { provider: cacheCloudflare() },
-				routeRules: {
-					"/": { ...PUBLIC_HTML_CACHE, tags: ["homepage", "all"] },
-					"/tours": { ...PUBLIC_HTML_CACHE, tags: ["tours", "homepage", "all"] },
-					"/tours/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["tours", "all"] },
-					"/books/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["libri", "all"] },
-					"/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["pages", "all"] },
-					"/it": { ...PUBLIC_HTML_CACHE, tags: ["homepage", "all"] },
-					"/it/tours": {
-						...PUBLIC_HTML_CACHE,
-						tags: ["tours", "homepage", "all"],
-					},
-					"/it/tours/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["tours", "all"] },
-					"/it/books/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["libri", "all"] },
-					"/it/[slug]": { ...PUBLIC_HTML_CACHE, tags: ["pages", "all"] },
-				},
-			}
-		: {}),
+	// Prod-only: pages already Astro.cache.set() content + chrome hints; TTL
+	// lives in base.astro. Node local / astro dev never use Workers Cache.
+	...(isProd ? { cache: { provider: cacheCloudflare() } } : {}),
 	i18n: {
 		defaultLocale: "en",
 		locales: ["en", "it"],
