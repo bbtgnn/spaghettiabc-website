@@ -7,6 +7,10 @@ import {
 	localePath,
 	resolveLocale,
 } from "../../i18n/utils";
+import {
+	loadImpostazioniSito,
+	toSiteChromeGlobalsSource,
+} from "../../utils/impostazioni-sito/load";
 import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -16,8 +20,11 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
+const impostazioniPromise = loadImpostazioniSito(locale);
 const chromeFramePromise = loadSiteChromeFrame(locale, {
 	localizePath: localePath,
+	loadSiteGlobals: async () =>
+		toSiteChromeGlobalsSource(await impostazioniPromise),
 });
 const { entry: tour, cacheHint } = await getEmDashEntryWithFallback(
 	"tours",
@@ -29,15 +36,13 @@ if (!tour) {
 	return Astro.rewrite("/404");
 }
 
-const [{ entry: siteGlobals, cacheHint: siteGlobalsCacheHint }, chromeFrame] =
-	await Promise.all([
-		getEmDashEntryWithFallback("site_globals", "site", { locale }),
-		chromeFramePromise,
-	]);
+const [{ entry: siteGlobals }, chromeFrame] = await Promise.all([
+	impostazioniPromise,
+	chromeFramePromise,
+]);
 
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
-	Astro.cache.set(siteGlobalsCacheHint);
 }
 
 const seo = getSeoMeta(tour, {

@@ -13,7 +13,7 @@ The single module (`src/public-routes.ts`) that owns how EmDash collections beco
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
-Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + `site_globals` business details load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Base is the document shell only (places header before `<main>`, footer after).
+Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + footer business load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Impostazioni sito arrives through that frame's globals adapter (`loadImpostazioniSito`), not a second `site_globals` fetch. Base is the document shell only (places header before `<main>`, footer after).
 _Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher
 
 **Footer**:
@@ -61,8 +61,8 @@ Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSch
 _Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, e simili). Non è una pagina pubblica.
-_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/utils/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer, la Scheda Tour FAQ e Calendly predefinito.
+_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome
 
 **Prenotazione**:
 Richiesta su Calendly dalla colonna prenotazione della Scheda Tour. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento resta fuori sito (SumUp), dopo la richiesta.
