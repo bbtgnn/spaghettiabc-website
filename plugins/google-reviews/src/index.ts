@@ -10,6 +10,7 @@ import { MOCK_PAGE_SIZE, MOCK_REVIEWS } from "./mock-data.ts";
 import { createReviewsCatalog } from "./reviews-catalog.ts";
 import {
 	isTruthySetting,
+	withoutAuthorPhotoUri,
 	type FeaturedResponse,
 	type ListResponse,
 	type LocationSummary,
@@ -234,7 +235,7 @@ export function createPlugin() {
 					]);
 					return {
 						place: (meta.place as LocationSummary | null | undefined) ?? null,
-						reviews,
+						reviews: reviews.map(withoutAuthorPhotoUri),
 					};
 				},
 			},
