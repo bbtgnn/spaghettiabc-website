@@ -924,6 +924,11 @@
 					"children": [
 						{
 							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
+						{
+							"type": "custom",
 							"label": "Instagram",
 							"url": "https://instagram.com/",
 							"target": "_blank"
@@ -966,6 +971,11 @@
 					"label": "Altrove",
 					"url": "#",
 					"children": [
+						{
+							"type": "custom",
+							"label": "Email",
+							"url": "mailto:hello@example.com"
+						},
 						{
 							"type": "custom",
 							"label": "Instagram",
