@@ -759,33 +759,18 @@
 			],
 			"fields": [
 				{
+					"slug": "form_heading_tour_settings",
+					"label": "Impostazioni Tour",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
 					"slug": "calendly_url",
 					"label": "URL Calendly predefinito",
 					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "business_name",
-					"label": "Ragione sociale",
-					"type": "string",
-					"translatable": false
-				},
-				{
-					"slug": "business_address",
-					"label": "Sede legale",
-					"type": "text",
-					"translatable": false
-				},
-				{
-					"slug": "vat_number",
-					"label": "P.IVA",
-					"type": "string",
-					"translatable": false
-				},
-				{
-					"slug": "contact_email",
-					"label": "Email / PEC",
-					"type": "string",
 					"translatable": false
 				},
 				{
@@ -808,6 +793,39 @@
 							}
 						]
 					}
+				},
+				{
+					"slug": "form_heading_legal",
+					"label": "Informazioni legali",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "business_name",
+					"label": "Ragione sociale",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "business_address",
+					"label": "Sede legale",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "vat_number",
+					"label": "P.IVA",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "contact_email",
+					"label": "Email / PEC",
+					"type": "string",
+					"translatable": false
 				}
 			]
 		}
@@ -4464,10 +4482,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
-					"business_name": "",
-					"business_address": "",
-					"vat_number": "",
-					"contact_email": "",
+					"business_name": "Flavia Giordano",
+					"business_address": "Bari (BA), Italy",
+					"vat_number": "IT00000000000",
+					"contact_email": "hello@example.com",
 					"faq": [
 						{
 							"question": "What happens if it rains?",
@@ -4496,10 +4514,10 @@
 				"status": "published",
 				"data": {
 					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
-					"business_name": "",
-					"business_address": "",
-					"vat_number": "",
-					"contact_email": "",
+					"business_name": "Flavia Giordano",
+					"business_address": "Bari (BA), Italy",
+					"vat_number": "IT00000000000",
+					"contact_email": "hello@example.com",
 					"faq": [
 						{
 							"question": "Cosa succede in caso di pioggia?",

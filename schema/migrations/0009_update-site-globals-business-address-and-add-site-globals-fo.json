@@ -1,0 +1,53 @@
+{
+	"id": "0009_update-site-globals-business-address-and-add-site-globals-fo",
+	"description": "updateField site_globals.business_address; addField site_globals.form_heading_tour_settings; addField site_globals.form_heading_legal; reorderFields site_globals",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "site_globals",
+			"field": "business_address",
+			"set": {
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "form_heading_tour_settings",
+				"label": "Impostazioni Tour",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "form_heading_legal",
+				"label": "Informazioni legali",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "site_globals",
+			"slugs": [
+				"form_heading_tour_settings",
+				"calendly_url",
+				"faq",
+				"form_heading_legal",
+				"business_name",
+				"business_address",
+				"vat_number",
+				"contact_email"
+			]
+		}
+	]
+}
