@@ -919,18 +919,6 @@
 				},
 				{
 					"type": "custom",
-					"label": "Enquiries",
-					"url": "#",
-					"children": [
-						{
-							"type": "custom",
-							"label": "Email",
-							"url": "mailto:hello@example.com"
-						}
-					]
-				},
-				{
-					"type": "custom",
 					"label": "Elsewhere",
 					"url": "#",
 					"children": [
@@ -970,18 +958,6 @@
 							"type": "custom",
 							"label": "Formazione",
 							"url": "/it/training"
-						}
-					]
-				},
-				{
-					"type": "custom",
-					"label": "Contatti",
-					"url": "#",
-					"children": [
-						{
-							"type": "custom",
-							"label": "Email",
-							"url": "mailto:hello@example.com"
 						}
 					]
 				},

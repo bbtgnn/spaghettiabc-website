@@ -17,8 +17,8 @@ Brand, primary nav, language switcher, mobile menu, and footer — the persisten
 _Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher
 
 **Footer**:
-Site Chrome bottom frame: brand title + tagline, nested EmDash `footer` menu columns, optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
-_Avoid_: legal nav strip or Cookie settings bolted into the footer before Consent Gate; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
+Site Chrome bottom frame: brand title + tagline, EmDash `footer` menu columns (Explore / Elsewhere), a hardcoded Legal column via `legalPagePath` / `LEGAL_PAGE_SLUGS`, optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
+_Avoid_: inventing legal URLs in the EmDash footer menu; Cookie settings before Consent Gate; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
 
 **Libro**:
 L’opera di Flavia sul cibo in Puglia (il titolo “Puglia”), presentata sul sito attraverso le sue Edizioni. Non ha una pagina propria.

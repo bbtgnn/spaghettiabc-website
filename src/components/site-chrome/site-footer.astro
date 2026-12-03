@@ -1,5 +1,10 @@
 ---
-import { resolveLocale, t } from "../../i18n/utils";
+import { localePath, resolveLocale, t } from "../../i18n/utils";
+import {
+	LEGAL_PAGE_SLUGS,
+	legalPagePath,
+	type LegalPageSlug,
+} from "../../public-routes";
 import type {
 	SiteChromeBusiness,
 	SiteChromeNavItem,
@@ -29,7 +34,7 @@ const {
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const year = new Date().getFullYear();
 
-const columns = (items ?? [])
+const menuColumns = (items ?? [])
 	.filter((item) => (item.children?.length ?? 0) > 0)
 	.map((item) => ({
 		heading: item.label,
@@ -39,6 +44,30 @@ const columns = (items ?? [])
 			target: child.target ?? undefined,
 		})),
 	}));
+
+const legalLabels: Record<
+	LegalPageSlug,
+	"footerPrivacy" | "footerCookies" | "footerTerms"
+> = {
+	"privacy-policy": "footerPrivacy",
+	"cookies-policy": "footerCookies",
+	"terms-of-service": "footerTerms",
+};
+
+const legalColumn = {
+	heading: t(locale, "footerLegalNav"),
+	links: LEGAL_PAGE_SLUGS.map((slug) => ({
+		label: t(locale, legalLabels[slug]),
+		url: localePath(locale, legalPagePath(slug)),
+		target: undefined as string | undefined,
+	})),
+};
+
+/** Explore → Legal (hardcoded) → Elsewhere — Legal is not an EmDash menu column. */
+const columns =
+	menuColumns.length > 0
+		? [menuColumns[0], legalColumn, ...menuColumns.slice(1)]
+		: [legalColumn];
 
 const hasBusiness =
 	business.businessName ||
