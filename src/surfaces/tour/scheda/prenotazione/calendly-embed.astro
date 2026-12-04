@@ -1,12 +1,10 @@
 ---
 import ConsentGate from "../../../../platform/consent-gate/consent-gate.astro";
 import { resolveLocale, t } from "../../../../platform/i18n/utils";
-import {
-	CALENDLY_CONSENT_PURPOSE,
-	hasCalendlyEmbedConsent,
-} from "./calendly-embed/consent";
+import { CALENDLY_CONSENT_PURPOSE } from "./calendly-embed/consent";
 import {
 	CONSENT_COOKIE,
+	hasConsentGrant,
 	safeConsentReturnPath,
 } from "../../../../platform/consent-gate/index.ts";
 import { BASE_HEIGHT_PX } from "./calendly-embed/phase";
@@ -37,8 +35,9 @@ const consentBody = t(locale, "calendlyConsentBody");
 const consentLoad = t(locale, "calendlyConsentLoad");
 const consentFallback = t(locale, "calendlyConsentFallback");
 
-const consented = hasCalendlyEmbedConsent(
+const consented = hasConsentGrant(
 	Astro.cookies.get(CONSENT_COOKIE)?.value,
+	CALENDLY_CONSENT_PURPOSE,
 );
 const returnPath = safeConsentReturnPath(returnPathProp, "/");
 
