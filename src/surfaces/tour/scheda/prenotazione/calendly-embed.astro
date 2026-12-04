@@ -23,9 +23,20 @@ interface Props {
 	returnPath: string;
 	id?: string;
 	locale?: string;
+	/**
+	 * When set (island fallback), skip the cookie read so the cacheable shell
+	 * stays unpersonalized. Omit on the deferred island to honor the grant.
+	 */
+	consented?: boolean;
 }
 
-const { url, id, locale: localeProp, returnPath: returnPathProp } = Astro.props;
+const {
+	url,
+	id,
+	locale: localeProp,
+	returnPath: returnPathProp,
+	consented: consentedProp,
+} = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const buttonText = t(locale, "calendlyButtonText");
 const iframeTitle = t(locale, "calendlyIframeTitle");
@@ -35,10 +46,12 @@ const consentBody = t(locale, "calendlyConsentBody");
 const consentLoad = t(locale, "calendlyConsentLoad");
 const consentFallback = t(locale, "calendlyConsentFallback");
 
-const consented = hasConsentGrant(
-	Astro.cookies.get(CONSENT_COOKIE)?.value,
-	CALENDLY_CONSENT_PURPOSE,
-);
+const consented =
+	consentedProp ??
+	hasConsentGrant(
+		Astro.cookies.get(CONSENT_COOKIE)?.value,
+		CALENDLY_CONSENT_PURPOSE,
+	);
 const returnPath = safeConsentReturnPath(returnPathProp, "/");
 
 /** Cookie-personalized HTML — never share this island response in a public CDN cache. */
@@ -66,7 +79,7 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
   can be route-cached without baking grant state into the shared HTML.
   - No consent: shared placeholder + POST form + plain Calendly link.
   - With consent: SSR iframe; calendly-embed.ts may swap to initInlineWidget.
-  - No-JS: island fallback on the parent keeps the grant form + plain link (D2).
+  - No-JS: parent nests this component with consented={false} as fallback (D2).
 -->
 <ConsentGate
 	consented={consented}
