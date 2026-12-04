@@ -88,6 +88,31 @@ type PageSegment =
 	| { kind: "hero"; entry: PageEntry }
 	| { kind: "shell"; entries: PageEntry[] };
 
+function warnMissing(entries: readonly { block: { _type: string }; Component: unknown }[]) {
+	if (!import.meta.env.DEV) return;
+	for (const { block, Component } of entries) {
+		if (!Component) {
+			console.warn(
+				`[emdash] No component was provided for block type "${block._type}".`,
+			);
+		}
+	}
+}
+
+function toEntries<TBlock extends { _type: string }, TComponent>(
+	value: readonly TBlock[] | null | undefined,
+	resolve: (block: TBlock) => TComponent | undefined,
+): { block: TBlock; index: number; Component: TComponent | undefined }[] {
+	const blocks = Array.isArray(value) ? value : [];
+	const entries = blocks.map((block, index) => ({
+		block,
+		index,
+		Component: resolve(block),
+	}));
+	warnMissing(entries);
+	return entries;
+}
+
 const props = Astro.props;
 const isPage = props.mode === "page";
 
@@ -101,26 +126,11 @@ if (props.mode === "page") {
 	pageTitle = props.pageTitle;
 	pageTitleEdit = props.pageTitleEdit;
 
-	const blocks: readonly PageContentBlock[] = Array.isArray(props.value)
-		? props.value
-		: [];
-	const entries: PageEntry[] = blocks.map((block, index) => ({
-		block,
-		index,
+	const entries = toEntries(props.value, (block) =>
 		// Map lookup widens to a union of specific components; cast back to the
 		// shared renderer signature so `value={block}` stays a PageContentBlock.
-		Component: pageComponents[block._type] as PageBlockComponent | undefined,
-	}));
-
-	if (import.meta.env.DEV) {
-		for (const { block, Component } of entries) {
-			if (!Component) {
-				console.warn(
-					`[emdash] No component was provided for block type "${block._type}".`,
-				);
-			}
-		}
-	}
+		pageComponents[block._type] as PageBlockComponent | undefined,
+	);
 
 	for (const entry of entries) {
 		if (entry.block._type === EDITORIAL_HERO_TYPE) {
@@ -139,24 +149,10 @@ if (props.mode === "page") {
 		entries.length > 0 && entries[0]!.block._type === EDITORIAL_HERO_TYPE;
 	showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
 } else {
-	const blocks: readonly EditorialKitBlock[] = Array.isArray(props.value)
-		? props.value
-		: [];
-	bodyEntries = blocks.map((block, index) => ({
-		block,
-		index,
-		Component: kitComponents[block._type] as KitBlockComponent | undefined,
-	}));
-
-	if (import.meta.env.DEV) {
-		for (const { block, Component } of bodyEntries) {
-			if (!Component) {
-				console.warn(
-					`[emdash] No component was provided for block type "${block._type}".`,
-				);
-			}
-		}
-	}
+	bodyEntries = toEntries(
+		props.value,
+		(block) => kitComponents[block._type] as KitBlockComponent | undefined,
+	);
 }
 
 const titleEdit = pageTitleEdit ?? {};
@@ -178,17 +174,37 @@ const titleEdit = pageTitleEdit ?? {};
 		)
 	}
 	{
-		isPage
-			? pageSegments.map((segment) => {
+		(() => {
+			const renderMissing = (type: string) =>
+				import.meta.env.DEV ? (
+					<div role="alert" data-emdash-missing-block={type}>
+						No component was provided for block type “{type}”.
+					</div>
+				) : null;
+
+			const renderPageShellEntry = ({
+				block,
+				index,
+				Component,
+			}: PageEntry) => {
+				if (!Component) return renderMissing(block._type);
+				return (
+					<Component value={block} index={index} blockKey={block._key} />
+				);
+			};
+
+			const renderBodyEntry = ({ block, index, Component }: KitEntry) => {
+				if (!Component) return renderMissing(block._type);
+				return (
+					<Component value={block} index={index} blockKey={block._key} />
+				);
+			};
+
+			if (isPage) {
+				return pageSegments.map((segment) => {
 					if (segment.kind === "hero") {
 						const { block, index, Component } = segment.entry;
-						if (!Component) {
-							return import.meta.env.DEV ? (
-								<div role="alert" data-emdash-missing-block={block._type}>
-									No component was provided for block type “{block._type}”.
-								</div>
-							) : null;
-						}
+						if (!Component) return renderMissing(block._type);
 						return (
 							<Component
 								value={block}
@@ -202,44 +218,20 @@ const titleEdit = pageTitleEdit ?? {};
 
 					return (
 						<div class="editorial-blocks__shell shell">
-							{segment.entries.map(({ block, index, Component }) => {
-								if (!Component) {
-									return import.meta.env.DEV ? (
-										<div
-											role="alert"
-											data-emdash-missing-block={block._type}
-										>
-											No component was provided for block type “{block._type}”.
-										</div>
-									) : null;
-								}
-								return (
-									<Component
-										value={block}
-										index={index}
-										blockKey={block._key}
-									/>
-								);
-							})}
+							{segment.entries.map(renderPageShellEntry)}
 						</div>
 					);
-				})
-			: bodyEntries.length > 0 && (
+				});
+			}
+
+			return (
+				bodyEntries.length > 0 && (
 					<div class="editorial-blocks__shell shell">
-						{bodyEntries.map(({ block, index, Component }) => {
-							if (!Component) {
-								return import.meta.env.DEV ? (
-									<div role="alert" data-emdash-missing-block={block._type}>
-										No component was provided for block type “{block._type}”.
-									</div>
-								) : null;
-							}
-							return (
-								<Component value={block} index={index} blockKey={block._key} />
-							);
-						})}
+						{bodyEntries.map(renderBodyEntry)}
 					</div>
 				)
+			);
+		})()
 	}
 </div>
 
