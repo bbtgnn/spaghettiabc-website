@@ -87,7 +87,7 @@ export function safeConsentReturnPath(
 	return trimmed;
 }
 
-export type ConsentCookieSetOptions = {
+export type ConsentCookieOptions = {
 	path: string;
 	maxAge: number;
 	sameSite: "lax";
@@ -95,32 +95,14 @@ export type ConsentCookieSetOptions = {
 	secure: boolean;
 };
 
-export type ConsentCookieClearOptions = {
-	path: string;
-	maxAge: 0;
-	sameSite: "lax";
-	httpOnly: true;
-	secure: boolean;
-};
-
-/** Options for Astro.cookies.set — httpOnly; SSR stamps provider hosts. */
-export function consentCookieSetOptions(secure: boolean): ConsentCookieSetOptions {
-	return {
-		path: "/",
-		maxAge: CONSENT_MAX_AGE_SEC,
-		sameSite: "lax",
-		httpOnly: true,
-		secure,
-	};
-}
-
-/** Clear the shared cookie (footer Cookie settings / withdraw). */
-export function consentCookieClearOptions(
+/** Options for Astro.cookies.set — httpOnly; grant uses CONSENT_MAX_AGE_SEC, clear uses 0. */
+export function consentCookieOptions(
 	secure: boolean,
-): ConsentCookieClearOptions {
+	maxAge: number,
+): ConsentCookieOptions {
 	return {
 		path: "/",
-		maxAge: 0,
+		maxAge,
 		sameSite: "lax",
 		httpOnly: true,
 		secure,

@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import {
 	CONSENT_COOKIE,
-	consentCookieClearOptions,
-	consentCookieSetOptions,
+	CONSENT_MAX_AGE_SEC,
+	consentCookieOptions,
 	grantConsentPurpose,
 	isConsentPurpose,
 	safeConsentReturnPath,
@@ -20,7 +20,7 @@ export const POST: APIRoute = async ({ request, cookies, redirect, url }) => {
 	const secure = url.protocol === "https:";
 
 	if (intent === "withdraw") {
-		cookies.set(CONSENT_COOKIE, "", consentCookieClearOptions(secure));
+		cookies.set(CONSENT_COOKIE, "", consentCookieOptions(secure, 0));
 		return redirect(returnTo, 303);
 	}
 
@@ -33,7 +33,7 @@ export const POST: APIRoute = async ({ request, cookies, redirect, url }) => {
 	cookies.set(
 		CONSENT_COOKIE,
 		grantConsentPurpose(existing, purposeRaw),
-		consentCookieSetOptions(secure),
+		consentCookieOptions(secure, CONSENT_MAX_AGE_SEC),
 	);
 
 	return redirect(returnTo, 303);
