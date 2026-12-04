@@ -3,16 +3,7 @@
  * Sezione inputs and SEO. The route loads and does SEO only; Sezioni render.
  */
 import type { Homepage } from "../../../emdash-env";
-import {
-	defaultLocale,
-	ui,
-	type Locale,
-	type UiKey,
-} from "../../platform/i18n/ui.ts";
-
-function uiTerm(locale: Locale, key: UiKey): string {
-	return ui[locale][key] ?? ui[defaultLocale][key];
-}
+import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
 export type HomepageIdentitySource = {
 	siteTitle: string;

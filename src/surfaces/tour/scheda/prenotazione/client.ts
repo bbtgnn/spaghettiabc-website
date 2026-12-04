@@ -1,8 +1,5 @@
 import { waapi } from "animejs";
-import {
-	cookieGatedCalendlyEmbedBoot,
-	type CalendlyEmbedBootConsent,
-} from "./calendly-embed/consent.ts";
+import { CALENDLY_EMBED_CONSENT_DATASET } from "./calendly-embed/consent.ts";
 import {
 	resolveCalendlyEmbedHost,
 	type CalendlyEmbedHostFrame,
@@ -23,9 +20,6 @@ import {
 	CALENDLY_FALLBACK_TEXT_COLOR,
 	cssColorToCalendlyHex,
 } from "./calendly-embed/url.ts";
-
-/** Production boot consent — cookie-gated after SSR stamp (backlog §7). */
-const bootConsent: CalendlyEmbedBootConsent = cookieGatedCalendlyEmbedBoot;
 
 const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
 /** Wait for Calendly height to settle before animating. */
@@ -109,29 +103,9 @@ function isCalendlyEvent(
 	);
 }
 
-function createSpinner(host: HTMLElement) {
-	const el = document.createElement("div");
-	el.className = "calendly-embed__spinner";
-	el.dataset.calendlySpinner = "";
-	el.setAttribute("role", "status");
-	el.innerHTML =
-		'<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>' +
-		'<span class="calendly-embed__spinner-label">Caricamento prenotazione…</span>';
-	host.appendChild(el);
-	return el;
-}
-
 function showSpinner(host: HTMLElement) {
-	const existing = host.querySelector("[data-calendly-spinner]");
-	let spinner: HTMLElement;
-	if (existing instanceof HTMLElement) {
-		spinner = existing;
-		if (!spinner.isConnected) {
-			host.appendChild(spinner);
-		}
-	} else {
-		spinner = createSpinner(host);
-	}
+	const spinner = host.querySelector("[data-calendly-spinner]");
+	if (!(spinner instanceof HTMLElement)) return;
 	spinner.hidden = false;
 	spinner.setAttribute("aria-hidden", "false");
 }
@@ -307,7 +281,7 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 		if (!baseUrl) return;
 
 		if (!opts.force && node.dataset.calendlyBooted === "1") return;
-		if (!bootConsent.mayEnhance(node)) return;
+		if (node.dataset[CALENDLY_EMBED_CONSENT_DATASET] !== "1") return;
 
 		const embedUrl = buildCalendlyEmbedUrl(baseUrl, liveSiteColors());
 		node.dataset.url = embedUrl;
@@ -393,7 +367,10 @@ function anyHostMayEnhance(root: ParentNode = document): boolean {
 	let found = false;
 	root.querySelectorAll("[data-calendly-embed]").forEach((node) => {
 		if (found) return;
-		if (node instanceof HTMLElement && bootConsent.mayEnhance(node)) {
+		if (
+			node instanceof HTMLElement &&
+			node.dataset[CALENDLY_EMBED_CONSENT_DATASET] === "1"
+		) {
 			found = true;
 		}
 	});

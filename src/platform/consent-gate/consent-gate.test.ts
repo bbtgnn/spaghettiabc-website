@@ -3,8 +3,7 @@ import { describe, it } from "node:test";
 import {
 	CONSENT_COOKIE,
 	CONSENT_MAX_AGE_SEC,
-	consentCookieClearOptions,
-	consentCookieSetOptions,
+	consentCookieOptions,
 	consentGrantsFromCookieHeader,
 	encodeConsentGrants,
 	grantConsentPurpose,
@@ -58,19 +57,19 @@ describe("consent grants cookie", () => {
 		assert.deepEqual([...consentGrantsFromCookieHeader(null)], []);
 	});
 
-	it("cookie set options stay ≤6 months and httpOnly", () => {
-		const opts = consentCookieSetOptions(true);
+	it("cookie options for grant stay ≤6 months and httpOnly", () => {
+		const opts = consentCookieOptions(true, CONSENT_MAX_AGE_SEC);
 		assert.equal(opts.maxAge, CONSENT_MAX_AGE_SEC);
 		assert.ok(opts.maxAge <= 60 * 60 * 24 * 183);
 		assert.equal(opts.httpOnly, true);
 		assert.equal(opts.sameSite, "lax");
 		assert.equal(opts.path, "/");
 		assert.equal(opts.secure, true);
-		assert.equal(consentCookieSetOptions(false).secure, false);
+		assert.equal(consentCookieOptions(false, CONSENT_MAX_AGE_SEC).secure, false);
 	});
 
-	it("clear options expire the cookie immediately", () => {
-		const opts = consentCookieClearOptions(true);
+	it("cookie options for clear expire immediately", () => {
+		const opts = consentCookieOptions(true, 0);
 		assert.equal(opts.maxAge, 0);
 		assert.equal(opts.httpOnly, true);
 		assert.equal(opts.path, "/");

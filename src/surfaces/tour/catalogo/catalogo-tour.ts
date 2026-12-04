@@ -2,16 +2,7 @@
  * Modello Catalogo Tour: featured-rank order then rest, plus intro / empty / pager
  * copy for presentation. The route loads entries and SEO; CatalogoTour renders.
  */
-import {
-	defaultLocale,
-	ui,
-	type Locale,
-	type UiKey,
-} from "../../../platform/i18n/ui.ts";
-
-function uiTerm(locale: Locale, key: UiKey): string {
-	return ui[locale][key] ?? ui[defaultLocale][key];
-}
+import { uiTerm, type Locale } from "../../../platform/i18n/ui.ts";
 
 /** Tour shape the ordering rule reads; richer entries pass through unchanged. */
 export type CatalogoTourEntry = {

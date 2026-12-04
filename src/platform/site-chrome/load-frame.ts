@@ -5,10 +5,7 @@ import {
 	type MenuItem,
 } from "emdash";
 import type { Locale } from "../i18n/ui.ts";
-import {
-	loadImpostazioniSito,
-	toSiteChromeGlobalsSource,
-} from "../impostazioni-sito/load.ts";
+import { loadImpostazioniSito } from "../impostazioni-sito/load.ts";
 import {
 	resolveStarterSiteIdentity,
 	type SiteIdentity,
@@ -79,27 +76,32 @@ async function defaultLoadSettings(): Promise<{
 	return { data: result.data, cacheHint: result.cacheHint };
 }
 
-async function defaultLoadMenu(locale: Locale): Promise<{
+async function loadMenuBySlug(
+	slug: "primary" | "footer",
+	locale: Locale,
+): Promise<{
 	data?: { items?: MenuItem[] } | null;
 	cacheHint: CacheHint;
 }> {
-	const result = await getMenuWithCacheHint("primary", { locale });
+	const result = await getMenuWithCacheHint(slug, { locale });
 	return { data: result.data, cacheHint: result.cacheHint };
 }
 
-async function defaultLoadFooterMenu(locale: Locale): Promise<{
-	data?: { items?: MenuItem[] } | null;
-	cacheHint: CacheHint;
-}> {
-	const result = await getMenuWithCacheHint("footer", { locale });
-	return { data: result.data, cacheHint: result.cacheHint };
-}
+const defaultLoadMenu: LoadPrimaryMenu = (locale) =>
+	loadMenuBySlug("primary", locale);
+
+const defaultLoadFooterMenu: LoadFooterMenu = (locale) =>
+	loadMenuBySlug("footer", locale);
 
 async function defaultLoadSiteGlobals(locale: Locale): Promise<{
 	data?: SiteGlobalsBusinessSource | null;
 	cacheHint: CacheHint;
 }> {
-	return toSiteChromeGlobalsSource(await loadImpostazioniSito(locale));
+	const result = await loadImpostazioniSito(locale);
+	return {
+		data: result.entry?.data ?? null,
+		cacheHint: result.cacheHint,
+	};
 }
 
 function trimOrNull(value: string | null | undefined): string | null {
