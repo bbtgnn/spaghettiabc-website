@@ -37,8 +37,8 @@ const isActive = (url: string) => {
 };
 
 const langFlags: Record<Locale, string> = {
-	en: "🇬🇧",
-	it: "🇮🇹",
+	en: "/flags/gb.svg",
+	it: "/flags/it.svg",
 };
 
 const langLinks = await Promise.all(
@@ -109,9 +109,14 @@ const langLinks = await Promise.all(
 								aria-current={link.current ? "true" : undefined}
 								class:list={[link.current && "is-current"]}
 							>
-								<span class="site-lang__flag" aria-hidden="true">
-									{link.flag}
-								</span>
+								<img
+									class="site-lang__flag"
+									src={link.flag}
+									alt=""
+									width="16"
+									height="16"
+									decoding="async"
+								/>
 								{link.label}
 							</a>
 						</>
@@ -209,9 +214,14 @@ const langLinks = await Promise.all(
 							class:list={[link.current && "is-current"]}
 							data-mobile-menu-link
 						>
-							<span class="site-lang__flag" aria-hidden="true">
-								{link.flag}
-							</span>
+							<img
+								class="site-lang__flag"
+								src={link.flag}
+								alt=""
+								width="16"
+								height="16"
+								decoding="async"
+							/>
 							{link.label}
 						</a>
 					</>
@@ -304,7 +314,7 @@ const langLinks = await Promise.all(
 	.site-lang a,
 	.mobile-menu__lang a {
 		display: inline-flex;
-		align-items: baseline;
+		align-items: center;
 		gap: 0.35em;
 		font-family: var(--font-body);
 		font-size: 1rem;
@@ -333,8 +343,10 @@ const langLinks = await Promise.all(
 	}
 
 	.site-lang__flag {
-		font-style: normal;
-		line-height: 1;
+		display: block;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
 	}
 
 	.site-lang__sep {
