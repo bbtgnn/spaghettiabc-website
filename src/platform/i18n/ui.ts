@@ -166,3 +166,7 @@ export const ui = {
 } as const satisfies Record<Locale, Record<string, string>>;
 
 export type UiKey = keyof typeof ui.en;
+
+export function uiTerm(locale: Locale, key: UiKey): string {
+	return ui[locale][key] ?? ui[defaultLocale][key];
+}

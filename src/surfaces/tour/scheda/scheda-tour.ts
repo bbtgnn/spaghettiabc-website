@@ -5,16 +5,11 @@
  */
 import type { SiteGlobal, Tour } from "../../../../emdash-env";
 import {
-	defaultLocale,
-	ui,
+	uiTerm,
 	type Locale,
 	type UiKey,
 } from "../../../platform/i18n/ui.ts";
 import { resolveTourCalendlyUrl } from "./prenotazione/resolve-tour-calendly-url.ts";
-
-function uiTerm(locale: Locale, key: UiKey): string {
-	return ui[locale][key] ?? ui[defaultLocale][key];
-}
 
 export type SchedaTourSpecKey =
 	| "place"

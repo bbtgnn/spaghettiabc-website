@@ -5,12 +5,7 @@
  * Sezione Libro via parseEdizioneTitle.
  */
 import type { Libri } from "../../../emdash-env";
-import {
-	defaultLocale,
-	ui,
-	type Locale,
-	type UiKey,
-} from "../../platform/i18n/ui.ts";
+import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
 /** CMS titles encode work + Edizione as "Work – Edition". */
 export const EDIZIONE_TITLE_SEP = " – ";
@@ -31,10 +26,6 @@ export function parseEdizioneTitle(title: string): EdizioneTitleParts {
 		work,
 		edition: editionParts.join(EDIZIONE_TITLE_SEP),
 	};
-}
-
-function uiTerm(locale: Locale, key: UiKey): string {
-	return ui[locale][key] ?? ui[defaultLocale][key];
 }
 
 export type SchedaEdizioneCover = NonNullable<Libri["cover"]>;
