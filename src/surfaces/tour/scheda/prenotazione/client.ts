@@ -103,29 +103,9 @@ function isCalendlyEvent(
 	);
 }
 
-function createSpinner(host: HTMLElement) {
-	const el = document.createElement("div");
-	el.className = "calendly-embed__spinner";
-	el.dataset.calendlySpinner = "";
-	el.setAttribute("role", "status");
-	el.innerHTML =
-		'<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>' +
-		'<span class="calendly-embed__spinner-label">Caricamento prenotazione…</span>';
-	host.appendChild(el);
-	return el;
-}
-
 function showSpinner(host: HTMLElement) {
-	const existing = host.querySelector("[data-calendly-spinner]");
-	let spinner: HTMLElement;
-	if (existing instanceof HTMLElement) {
-		spinner = existing;
-		if (!spinner.isConnected) {
-			host.appendChild(spinner);
-		}
-	} else {
-		spinner = createSpinner(host);
-	}
+	const spinner = host.querySelector("[data-calendly-spinner]");
+	if (!(spinner instanceof HTMLElement)) return;
 	spinner.hidden = false;
 	spinner.setAttribute("aria-hidden", "false");
 }
