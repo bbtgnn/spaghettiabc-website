@@ -5,10 +5,7 @@ import {
 	type MenuItem,
 } from "emdash";
 import type { Locale } from "../i18n/ui.ts";
-import {
-	loadImpostazioniSito,
-	toSiteChromeGlobalsSource,
-} from "../impostazioni-sito/load.ts";
+import { loadImpostazioniSito } from "../impostazioni-sito/load.ts";
 import {
 	resolveStarterSiteIdentity,
 	type SiteIdentity,
@@ -99,7 +96,11 @@ async function defaultLoadSiteGlobals(locale: Locale): Promise<{
 	data?: SiteGlobalsBusinessSource | null;
 	cacheHint: CacheHint;
 }> {
-	return toSiteChromeGlobalsSource(await loadImpostazioniSito(locale));
+	const result = await loadImpostazioniSito(locale);
+	return {
+		data: result.entry?.data ?? null,
+		cacheHint: result.cacheHint,
+	};
 }
 
 function trimOrNull(value: string | null | undefined): string | null {
