@@ -1,0 +1,25 @@
+---
+import { PortableText, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialProseBlock } from "../../../../emdash-env";
+
+type Props = BlockComponentProps<PageContentEditorialProseBlock>;
+
+const { value } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+---
+
+<section class="editorial-prose" id={anchorId}>
+	<div class="editorial-prose__body type-body editorial-richtext">
+		<PortableText value={value.body} />
+	</div>
+</section>
+
+<style>
+	.editorial-prose {
+		display: grid;
+		gap: var(--space-3);
+		width: 100%;
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+</style>

@@ -1,0 +1,255 @@
+---
+import Star from "@lucide/astro/icons/star";
+import { resolveLocale, t } from "../../platform/i18n/utils";
+import type { TourGoogleSocialProof } from "./tour-google-social-proof";
+
+interface Props {
+	googleSocialProof: TourGoogleSocialProof;
+	locale?: string;
+}
+
+const { googleSocialProof, locale: localeProp } = Astro.props;
+const { score, reviewCount, profileUrl, reviews } = googleSocialProof;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const starSlots = [1, 2, 3, 4, 5] as const;
+const hasScore = score > 0 || reviewCount > 0 || Boolean(profileUrl);
+const show = hasScore || reviews.length > 0;
+---
+
+{
+	show && (
+		<div class="review-rail">
+			<div class="review-rail__row">
+				{hasScore && (
+					<aside class="review-rail__score">
+						{score > 0 && (
+							<p
+								class="review-rail__score-value"
+								aria-label={t(locale, "reviewAvgLabel", {
+									score: score.toFixed(1),
+								})}
+							>
+								{score.toFixed(1)}
+								<span class="review-rail__score-denom" aria-hidden="true">
+									/5
+								</span>
+							</p>
+						)}
+						{reviewCount > 0 && (
+							<p class="review-rail__score-count">
+								{t(locale, "reviewCount", { count: reviewCount })}
+							</p>
+						)}
+						{profileUrl && (
+							<a
+								class="review-rail__score-link"
+								href={profileUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t(locale, "reviewSeeOnGoogle")}
+							</a>
+						)}
+					</aside>
+				)}
+
+				{reviews.length > 0 && (
+					<div
+						class="review-rail__track rail-track--fade h-scroll-track"
+						role="list"
+						aria-label={t(locale, "reviewGoogleList")}
+					>
+						{reviews.map((item) => {
+							const rating = Math.min(5, Math.max(0, Number(item.rating) || 5));
+							return (
+								<div class="review-rail__item" role="listitem">
+									<div class="review-rail__card">
+										<div
+											class="star-row review-rail__card-stars"
+											aria-label={t(locale, "reviewRatingLabel", { rating })}
+										>
+											{starSlots.map((n) => (
+												<Star
+													class={`star-row__icon${n <= rating ? " is-filled" : ""}`}
+													size={12}
+													stroke-width={1.5}
+													aria-hidden="true"
+												/>
+											))}
+										</div>
+										<blockquote class="review-rail__quote">
+											<p>{item.quote}</p>
+										</blockquote>
+										<div class="review-rail__author">
+											<span class="review-rail__name">{item.author}</span>
+										</div>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				)}
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.review-rail {
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+	}
+
+	.review-rail__row {
+		display: flex;
+		align-items: stretch;
+		gap: 1rem;
+		min-width: 0;
+	}
+
+	.review-rail__score {
+		flex: 0 0 auto;
+		display: grid;
+		gap: 0.35rem;
+		justify-items: start;
+		align-content: start;
+		align-self: start;
+		min-width: 6.75rem;
+		max-width: 9.5rem;
+		color: color-mix(in oklab, var(--muted) 78%, transparent);
+	}
+
+	.review-rail__score-value {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: color-mix(in oklab, var(--muted) 88%, transparent);
+	}
+
+	.review-rail__score-denom {
+		opacity: 0.55;
+	}
+
+	.review-rail__score-count,
+	.review-rail__score-link {
+		margin: 0;
+		padding: 0;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		line-height: 1.2;
+		letter-spacing: var(--font-ui-tracking);
+		color: color-mix(in oklab, var(--muted) 72%, transparent);
+	}
+
+	.review-rail__score-link {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.review-rail__score-link:hover,
+	.review-rail__score-link:focus-visible {
+		color: var(--accent);
+	}
+
+	.review-rail__track {
+		--rail-fade: 1.25rem;
+		display: flex;
+		align-items: stretch;
+		gap: 0.75rem;
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		margin-inline: calc(var(--rail-fade) * -1);
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.review-rail__track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.review-rail__item {
+		flex: 0 0 min(72%, 16.5rem);
+		scroll-snap-align: start;
+	}
+
+	.review-rail__card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		height: 100%;
+		padding: 0.15rem 0.15rem 0.25rem;
+		color: color-mix(in oklab, var(--muted) 78%, transparent);
+	}
+
+	.review-rail__card-stars.star-row {
+		display: flex;
+		gap: 0.12rem;
+		/* Keep stars→quote near the old 0.65rem; quote→name uses the tighter card gap. */
+		margin-bottom: 0.25rem;
+		color: color-mix(in oklab, var(--muted) 28%, transparent);
+	}
+
+	/* Lucide Star is a child component — class string is not scoped onto the SVG. */
+	.review-rail__card-stars :global(.star-row__icon) {
+		stroke: none;
+		fill: currentColor;
+	}
+
+	.review-rail__card-stars :global(.star-row__icon.is-filled) {
+		color: color-mix(in oklab, var(--muted) 48%, transparent);
+	}
+
+	.review-rail__quote {
+		margin: 0;
+	}
+
+	.review-rail__quote p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: color-mix(in oklab, var(--muted) 82%, transparent);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.review-rail__name {
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		font-weight: 500;
+		min-width: 0;
+		color: color-mix(in oklab, var(--muted) 70%, transparent);
+	}
+
+	@media (max-width: 479px) {
+		.review-rail__row {
+			flex-direction: column;
+			gap: 1.25rem;
+		}
+
+		.review-rail__score {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			align-self: stretch;
+			gap: 0.35rem 0.65rem;
+			min-width: 0;
+			max-width: none;
+		}
+
+		.review-rail__score-value {
+			font-size: 1.35rem;
+			line-height: 1.2;
+		}
+	}
+</style>

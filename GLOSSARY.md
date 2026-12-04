@@ -9,15 +9,15 @@ Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue trad
 _Avoid_: confondere con la lingua parlata di un Tour
 
 **Public route map**:
-The single module (`src/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/tours`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
+The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/tours`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
-Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/components/site-chrome/`). Locale-switch href policy is pure under `src/utils/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + footer business load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Impostazioni sito arrives through that frame's globals adapter (`loadImpostazioniSito`), not a second `site_globals` fetch. Base is the document shell only (places header before `<main>`, footer after). Cookie settings posts Consent Gate withdraw; it does not invent a second cookie API.
+Brand, primary nav, language switcher, mobile menu, and footer — the persistent public-site frame outside the page body (`src/platform/site-chrome/`). Locale-switch href policy is pure under `src/platform/site-chrome/` (paired entry, else locale home per ADR 0007). Identity + primary nav + footer menu + footer business load once via `loadSiteChromeFrame` (parallel), shared by SEO and chrome; Impostazioni sito arrives through that frame's globals adapter (`loadImpostazioniSito`), not a second `site_globals` fetch. Base is the document shell only (places header before `<main>`, footer after). Cookie settings posts Consent Gate withdraw; it does not invent a second cookie API.
 _Avoid_: Base owning menu/business fetch or switcher policy; routes re-fetching site settings for SEO beside the shell frame; dumping switcher rules into `i18n/utils`; splitting brand/nav/lang/mobile/footer into pass-through Astro files; inventing a full public-routes unification for the switcher; bolting consent policy into layout markup outside Consent Gate
 
 **Footer**:
-Site Chrome bottom frame: brand title + tagline, EmDash `footer` menu columns (Explore / Elsewhere), a hardcoded Legal column via `legalPagePath` / `LEGAL_PAGE_SLUGS` plus Cookie settings (Consent Gate withdraw), optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`site-chrome/site-footer.astro`).
+Site Chrome bottom frame: brand title + tagline, EmDash `footer` menu columns (Explore / Elsewhere), a hardcoded Legal column via `legalPagePath` / `LEGAL_PAGE_SLUGS` plus Cookie settings (Consent Gate withdraw), optional business identity from `site_globals` (`business_name`, `business_address`, `vat_number`, `contact_email`, all `translatable: false`), and credit line (`src/platform/site-chrome/site-footer.astro`).
 _Avoid_: inventing legal URLs in the EmDash footer menu; putting `.site-footer*` rules in `theme.css`; a second settings/globals fetch beside `loadSiteChromeFrame`
 
 **Libro**:
@@ -45,7 +45,7 @@ Esperienza cibo guidata di Flavia: di solito in un paese pugliese, a volte un fo
 _Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio)
 
 **Catalogo Tour**:
-La pagina che elenca tutti i Tour, con teaser verso le Schede Tour. Il body vive in `catalogo-tour.astro`; la route solo carica e fa SEO.
+La pagina che elenca tutti i Tour, con teaser verso le Schede Tour. Il body vive in `src/surfaces/tour/catalogo/catalogo-tour.astro`; la route solo carica e fa SEO.
 _Avoid_: lista tour; product listing; «catalogo» per indicare una collection CMS
 
 **Modello Catalogo Tour**:
@@ -61,7 +61,7 @@ Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSch
 _Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/utils/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer, la Scheda Tour FAQ e Calendly predefinito.
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer, la Scheda Tour FAQ e Calendly predefinito.
 _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome
 
 **Prenotazione**:
@@ -69,7 +69,7 @@ Richiesta su Calendly dalla colonna prenotazione della Scheda Tour, dietro Conse
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
 
 **Consent Gate**:
-Shared first-party gate in front of every third-party embed (`src/utils/consent-gate/`, `consent-gate.astro`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda mounts the cookie-aware Calendly host as a server island (`prenotazione-embed.astro`) so route caching can share the tour shell.
+Shared first-party gate in front of every third-party embed (`src/platform/consent-gate/`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda mounts the cookie-aware Calendly host as a server island (`src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro`) so route caching can share the tour shell.
 _Avoid_: CMP; site-wide cookie banner; per-vendor consent modules that reimplement grant/cookie/return-path; inventing a second DOM boot adapter before a second embed exists; baking grant state into a shared cached Scheda HTML
 
 **Fase embed Prenotazione**:

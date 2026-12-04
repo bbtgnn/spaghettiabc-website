@@ -1,0 +1,175 @@
+---
+import { Image } from "emdash/ui";
+import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
+import { toursCatalogPath } from "../../../platform/public-routes";
+
+interface Props {
+	title?: string | null;
+	subtitle?: string | null;
+	image?: {
+		id: string;
+		src?: string;
+		alt?: string;
+		width?: number;
+		height?: number;
+	} | null;
+	tourCtaLabel?: string | null;
+	/** Caption brand line; page passes Site Chrome identity, hero does not load the frame. */
+	siteTitle: string;
+	locale?: string;
+	edit?: {
+		hero_title?: Record<string, unknown>;
+		hero_subtitle?: Record<string, unknown>;
+		hero_image?: Record<string, unknown>;
+		tour_cta_label?: Record<string, unknown>;
+	};
+}
+
+const {
+	title,
+	subtitle,
+	image,
+	tourCtaLabel,
+	siteTitle,
+	locale: localeProp,
+	edit,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const toursHref = localePath(locale, toursCatalogPath());
+const bookHref = `${localePath(locale, "/")}#libro`;
+---
+
+<section class="shell hero sezione-hero">
+	<div class="hero__copy hero-in">
+		<h1 class="type-hero" {...edit?.hero_title}>
+			{title}
+		</h1>
+		{
+			subtitle && (
+				<p class="type-lead hero__lede" {...edit?.hero_subtitle}>
+					{subtitle}
+				</p>
+			)
+		}
+		<div class="hero__actions">
+			{
+				tourCtaLabel && (
+					<a class="btn btn-primary" href={toursHref} {...edit?.tour_cta_label}>
+						{tourCtaLabel}
+					</a>
+				)
+			}
+			<a class="btn btn-outline" href={bookHref}>
+				{t(locale, "heroBookCta")}
+			</a>
+		</div>
+	</div>
+
+	{
+		image && (
+			<figure class="hero__figure hero-in" style="--reveal-delay:120ms">
+				<div class="hero__frame">
+					<div class="parallax" {...edit?.hero_image}>
+						<Image image={image} />
+					</div>
+				</div>
+				<figcaption class="mono hero__caption">
+					<span>{siteTitle}</span>
+					<span>Puglia · Italia</span>
+				</figcaption>
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		align-items: center;
+		gap: 2.5rem 3rem;
+		padding-block: 2rem 1rem;
+	}
+
+	@media (min-width: 900px) {
+		.hero {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			padding-block: 3rem 2.5rem;
+		}
+	}
+
+	.hero__lede {
+		margin-top: 1.75rem;
+		max-width: 42ch;
+	}
+
+	.hero__actions {
+		margin-top: 2.25rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.hero__frame {
+		overflow: hidden;
+		background: var(--surface);
+	}
+
+	.hero__frame :global(img) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	@media (min-width: 900px) {
+		.hero__frame :global(img) {
+			aspect-ratio: 8 / 7;
+		}
+	}
+
+	.hero__caption {
+		margin-top: 0.75rem;
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: var(--font-ui-size-sm);
+		letter-spacing: var(--font-ui-tracking);
+		color: var(--muted);
+	}
+
+	/* Casing on each span: parent is flex, so ::first-letter would not apply there */
+	.hero__caption > span {
+		display: inline-block;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-in {
+			animation: sezione-hero-in 950ms var(--ease-out-expo) both;
+			animation-delay: var(--reveal-delay, 0ms);
+		}
+
+		@supports (animation-timeline: view()) {
+			.parallax {
+				animation: sezione-hero-parallax linear both;
+				animation-timeline: view();
+				animation-range: entry 0% exit 100%;
+			}
+		}
+	}
+
+	@keyframes sezione-hero-in {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 1.5rem, 0);
+		}
+	}
+
+	@keyframes sezione-hero-parallax {
+		from {
+			transform: translate3d(0, -3.5%, 0) scale(1.1);
+		}
+		to {
+			transform: translate3d(0, 3.5%, 0) scale(1.1);
+		}
+	}
+</style>

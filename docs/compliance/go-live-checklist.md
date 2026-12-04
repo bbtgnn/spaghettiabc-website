@@ -19,12 +19,12 @@ Do not rebuild these.
 
 | Item | Commit / ADR | Code |
 |---|---|---|
-| Shared Consent Gate + `POST /api/consent` + ≤6 month cookie | `#77`, ADR-0011 | `consent-gate.astro`, `src/utils/consent-gate/`, `CONSENT_MAX_AGE_SEC` |
-| Calendly behind the gate; `hide_gdpr_banner` only after grant | `#77`, ADR-0005 | `calendly-embed.astro` |
+| Shared Consent Gate + `POST /api/consent` + ≤6 month cookie | `#77`, ADR-0011 | `src/platform/consent-gate/`, `CONSENT_MAX_AGE_SEC` |
+| Calendly behind the gate; `hide_gdpr_banner` only after grant | `#77`, ADR-0005 | `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro`, `client.ts` |
 | Legal public paths + seed placeholders EN/IT | `#72`, ADR-0012 | `LEGAL_PAGE_SLUGS`, `legalPagePath`, `pages` seed |
-| Footer Legal column + Cookie settings withdraw | `#73` | `site-footer.astro` |
-| Public Google review author photos omitted | `#76`, ADR-0008 | `tour-google-social-proof.ts` |
-| Newsletter form inert (no network) | product decision | `sezione-newsletter.astro` |
+| Footer Legal column + Cookie settings withdraw | `#73` | `src/platform/site-chrome/site-footer.astro` |
+| Public Google review author photos omitted | `#76`, ADR-0008 | `src/integrations/google-reviews/tour-google-social-proof.ts` |
+| Newsletter form inert (no network) | product decision | `src/surfaces/homepage/sezioni/sezione-newsletter.astro` |
 | No analytics / ads / chat; Stripe inside Calendly; no DPO | locked decisions | — |
 
 Unrelated to this checklist: editorial hero polish (`1c69088`); EmDash 1.7 (`#78`).

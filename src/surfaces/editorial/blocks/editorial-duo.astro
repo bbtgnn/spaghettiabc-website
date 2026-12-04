@@ -1,0 +1,114 @@
+---
+import { Image, PortableText, type BlockComponentProps } from "emdash/ui";
+import type { PageContentEditorialDuoBlock } from "../../../../emdash-env";
+
+type Props = BlockComponentProps<PageContentEditorialDuoBlock>;
+
+const { value } = Astro.props;
+const anchorId = value.anchor_id?.trim() || undefined;
+const soloCaption = value.solo_image_caption?.trim();
+const stackCaption = value.stack_image_caption?.trim();
+const imageColumnFirst = value.image_column_first === true;
+const stackImageFirst = value.stack_image_first === true;
+const hasSoloImage = Boolean(value.solo_image?.id);
+const hasStackImage = Boolean(value.stack_image?.id);
+---
+
+<section
+	class:list={[
+		"editorial-duo",
+		imageColumnFirst && "editorial-duo--image-column-first",
+	]}
+	id={anchorId}
+>
+	<div
+		class:list={[
+			"editorial-duo__stack",
+			stackImageFirst && "editorial-duo__stack--image-first",
+		]}
+	>
+		<div class="editorial-duo__body type-body editorial-richtext">
+			<PortableText value={value.body} />
+		</div>
+
+		{
+			hasStackImage && value.stack_image && (
+				<figure class="editorial-duo__stack-media editorial-media">
+					<div class="editorial-media__frame">
+						<Image image={value.stack_image} />
+					</div>
+					{stackCaption && (
+						<figcaption class="editorial-media__caption">{stackCaption}</figcaption>
+					)}
+				</figure>
+			)
+		}
+	</div>
+
+	{
+		hasSoloImage && value.solo_image && (
+			<figure class="editorial-duo__solo editorial-media">
+				<div class="editorial-media__frame">
+					<Image image={value.solo_image} />
+				</div>
+				{soloCaption && (
+					<figcaption class="editorial-media__caption">{soloCaption}</figcaption>
+				)}
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.editorial-duo {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-5);
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.editorial-duo__stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		max-width: var(--measure);
+		min-width: 0;
+		width: 100%;
+	}
+
+	.editorial-duo__solo,
+	.editorial-duo__stack-media {
+		width: 100%;
+	}
+
+	.editorial-duo__solo :global(.editorial-media__frame img),
+	.editorial-duo__stack-media :global(.editorial-media__frame img) {
+		object-fit: cover;
+	}
+
+	.editorial-duo__stack--image-first .editorial-duo__stack-media {
+		order: -1;
+	}
+
+	.editorial-duo--image-column-first .editorial-duo__solo {
+		order: -1;
+	}
+
+	@media (min-width: 768px) {
+		.editorial-duo {
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			gap: var(--space-5) calc(var(--space-6) * 0.75);
+		}
+
+		.editorial-duo__stack,
+		.editorial-duo__solo {
+			flex: 1 1 0;
+			min-width: 0;
+			max-width: var(--measure);
+		}
+	}
+</style>
