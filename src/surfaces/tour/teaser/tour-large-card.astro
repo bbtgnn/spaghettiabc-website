@@ -1,0 +1,259 @@
+---
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { Image } from "emdash/ui";
+import { resolveLocale, t } from "../../../platform/i18n/utils";
+
+interface Props {
+	href: string;
+	title: string;
+	excerpt?: string | null;
+	image?: {
+		id: string;
+		src?: string;
+		alt?: string;
+		width?: number;
+		height?: number;
+	} | null;
+	/** Compact thumb + title for the secondary rail. */
+	compact?: boolean;
+	/** Discover CTA on media (homepage highlight); off on Catalogo Tour. */
+	showCta?: boolean;
+	index?: number;
+	locale?: string;
+}
+
+const {
+	href,
+	title,
+	excerpt,
+	image,
+	compact = false,
+	showCta = true,
+	index = 0,
+	locale: localeProp,
+} = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+---
+
+<article class:list={["tour-card", compact && "tour-card--compact"]}>
+	<a class="tour-card__link" href={href}>
+		{
+			image && (
+				<div class="tour-card__media">
+					<div class="tour-card__frame">
+						<Image
+							image={image}
+							width={compact ? 160 : 1200}
+							height={compact ? 160 : 900}
+							loading={index < 2 ? "eager" : "lazy"}
+							priority={index < 2}
+							class="tour-card__photo"
+						/>
+					</div>
+					{!compact && showCta && (
+						<span class="btn btn-primary btn--arrow tour-card__cta">
+							<span class="btn__label">{t(locale, "tourDiscover")}</span>
+							<ChevronRight
+								class="btn__icon"
+								size={16}
+								stroke-width={1.75}
+								aria-hidden="true"
+							/>
+						</span>
+					)}
+				</div>
+			)
+		}
+		<div class="tour-card__body">
+			<h3 class="type-h3 tour-card__title">{title}</h3>
+			{
+				!compact && excerpt && (
+					<p class="type-body tour-card__excerpt">{excerpt}</p>
+				)
+			}
+		</div>
+	</a>
+</article>
+
+<style>
+	.tour-card {
+		min-width: 0;
+		height: 100%;
+	}
+
+	.tour-card__link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		text-decoration: none;
+		color: inherit;
+		background: color-mix(in oklab, var(--canvas) 40%, white);
+		border: 1px solid transparent;
+		border-radius: 0.75rem;
+		overflow: hidden;
+		transition: border-color 280ms ease;
+	}
+
+	.tour-card__link:hover,
+	.tour-card__link:focus-visible {
+		border-color: var(--accent);
+		outline: none;
+	}
+
+	.tour-card__media {
+		--tour-card-media-pad: 0.65rem;
+		--tour-card-media-radius: 0.55rem;
+		position: relative;
+		padding: var(--tour-card-media-pad);
+		background: transparent;
+		min-height: 0;
+	}
+
+	/* Tight clip frame: pad sits outside; scale/cover crop happen inside */
+	.tour-card__frame {
+		overflow: hidden;
+		border-radius: var(--tour-card-media-radius);
+		aspect-ratio: 4 / 3;
+		min-height: 0;
+		height: 100%;
+	}
+
+	.tour-card__media .tour-card__photo {
+		width: 100%;
+		max-width: none;
+		max-height: none;
+		height: 100%;
+		aspect-ratio: auto;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+		transition: transform 1100ms var(--ease-out-expo);
+	}
+
+	.tour-card__link:hover .tour-card__media .tour-card__photo {
+		transform: scale(1.04);
+	}
+
+	/* Beat theme `html[data-shell="site"] .btn { position: relative }` — scoped
+	   `.tour-card__cta` alone loses after colocation out of theme.css. */
+	:global(html[data-shell="site"]) .btn.tour-card__cta {
+		position: absolute;
+		top: calc(var(--tour-card-media-pad) + 0.5rem);
+		right: calc(var(--tour-card-media-pad) + 0.5rem);
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.tour-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		flex: 1 1 auto;
+		padding: 1.15rem 1.25rem 1.25rem;
+	}
+
+	.tour-card__title {
+		margin: 0;
+	}
+
+	.tour-card__excerpt {
+		margin: 0;
+		max-width: 38ch;
+		font-size: 0.9375rem;
+	}
+
+	/* Appearance when composed under `.tour-highlight` (Sezione Tour / Catalogo). */
+	:global(.tour-highlight) .tour-card__title {
+		font-size: 1.35rem;
+		line-height: 1.15;
+	}
+
+	:global(.tour-highlight) .tour-card__excerpt {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	@media (min-width: 560px) {
+		:global(.tour-highlight) .tour-card__link {
+			height: var(--tour-highlight-h);
+			max-height: var(--tour-highlight-h);
+			min-height: 0;
+		}
+
+		:global(.tour-highlight) .tour-card__media {
+			flex: 1 1 auto;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		:global(.tour-highlight) .tour-card__frame {
+			aspect-ratio: auto;
+			flex: 1 1 auto;
+			min-height: 0;
+			width: 100%;
+		}
+
+		:global(.tour-highlight) .tour-card__body {
+			flex: 0 0 auto;
+			padding: 0.35rem 1rem 1rem;
+			gap: 0.4rem;
+		}
+
+		:global(.tour-highlight) .tour-card__title {
+			font-size: 1.625rem;
+		}
+	}
+
+	.tour-card--compact .tour-card__link {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.tour-card--compact .tour-card__media {
+		--tour-card-media-pad: 0.45rem;
+		--tour-card-media-radius: 0.45rem;
+		flex: 0 0 4.25rem;
+		width: 4.25rem;
+		height: 4.25rem;
+		align-self: center;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.tour-card--compact .tour-card__frame {
+		aspect-ratio: auto;
+		flex: 1 1 auto;
+		min-height: 0;
+		width: 100%;
+	}
+
+	.tour-card--compact .tour-card__body {
+		justify-content: center;
+		gap: 0;
+		padding: 0.65rem 0.85rem 0.65rem 0.35rem;
+	}
+
+	.tour-card--compact .tour-card__title {
+		font-size: 0.9375rem;
+		line-height: 1.25;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.tour-card--compact .tour-card__media {
+			flex-basis: 4.65rem;
+			width: 4.65rem;
+			height: 4.65rem;
+		}
+
+		.tour-card--compact .tour-card__title {
+			font-size: 1rem;
+		}
+	}
+</style>

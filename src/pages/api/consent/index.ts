@@ -6,7 +6,7 @@ import {
 	grantConsentPurpose,
 	isConsentPurpose,
 	safeConsentReturnPath,
-} from "../../../utils/consent-gate/index.ts";
+} from "../../../platform/consent-gate/index.ts";
 
 /**
  * No-JS Consent Gate endpoint (D1–D2): grant a purpose or withdraw all,

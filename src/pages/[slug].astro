@@ -1,14 +1,17 @@
 ---
 import { decodeSlug, getSeoMeta } from "emdash";
 import Base from "../layouts/base.astro";
-import EditorialBlocks from "../components/editorial-blocks.astro";
+import EditorialBlocks from "../surfaces/editorial/editorial-blocks.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
-} from "../i18n/utils";
-import { contentPublicPath, RESERVED_ROOT_SEGMENTS } from "../public-routes";
-import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
+} from "../platform/i18n/utils";
+import {
+	contentPublicPath,
+	RESERVED_ROOT_SEGMENTS,
+} from "../platform/public-routes";
+import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);

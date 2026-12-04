@@ -1,0 +1,388 @@
+---
+import { localePath, resolveLocale, t } from "../i18n/utils";
+import {
+	LEGAL_PAGE_SLUGS,
+	legalPagePath,
+	type LegalPageSlug,
+} from "../public-routes";
+import Cookie from "@lucide/astro/icons/cookie";
+import { CONSENT_ENDPOINT } from "../consent-gate/index.ts";
+import type {
+	SiteChromeBusiness,
+	SiteChromeNavItem,
+} from "./load-frame";
+import SiteBrand from "./site-brand.astro";
+
+interface Props {
+	siteTitle: string;
+	siteLogo?: { url?: string; alt?: string | null } | null;
+	siteTagline?: string | null;
+	items?: SiteChromeNavItem[] | null;
+	business: SiteChromeBusiness;
+	currentPath: string;
+	locale?: string;
+}
+
+const CHIARA_URL = "https://www.instagram.com/chiarabob_/";
+const GIO_URL = "https://bbtgnn.net";
+
+const {
+	siteTitle,
+	siteLogo = null,
+	siteTagline = "",
+	items = [],
+	business,
+	currentPath,
+	locale: localeProp,
+} = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const year = new Date().getFullYear();
+
+const menuColumns = (items ?? [])
+	.filter((item) => (item.children?.length ?? 0) > 0)
+	.map((item) => ({
+		heading: item.label,
+		links: (item.children ?? []).map((child) => ({
+			label: child.label,
+			url: child.url,
+			target: child.target ?? undefined,
+		})),
+	}));
+
+const legalLabels: Record<
+	LegalPageSlug,
+	"footerPrivacy" | "footerCookies" | "footerTerms"
+> = {
+	"privacy-policy": "footerPrivacy",
+	"cookies-policy": "footerCookies",
+	"terms-of-service": "footerTerms",
+};
+
+/* Cookie settings posts Consent Gate withdraw so embeds re-show the grant gate. */
+const legalColumn = {
+	heading: t(locale, "footerLegalNav"),
+	links: LEGAL_PAGE_SLUGS.map((slug) => ({
+		label: t(locale, legalLabels[slug]),
+		url: localePath(locale, legalPagePath(slug)),
+		target: undefined as string | undefined,
+	})),
+	showCookieSettings: true as const,
+};
+
+/** Explore → Legal (hardcoded) → Elsewhere — Legal is not an EmDash menu column. */
+const columns =
+	menuColumns.length > 0
+		? [
+				{ ...menuColumns[0], showCookieSettings: false as const },
+				legalColumn,
+				...menuColumns.slice(1).map((column) => ({
+					...column,
+					showCookieSettings: false as const,
+				})),
+			]
+		: [legalColumn];
+
+const hasBusiness =
+	business.businessName ||
+	business.businessAddress ||
+	business.vatNumber ||
+	business.contactEmail;
+
+const businessParts: {
+	key: string;
+	text: string;
+	href?: string;
+}[] = [];
+if (business.businessName) {
+	businessParts.push({ key: "name", text: business.businessName });
+}
+if (business.businessAddress) {
+	businessParts.push({ key: "address", text: business.businessAddress });
+}
+if (business.vatNumber) {
+	businessParts.push({
+		key: "vat",
+		text: `${t(locale, "footerVatLabel")}: ${business.vatNumber}`,
+	});
+}
+if (business.contactEmail) {
+	businessParts.push({
+		key: "email",
+		text: business.contactEmail,
+		href: `mailto:${business.contactEmail}`,
+	});
+}
+---
+
+<footer class="site-footer">
+	<div class="shell site-footer__inner">
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<SiteBrand
+					siteTitle={siteTitle}
+					siteLogo={siteLogo}
+					muted
+				/>
+				{
+					siteTagline && (
+						<p class="site-footer__blurb type-body">{siteTagline}</p>
+					)
+				}
+			</div>
+
+			<div class="site-footer__columns">
+				{
+					columns.map((column) => (
+						<nav class="site-footer__column" aria-label={column.heading}>
+							<h2 class="label site-footer__heading">{column.heading}</h2>
+							<ul class="site-footer__list">
+								{column.links.map((link) => (
+									<li>
+										<a
+											href={link.url}
+											class="link site-footer__link"
+											target={link.target}
+											rel={
+												link.target === "_blank"
+													? "noopener noreferrer"
+													: undefined
+											}
+										>
+											{link.label}
+										</a>
+									</li>
+								))}
+								{column.showCookieSettings && (
+									<li>
+										<form
+											class="site-footer__cookie-form"
+											method="post"
+											action={CONSENT_ENDPOINT}
+										>
+											<input type="hidden" name="intent" value="withdraw" />
+											<input type="hidden" name="return" value={currentPath} />
+											<button
+												type="submit"
+												class="link site-footer__link site-footer__cookie-btn"
+											>
+												<Cookie
+													class="site-footer__cookie-icon"
+													size={14}
+													stroke-width={1.75}
+													aria-hidden="true"
+												/>
+												<span>{t(locale, "footerCookieSettings")}</span>
+											</button>
+										</form>
+									</li>
+								)}
+							</ul>
+						</nav>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="site-footer__rule" aria-hidden="true"></div>
+
+		<div class="site-footer__bottom">
+			{
+				hasBusiness && (
+					<address class="site-footer__business">
+						{businessParts.map((part, index) => (
+							<span class="site-footer__part">
+								{index > 0 && (
+									<span class="site-footer__sep" aria-hidden="true">
+										{" – "}
+									</span>
+								)}
+								{part.href ? (
+									<a href={part.href}>{part.text}</a>
+								) : (
+									part.text
+								)}
+							</span>
+						))}
+					</address>
+				)
+			}
+			<p class="site-footer__credit">
+				© {year}{" "}{siteTitle} – Made with love by{" "}
+				<a class="link" href={CHIARA_URL}>Chiara</a>
+				{" & "}
+				<a class="link" href={GIO_URL}>Gio</a>
+			</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: 6rem;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 768px) {
+		.site-footer {
+			margin-top: 9rem;
+		}
+	}
+
+	.site-footer__inner {
+		padding-top: 4rem;
+		padding-bottom: 0;
+	}
+
+	.site-footer__grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2.5rem 1.25rem;
+		justify-content: space-between;
+		align-items: flex-start;
+	}
+
+	.site-footer__brand {
+		flex: 1 1 100%;
+		min-width: min(100%, 20rem);
+	}
+
+	.site-footer__columns {
+		display: flex;
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+		gap: 2.5rem 1.25rem;
+		justify-content: space-between;
+	}
+
+	@media (min-width: 768px) {
+		.site-footer__grid {
+			flex-wrap: nowrap;
+			gap: 2rem;
+		}
+
+		.site-footer__brand {
+			flex: 0 1 auto;
+			max-width: 34ch;
+		}
+
+		.site-footer__columns {
+			flex: 1 1 auto;
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			gap: 2.5rem;
+			min-width: 0;
+		}
+
+		.site-footer__column {
+			flex: 0 1 auto;
+			text-align: left;
+		}
+	}
+
+	.site-footer__blurb {
+		margin: 1rem 0 0;
+		max-width: 34ch;
+		font-size: 0.9375rem;
+		color: var(--muted);
+	}
+
+	.site-footer__heading {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.site-footer__list {
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+	}
+
+	.site-footer__link {
+		font-size: 0.9375rem;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.site-footer__cookie-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-family: var(--font-ui);
+		font-size: 0.9375rem;
+		color: var(--muted);
+		cursor: pointer;
+		text-align: inherit;
+	}
+
+	.site-footer__cookie-icon {
+		flex: none;
+	}
+
+	.site-footer__cookie-form {
+		display: inline;
+		margin: 0;
+	}
+
+	.site-footer__link:hover,
+	.site-footer__link:focus-visible {
+		color: var(--accent);
+	}
+
+	.site-footer__rule {
+		margin-top: 5rem;
+		height: 1px;
+		width: 100%;
+		background: var(--line);
+	}
+
+	.site-footer__bottom {
+		padding-block: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.site-footer__business {
+		margin: 0;
+		font-style: normal;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		text-transform: uppercase;
+		color: var(--muted);
+		line-height: 1.45;
+	}
+
+	.site-footer__business a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.site-footer__business a:hover,
+	.site-footer__business a:focus-visible {
+		color: var(--accent);
+	}
+
+	.site-footer__credit {
+		margin: 0;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.site-footer__credit .link {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+		text-underline-offset: 0.18em;
+	}
+</style>

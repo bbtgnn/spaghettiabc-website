@@ -1,0 +1,52 @@
+---
+/**
+ * Scheda Prenotazione booking host: cookie-aware Calendly as a server island
+ * so the tour page shell can be shared-cached later without Vary: Cookie.
+ * Fallback = unconsented Consent Gate (POST + plain link) for no-JS (D2).
+ */
+import CalendlyEmbed from "./calendly-embed.astro";
+import ConsentGate from "../../../../platform/consent-gate/consent-gate.astro";
+import { resolveLocale, t } from "../../../../platform/i18n/utils";
+import { PRENOTAZIONE_BOOKING_ANCHOR } from "./calendly-embed/booking-anchor";
+import { CALENDLY_CONSENT_PURPOSE } from "./calendly-embed/consent";
+import { safeConsentReturnPath } from "../../../../platform/consent-gate/index.ts";
+
+interface Props {
+	url: string;
+	id?: string;
+	locale?: string;
+}
+
+const { url, id, locale: localeProp } = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+/** Hash keeps the column in view after the no-JS POST → 303 round trip. */
+const returnPath = safeConsentReturnPath(
+	`${Astro.url.pathname}${Astro.url.search}#${PRENOTAZIONE_BOOKING_ANCHOR}`,
+	"/",
+);
+const consentTitle = t(locale, "calendlyConsentTitle");
+const consentBody = t(locale, "calendlyConsentBody");
+const consentLoad = t(locale, "calendlyConsentLoad");
+const consentFallback = t(locale, "calendlyConsentFallback");
+---
+
+<CalendlyEmbed
+	server:defer
+	url={url}
+	locale={locale}
+	returnPath={returnPath}
+	id={id}
+>
+	<ConsentGate
+		slot="fallback"
+		consented={false}
+		purpose={CALENDLY_CONSENT_PURPOSE}
+		title={consentTitle}
+		body={consentBody}
+		loadLabel={consentLoad}
+		fallbackHref={url}
+		fallbackLabel={consentFallback}
+		returnPath={returnPath}
+		id={id}
+	/>
+</CalendlyEmbed>

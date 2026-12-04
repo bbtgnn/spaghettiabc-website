@@ -1,23 +1,23 @@
 ---
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import DevPreviewDock from "../components/dev-preview-dock.astro";
-import SiteChrome from "../components/site-chrome/site-chrome.astro";
-import SiteFooter from "../components/site-chrome/site-footer.astro";
-import { localePath, resolveLocale, t } from "../i18n/utils";
-import { PRENOTAZIONE_BOOKING_ANCHOR } from "../utils/calendly-embed/booking-anchor";
+import DevPreviewDock from "../platform/dev-preview/dev-preview-dock.astro";
+import SiteChrome from "../platform/site-chrome/site-chrome.astro";
+import SiteFooter from "../platform/site-chrome/site-footer.astro";
+import { localePath, resolveLocale, t } from "../platform/i18n/utils";
+import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/booking-anchor";
 import {
 	loadSiteChromeFrame,
 	type SiteChromeFrame,
-} from "../utils/site-chrome/load-frame";
-import "../styles/theme.css";
+} from "../platform/site-chrome/load-frame";
+import "../platform/styles/theme.css";
 
 const bookingHash = `#${PRENOTAZIONE_BOOKING_ANCHOR}`;
 
 const isDev = import.meta.env.DEV;
 if (isDev) {
-	await import("../styles/font-pairings-preview.css");
-	await import("../styles/color-palettes-preview.css");
+	await import("../platform/dev-preview/font-pairings-preview.css");
+	await import("../platform/dev-preview/color-palettes-preview.css");
 }
 
 interface Props {

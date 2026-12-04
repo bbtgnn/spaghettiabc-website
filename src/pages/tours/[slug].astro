@@ -1,17 +1,17 @@
 ---
 import { getSeoMeta, decodeSlug } from "emdash";
 import Base from "../../layouts/base.astro";
-import SchedaTour from "../../components/scheda-tour/scheda-tour.astro";
+import SchedaTour from "../../surfaces/tour/scheda/scheda-tour.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
-} from "../../i18n/utils";
+} from "../../platform/i18n/utils";
 import {
 	loadImpostazioniSito,
 	toSiteChromeGlobalsSource,
-} from "../../utils/impostazioni-sito/load";
-import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
+} from "../../platform/impostazioni-sito/load";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);

@@ -78,9 +78,9 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 |---|---|---|---|---|---|---|---|
 | **A** | Public browsing (SSR) | `src/layouts/base.astro`; Workers via `wrangler.jsonc`, `src/worker.ts` | IP, UA, URL, TLS metadata; **possible** CF edge cookies (**unknown** until Network panel) | Deliver pages, security, cache | Art. 6(1)(f)/(b); ePrivacy exemption **if** strictly necessary | Cloudflare (processor); EmDash stack | US possible; CF DPA + DPF [#5666](https://dataprivacyframework.gov/participant/5666) |
 | **B** | EmDash admin `/_emdash/admin` | `DEPLOY.md`; `SESSION` KV `wrangler.jsonc:22-26`; no cookie **names** in repo | Auth sessions, editor IDs, drafts, OAuth secrets (Google plugin) | CMS | Art. 6(1)(b)/(f); session cookies → requested admin service | CF D1/R2/KV; EmDash | Same as hosting |
-| **C** | Calendly booking embed | `calendly-embed.astro:28-66` (`hide_gdpr_banner=1`); `calendly-embed.ts:3`, `460-469` (`widget.js`); used from `scheda-tour-hero-prenota-split.astro`; ADR-0005 | Name, email, phone, event fields **in Calendly**; payment card data via **Stripe inside Calendly**; Calendly cookies/similar even with banner hidden ([vendor](https://calendly.com/help/calendly-cookie-management-and-banner)); live jars include Stripe + reCAPTCHA; DPA Exhibit D: embed **Cookie Data** = independent controllers | Schedule tour + take payment in Calendly/Stripe | Booking fields: Art. 6(1)(b); **terminal tech: consent unless strictly necessary after explicit request** — pre-click embed **fails** by-default test (B1) | Calendly; Stripe (payment) | Calendly DPF [#6050](https://dataprivacyframework.gov/participant/6050) + SCCs in DPA; Stripe DPF/SCCs via Stripe terms |
-| **D** | Google reviews display | SSR `getTourGoogleSocialProof` → public `featured` (`plugins/google-reviews`); `compact-review-rail.astro` avatars/links; ADR-0008 | Author name, quote, rating, `authorPhotoUri`, Maps URIs; OAuth tokens **admin-only** | Social proof on Tour section | Display: Art. 6(1)(f) candidate + Art. **14** duties; sync: map roles under EDPB 07/2020 | Google (platform); site as republisher | Google infra; Cloud DPA if API processor |
-| **E** | Homepage newsletter | `sezione-newsletter.astro`; `docs/site-structure.md` Newsletter; `ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
+| **C** | Calendly booking embed | `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro` (`hide_gdpr_banner=1`); `client.ts` (`widget.js`); used from `src/surfaces/tour/scheda/scheda-tour-hero-prenota-split.astro`; ADR-0005 | Name, email, phone, event fields **in Calendly**; payment card data via **Stripe inside Calendly**; Calendly cookies/similar even with banner hidden ([vendor](https://calendly.com/help/calendly-cookie-management-and-banner)); live jars include Stripe + reCAPTCHA; DPA Exhibit D: embed **Cookie Data** = independent controllers | Schedule tour + take payment in Calendly/Stripe | Booking fields: Art. 6(1)(b); **terminal tech: consent unless strictly necessary after explicit request** — pre-click embed **fails** by-default test (B1) | Calendly; Stripe (payment) | Calendly DPF [#6050](https://dataprivacyframework.gov/participant/6050) + SCCs in DPA; Stripe DPF/SCCs via Stripe terms |
+| **D** | Google reviews display | SSR `getTourGoogleSocialProof` → public `featured` (`plugins/google-reviews`); `src/integrations/google-reviews/compact-review-rail.astro`; ADR-0008 | Author name, quote, rating, `authorPhotoUri`, Maps URIs; OAuth tokens **admin-only** | Social proof on Tour section | Display: Art. 6(1)(f) candidate + Art. **14** duties; sync: map roles under EDPB 07/2020 | Google (platform); site as republisher | Google infra; Cloud DPA if API processor |
+| **E** | Homepage newsletter | `src/surfaces/homepage/sezioni/sezione-newsletter.astro`; `docs/site-structure.md` Newsletter; `src/platform/i18n/ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
 | **G** | Contact forms | Grep: **no** enquiry form in `src/` beyond newsletter | — | — | — | — | — |
 
@@ -114,7 +114,7 @@ Domains listed only where they appear in code/seed or are vendor-documented for 
 | **Formazione** `/training` | Same | Content media only | None | No form in `src/` |
 | **Admin** `/_emdash/admin` | EmDash UI + APIs | Google OAuth/`mybusiness.googleapis.com` on **sync** (server); not visitor marketing path | Session cookies (**names unknown** in repo); `SESSION` KV | Editor accounts; OAuth secrets |
 
-**Header/footer:** `site-chrome/site-chrome.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
+**Header/footer:** `src/platform/site-chrome/site-chrome.astro` — nav only; **no** privacy/cookie links; no third-party analytics scripts in `src/`.
 
 **EmDashHead / BodyStart / BodyEnd** (`base.astro`): markup from `emdash` package — **not inspectable in this workspace without package sources** → Network/HTML unknown.
 
@@ -161,7 +161,7 @@ Publisher must not defeat by-default by loading non-essential third-party tech b
 **Art. 14:** Google review republication (categories, source, timing ≤1 month / first disclosure).  
 **Cookie extended notice:** taxonomy + third-party links ([FAQ Q15–Q16](https://www.garanteprivacy.it/faq/cookie)).  
 **Placement:** footer every page; banner → extended; forms/booking adjacency; separate admin/staff note.  
-**Locale:** update the Public route map in `src/public-routes.ts` + `npm run sync:locale-pages`.
+**Locale:** update the Public route map in `src/platform/public-routes.ts` + `npm run sync:locale-pages`.
 
 Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy email/PEC, DPO yes/no, processors, retention schedule.
 
@@ -231,8 +231,8 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 | Fact | Source |
 |---|---|
 | Scheda Tour embeds Calendly in booking column; payment via Stripe inside Calendly | ADR-0005 |
-| SSR `<iframe>` + client `widget.js` enhancement | `calendly-embed.astro`, `calendly-embed.ts` |
-| `hide_gdpr_banner=1` always set on embed URL | `calendly-embed.astro:33` |
+| SSR `<iframe>` + client `widget.js` enhancement | `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro`, `client.ts` |
+| `hide_gdpr_banner=1` only on post-consent embed URL (Consent Gate) | `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro` |
 | Vendor: cookies still used if banner hidden; **wait to load until performance cookies accepted** | [Calendly Help](https://calendly.com/help/calendly-cookie-management-and-banner) |
 | DPA: scheduling PD = processor; **Exhibit D Cookie Data = independent controllers** | [Calendly DPA](https://calendly.com/legal/data-processing-addendum) |
 | Art. 122 / Garante: by-default; third-party plug-ins usually need prior consent | [9677876](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876/); [wp194](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_en.pdf) |
@@ -393,11 +393,11 @@ Some of those may set cookies under domains not listed in the Cookies sidebar un
 
 ### Repo ground truth
 
-- `src/components/calendly-embed.astro`, `src/scripts/calendly-embed.ts`  
-- `src/components/sezione-newsletter.astro` (newsletter inert)  
-- `plugins/google-reviews/**`, `src/utils/tour-google-social-proof.ts`, `src/components/compact-review-rail.astro`  
+- `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro`, `client.ts`  
+- `src/surfaces/homepage/sezioni/sezione-newsletter.astro` (newsletter inert)  
+- `plugins/google-reviews/**`, `src/integrations/google-reviews/tour-google-social-proof.ts`, `src/integrations/google-reviews/compact-review-rail.astro`  
 - `wrangler.jsonc`, `astro.config.mjs`, `src/worker.ts`, `src/layouts/base.astro`  
-- `src/public-routes.ts` (locale page allowlist)  
+- `src/platform/public-routes.ts` (locale page allowlist)  
 - `docs/adr/0005-prenotazione-calendly.md`, `0008-google-reviews-plugin.md`, `0009-node-dev-workers-prod.md`  
 - `docs/site-structure.md`  
 

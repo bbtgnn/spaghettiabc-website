@@ -4,14 +4,14 @@
  * Source of truth is the root `src/pages/` tree (default locale EN).
  * Do not hand-edit files under `src/pages/it/` — re-run this script instead.
  *
- * Allowlist lives in `src/public-routes.ts` (LOCALE_PAGE_ALLOWLIST). After
+ * Allowlist lives in `src/platform/public-routes.ts` (LOCALE_PAGE_ALLOWLIST). After
  * changing root pages or that map, run `npm run sync:locale-pages` (also
  * hooked from predev via --skip-wipe mode).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LOCALE_PAGE_ALLOWLIST } from "../src/public-routes.ts";
+import { LOCALE_PAGE_ALLOWLIST } from "../src/platform/public-routes.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = path.join(root, "src", "pages");

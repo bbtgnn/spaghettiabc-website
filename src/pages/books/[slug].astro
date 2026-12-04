@@ -1,13 +1,13 @@
 ---
 import { decodeSlug, getSeoMeta } from "emdash";
-import SchedaEdizione from "../../components/scheda-edizione/scheda-edizione.astro";
+import SchedaEdizione from "../../surfaces/edizione/scheda-edizione.astro";
 import Base from "../../layouts/base.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
-} from "../../i18n/utils";
-import { loadSiteChromeFrame } from "../../utils/site-chrome/load-frame";
+} from "../../platform/i18n/utils";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);

@@ -1,5 +1,5 @@
 export {
-	EmDashWorker as default,
+	default,
 	EmDashRoom,
 	EmDashRoomSite,
 	PluginBridge,

@@ -1,0 +1,126 @@
+---
+import {
+	CONSENT_ENDPOINT,
+	type ConsentPurpose,
+} from "./index.ts";
+
+/**
+ * Shared Consent Gate shell (D1–D2): placeholder + POST grant before the
+ * slotted embed. Provider copy and fallback link stay at the call site.
+ */
+interface Props {
+	consented: boolean;
+	purpose: ConsentPurpose;
+	title: string;
+	body: string;
+	loadLabel: string;
+	fallbackHref: string;
+	fallbackLabel: string;
+	returnPath: string;
+	/** Optional host shell class when gated (layout height etc.). */
+	class?: string;
+	style?: string;
+	id?: string;
+}
+
+const {
+	consented,
+	purpose,
+	title,
+	body,
+	loadLabel,
+	fallbackHref,
+	fallbackLabel,
+	returnPath,
+	class: className,
+	style,
+	id,
+} = Astro.props;
+---
+
+{
+	consented ? (
+		<slot />
+	) : (
+		<div
+			id={id}
+			class:list={["consent-gate", className]}
+			style={style}
+		>
+			<div class="consent-gate__panel">
+				<p class="consent-gate__title">{title}</p>
+				<p class="consent-gate__body">{body}</p>
+				<form
+					class="consent-gate__form"
+					method="post"
+					action={CONSENT_ENDPOINT}
+				>
+					<input type="hidden" name="intent" value="grant" />
+					<input type="hidden" name="purpose" value={purpose} />
+					<input type="hidden" name="return" value={returnPath} />
+					<button class="btn btn-primary" type="submit">
+						<span class="btn__label">{loadLabel}</span>
+					</button>
+				</form>
+				<p class="consent-gate__fallback">
+					<a href={fallbackHref} rel="noopener noreferrer" target="_blank">
+						{fallbackLabel}
+					</a>
+				</p>
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.consent-gate {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+		box-sizing: border-box;
+		border-radius: 0.75rem;
+		border: 1px solid var(--title, #6b3f18);
+		background: #fff;
+	}
+
+	.consent-gate__panel {
+		display: grid;
+		gap: 0.75rem;
+		padding: 1rem 1rem 1.25rem 1.25rem;
+		align-content: start;
+	}
+
+	.consent-gate__title {
+		margin: 0;
+		font-family: var(--font-ui, inherit);
+		font-size: var(--font-ui-size, 0.6875rem);
+		font-weight: 600;
+		letter-spacing: var(--font-ui-tracking, 0.02em);
+		text-transform: uppercase;
+		color: var(--title, #6b3f18);
+	}
+
+	.consent-gate__body {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.45;
+		color: var(--ink, #101010);
+	}
+
+	.consent-gate__form {
+		margin: 0;
+	}
+
+	.consent-gate__fallback {
+		margin: 0;
+		font-size: 0.8125rem;
+		line-height: 1.4;
+		color: var(--muted, #5a5a56);
+	}
+
+	.consent-gate__fallback a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+</style>

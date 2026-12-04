@@ -1,19 +1,19 @@
 ---
 import Base from "../layouts/base.astro";
-import SezioneDicono from "../components/sezione-dicono.astro";
-import SezioneFormazione from "../components/sezione-formazione.astro";
-import SezioneHero from "../components/sezione-hero.astro";
-import SezioneLibro from "../components/sezione-libro.astro";
-import SezioneNewsletter from "../components/sezione-newsletter.astro";
-import SezioneTour from "../components/sezione-tour.astro";
+import SezioneDicono from "../surfaces/homepage/sezioni/sezione-dicono.astro";
+import SezioneFormazione from "../surfaces/homepage/sezioni/sezione-formazione.astro";
+import SezioneHero from "../surfaces/homepage/sezioni/sezione-hero.astro";
+import SezioneLibro from "../surfaces/homepage/sezioni/sezione-libro.astro";
+import SezioneNewsletter from "../surfaces/homepage/sezioni/sezione-newsletter.astro";
+import SezioneTour from "../surfaces/homepage/sezioni/sezione-tour.astro";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
 	t,
-} from "../i18n/utils";
-import { buildHomepage } from "../utils/homepage";
-import { loadSiteChromeFrame } from "../utils/site-chrome/load-frame";
+} from "../platform/i18n/utils";
+import { buildHomepage } from "../surfaces/homepage/homepage";
+import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
 const chromeFramePromise = loadSiteChromeFrame(locale, {
