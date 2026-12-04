@@ -9,7 +9,6 @@ import {
 	type Locale,
 	type UiKey,
 } from "../../../platform/i18n/ui.ts";
-import { resolveTourCalendlyUrl } from "./prenotazione/resolve-tour-calendly-url.ts";
 
 export type SchedaTourSpecKey =
 	| "place"
@@ -183,16 +182,22 @@ export function buildSchedaTour(
 			}
 		: null;
 
+	const fromTour =
+		typeof tour.data.calendly_url === "string"
+			? tour.data.calendly_url.trim()
+			: "";
+	const fromGlobal =
+		typeof globals?.data.calendly_url === "string"
+			? globals.data.calendly_url.trim()
+			: "";
+
 	return {
 		hero: {
 			title: tour.data.title,
 			excerpt: tour.data.excerpt ?? undefined,
 			galleryImages: buildGalleryImages(tour.data),
 			specs: buildSpecs(tour, locale),
-			calendlyUrl: resolveTourCalendlyUrl(
-				tour.data.calendly_url,
-				globals?.data.calendly_url,
-			),
+			calendlyUrl: fromTour || fromGlobal,
 			locale,
 			edit: {
 				title: tour.edit.title,
