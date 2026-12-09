@@ -48,8 +48,12 @@ export function lintRefs(history, root = repoRoot()) {
 		const lines = text.split("\n");
 		lines.forEach((line, i) => {
 			if (line.includes(ALLOW) || lines[i - 1]?.includes(ALLOW)) return;
-			for (const r of applicable)
-				if (r.line.test(line)) findings.push({ code: r.code, file: path.relative(root, file), line: i + 1, message: `${path.relative(root, file)}:${i + 1}: references ${r.what} (add "// ${ALLOW}" to allow)` });
+			for (const r of applicable) {
+				if (!r.line.test(line)) continue;
+				// posix-style paths so messages match across Windows and Unix
+				const rel = path.relative(root, file).split(path.sep).join("/");
+				findings.push({ code: r.code, file: rel, line: i + 1, message: `${rel}:${i + 1}: references ${r.what} (add "// ${ALLOW}" to allow)` });
+			}
 		});
 	}
 	return findings;
