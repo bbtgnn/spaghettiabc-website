@@ -77,6 +77,18 @@ export function assertModelLiveParity({ chainFinal, liveHash, liveCanonical, see
  */
 export async function rehearse(root, opts = {}) {
 	const json = Boolean(opts.json);
+	// Process-group kill, seed/media symlink, and `diff` are POSIX-only; Linux CI is the gate.
+	if (process.platform === "win32") {
+		console.error("");
+		console.error("################################################################");
+		console.error("# WARNING: schema:rehearse SKIPPED on Windows.                 #");
+		console.error("# The migration chain was NOT replayed against a throwaway     #");
+		console.error("# server. CI (Linux) will still run it and block the PR.       #");
+		console.error("################################################################");
+		console.error("");
+		if (json) console.log(JSON.stringify({ ok: true, skipped: "win32", steps: [], timings: {}, notes: ["skipped on Windows; CI enforces"] }, null, 2));
+		return EXIT.OK;
+	}
 	const keep = Boolean(opts.keep);
 	const updateTypes = Boolean(opts.updateTypes);
 	const connect = opts.connect ?? defaultConnect;
