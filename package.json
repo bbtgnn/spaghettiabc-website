@@ -42,7 +42,7 @@
     "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/node": "^11.1.14",
     "@astrojs/react": "^7.1.9",
-    "@emdash-cms/cloudflare": "^1.7.0",
+    "@emdash-cms/cloudflare": "^1.7.1",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/literata": "^5.3.0",
     "@fontsource-variable/lora": "^5.3.0",
@@ -58,7 +58,7 @@
     "@spaghettiabc/layout-consigliato": "file:./plugins/layout-consigliato",
     "animejs": "^4.5.0",
     "astro": "^7.4.13",
-    "emdash": "^1.7.0",
+    "emdash": "^1.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

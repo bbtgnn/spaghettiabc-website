@@ -293,8 +293,8 @@ test("pull: unchanged server leaves seed.json byte-identical; new live field is 
 		const pulled = await pull();
 		assert.equal(pulled.written, true);
 		const text = t.read("seed/seed.json");
-		assert.match(text, /^\{\n\t"/, "tabs preserved");
-		assert.ok(text.endsWith("}\n"));
+		assert.match(text, /^\{\r?\n\t"/, "tabs preserved");
+		assert.ok(/\}\r?\n$/.test(text), "trailing newline preserved");
 		const seed = t.seed();
 		assert.equal(field(seed, "tours", "badge").searchable, true);
 		assert.deepEqual(Object.keys(field(seed, "tours", "badge")), ["slug", "label", "type", "searchable"]);

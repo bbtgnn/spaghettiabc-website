@@ -31,7 +31,9 @@ test("check passes on the real repo and is fast", () => {
 		assert.equal(r.status, 0, r.out);
 		assert.match(r.stdout, /schema:check ok/);
 	}
-	assert.ok(Math.min(...times) < 1000, `schema:check took ${Math.round(Math.min(...times))} ms (budget 1000)`);
+	// Windows checkouts are slower (AV, cold FS); keep Linux CI tight
+	const budgetMs = process.platform === "win32" ? 2000 : 1000;
+	assert.ok(Math.min(...times) < budgetMs, `schema:check took ${Math.round(Math.min(...times))} ms (budget ${budgetMs})`);
 });
 
 test("check: usage errors exit 2", () =>
