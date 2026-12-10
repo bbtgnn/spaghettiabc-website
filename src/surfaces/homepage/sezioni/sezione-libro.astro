@@ -1,5 +1,6 @@
 ---
 import { Image } from "emdash/ui";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { bookEntryPath } from "../../../platform/public-routes";
 import { parseEdizioneTitle } from "../../edizione/scheda-edizione";
@@ -51,7 +52,6 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 	class="shell section sezione-libro"
 	aria-labelledby="book-heading"
 >
-	<div class="rule" data-reveal="line" />
 	<div class="sezione-libro__layout">
 		<div class="sezione-libro__intro" data-reveal>
 			<div class="sezione-libro__stack">
@@ -72,10 +72,10 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 				<div class="sezione-libro__illust" aria-hidden="true">
 					<img
 						class="sezione-libro__illust-img"
-						src="/illustrations/pomodori.svg"
+						src="/illustrations/foglie_e_pomodori.svg"
 						alt=""
-						width="373"
-						height="160"
+						width="517"
+						height="84"
 						loading="lazy"
 						decoding="async"
 					/>
@@ -106,8 +106,16 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 									{work}
 									{edition ? [<br />, edition] : null}
 								</h3>
-								<a class="btn btn-primary" href={href}>
-									<span {...edit?.book_cta_label}>{ctaLabel}</span>
+								<a class="btn btn-outline btn--arrow" href={href}>
+									<span class="btn__label" {...edit?.book_cta_label}>
+										{ctaLabel}
+									</span>
+									<ArrowRight
+										class="btn__icon"
+										size={16}
+										stroke-width={1.75}
+										aria-hidden="true"
+									/>
 								</a>
 							</li>
 						);
@@ -126,7 +134,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 	}
 
 	.sezione-libro__layout {
-		margin-top: 2.5rem;
+		margin-top: 0;
 		display: grid;
 		gap: 2.5rem;
 		align-items: start;
@@ -193,8 +201,8 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 			position: relative;
 			width: 100%;
 			justify-items: start;
-			/* gap (3rem) + vine height: 27rem × (160/373) */
-			padding-bottom: calc(3rem + 27rem * 160 / 373);
+			/* gap (3rem) + vine height: 27rem × (84/517.2) */
+			padding-bottom: calc(3rem + 27rem * 84 / 517.2);
 		}
 
 		.sezione-libro__illust {

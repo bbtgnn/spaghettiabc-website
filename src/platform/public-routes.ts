@@ -16,7 +16,7 @@ type PublicCollectionRoute = {
 	path: (slug: string) => string;
 };
 
-const FIXED_LOCALE_PAGES = ["index.astro", "404.astro"] as const;
+const FIXED_LOCALE_PAGES = ["index.astro", "b.astro", "404.astro"] as const;
 const FIXED_RESERVED_SEGMENTS = [
 	"it",
 	"_emdash",

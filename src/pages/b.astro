@@ -1,0 +1,109 @@
+---
+/**
+ * Homepage bake-off (#43): new hero-b + section ornaments.
+ * Production `/` keeps the current Sezione Hero until this lands.
+ */
+import Base from "../layouts/base.astro";
+import SectionOrnament from "../surfaces/homepage/section-ornament.astro";
+import SezioneFormazione from "../surfaces/homepage/sezioni/sezione-formazione.astro";
+import SezioneHeroB from "../surfaces/homepage/sezioni/sezione-hero-b.astro";
+import SezioneLibro from "../surfaces/homepage/sezioni/sezione-libro.astro";
+import SezioneNewsletter from "../surfaces/homepage/sezioni/sezione-newsletter.astro";
+import SezioneTour from "../surfaces/homepage/sezioni/sezione-tour.astro";
+import {
+	getEmDashEntryWithFallback,
+	localePath,
+	resolveLocale,
+	t,
+} from "../platform/i18n/utils";
+import { buildHomepage } from "../surfaces/homepage/homepage";
+import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
+
+const locale = resolveLocale(Astro.currentLocale);
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+const { entry: home, cacheHint } = await getEmDashEntryWithFallback(
+	"homepage",
+	"home",
+	{
+		locale,
+		references: { featured_tours: true, featured_books: true },
+	},
+);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+}
+
+const chromeFrame = await chromeFramePromise;
+const { siteTitle, siteTagline } = chromeFrame.identity;
+
+const homepage = home
+	? buildHomepage(
+			home,
+			home.references?.featured_tours?.entries ?? [],
+			home.references?.featured_books?.entries ?? [],
+			locale,
+			{ siteTitle, siteTagline },
+		)
+	: null;
+
+const pageTitle = homepage?.seo.title ?? siteTitle;
+const pageDescription = homepage?.seo.description ?? siteTagline;
+---
+
+<Base
+	title={pageTitle}
+	description={pageDescription}
+	chromeFrame={chromeFrame}
+	content={home
+		? { collection: "homepage", id: home.data.id, slug: home.id }
+		: undefined}
+>
+	{
+		homepage ? (
+			<>
+				<SezioneHeroB
+					title={homepage.hero.title}
+					subtitle={homepage.hero.subtitle}
+					edit={homepage.hero.edit}
+				/>
+				<SectionOrnament
+					src="/illustrations/foglie_e_pomodori.svg"
+					width={517.2}
+					height={84}
+					scale={1.25}
+				/>
+				<SezioneTour {...homepage.tour} />
+				<SectionOrnament />
+				<SezioneLibro {...homepage.libro} />
+				<SectionOrnament
+					src="/illustrations/pesce.svg"
+					width={1225.9}
+					height={497.5}
+					mirroredPair
+					centerSrc="/illustrations/rombo.svg"
+				/>
+				<SezioneFormazione {...homepage.formazione} />
+				{/* Dicono temporarily hidden on the bake-off (#44). */}
+				<SectionOrnament
+					src="/illustrations/mandarini.svg"
+					width={367}
+					height={141}
+					scale={1.25}
+				/>
+				<SezioneNewsletter {...homepage.newsletter} />
+			</>
+		) : (
+			<section class="shell section">
+				<p class="type-body">
+					{t(locale, "homeMissing")}{" "}
+					<a class="link" href="/_emdash/admin/content/homepage">
+						{t(locale, "homeOpenAdmin")}
+					</a>
+					.
+				</p>
+			</section>
+		)
+	}
+</Base>
