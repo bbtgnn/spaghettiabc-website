@@ -2,6 +2,7 @@
 # pre-push: schema:test, schema:rehearse, typecheck — only when the pushed range touches relevant paths.
 # Installed by `npm install` / `npm run prepare` (git config core.hooksPath .githooks).
 # Escape hatch for the slow rehearsal: SKIP_SCHEMA_REHEARSE=1 git push   (CI still enforces)
+# Windows: schema:rehearse no-ops with a warning (CI still enforces)
 # Bypass everything: git push --no-verify
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
