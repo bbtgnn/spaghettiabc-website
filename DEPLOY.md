@@ -257,7 +257,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 1. Edit `seed/seed.json`, **or** change fields in the local admin and run `npm run schema:pull` (this checkout's server running; writes the live local schema back into the seed). `schema:pull` defaults to this worktree's dev port (`PORT` in `.env.local`, else 4321) and exits 2 if that port is served by another checkout; pass `--url` to point elsewhere.
 2. `npm run schema:generate [name]` writes `schema/migrations/NNNN_<name>.json`. Exit 3 prints a STOP (table below).
 3. `npm run schema:check` (also the pre-commit hook), then commit seed + migration together.
-4. Open a PR: `schema.yml` runs check, tests, `schema:rehearse` (base seed with content, then all migrations on a throwaway server), `schema:apply --dry-run` against staging (`STAGING_URL` + `EMDASH_TOKEN`), and typecheck. Pre-push runs test + typecheck only; rehearsal is CI-only (`npm run schema:rehearse` locally when you want it; on Windows that command no-ops with a warning).
+4. Open a PR: `schema.yml` runs check, tests, `schema:rehearse` (base seed with content, then all migrations on a throwaway server), `schema:apply --dry-run` against staging (`STAGING_URL` + `EMDASH_TOKEN`), and typecheck. Those guards are CI-only; locally, pre-commit still runs `schema:check`. Run `npm run schema:rehearse` by hand when you want a dress rehearsal (on Windows it no-ops with a warning).
 5. Merge to `main`: deploy applies **pre** ops and backfills, deploys the Worker, applies **post** ops, then `schema:verify` asserts live == seed.
 
 `npm run dev` refuses to wipe a `data.db` with unsaved local schema edits (`npx astro dev`, `schema:pull`, `schema:generate`, or `FORCE_WIPE=1 npm run dev` to discard). Never change collections/fields in the staging admin: `schema:drift --url <staging>` reports it and the next deploy stops with DRIFT.
@@ -303,7 +303,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 1. As an admin user on staging, create a personal access token in the admin (prefix `ec_pat_`) with scopes `schema:read schema:write content:read content:write` (or `admin`). Store it: `gh secret set EMDASH_TOKEN --repo <owner>/<repo>`.
 2. `gh variable set STAGING_URL --body 'https://spaghettiabc-staging.<subdomain>.workers.dev' --repo <owner>/<repo>`.
-3. Locally, once per clone: `npm install` runs `prepare`, which sets `core.hooksPath=.githooks` (pre-commit `schema:check`, pre-push test + typecheck).
+3. Locally, once per clone: `npm install` runs `prepare`, which sets `core.hooksPath=.githooks` (pre-commit `schema:check` only).
 
 ---
 
