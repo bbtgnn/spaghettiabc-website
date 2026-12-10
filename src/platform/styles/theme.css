@@ -567,9 +567,74 @@ html[data-shell="site"] {
 	}
 
 	/* Homepage Sezione blocks — padding lives here because Astro scoped page
-	   styles do not pierce Sezione modules. */
+	   styles do not pierce Sezione modules. Split so SectionOrnament sits mid-gap. */
 	.shell.section {
-		padding-block: 0 2.5rem;
+		padding-block: 6rem;
+	}
+
+	/* Section divider art — tall sources rotate via --section-ornament-ratio */
+	.section-ornament {
+		--section-ornament-scale: 1;
+		--section-ornament-long: calc(
+			clamp(6.3rem, 23.4vw, 11.7rem) * var(--section-ornament-scale)
+		);
+		--section-ornament-ratio: 0.301;
+		--section-ornament-short: calc(
+			var(--section-ornament-long) * var(--section-ornament-ratio)
+		);
+		position: relative;
+		width: var(--section-ornament-long);
+		height: var(--section-ornament-short);
+		margin-inline: auto;
+		pointer-events: none;
+	}
+
+	.section-ornament__img {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		display: block;
+		max-width: none;
+		transform: translate(-50%, -50%);
+	}
+
+	.section-ornament:not(.section-ornament--rotate):not(.section-ornament--pair)
+		.section-ornament__img {
+		width: var(--section-ornament-long);
+		height: var(--section-ornament-short);
+	}
+
+	.section-ornament--rotate:not(.section-ornament--pair) .section-ornament__img {
+		width: var(--section-ornament-short);
+		height: var(--section-ornament-long);
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	.section-ornament--pair {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.65rem;
+		width: auto;
+		height: var(--section-ornament-short);
+	}
+
+	.section-ornament--pair .section-ornament__img {
+		position: static;
+		width: var(--section-ornament-long);
+		height: var(--section-ornament-short);
+		transform: none;
+	}
+
+	.section-ornament--pair .section-ornament__img--mirror {
+		transform: scaleX(-1);
+	}
+
+	.section-ornament__center {
+		display: block;
+		width: clamp(0.55rem, 1.6vw, 0.825rem);
+		height: auto;
+		flex-shrink: 0;
 	}
 
 	/* Shared edge fade for horizontal rails (tour compact + review strip). */
