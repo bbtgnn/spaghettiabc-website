@@ -4,6 +4,7 @@ import { locales, type Locale } from "../i18n/ui";
 import { localePath, resolveLocale, t } from "../i18n/utils";
 import { localeSwitchHref } from "./locale-switch-href";
 import type { SiteChromeNavItem } from "./load-frame";
+import LangSwitcher from "./lang-switcher.astro";
 import SiteBrand from "./site-brand.astro";
 
 interface Props {
@@ -36,7 +37,7 @@ const isActive = (url: string) => {
 	return currentPath === url || currentPath.startsWith(`${url}/`);
 };
 
-const langFlags: Record<Locale, string> = {
+const langFlagSrc: Record<Locale, string> = {
 	en: "/flags/gb.svg",
 	it: "/flags/it.svg",
 };
@@ -59,7 +60,7 @@ const langLinks = await Promise.all(
 			toLocaleHref: localePath,
 		}),
 		label: t(locale, code === "en" ? "langEn" : "langIt"),
-		flag: langFlags[code],
+		flagSrc: langFlagSrc[code],
 		current: code === locale,
 	})),
 );
@@ -94,34 +95,7 @@ const langLinks = await Promise.all(
 			</nav>
 
 			<nav class="site-lang" aria-label={t(locale, "langSwitcher")}>
-				{
-					langLinks.map((link, index) => (
-						<>
-							{index > 0 && (
-								<span class="site-lang__sep" aria-hidden="true">
-									|
-								</span>
-							)}
-							<a
-								href={link.href}
-								hreflang={link.code}
-								lang={link.code}
-								aria-current={link.current ? "true" : undefined}
-								class:list={[link.current && "is-current"]}
-							>
-								<img
-									class="site-lang__flag"
-									src={link.flag}
-									alt=""
-									width="16"
-									height="16"
-									decoding="async"
-								/>
-								{link.label}
-							</a>
-						</>
-					))
-				}
+				<LangSwitcher links={langLinks} />
 			</nav>
 
 			<button
@@ -198,35 +172,7 @@ const langLinks = await Promise.all(
 		</ul>
 
 		<nav class="mobile-menu__lang" aria-label={t(locale, "langSwitcher")}>
-			{
-				langLinks.map((link, index) => (
-					<>
-						{index > 0 && (
-							<span class="site-lang__sep" aria-hidden="true">
-								|
-							</span>
-						)}
-						<a
-							href={link.href}
-							hreflang={link.code}
-							lang={link.code}
-							aria-current={link.current ? "true" : undefined}
-							class:list={[link.current && "is-current"]}
-							data-mobile-menu-link
-						>
-							<img
-								class="site-lang__flag"
-								src={link.flag}
-								alt=""
-								width="16"
-								height="16"
-								decoding="async"
-							/>
-							{link.label}
-						</a>
-					</>
-				))
-			}
+			<LangSwitcher links={langLinks} mobileMenuLink />
 		</nav>
 	</div>
 </div>
@@ -308,50 +254,6 @@ const langLinks = await Promise.all(
 	.mobile-menu__lang {
 		margin-top: auto;
 		padding-top: 1.5rem;
-	}
-
-	/* Same underline link treatment as .site-nav a (sentence case for lang labels) */
-	.site-lang a,
-	.mobile-menu__lang a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35em;
-		font-family: var(--font-body);
-		font-size: 1rem;
-		font-weight: inherit;
-		letter-spacing: -0.006em;
-		text-transform: none;
-		text-decoration: none;
-		color: var(--muted);
-		background-image: linear-gradient(currentColor, currentColor);
-		background-repeat: no-repeat;
-		background-position: 0 100%;
-		background-size: 0% 1px;
-		transition:
-			background-size 380ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
-			color 240ms ease;
-	}
-
-	.site-lang a:hover,
-	.site-lang a:focus-visible,
-	.site-lang a.is-current,
-	.mobile-menu__lang a:hover,
-	.mobile-menu__lang a:focus-visible,
-	.mobile-menu__lang a.is-current {
-		background-size: 100% 1px;
-		color: var(--title);
-	}
-
-	.site-lang__flag {
-		display: block;
-		width: 1em;
-		height: 1em;
-		flex-shrink: 0;
-	}
-
-	.site-lang__sep {
-		color: color-mix(in oklab, var(--muted) 55%, transparent);
-		user-select: none;
 	}
 
 	.site-chrome__menu-toggle {
