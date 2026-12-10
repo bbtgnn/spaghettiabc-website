@@ -1,0 +1,91 @@
+---
+import type { Locale } from "../i18n/ui";
+
+export interface LangSwitcherLink {
+	code: Locale;
+	href: string;
+	label: string;
+	flagSrc: string;
+	current: boolean;
+}
+
+interface Props {
+	links: LangSwitcherLink[];
+	/** Close the mobile drawer when a language link is activated. */
+	mobileMenuLink?: boolean;
+}
+
+const { links, mobileMenuLink = false } = Astro.props;
+---
+
+{
+	links.map((link, index) => (
+		<>
+			{index > 0 && (
+				<span class="site-lang__sep" aria-hidden="true">
+					|
+				</span>
+			)}
+			<a
+				href={link.href}
+				hreflang={link.code}
+				lang={link.code}
+				aria-current={link.current ? "true" : undefined}
+				class:list={[link.current && "is-current"]}
+				data-mobile-menu-link={mobileMenuLink ? true : undefined}
+			>
+				<img
+					class="site-lang__flag"
+					src={link.flagSrc}
+					alt=""
+					width="16"
+					height="16"
+					decoding="async"
+				/>
+				{link.label}
+			</a>
+		</>
+	))
+}
+
+<style>
+	/* Same underline link treatment as .site-nav a (sentence case for lang labels) */
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		font-family: var(--font-body);
+		font-size: 1rem;
+		font-weight: inherit;
+		letter-spacing: -0.006em;
+		text-transform: none;
+		text-decoration: none;
+		color: var(--muted);
+		background-image: linear-gradient(currentColor, currentColor);
+		background-repeat: no-repeat;
+		background-position: 0 100%;
+		background-size: 0% 1px;
+		transition:
+			background-size 380ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+			color 240ms ease;
+	}
+
+	a:hover,
+	a:focus-visible,
+	a.is-current {
+		background-size: 100% 1px;
+		color: var(--title);
+	}
+
+	.site-lang__sep {
+		color: color-mix(in oklab, var(--muted) 55%, transparent);
+		user-select: none;
+	}
+
+	.site-lang__flag {
+		display: block;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+</style>
