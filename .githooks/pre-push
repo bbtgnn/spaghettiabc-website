@@ -1,8 +1,7 @@
 #!/bin/sh
-# pre-push: schema:test, schema:rehearse, typecheck — only when the pushed range touches relevant paths.
+# pre-push: schema:test, typecheck — only when the pushed range touches relevant paths.
 # Installed by `npm install` / `npm run prepare` (git config core.hooksPath .githooks).
-# Escape hatch for the slow rehearsal: SKIP_SCHEMA_REHEARSE=1 git push   (CI still enforces)
-# Windows: schema:rehearse no-ops with a warning (CI still enforces)
+# schema:rehearse is CI-only (schema.yml); run it locally with npm run schema:rehearse when needed.
 # Bypass everything: git push --no-verify
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
@@ -49,23 +48,10 @@ fail() {
 
 echo "pre-push: schema-relevant changes in $relevant" >&2
 
-echo "pre-push: [1/3] schema:test" >&2
+echo "pre-push: [1/2] schema:test" >&2
 npm run -s schema:test </dev/null || fail "schema:test" $?
 
-if [ "${SKIP_SCHEMA_REHEARSE:-}" = "1" ]; then
-	echo "" >&2
-	echo "################################################################" >&2
-	echo "# WARNING: SKIP_SCHEMA_REHEARSE=1 — schema:rehearse SKIPPED.   #" >&2
-	echo "# The migration chain was NOT replayed against a throwaway     #" >&2
-	echo "# server. CI will still run it and block the PR/deploy.        #" >&2
-	echo "################################################################" >&2
-	echo "" >&2
-else
-	echo "pre-push: [2/3] schema:rehearse" >&2
-	npm run -s schema:rehearse </dev/null || fail "schema:rehearse" $?
-fi
-
-echo "pre-push: [3/3] typecheck" >&2
+echo "pre-push: [2/2] typecheck" >&2
 npm run -s typecheck </dev/null || fail "typecheck" $?
 
 echo "pre-push: ok" >&2
