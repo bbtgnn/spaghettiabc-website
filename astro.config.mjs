@@ -67,7 +67,6 @@ export default defineConfig({
 				// Keep Menus + Redirects; hide unused built-in admin areas (#31).
 				hiddenNavItems: [
 					"calendar",
-					"media",
 					"comments",
 					"widgets",
 					"sections",
