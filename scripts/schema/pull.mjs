@@ -155,6 +155,16 @@ export function mergeLive(seedCollections, liveCanonical) {
 /** indentation string of a JSON text (first indented line); tab when undetectable */
 const detectIndent = (text) => /^\{\r?\n([ \t]+)"/.exec(text)?.[1] ?? "\t";
 
+/** line ending used in the seed text — preserve CRLF checkouts on Windows */
+const detectLineEnding = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
+
+/** serialize seed with the file's indent and line endings (byte-identical when content is unchanged) */
+function serializeSeed(seed, indent, lineEnding, trailingNewline) {
+	let body = JSON.stringify(seed, null, indent);
+	if (lineEnding === "\r\n") body = body.replaceAll("\n", "\r\n");
+	return body + (trailingNewline ? lineEnding : "");
+}
+
 /**
  * Local URLs only: the server on that port must be THIS checkout's (a port can be shared across worktrees); otherwise we could
  * copy another worktree's schema into this seed. Non-local URLs (staging) are not checked.
@@ -188,7 +198,8 @@ export async function runPull({ url, root = repoRoot(), ownership = listenerCwds
 	const text = readFileSync(file, "utf8");
 	const seed = JSON.parse(text);
 	const indent = detectIndent(text);
-	const eol = text.endsWith("\n") ? "\n" : "";
+	const lineEnding = detectLineEnding(text);
+	const trailingNewline = /(?:\r\n|\n)$/.test(text);
 	const live = await server.readLive();
 	const { collections, blockTypes, canonical } = liveCanonicalFromRead(live);
 	const merged = mergeLive(seed.collections ?? [], canonical);
@@ -201,8 +212,8 @@ export async function runPull({ url, root = repoRoot(), ownership = listenerCwds
 		seed.blockTypes = btMerged.blockTypes;
 	}
 	changes.push(...btMerged.changes);
-	const next = JSON.stringify(seed, null, indent) + eol;
-	const formatPreserved = JSON.stringify(JSON.parse(text), null, indent) + eol === text;
+	const next = serializeSeed(seed, indent, lineEnding, trailingNewline);
+	const formatPreserved = serializeSeed(JSON.parse(text), indent, lineEnding, trailingNewline) === text;
 	const changed = next !== text;
 	if (changed && !dryRun) writeFileSync(file, next);
 	return { baseUrl: server.baseUrl, file, changed, written: changed && !dryRun, changes, unseedable, formatPreserved };
