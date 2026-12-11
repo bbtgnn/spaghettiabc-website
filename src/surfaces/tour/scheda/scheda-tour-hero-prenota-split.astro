@@ -97,29 +97,29 @@ const extraImages = galleryImages.slice(1);
 						)
 					}
 				</div>
-			</div>
 
-			{
-				extraImages.length > 0 && (
-					<div
-						class="sth-prenota__thumbs"
-						role="group"
-						aria-label={t(locale, "schedaChooseImage")}
-					>
-						{galleryImages.map((image, index) => (
-							<button
-								type="button"
-								class="gallery-thumb"
-								data-gallery-thumb={index}
-								aria-label={t(locale, "schedaShowView", { n: index + 1 })}
-								aria-pressed={index === 0 ? "true" : "false"}
-							>
-								<Image image={image} />
-							</button>
-						))}
-					</div>
-				)
-			}
+				{
+					extraImages.length > 0 && (
+						<div
+							class="sth-prenota__thumbs"
+							role="group"
+							aria-label={t(locale, "schedaChooseImage")}
+						>
+							{galleryImages.map((image, index) => (
+								<button
+									type="button"
+									class="gallery-thumb"
+									data-gallery-thumb={index}
+									aria-label={t(locale, "schedaShowView", { n: index + 1 })}
+									aria-pressed={index === 0 ? "true" : "false"}
+								>
+									<Image image={image} />
+								</button>
+							))}
+						</div>
+					)
+				}
+			</div>
 		</div>
 
 		<div class="sth-prenota__main">
@@ -269,17 +269,27 @@ const extraImages = galleryImages.slice(1);
 		z-index: 0;
 	}
 
-	.sth-prenota__media :global(img),
 	.sth-prenota__media .gallery-panel {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		z-index: 0;
+		/* Stay in the stack so the next panel can fade in over the previous image. */
+		transition: opacity 600ms var(--ease-out-expo);
+	}
+
+	.sth-prenota__media .gallery-panel:not(.is-hidden) {
+		opacity: 1;
+		z-index: 1;
+	}
+
+	.sth-prenota__media :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-	}
-
-	.sth-prenota__media .gallery-panel {
-		position: absolute;
-		inset: 0;
 	}
 
 	.sth-prenota__scrim {
@@ -289,9 +299,9 @@ const extraImages = galleryImages.slice(1);
 		background:
 			linear-gradient(
 				180deg,
-				color-mix(in oklab, var(--ink) 45%, transparent) 0%,
-				color-mix(in oklab, var(--ink) 28%, transparent) 42%,
-				color-mix(in oklab, var(--ink) 55%, transparent) 100%
+				color-mix(in oklab, var(--ink) 55%, transparent) 0%,
+				color-mix(in oklab, var(--ink) 38%, transparent) 42%,
+				color-mix(in oklab, var(--ink) 68%, transparent) 100%
 			);
 		pointer-events: none;
 	}
@@ -404,11 +414,12 @@ const extraImages = galleryImages.slice(1);
 		text-wrap: balance;
 	}
 
-	.sth-prenota__excerpt {
+	/* Beat html[data-shell] .type-body (ink) from theme nesting. */
+	.sth-prenota__excerpt.type-body {
 		margin: 0;
 		width: 100%;
 		max-width: 32ch;
-		color: color-mix(in oklab, #fff 88%, transparent);
+		color: #fff;
 	}
 
 	.sth-prenota__specs {
@@ -462,54 +473,72 @@ const extraImages = galleryImages.slice(1);
 	}
 
 	.sth-prenota__thumbs {
+		position: absolute;
+		bottom: 1rem;
+		left: 50%;
+		z-index: 3;
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		width: 100%;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		gap: 0.5rem;
+		max-width: calc(100% - 2rem);
+		padding: 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+		transform: translateX(-50%);
 	}
 
-	.sth-prenota__thumbs .gallery-thumb {
-		flex: 1 1 calc((100% - 1.5rem) / 3);
-		max-width: calc((100% - 1.5rem) / 3);
+	.sth-prenota__thumbs::-webkit-scrollbar {
+		height: 4px;
+	}
+
+	.sth-prenota__thumbs::-webkit-scrollbar-thumb {
+		border-radius: 999px;
+		background: color-mix(in oklab, #fff 55%, transparent);
 	}
 
 	.gallery-thumb {
+		flex: 0 0 auto;
+		width: 3.5rem;
+		height: 3.5rem;
 		overflow: hidden;
 		padding: 0;
-		border: 0;
-		background: var(--surface);
+		border: 1px solid rgb(255 255 255 / 50%);
+		border-radius: 0.5rem;
+		/* Transparent fill so 50% white composites over the hero, not a light button background. */
+		background: transparent;
 		cursor: pointer;
-		box-shadow: inset 0 0 0 1px var(--line);
-		transition: box-shadow 260ms ease;
+		transition: border-color 260ms ease;
 	}
 
-	.gallery-thumb:hover {
-		box-shadow: inset 0 0 0 1px var(--line-strong);
-	}
-
+	.gallery-thumb:hover,
 	.gallery-thumb[aria-pressed="true"] {
-		box-shadow: inset 0 0 0 2px var(--accent);
+		border-color: #fff;
 	}
 
 	.gallery-thumb :global(img) {
-		aspect-ratio: 1;
 		width: 100%;
+		height: 100%;
 		object-fit: cover;
 		display: block;
 	}
 
-	.gallery-panel.is-hidden {
-		display: none;
+	@media (prefers-reduced-motion: reduce) {
+		.sth-prenota__media .gallery-panel {
+			transition: none;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.gallery-panel:not(.is-hidden) {
+		/* Scale only — opacity crossfades via transition so the previous image stays visible underneath. */
+		.sth-prenota__media .gallery-panel:not(.is-hidden) {
 			animation: sth-panel-in 600ms var(--ease-out-expo) both;
 		}
 
 		@keyframes sth-panel-in {
 			from {
-				opacity: 0;
 				transform: scale(1.015);
 			}
 		}
