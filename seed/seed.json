@@ -1882,7 +1882,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-en-split",
 							"image_first": true,
 							"image_caption": "Bread as a chapter, not only a side — demo photograph",
@@ -2016,7 +2016,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-en-image",
 							"image_caption": "Pasta as teaching material — full-width demo",
 							"image": {
@@ -2029,7 +2029,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-en-gallery",
 							"heading": "Inside the chapters",
 							"images": [
@@ -2199,7 +2199,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-it-split",
 							"image_first": true,
 							"image_caption": "Il pane come capitolo, non solo come contorno — foto demo",
@@ -2333,7 +2333,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-it-image",
 							"image_caption": "La pasta come materiale didattico — demo a tutta larghezza",
 							"image": {
@@ -2346,7 +2346,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-intl-it-gallery",
 							"heading": "Dentro i capitoli",
 							"images": [
@@ -2577,7 +2577,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-en-split",
 							"image_first": false,
 							"image_caption": "A finished plate as chapter close — demo",
@@ -2649,7 +2649,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-en-gallery",
 							"heading": "Mood from the special run",
 							"images": [
@@ -2687,7 +2687,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-en-image",
 							"image_caption": "Soup as a winter chapter — full-bleed demo",
 							"image": {
@@ -2894,7 +2894,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-it-split",
 							"image_first": false,
 							"image_caption": "Un piatto finito come chiusura di capitolo — demo",
@@ -2966,7 +2966,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-it-gallery",
 							"heading": "Atmosfera della tiratura speciale",
 							"images": [
@@ -3004,7 +3004,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "libro-spec-it-image",
 							"image_caption": "La zuppa come capitolo d’inverno — demo a tutta larghezza",
 							"image": {
@@ -3387,7 +3387,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-en-split",
 							"image_first": true,
 							"image_caption": "Hands at work during a seed workshop scene",
@@ -3459,7 +3459,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-en-image",
 							"image_caption": "A quiet pause between courses — demo photograph",
 							"image": {
@@ -3472,7 +3472,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-en-gallery",
 							"heading": "Moments from past workshops",
 							"images": [
@@ -3646,7 +3646,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-it-split",
 							"image_first": true,
 							"image_caption": "Mani al lavoro durante una scena di workshop seed",
@@ -3718,7 +3718,7 @@
 						},
 						{
 							"_type": "editorial_image",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-it-image",
 							"image_caption": "Una pausa quieta tra una portata e l’altra — fotografia demo",
 							"image": {
@@ -3731,7 +3731,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "training-it-gallery",
 							"heading": "Momenti da workshop passati",
 							"images": [
@@ -4088,7 +4088,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-en-split",
 							"image_first": false,
 							"image_caption": "Morning light in a working kitchen — demo",
@@ -4191,7 +4191,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-en-gallery",
 							"heading": "Scenes from the practice",
 							"images": [
@@ -4366,7 +4366,7 @@
 						},
 						{
 							"_type": "editorial_split",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-it-split",
 							"image_first": false,
 							"image_caption": "Luce del mattino in una cucina di lavoro — demo",
@@ -4469,7 +4469,7 @@
 						},
 						{
 							"_type": "editorial_gallery",
-							"_version": 1,
+							"_version": 2,
 							"_key": "about-it-gallery",
 							"heading": "Scene dalla pratica",
 							"images": [
