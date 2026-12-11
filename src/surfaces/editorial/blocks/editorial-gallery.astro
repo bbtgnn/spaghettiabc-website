@@ -27,10 +27,17 @@ const images = Array.isArray(value.images) ? value.images : [];
 				{images.map((row) => {
 					if (!row?.image?.id) return null;
 					const caption = row.caption?.trim();
+					const frameless = "frameless" in row && row.frameless === true;
 					return (
 						<li class="editorial-gallery__item">
 							<figure class="editorial-gallery__figure editorial-media">
-								<div class="editorial-gallery__frame editorial-media__frame">
+								<div
+									class:list={[
+										"editorial-gallery__frame",
+										"editorial-media__frame",
+										frameless && "editorial-media__frame--frameless",
+									]}
+								>
 									<Image image={row.image} />
 								</div>
 								{caption && (

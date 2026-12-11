@@ -7,10 +7,16 @@ type Props = BlockComponentProps<PageContentEditorialImageBlock>;
 const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
 const imageCaption = value.image_caption?.trim();
+const frameless = "frameless" in value && value.frameless === true;
 ---
 
 <figure class="editorial-image editorial-media" id={anchorId}>
-	<div class="editorial-media__frame">
+	<div
+		class:list={[
+			"editorial-media__frame",
+			frameless && "editorial-media__frame--frameless",
+		]}
+	>
 		<Image image={value.image} />
 	</div>
 	{imageCaption && <figcaption class="editorial-media__caption">{imageCaption}</figcaption>}

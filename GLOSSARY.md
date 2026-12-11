@@ -92,6 +92,10 @@ _Avoid_: hero generico; confondere con editorial_hero / SchedaTourHero
 Blocco della homepage che presenta i Tour in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour.
 _Avoid_: lista tour; chiamare questo blocco «Catalogo Tour»; product grid
 
+**Cornice**:
+Lo chrome arrotondato con sfondo superficie intorno a un’immagine del kit editoriale (Testo e immagine, Immagine, Galleria). Di default presente; l’editor può toglierla per immagine («Immagine senza cornice»).
+_Avoid_: frame (si confonde con Site Chrome); bordo; card
+
 **Formazione**:
 L’offerta B2B di Flavia: percorsi e incontri per aziende e professionisti intorno alla cultura del cibo, presentata come una sola landing (`pages` entry con slug `training`). I singoli percorsi non sono entry separate finché non si decide un catalogo.
 _Avoid_: corso, workshop (come nome di entità), education
