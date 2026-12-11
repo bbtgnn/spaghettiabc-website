@@ -1,0 +1,138 @@
+{
+	"id": "0010_update-editorial-gallery-and-update-editorial-image-etc",
+	"description": "updateBlockType editorial_gallery; updateBlockType editorial_image; updateBlockType editorial_split; activateBlockTypeVersion editorial_gallery@2; activateBlockTypeVersion editorial_image@2; activateBlockTypeVersion editorial_split@2",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_gallery",
+			"set": {
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "images",
+						"label": "Immagini",
+						"type": "repeater",
+						"required": true,
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Immagine",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "caption",
+									"label": "Didascalia",
+									"type": "string"
+								},
+								{
+									"slug": "frameless",
+									"label": "Immagine senza cornice",
+									"type": "boolean"
+								}
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			},
+			"breaking": true
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_image",
+			"set": {
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "frameless",
+						"label": "Immagine senza cornice",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			},
+			"breaking": true
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_split",
+			"set": {
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "frameless",
+						"label": "Immagine senza cornice",
+						"type": "boolean"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			},
+			"breaking": true
+		},
+		{
+			"op": "activateBlockTypeVersion",
+			"slug": "editorial_gallery",
+			"version": 2
+		},
+		{
+			"op": "activateBlockTypeVersion",
+			"slug": "editorial_image",
+			"version": 2
+		},
+		{
+			"op": "activateBlockTypeVersion",
+			"slug": "editorial_split",
+			"version": 2
+		}
+	]
+}

@@ -8,6 +8,7 @@ const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
 const imageCaption = value.image_caption?.trim();
 const imageFirst = value.image_first === true;
+const frameless = "frameless" in value && value.frameless === true;
 const hasImage = Boolean(value.image?.id);
 ---
 
@@ -24,7 +25,12 @@ const hasImage = Boolean(value.image?.id);
 	{
 		hasImage && value.image && (
 			<figure class="editorial-split__media editorial-media">
-				<div class="editorial-media__frame">
+				<div
+					class:list={[
+						"editorial-media__frame",
+						frameless && "editorial-media__frame--frameless",
+					]}
+				>
 					<Image image={value.image} />
 				</div>
 				{imageCaption && (

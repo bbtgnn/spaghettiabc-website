@@ -97,7 +97,7 @@
 			"description": "Testo a due colonne con immagine",
 			"icon": "square-half",
 			"category": "Editoriale",
-			"currentVersion": 1,
+			"currentVersion": 2,
 			"versions": [
 				{
 					"version": 1,
@@ -130,6 +130,43 @@
 							"type": "string"
 						}
 					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "body",
+							"label": "Testo",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "image",
+							"label": "Immagine",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "image_caption",
+							"label": "Didascalia",
+							"type": "string"
+						},
+						{
+							"slug": "frameless",
+							"label": "Immagine senza cornice",
+							"type": "boolean"
+						},
+						{
+							"slug": "image_first",
+							"label": "Immagine per prima",
+							"type": "boolean"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
+					]
 				}
 			]
 		},
@@ -139,7 +176,7 @@
 			"description": "Immagine a tutta larghezza con didascalia opzionale",
 			"icon": "image",
 			"category": "Editoriale",
-			"currentVersion": 1,
+			"currentVersion": 2,
 			"versions": [
 				{
 					"version": 1,
@@ -161,6 +198,32 @@
 							"type": "string"
 						}
 					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "image",
+							"label": "Immagine",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "image_caption",
+							"label": "Didascalia",
+							"type": "string"
+						},
+						{
+							"slug": "frameless",
+							"label": "Immagine senza cornice",
+							"type": "boolean"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
+					]
 				}
 			]
 		},
@@ -170,7 +233,7 @@
 			"description": "Serie ordinata di immagini con didascalie",
 			"icon": "images",
 			"category": "Editoriale",
-			"currentVersion": 1,
+			"currentVersion": 2,
 			"versions": [
 				{
 					"version": 1,
@@ -197,6 +260,47 @@
 										"slug": "caption",
 										"label": "Didascalia",
 										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "ID ancora",
+							"type": "string"
+						}
+					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Titolo",
+							"type": "string"
+						},
+						{
+							"slug": "images",
+							"label": "Immagini",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "Immagine",
+										"type": "image",
+										"required": true
+									},
+									{
+										"slug": "caption",
+										"label": "Didascalia",
+										"type": "string"
+									},
+									{
+										"slug": "frameless",
+										"label": "Immagine senza cornice",
+										"type": "boolean"
 									}
 								]
 							}
