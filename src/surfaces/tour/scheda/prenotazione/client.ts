@@ -76,7 +76,6 @@ declare global {
 
 /** Module-scoped boot guards (ES module is a singleton). */
 let messageListenerBound = false;
-let colorWatchBound = false;
 
 function isCalendlyOrigin(origin: string) {
 	if (!origin) return false;
@@ -269,9 +268,8 @@ function liveSiteColors() {
  * Progressive enhancement:
  * - SSR iframe stays visible until Calendly widget.js is ready (this function).
  * - Then replace with initInlineWidget + height/phase behaviour.
- * - Force reboot (DEV palette/ink): wipe to spinner immediately.
  */
-function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {}) {
+function bootEmbeds(root: ParentNode = document) {
 	const calendly = window.Calendly;
 	if (!calendly?.initInlineWidget) return;
 
@@ -280,7 +278,7 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 		const baseUrl = node.dataset.url;
 		if (!baseUrl) return;
 
-		if (!opts.force && node.dataset.calendlyBooted === "1") return;
+		if (node.dataset.calendlyBooted === "1") return;
 		if (node.dataset[CALENDLY_EMBED_CONSENT_DATASET] !== "1") return;
 
 		const embedUrl = buildCalendlyEmbedUrl(baseUrl, liveSiteColors());
@@ -314,23 +312,6 @@ function bootEmbeds(root: ParentNode = document, opts: { force?: boolean } = {})
 		});
 		lockIframeScroll(node);
 		node.dataset.calendlyBooted = "1";
-	});
-}
-
-/** DEV palette / ink changes → rebuild embed with new Calendly colors. */
-if (!colorWatchBound) {
-	colorWatchBound = true;
-	const root = document.documentElement;
-	let lastKey = `${root.getAttribute("data-palette")}|${root.getAttribute("data-ink")}`;
-	new MutationObserver(() => {
-		const nextKey = `${root.getAttribute("data-palette")}|${root.getAttribute("data-ink")}`;
-		if (nextKey === lastKey) return;
-		lastKey = nextKey;
-		if (!document.querySelector("[data-calendly-embed]")) return;
-		bootEmbeds(document, { force: true });
-	}).observe(root, {
-		attributes: true,
-		attributeFilter: ["data-palette", "data-ink"],
 	});
 }
 
