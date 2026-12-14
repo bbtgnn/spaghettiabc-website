@@ -5,7 +5,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 ## Map
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
-- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`), dev-only preview dock (`dev-preview/`).
+- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
   - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour
@@ -27,7 +27,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Design
 
-The font and palette pickers in `platform/dev-preview/dev-preview-dock.astro` are dev-only previews. Production `theme.css` still uses the original walnut colours; moving a preview choice into production is a separate, explicit step.
+Brand tokens live in `theme.css`: pomodoro `--accent` / `--title` on warm paper (`--canvas` / `--surface` / `--surface-strong`). Faces are Fraunces / Source Serif 4 / Fira Sans.
 
 ## Newsletter
 

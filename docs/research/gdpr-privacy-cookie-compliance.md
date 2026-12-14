@@ -84,7 +84,7 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
 | **G** | Contact forms | Grep: **no** enquiry form in `src/` beyond newsletter | — | — | — | — | — |
 
-**Confirmed absences (repo):** GA4/Plausible/Hotjar/pixels; `fonts.googleapis.com` (fonts via `@fontsource` in `theme.css`); counsel-ready privacy/cookie **policy text** (placeholder `pages` at ADR-0012 slugs only); production `document.cookie` / marketing localStorage (dev-only dock keys gated `import.meta.env.DEV`).
+**Confirmed absences (repo):** GA4/Plausible/Hotjar/pixels; `fonts.googleapis.com` (fonts via `@fontsource` in `theme.css`); counsel-ready privacy/cookie **policy text** (placeholder `pages` at ADR-0012 slugs only); production `document.cookie` / marketing localStorage.
 
 **Not in inventory yet (flag if added):** analytics, ad pixels, chat, A/B tools, CAPTCHA with tracking.
 
