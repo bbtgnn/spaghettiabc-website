@@ -47,3 +47,4 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0010 — Composable Pages live in a `pages` collection](0010-pages-blocks-composer.md)
 - [0011 — Shared Consent Gate for third-party embeds](0011-consent-gate.md)
 - [0012 — Legal pages are `pages` entries at fixed public slugs](0012-legal-pages.md)
+- [0013 — Portable Text media rendering and site lightbox](0013-portable-text-media-rendering.md)

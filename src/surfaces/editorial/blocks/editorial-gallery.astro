@@ -1,6 +1,10 @@
 ---
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentEditorialGalleryBlock } from "../../../../emdash-env";
+import {
+	lightboxAltFromImageValue,
+	lightboxSrcFromImageValue,
+} from "../../../platform/media/lightbox-src";
 
 type Props = BlockComponentProps<PageContentEditorialGalleryBlock>;
 
@@ -8,6 +12,7 @@ const { value, blockKey } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
 const heading = value.heading?.trim();
 const images = Array.isArray(value.images) ? value.images : [];
+const lightboxGroup = `editorial-gallery-${blockKey}`;
 ---
 
 <section
@@ -24,15 +29,25 @@ const images = Array.isArray(value.images) ? value.images : [];
 	{
 		images.length > 0 && (
 			<ul class="editorial-gallery__grid" role="list">
-				{images.map((row) => {
+				{images.map((row, index) => {
 					if (!row?.image?.id) return null;
 					const caption = row.caption?.trim();
+					const src = lightboxSrcFromImageValue(row.image);
+					const alt = lightboxAltFromImageValue(row.image);
 					return (
 						<li class="editorial-gallery__item">
 							<figure class="editorial-gallery__figure editorial-media">
-								<div class="editorial-gallery__frame editorial-media__frame">
+								<a
+									href={src || undefined}
+									class="editorial-gallery__frame editorial-media__frame platform-media__frame editorial-gallery__link"
+									data-media-lightbox-trigger
+									data-media-lightbox-group={lightboxGroup}
+									data-media-lightbox-index={index}
+									data-media-lightbox-src={src || undefined}
+									data-media-lightbox-alt={alt}
+								>
 									<Image image={row.image} />
-								</div>
+								</a>
 								{caption && (
 									<figcaption class="editorial-media__caption">{caption}</figcaption>
 								)}
@@ -73,6 +88,17 @@ const images = Array.isArray(value.images) ? value.images : [];
 
 	.editorial-gallery__figure {
 		height: 100%;
+	}
+
+	.editorial-gallery__link {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.editorial-gallery__link:focus-visible {
+		outline: 2px solid var(--title);
+		outline-offset: 3px;
 	}
 
 	.editorial-gallery__frame :global(img) {

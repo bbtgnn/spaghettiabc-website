@@ -10,6 +10,7 @@ import {
 	type SiteChromeFrame,
 } from "../platform/site-chrome/load-frame";
 import "../platform/styles/theme.css";
+import MediaLightbox from "../platform/media/media-lightbox.astro";
 
 const bookingHash = `#${PRENOTAZIONE_BOOKING_ANCHOR}`;
 
@@ -132,6 +133,8 @@ const pageCtx = createPublicPageContext({
 		/>
 
 		<EmDashBodyEnd page={pageCtx} />
+
+		<MediaLightbox />
 
 		<script is:inline>
 			(() => {

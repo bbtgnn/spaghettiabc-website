@@ -1,10 +1,11 @@
 ---
-import { Image, PortableText, type BlockComponentProps } from "emdash/ui";
+import { Image, type BlockComponentProps } from "emdash/ui";
+import SitePortableText from "../../../platform/portable-text/site-portable-text.astro";
 import type { PageContentEditorialSplitBlock } from "../../../../emdash-env";
 
 type Props = BlockComponentProps<PageContentEditorialSplitBlock>;
 
-const { value } = Astro.props;
+const { value, blockKey } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
 const imageCaption = value.image_caption?.trim();
 const imageFirst = value.image_first === true;
@@ -17,7 +18,10 @@ const hasImage = Boolean(value.image?.id);
 >
 	<div class="editorial-split__copy">
 		<div class="editorial-split__body type-body editorial-richtext">
-			<PortableText value={value.body} />
+			<SitePortableText
+				value={value.body}
+				lightboxGroup={`editorial-split-${blockKey}`}
+			/>
 		</div>
 	</div>
 

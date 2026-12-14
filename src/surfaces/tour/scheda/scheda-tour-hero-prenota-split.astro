@@ -2,9 +2,14 @@
 /**
  * Scheda Tour layout: tall hero, then body | booking column (specs + Calendly).
  * Mobile: hero → book → body (flex order). ≥768: centered | copycol (≤65ch) | book (≤400px).
+ * Hero shows featured image only in UI; CMS gallery repeater stays for content elsewhere.
  */
 import { Image } from "emdash/ui";
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import {
+	lightboxAltFromImageValue,
+	lightboxSrcFromImageValue,
+} from "../../../platform/media/lightbox-src";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Clock from "@lucide/astro/icons/clock";
 import Users from "@lucide/astro/icons/users";
@@ -33,7 +38,7 @@ type Props = SchedaTourHero;
 
 const {
 	title,
-	excerpt,
+	excerpt: _excerpt,
 	galleryImages,
 	specs,
 	calendlyUrl,
@@ -45,80 +50,57 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const toursHref = localePath(locale, toursCatalogPath());
 const hasPrenota = Boolean(calendlyUrl);
 const leadImage = galleryImages[0];
-const extraImages = galleryImages.slice(1);
+const leadSrc = leadImage ? lightboxSrcFromImageValue(leadImage) : "";
+const leadAlt = leadImage ? lightboxAltFromImageValue(leadImage) : "";
+const heroLightboxGroup = "tour-hero";
 ---
 
 <section class="sth-prenota" aria-label={title}>
 	<div class="sth-prenota__layout">
-		<div
-			class="sth-prenota__intro"
-			data-tour-gallery={leadImage ? true : undefined}
-		>
+		<div class="sth-prenota__intro">
 			<div
 				class:list={[
 					"sth-prenota__stage",
 					!leadImage && "sth-prenota__stage--empty",
 				]}
+				data-tour-hero-stage={leadImage && leadSrc ? true : undefined}
 				{...(leadImage ? edit.featured_image : {})}
 			>
 				{
 					leadImage && (
 						<div class="sth-prenota__media" aria-hidden="true">
-							{galleryImages.map((image, index) => (
-								<div
-									class:list={[
-										"gallery-panel",
-										index !== 0 && "is-hidden",
-									]}
-									data-gallery-panel={index}
-								>
-									<Image image={image} />
-								</div>
-							))}
+							<Image image={leadImage} />
 						</div>
 					)
 				}
 				<div class="sth-prenota__scrim" aria-hidden="true"></div>
 
-				<nav class="sth-prenota__back" aria-label={t(locale, "schedaBreadcrumb")}>
+				{
+					leadImage && leadSrc && (
+						<a
+							href={leadSrc}
+							class="sr-only"
+							data-media-lightbox-trigger
+							data-media-lightbox-group={heroLightboxGroup}
+							data-media-lightbox-index={0}
+							data-media-lightbox-src={leadSrc}
+							data-media-lightbox-alt={leadAlt}
+						>
+							{leadAlt || title}
+						</a>
+					)
+				}
+
+				<nav class="sth-prenota__back" aria-label={t(locale, "schedaBreadcrumb")} data-tour-hero-control>
 					<a class="btn btn-surface btn--arrow btn--sm" href={toursHref}>
 						<ArrowLeft class="btn__icon" size={14} stroke-width={1.75} aria-hidden="true" />
 						<span class="btn__label">{t(locale, "schedaBackCatalog")}</span>
 					</a>
 				</nav>
 
-				<div class="sth-prenota__copy">
+				<div class="sth-prenota__copy" data-tour-hero-control>
 					<h1 class="sth-prenota__title" {...edit.title}>{title}</h1>
-					{
-						excerpt && (
-							<p class="type-body sth-prenota__excerpt" {...edit.excerpt}>
-								{excerpt}
-							</p>
-						)
-					}
 				</div>
-
-				{
-					extraImages.length > 0 && (
-						<div
-							class="sth-prenota__thumbs"
-							role="group"
-							aria-label={t(locale, "schedaChooseImage")}
-						>
-							{galleryImages.map((image, index) => (
-								<button
-									type="button"
-									class="gallery-thumb"
-									data-gallery-thumb={index}
-									aria-label={t(locale, "schedaShowView", { n: index + 1 })}
-									aria-pressed={index === 0 ? "true" : "false"}
-								>
-									<Image image={image} />
-								</button>
-							))}
-						</div>
-					)
-				}
 			</div>
 		</div>
 
@@ -269,22 +251,6 @@ const extraImages = galleryImages.slice(1);
 		z-index: 0;
 	}
 
-	.sth-prenota__media .gallery-panel {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		opacity: 0;
-		z-index: 0;
-		/* Stay in the stack so the next panel can fade in over the previous image. */
-		transition: opacity 600ms var(--ease-out-expo);
-	}
-
-	.sth-prenota__media .gallery-panel:not(.is-hidden) {
-		opacity: 1;
-		z-index: 1;
-	}
-
 	.sth-prenota__media :global(img) {
 		width: 100%;
 		height: 100%;
@@ -311,16 +277,18 @@ const extraImages = galleryImages.slice(1);
 	}
 
 	.sth-prenota__copy {
-		position: relative;
+		position: absolute;
+		inset: 0;
 		z-index: 2;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		gap: 1rem;
-		width: min(100%, 36rem);
-		padding: 4.5rem 1.5rem 3rem;
+		padding: 1.5rem;
 		text-align: center;
+		/* Stage click opens lightbox; title stays selectable. */
+		pointer-events: none;
 	}
 
 	.sth-prenota__data {
@@ -405,6 +373,7 @@ const extraImages = galleryImages.slice(1);
 
 	.sth-prenota__title {
 		margin: 0;
+		max-width: min(100%, 36rem);
 		font-family: var(--font-display);
 		font-size: clamp(1.875rem, 4vw, 3rem);
 		line-height: 1.12;
@@ -412,14 +381,7 @@ const extraImages = galleryImages.slice(1);
 		font-weight: var(--font-display-weight);
 		color: #fff;
 		text-wrap: balance;
-	}
-
-	/* Beat html[data-shell] .type-body (ink) from theme nesting. */
-	.sth-prenota__excerpt.type-body {
-		margin: 0;
-		width: 100%;
-		max-width: 32ch;
-		color: #fff;
+		pointer-events: auto;
 	}
 
 	.sth-prenota__specs {
@@ -471,111 +433,23 @@ const extraImages = galleryImages.slice(1);
 		letter-spacing: 0.05em;
 		color: var(--muted);
 	}
-
-	.sth-prenota__thumbs {
-		position: absolute;
-		bottom: 1rem;
-		left: 50%;
-		z-index: 3;
-		display: flex;
-		flex-wrap: nowrap;
-		justify-content: flex-start;
-		gap: 0.5rem;
-		max-width: calc(100% - 2rem);
-		padding: 0;
-		overflow-x: auto;
-		overflow-y: hidden;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: thin;
-		transform: translateX(-50%);
-	}
-
-	.sth-prenota__thumbs::-webkit-scrollbar {
-		height: 4px;
-	}
-
-	.sth-prenota__thumbs::-webkit-scrollbar-thumb {
-		border-radius: 999px;
-		background: color-mix(in oklab, #fff 55%, transparent);
-	}
-
-	.gallery-thumb {
-		flex: 0 0 auto;
-		width: 3.5rem;
-		height: 3.5rem;
-		overflow: hidden;
-		padding: 0;
-		border: 1px solid rgb(255 255 255 / 50%);
-		border-radius: 0.5rem;
-		/* Transparent fill so 50% white composites over the hero, not a light button background. */
-		background: transparent;
-		cursor: pointer;
-		transition: border-color 260ms ease;
-	}
-
-	.gallery-thumb:hover,
-	.gallery-thumb[aria-pressed="true"] {
-		border-color: #fff;
-	}
-
-	.gallery-thumb :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.sth-prenota__media .gallery-panel {
-			transition: none;
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		/* Scale only — opacity crossfades via transition so the previous image stays visible underneath. */
-		.sth-prenota__media .gallery-panel:not(.is-hidden) {
-			animation: sth-panel-in 600ms var(--ease-out-expo) both;
-		}
-
-		@keyframes sth-panel-in {
-			from {
-				transform: scale(1.015);
-			}
-		}
-	}
 </style>
 
 <script is:inline>
 	(() => {
-		const galleries = document.querySelectorAll("[data-tour-gallery]");
-		galleries.forEach((gallery) => {
-			const panels = Array.from(
-				gallery.querySelectorAll("[data-gallery-panel]"),
-			);
-			const thumbs = Array.from(
-				gallery.querySelectorAll("[data-gallery-thumb]"),
-			);
-
-			thumbs.forEach((thumb) => {
-				if (!(thumb instanceof HTMLElement)) return;
-				if (thumb.dataset.galleryBound === "1") return;
-				thumb.dataset.galleryBound = "1";
-
-				thumb.addEventListener("click", () => {
-					const active = thumb.dataset.galleryThumb;
-					panels.forEach((panel) =>
-						panel.classList.toggle(
-							"is-hidden",
-							panel.dataset.galleryPanel !== active,
-						),
-					);
-					thumbs.forEach((button) => {
-						button.setAttribute(
-							"aria-pressed",
-							String(button === thumb),
-						);
-					});
-				});
+		const HERO_GROUP = "tour-hero";
+		document.querySelectorAll("[data-tour-hero-stage]").forEach((stage) => {
+			if (!(stage instanceof HTMLElement)) return;
+			if (stage.dataset.heroBound === "1") return;
+			stage.dataset.heroBound = "1";
+			stage.addEventListener("click", (event) => {
+				if (!(event.target instanceof Element)) return;
+				if (event.target.closest("[data-tour-hero-control]")) return;
+				document.dispatchEvent(
+					new CustomEvent("media-lightbox:open", {
+						detail: { group: HERO_GROUP, index: 0 },
+					}),
+				);
 			});
 		});
 	})();

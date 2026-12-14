@@ -1024,6 +1024,26 @@
 							"filename": "polignano-food-tour.jpg"
 						}
 					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&h=1067&fit=crop",
+									"alt": "Italian antipasti and cured meats on a wooden board",
+									"filename": "polignano-gallery-antipasti.jpg"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1600&h=1067&fit=crop",
+									"alt": "Fresh burrata and tomatoes in Puglia",
+									"filename": "polignano-gallery-burrata.jpg"
+								}
+							}
+						}
+					],
 					"content": [
 						{
 							"_type": "block",
@@ -1036,6 +1056,65 @@
 								}
 							],
 							"_key": "tour-polignano-en-b0"
+						},
+						{
+							"_type": "image",
+							"_key": "tour-polignano-en-img0",
+							"asset": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Table of Apulian dishes shared during a food tour",
+									"filename": "polignano-body.jpg"
+								}
+							},
+							"alt": "Table of Apulian dishes shared during a food tour",
+							"caption": "Tastings along the route: cheese, bread, olive oil, and local wine."
+						},
+						{
+							"_type": "gallery",
+							"_key": "tour-polignano-en-gal0",
+							"columns": 3,
+							"images": [
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-gal0-a",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&h=1200&fit=crop",
+											"alt": "Grilled street food on a platter",
+											"filename": "polignano-pt-gallery-grill.jpg"
+										}
+									},
+									"alt": "Grilled street food on a platter",
+									"caption": "Street tastes"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-gal0-b",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1200&h=1200&fit=crop",
+											"alt": "Fresh antipasti plated for tasting",
+											"filename": "polignano-pt-gallery-antipasti.jpg"
+										}
+									},
+									"alt": "Fresh antipasti plated for tasting",
+									"caption": "Antipasti"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-gal0-c",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=1200&fit=crop",
+											"alt": "Shared meal at the end of the walk",
+											"filename": "polignano-pt-gallery-table.jpg"
+										}
+									},
+									"alt": "Shared meal at the end of the walk",
+									"caption": "Table talk"
+								}
+							]
 						},
 						{
 							"_type": "block",
@@ -1110,6 +1189,26 @@
 							"filename": "polignano-food-tour.jpg"
 						}
 					},
+					"gallery": [
+						{
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&h=1067&fit=crop",
+									"alt": "Antipasti e salumi italiani su tagliere di legno",
+									"filename": "polignano-gallery-antipasti.jpg"
+								}
+							}
+						},
+						{
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1600&h=1067&fit=crop",
+									"alt": "Burrata fresca e pomodori in Puglia",
+									"filename": "polignano-gallery-burrata.jpg"
+								}
+							}
+						}
+					],
 					"content": [
 						{
 							"_type": "block",
@@ -1122,6 +1221,65 @@
 								}
 							],
 							"_key": "tour-polignano-it-b0"
+						},
+						{
+							"_type": "image",
+							"_key": "tour-polignano-it-img0",
+							"asset": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Tavola di piatti pugliesi durante un tour enogastronomico",
+									"filename": "polignano-body.jpg"
+								}
+							},
+							"alt": "Tavola di piatti pugliesi durante un tour enogastronomico",
+							"caption": "Degustazioni lungo il percorso: formaggi, pane, olio e vini locali."
+						},
+						{
+							"_type": "gallery",
+							"_key": "tour-polignano-it-gal0",
+							"columns": 3,
+							"images": [
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-gal0-a",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&h=1200&fit=crop",
+											"alt": "Cibo di strada grigliato su un piatto",
+											"filename": "polignano-pt-gallery-grill.jpg"
+										}
+									},
+									"alt": "Cibo di strada grigliato su un piatto",
+									"caption": "Sapori di strada"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-gal0-b",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1200&h=1200&fit=crop",
+											"alt": "Antipasti freschi per la degustazione",
+											"filename": "polignano-pt-gallery-antipasti.jpg"
+										}
+									},
+									"alt": "Antipasti freschi per la degustazione",
+									"caption": "Antipasti"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-gal0-c",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=1200&fit=crop",
+											"alt": "Tavola condivisa a fine percorso",
+											"filename": "polignano-pt-gallery-table.jpg"
+										}
+									},
+									"alt": "Tavola condivisa a fine percorso",
+									"caption": "A tavola"
+								}
+							]
 						},
 						{
 							"_type": "block",

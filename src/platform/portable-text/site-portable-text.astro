@@ -1,0 +1,34 @@
+---
+import { PortableText, type PortableTextProps } from "emdash/ui";
+import PtGallery from "./pt-gallery.astro";
+import PtImage from "./pt-image.astro";
+import PtImageContextCleanup from "./pt-image-context-cleanup.astro";
+import {
+	buildPtImageContext,
+	pushPtImageContext,
+} from "./pt-image-context";
+
+interface Props {
+	value: PortableTextProps["value"];
+	/** Sibling PT images share prev/next within this group. */
+	lightboxGroup?: string;
+}
+
+const { value, lightboxGroup = `pt-${crypto.randomUUID()}` } = Astro.props;
+
+const ptContext = buildPtImageContext(value, lightboxGroup);
+pushPtImageContext(ptContext);
+---
+
+<div class="site-portable-text">
+	<PortableText
+		value={value}
+		components={{
+			type: {
+				image: PtImage,
+				gallery: PtGallery,
+			},
+		}}
+	/>
+	<PtImageContextCleanup />
+</div>

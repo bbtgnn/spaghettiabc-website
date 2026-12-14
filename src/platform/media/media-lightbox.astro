@@ -1,0 +1,223 @@
+---
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import X from "@lucide/astro/icons/x";
+import { resolveLocale, t } from "../i18n/utils";
+const locale = resolveLocale(Astro.currentLocale);
+const labelDialog = t(locale, "mediaLightboxDialog");
+const labelClose = t(locale, "mediaLightboxClose");
+const labelPrev = t(locale, "mediaLightboxPrev");
+const labelNext = t(locale, "mediaLightboxNext");
+---
+
+<div class="media-lightbox" data-media-lightbox-root hidden>
+	<dialog
+		class="media-lightbox__dialog"
+		role="dialog"
+		aria-modal="true"
+		aria-label={labelDialog}
+		data-media-lightbox-dialog
+	>
+		<button
+			type="button"
+			class="media-lightbox__close"
+			data-media-lightbox-close
+			aria-label={labelClose}
+		>
+			<X size={22} stroke-width={1.75} aria-hidden="true" />
+		</button>
+
+		<button
+			type="button"
+			class="media-lightbox__nav media-lightbox__nav--prev"
+			data-media-lightbox-prev
+			aria-label={labelPrev}
+			hidden
+		>
+			<ChevronLeft size={28} stroke-width={1.75} aria-hidden="true" />
+		</button>
+
+		<figure class="media-lightbox__figure">
+			<img
+				class="media-lightbox__img"
+				data-media-lightbox-img
+				alt=""
+				decoding="async"
+			/>
+			<figcaption class="media-lightbox__caption" data-media-lightbox-caption hidden></figcaption>
+		</figure>
+
+		<button
+			type="button"
+			class="media-lightbox__nav media-lightbox__nav--next"
+			data-media-lightbox-next
+			aria-label={labelNext}
+			hidden
+		>
+			<ChevronRight size={28} stroke-width={1.75} aria-hidden="true" />
+		</button>
+	</dialog>
+</div>
+
+<script is:inline>
+	(() => {
+		const root = document.querySelector("[data-media-lightbox-root]");
+		const dialog = document.querySelector("[data-media-lightbox-dialog]");
+		const img = document.querySelector("[data-media-lightbox-img]");
+		const caption = document.querySelector("[data-media-lightbox-caption]");
+		const btnClose = document.querySelector("[data-media-lightbox-close]");
+		const btnPrev = document.querySelector("[data-media-lightbox-prev]");
+		const btnNext = document.querySelector("[data-media-lightbox-next]");
+
+		if (
+			!(root instanceof HTMLElement) ||
+			!(dialog instanceof HTMLDialogElement) ||
+			!(img instanceof HTMLImageElement) ||
+			!(caption instanceof HTMLElement) ||
+			!(btnClose instanceof HTMLButtonElement) ||
+			!(btnPrev instanceof HTMLButtonElement) ||
+			!(btnNext instanceof HTMLButtonElement)
+		) {
+			return;
+		}
+
+		let lastFocused = null;
+		/** @type {{ src: string; alt: string }[]} */
+		let slides = [];
+		let index = 0;
+
+		function readTrigger(el) {
+			const src =
+				el.getAttribute("data-media-lightbox-src")?.trim() ||
+				el.querySelector("img")?.currentSrc ||
+				el.querySelector("img")?.src ||
+				"";
+			const alt =
+				el.getAttribute("data-media-lightbox-alt")?.trim() ||
+				el.querySelector("img")?.alt ||
+				"";
+			return { src, alt };
+		}
+
+		function triggersForGroup(group) {
+			return Array.from(
+				document.querySelectorAll(
+					`[data-media-lightbox-group="${CSS.escape(group)}"][data-media-lightbox-trigger]`,
+				),
+			)
+				.filter((node) => node instanceof HTMLElement)
+				.sort((a, b) => {
+					const ai = Number(a.getAttribute("data-media-lightbox-index") ?? 0);
+					const bi = Number(b.getAttribute("data-media-lightbox-index") ?? 0);
+					return ai - bi;
+				});
+		}
+
+		function slidesFromGroup(group) {
+			return triggersForGroup(group)
+				.map((trigger) => readTrigger(trigger))
+				.filter((item) => item.src);
+		}
+
+		function renderSlide() {
+			const slide = slides[index];
+			if (!slide) return;
+			img.src = slide.src;
+			img.alt = slide.alt;
+			const showNav = slides.length > 1;
+			btnPrev.hidden = !showNav;
+			btnNext.hidden = !showNav;
+			caption.hidden = true;
+			caption.textContent = "";
+		}
+
+		function openAt(group, startIndex) {
+			slides = slidesFromGroup(group);
+			if (!slides.length) return;
+			index = Math.min(Math.max(startIndex, 0), slides.length - 1);
+			lastFocused = document.activeElement;
+			root.hidden = false;
+			renderSlide();
+			if (typeof dialog.showModal === "function") {
+				dialog.showModal();
+			} else {
+				dialog.setAttribute("open", "");
+			}
+			btnClose.focus({ preventScroll: true });
+		}
+
+		function close() {
+			if (dialog.open) dialog.close();
+			else dialog.removeAttribute("open");
+			root.hidden = true;
+			img.removeAttribute("src");
+			if (lastFocused instanceof HTMLElement) {
+				lastFocused.focus({ preventScroll: true });
+			}
+			lastFocused = null;
+		}
+
+		function step(delta) {
+			if (slides.length < 2) return;
+			index = (index + delta + slides.length) % slides.length;
+			renderSlide();
+		}
+
+		document.addEventListener("click", (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			const trigger = target.closest("[data-media-lightbox-trigger]");
+			if (!(trigger instanceof HTMLElement)) return;
+			if (trigger.hasAttribute("data-media-lightbox-no-open")) return;
+
+			const group = trigger.getAttribute("data-media-lightbox-group");
+			if (!group) return;
+
+			const groupTriggers = triggersForGroup(group);
+			const idx = groupTriggers.indexOf(trigger);
+			event.preventDefault();
+			openAt(group, idx >= 0 ? idx : 0);
+		});
+
+		document.addEventListener("media-lightbox:open", (event) => {
+			if (!(event instanceof CustomEvent)) return;
+			const detail = event.detail;
+			if (!detail || typeof detail !== "object") return;
+			const group = detail.group;
+			const startIndex = Number(detail.index ?? 0);
+			if (typeof group !== "string" || !group) return;
+			openAt(group, Number.isFinite(startIndex) ? startIndex : 0);
+		});
+
+		btnClose.addEventListener("click", () => close());
+		btnPrev.addEventListener("click", () => step(-1));
+		btnNext.addEventListener("click", () => step(1));
+
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) close();
+		});
+
+		dialog.addEventListener("cancel", (event) => {
+			event.preventDefault();
+			close();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (!dialog.open && !dialog.hasAttribute("open")) return;
+			if (event.key === "Escape") {
+				event.preventDefault();
+				close();
+				return;
+			}
+			if (event.key === "ArrowLeft") {
+				event.preventDefault();
+				step(-1);
+				return;
+			}
+			if (event.key === "ArrowRight") {
+				event.preventDefault();
+				step(1);
+			}
+		});
+	})();
+</script>

@@ -53,12 +53,12 @@ Dati di presentazione assemblati da una pagina di Tour + ordine `featured_tours`
 _Avoid_: sort inline nella route; confondere con Sezione Tour (solo featured, senza catalogo completo)
 
 **Scheda Tour**:
-La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione).
-_Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
+La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione). L’hero mostra titolo e gallery CMS; la riga secondaria dell’hero non è resa in UI — il campo CMS `excerpt` resta in seed e admin (scelta di prodotto, non sottotitolo visibile).
+_Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart; usare «sottotitolo» per l’`excerpt` hero quando si parla di cosa vede il visitatore
 
 **Modello Scheda Tour**:
-Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. Lo consuma il modulo di presentazione Scheda Tour; la route solo carica e fa SEO.
-_Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
+Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery hero (`featured_image` + repeater `gallery` sul documento Tour), specs, URL Prenotazione, body, FAQ. Lo consuma il modulo di presentazione Scheda Tour; la route solo carica e fa SEO. Distinto dal blocco kit **`editorial_gallery`** (griglia in pagine composer), che ha gruppo lightbox proprio per blocco.
+_Avoid_: props bag della page; PDP view-model generico; confondere gallery hero Scheda con `editorial_gallery`; confondere con lo schema CMS del Tour
 
 **Impostazioni sito**:
 Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer, la Scheda Tour FAQ e Calendly predefinito.

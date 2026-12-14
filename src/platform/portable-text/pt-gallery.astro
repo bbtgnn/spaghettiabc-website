@@ -1,0 +1,156 @@
+---
+/**
+ * PT gallery: keep EmDash grid chrome, add site frame + lightbox sibling nav.
+ * Stage arrows stay on Scheda hero only (grill).
+ */
+import { PTImage } from "emdash/ui";
+import type { ComponentProps } from "astro/types";
+import {
+	lightboxAltFromPtImage,
+	lightboxSrcFromPtImage,
+} from "../media/lightbox-src";
+
+type GalleryProps = {
+	node: {
+		_type: "gallery";
+		_key: string;
+		images?: unknown[];
+		columns?: number;
+	};
+	placeholder?: boolean;
+	sizes?: string;
+};
+
+type Props = GalleryProps;
+
+const { node } = Astro.props;
+const images = Array.isArray(node.images) ? node.images : [];
+const columns =
+	typeof node.columns === "number" && node.columns > 0 ? node.columns : 3;
+const lightboxGroup = `pt-gallery-${node._key}`;
+
+type PtImageNode = ComponentProps<typeof PTImage>["node"];
+
+function asPtImage(entry: unknown): PtImageNode | null {
+	if (!entry || typeof entry !== "object") return null;
+	const record = entry as Record<string, unknown>;
+	if (!record.asset || typeof record.asset !== "object") return null;
+	return {
+		_type: "image",
+		_key:
+			typeof record._key === "string" && record._key
+				? record._key
+				: crypto.randomUUID(),
+		asset: record.asset as PtImageNode["asset"],
+		alt: typeof record.alt === "string" ? record.alt : undefined,
+		caption: typeof record.caption === "string" ? record.caption : undefined,
+		width: typeof record.width === "number" ? record.width : undefined,
+		height: typeof record.height === "number" ? record.height : undefined,
+	};
+}
+---
+
+{
+	images.length > 0 && (
+		<div
+			class="pt-gallery platform-media"
+			style={`--pt-gallery-columns: ${columns}`}
+		>
+			{images.map((entry, index) => {
+				const imageNode = asPtImage(entry);
+				if (!imageNode) return null;
+				const src = lightboxSrcFromPtImage(imageNode);
+				const alt = lightboxAltFromPtImage(imageNode);
+				const caption = imageNode.caption?.trim();
+				return (
+					<figure class="pt-gallery__item">
+						<a
+							href={src || undefined}
+							class="platform-media__frame pt-gallery__link"
+							data-media-lightbox-trigger
+							data-media-lightbox-group={lightboxGroup}
+							data-media-lightbox-index={index}
+							data-media-lightbox-src={src || undefined}
+							data-media-lightbox-alt={alt}
+						>
+							<PTImage node={imageNode} />
+						</a>
+						{caption && (
+							<figcaption class="platform-media__caption pt-gallery__caption">
+								{caption}
+							</figcaption>
+						)}
+					</figure>
+				);
+			})}
+		</div>
+	)
+}
+
+<style>
+	.pt-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3, 0.75rem);
+		width: 100%;
+		margin: 1.5rem 0;
+		min-width: 0;
+	}
+
+	.pt-gallery__item {
+		margin: 0;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2, 0.5rem);
+	}
+
+	.pt-gallery__link {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Beat html[data-shell] .platform-media__frame (0.75rem) — tiles read smaller. */
+	:global(html[data-shell="site"]) .pt-gallery__link.platform-media__frame {
+		border-radius: 0.375rem;
+	}
+
+	.pt-gallery__link:focus-visible {
+		outline: 2px solid var(--title);
+		outline-offset: 3px;
+	}
+
+	.pt-gallery :global(.emdash-image) {
+		margin: 0;
+	}
+
+	.pt-gallery :global(.emdash-image figcaption) {
+		display: none;
+	}
+
+	.pt-gallery__link :global(img) {
+		aspect-ratio: 1;
+		object-fit: cover;
+		width: 100%;
+		height: auto;
+	}
+
+	.pt-gallery__caption {
+		margin: 0;
+		font-size: 0.75rem;
+		line-height: 1.45;
+		color: var(--muted);
+		text-align: center;
+	}
+
+	@media (min-width: 640px) {
+		.pt-gallery {
+			grid-template-columns: repeat(
+				var(--pt-gallery-columns, 3),
+				minmax(0, 1fr)
+			);
+			gap: var(--space-4, 1rem);
+		}
+	}
+</style>
