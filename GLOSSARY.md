@@ -8,6 +8,10 @@ Dominio del sito di Flavia: tour e contenuti editoriali presentati tramite EmDas
 Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue traduzioni dei contenuti e dell’interfaccia. Default pubblico: inglese.
 _Avoid_: confondere con la lingua parlata di un Tour
 
+**Public locale availability**:
+Which locales the public site exposes to visitors (routes, language switcher, SEO signals). Distinct from **Locale** (the content/UI language of a page) and from bilingual CMS editing, which can keep languages that are not publicly available.
+_Avoid_: treating CMS locale support as the public allowlist; scattering per-surface “hide IT” flags instead of one public availability source
+
 **Public route map**:
 The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/tours`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome

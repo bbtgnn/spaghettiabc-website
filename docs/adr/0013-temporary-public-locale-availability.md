@@ -1,0 +1,20 @@
+# Temporary public locale availability
+
+ADR [0007](0007-bilingual-site.md) keeps the site bilingual in EmDash (EN + IT, paired entries, `/it/` prefix). We sometimes need the **public** site to expose fewer locales without undoing that model — e.g. hide Italian for a while while Flavia still edits IT in admin ([#97](https://github.com/bbtgnn/spaghettiabc-website/issues/97)).
+
+**Status:** proposed (Chiara authorized proceed-in-parallel on 2026-12-14; awaiting Giovanni accept/amend)
+
+**Decision:**
+
+- **Public locale availability** is separate from CMS/Astro locale membership: a single public allowlist (`publicLocales`) decides what visitors get (routes, switcher, SEO). Admin and seed stay EN+IT.
+- When a locale is not public, do not serve its content on the public site. Requests under that locale’s prefix (today `/it/...`) **302** to the English equivalent using the ADR 0007 switcher rule inverted: **paired EN entry if known, else EN home `/`**. Prefer 302 while the hide is temporary (not 301).
+- With only one public locale, the language switcher is omitted entirely from Site Chrome (no EN/IT navbar controls). Public SEO lists only public locales (no IT alternates / sitemap entries for a hidden IT).
+- Keep generating `it/` page mirrors; the allowlist + gate hide them. Re-enable by putting `it` back on the allowlist in a dedicated change — do not delete Italian content to hide it.
+
+**Rejected:**
+
+- Removing `it` from Astro `i18n.locales`, CMS locales, or seed as the hide mechanism (couples public hide to the bilingual model).
+- Emptying only the locale page allowlist / stopping `it/` sync as the hide (incomplete; switcher and fixed mirrors still leak IT).
+- Naive `/it` prefix strip for redirects (independent per-locale slugs → wrong EN URLs / 404s).
+- 404 for all `/it/...` (breaks bookmarks and inbound links without a clear equivalent).
+- Scattered one-off patches (hide switcher only, noindex IT, etc.) instead of one public allowlist.
