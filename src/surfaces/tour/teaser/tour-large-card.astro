@@ -16,8 +16,10 @@ interface Props {
 	} | null;
 	/** Compact thumb + title for the secondary rail. */
 	compact?: boolean;
-	/** Discover CTA on media (homepage highlight); off on Catalogo Tour. */
+	/** Corner Discover / arrow CTA (homepage + Catalogo). */
 	showCta?: boolean;
+	/** Arrow-only corner CTA; defaults to compact. Catalogo grid turns this on. */
+	ctaIconOnly?: boolean;
 	/**
 	 * Optional immersive still (public URL). On hover, crossfades over the
 	 * featured panorama — trial wiring for Ostuni only.
@@ -34,12 +36,14 @@ const {
 	image,
 	compact = false,
 	showCta = true,
+	ctaIconOnly: ctaIconOnlyProp,
 	hoverImageSrc = null,
 	index = 0,
 	locale: localeProp,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const hasHoverSwap = Boolean(hoverImageSrc);
+const ctaIconOnly = ctaIconOnlyProp ?? compact;
 ---
 
 <article
@@ -81,14 +85,14 @@ const hasHoverSwap = Boolean(hoverImageSrc);
 		{
 			showCta && (
 				<span class="tour-card__cta-pad">
-					{compact ? (
+					{ctaIconOnly ? (
 						<span class="visually-hidden">{t(locale, "tourDiscover")}</span>
 					) : (
 						<span class="tour-card__cta-label">{t(locale, "tourDiscover")}</span>
 					)}
 					<ArrowRight
 						class="tour-card__cta-arrow"
-						size={compact ? 20 : 15}
+						size={ctaIconOnly ? 20 : 15}
 						stroke-width={1.5}
 						aria-hidden="true"
 					/>
