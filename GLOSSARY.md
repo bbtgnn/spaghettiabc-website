@@ -65,8 +65,8 @@ Dati di presentazione assemblati da Esperienza + Impostazioni sito + locale (`bu
 _Avoid_: Modello Scheda Tour (nome superato); props bag della page; PDP view-model generico; confondere con lo schema CMS dell’Esperienza
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, titolo e sottotitolo dei Cataloghi Tour ed Esperienze e Blog, dettagli business del footer, titolo e testo del pulsante della card teaser «Esperienza su misura» / Contattami → Contatti, e simili). L’illustrazione CTA è un asset fisso in codice (`ragazza-pomodori`), non un campo CMS. Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer e la card CTA per Sezione Tour / Catalogo; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio; i cataloghi usano titolo e sottotitolo CMS, con fallback alla copy di `ui.ts` se il campo è vuoto. Titolo e sottotitolo della Sezione Tour in homepage restano su `homepage`.
-_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome; campi CTA sotto Homepage; illustrazione CTA editabile in admin
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, titolo e sottotitolo dei Cataloghi Tour ed Esperienze e Blog, dettagli business del footer, titolo e testo del pulsante della card teaser «Esperienza su misura» / Contattami → Contatti, e simili). L’illustrazione CTA è un asset fisso in codice (`ragazza-pomodori`), non un campo CMS. Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer e la card CTA per Sezione Tour / Catalogo; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio; i cataloghi usano titolo e sottotitolo CMS, con fallback alla copy di `ui.ts` se il campo è vuoto. Titolo e sottotitolo della Sezione Tour in homepage restano su `homepage`. `contact_email` è sia il mailto pubblico del Footer sia la destinazione delle submission del Modulo contatti ([`ADR-0013`](docs/adr/0013-contact-form-email.md)).
+_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome; campi CTA sotto Homepage; illustrazione CTA editabile in admin; inbox “solo form” separata senza decisione esplicita
 
 **Prenotazione**:
 Prenotazione su Calendly dalla colonna Prenotazione della Scheda Esperienza, solo per `kind` tour, dietro Consent Gate. Vale l’URL Calendly dell’Esperienza, altrimenti quello predefinito in Impostazioni sito; senza URL risolvibile non c’è embed. Il pagamento passa da Stripe dentro Calendly. Le Esperienze `kind` other non hanno Prenotazione né Calendly (`calendly_url` ignorato).
@@ -146,7 +146,11 @@ _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
 
 **Sezione Newsletter**:
 Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione (per ora solo interfaccia, senza invio reale).
-_Avoid_: pagina newsletter, form contatti
+_Avoid_: pagina newsletter; Modulo contatti (percorso enquiry distinto)
+
+**Modulo contatti**:
+Percorso pubblico di enquiry (press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact` (EN + `/it/contact`), form HTML `method="post"` a `/api/contact` senza JS obbligatorio; delivery solo email via Cloudflare Email Sending (niente store D1 in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`press` | `formazione` | `partnership` | `other`); destinazione = `contact_email` in Impostazioni sito. Anti-spam v1: honeypot + rate limit (Turnstile solo se serve, dietro Consent Gate). Niente auto-reply in v1.
+_Avoid_: form contatti (come sinonimo vago); contact form widget di terze parti; confondere con Sezione Newsletter o Calendly; installare il plugin EmDash cf-form come drop-in; archivio submission in admin
 
 ## Schema migration loop
 
