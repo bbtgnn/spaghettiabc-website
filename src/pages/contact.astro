@@ -1,0 +1,194 @@
+---
+import { getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/base.astro";
+import ContactForm from "../surfaces/contact/contact-form.astro";
+import {
+	parseContactFormStatus,
+	splitContactPageContent,
+} from "../surfaces/contact/index.ts";
+import {
+	getEmDashEntryWithFallback,
+	localePath,
+	resolveLocale,
+} from "../platform/i18n/utils";
+import {
+	CONTACT_PAGE_SLUG,
+	contactPath,
+} from "../platform/public-routes";
+import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
+
+const locale = resolveLocale(Astro.currentLocale);
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+
+const { entry: page, cacheHint } = await getEmDashEntryWithFallback(
+	"pages",
+	CONTACT_PAGE_SLUG,
+	{ locale },
+);
+
+if (!page) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const chromeFrame = await chromeFramePromise;
+const path = localePath(locale, contactPath());
+
+const seo = getSeoMeta(page, {
+	siteTitle: chromeFrame.identity.siteTitle,
+	siteUrl: Astro.url.origin,
+	path,
+});
+
+const status = parseContactFormStatus(Astro.url.searchParams.get("status"));
+
+const { intro, privacyProse } = splitContactPageContent(page.data.content);
+const introProse = intro.filter(
+	(block): block is Extract<(typeof intro)[number], { _type: "editorial_prose" }> =>
+		block._type === "editorial_prose",
+);
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	chromeFrame={chromeFrame}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<article class="contact-page">
+		<header class="contact-page__masthead shell">
+			<div class="contact-page__copy">
+				<h1 class="contact-page__title" id="contact-heading" {...page.edit.title}>
+					{page.data.title}
+				</h1>
+				{
+					introProse.length > 0 && (
+						<div class="contact-page__lede type-lead editorial-richtext">
+							{introProse.map((block) =>
+								block.body ? <PortableText value={block.body} /> : null,
+							)}
+						</div>
+					)
+				}
+				<ContactForm
+					locale={locale}
+					returnPath={path}
+					status={status}
+					privacyProse={privacyProse}
+					labelledBy="contact-heading"
+				/>
+			</div>
+			<div class="contact-page__illust" aria-hidden="true">
+				{/* Mobile S → tablet: metà; desktop (≥900px): full transparent */}
+				<picture>
+					<source
+						media="(min-width: 900px)"
+						srcset="/illustrations/tavola-fuoco-sfondo-trasparente.png"
+						width="900"
+						height="563"
+					/>
+					<img
+						class="contact-page__illust-img"
+						src="/illustrations/meta-tavola-fuoco.png"
+						alt=""
+						width="579"
+						height="562"
+						decoding="async"
+					/>
+				</picture>
+			</div>
+		</header>
+	</article>
+</Base>
+
+<style>
+	.contact-page {
+		display: grid;
+		/* Mobile: match catalogo / scheda (~space-5). Desktop: editorial titled. */
+		padding-block-start: var(--space-5);
+		padding-block-end: var(--space-7);
+	}
+
+	.contact-page__masthead {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+	}
+
+	.contact-page__copy {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+	}
+
+	.contact-page__title {
+		font-size: var(--text-3xl);
+		text-wrap: balance;
+		margin: 0;
+	}
+
+	.contact-page__lede {
+		margin: 0;
+		max-width: none;
+		text-align: left;
+		color: var(--ink);
+	}
+
+	.contact-page__lede :global(p) {
+		margin: 0 0 1.1em;
+		line-height: 1.55;
+	}
+
+	.contact-page__lede :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.contact-page__illust {
+		width: min(100%, 40rem);
+		justify-self: end;
+		/* Mobile: illustration above Contact title. */
+		order: -1;
+	}
+
+	.contact-page__illust-img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.contact-page__copy :global(.contact-form-section) {
+		max-width: none;
+		margin-inline: 0;
+		padding-block: var(--space-4) 0;
+	}
+
+	/* From 600px: copy left, illustration right. */
+	@media (min-width: 600px) {
+		.contact-page__masthead {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			gap: var(--space-5);
+			align-items: start;
+		}
+
+		.contact-page__illust {
+			order: 0;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.contact-page {
+			padding-block-start: var(--space-7);
+		}
+
+		.contact-page__masthead {
+			gap: var(--space-6);
+		}
+	}
+</style>

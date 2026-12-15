@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	bookEntryPath,
+	contactPath,
 	contentPublicPath,
+	CONTACT_PAGE_SLUG,
 	entrySlug,
 	legalPagePath,
 	LEGAL_PAGE_SLUGS,
@@ -28,6 +30,8 @@ describe("call-site path helpers", () => {
 		assert.equal(bookEntryPath("puglia"), "books/puglia");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));
+		assert.equal(contactPath(), CONTACT_PAGE_SLUG);
+		assert.equal(contactPath(), contentPublicPath("pages", "contact"));
 		assert.deepEqual(
 			[...LEGAL_PAGE_SLUGS],
 			["privacy-policy", "cookies-policy", "terms-of-service"],
