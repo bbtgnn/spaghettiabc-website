@@ -5,7 +5,16 @@
  */
 import TourLargeCard from "./tour-large-card.astro";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
-import { tourEntryPath } from "../../../platform/public-routes";
+import { entrySlug, tourEntryPath } from "../../../platform/public-routes";
+
+/** Trial: immersive hover still for Ostuni only (compare against zoom). */
+const OSTUNI_HOVER_SRC = "/tour-hover/ostuni3.jpg";
+const ostuniHoverSrc = (id: string) => {
+	const slug = entrySlug(id);
+	return slug === "ostuni-food-tour" || slug === "tour-enogastronomico-ostuni"
+		? OSTUNI_HOVER_SRC
+		: null;
+};
 
 export interface TourTeaserEntry {
 	id: string;
@@ -59,6 +68,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
+					hoverImageSrc={ostuniHoverSrc(tour.id)}
 					showCta={showCta}
 					index={index}
 					locale={locale}
@@ -85,6 +95,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 							href={tourHref(tour.id)}
 							title={tour.data.title}
 							image={tour.data.featured_image}
+							hoverImageSrc={ostuniHoverSrc(tour.id)}
 							compact
 							index={FEATURED_COUNT + index}
 							locale={locale}
@@ -105,6 +116,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
+					hoverImageSrc={ostuniHoverSrc(tour.id)}
 					showCta={showCta}
 					index={FEATURED_COUNT + index}
 					locale={locale}
@@ -141,7 +153,8 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	}
 
 	.tour-rail--compact {
-		--tour-rail-item: min(78%, 15.5rem);
+		/* Portrait compact cards: narrow enough to peek the next one */
+		--tour-rail-item: min(48vw, 13.5rem);
 		--rail-fade: 1.25rem;
 		margin-top: 1.5rem;
 		/* Pull fade outside the content box so cards stay flush with highlight */
@@ -149,6 +162,17 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 		max-width: none;
 		min-width: 0;
 		width: auto;
+	}
+
+	/* Height follows each card’s content (1- vs 2-line titles). */
+	.tour-rail--compact .tour-rail__track {
+		align-items: flex-start;
+	}
+
+	.tour-rail--compact .tour-rail__track > * > :global(*) {
+		flex: 0 0 auto;
+		min-height: 0;
+		height: auto;
 	}
 
 	.tour-rail__track {
@@ -191,7 +215,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 		}
 
 		.tour-rail--compact {
-			--tour-rail-item: 15.75rem;
+			--tour-rail-item: 14rem;
 			margin-top: 2rem;
 		}
 
