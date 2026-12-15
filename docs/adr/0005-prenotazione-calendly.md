@@ -15,3 +15,18 @@ A Tour is booked through an embedded Calendly; payment is collected by **Stripe 
 - SumUp or a separate post-booking payment link as the primary path.
 - A sheet dialog opened from a «Prenota» button, and an inline embed below the gallery. Both were built and compared on the real Scheda; the embed in the column won.
 - A framework island for the embed.
+
+## Amendment (proposed 2026-12-15, [#99](https://github.com/bbtgnn/spaghettiabc-website/issues/99))
+
+Catalog entries are **Esperienze** / Experiences; **Tour** is `kind` tour. Non-tour entries (`kind` other) use **Richiesta** (enquiry) on the Scheda, not Calendly — see [`GLOSSARY.md`](../../GLOSSARY.md).
+
+**Decision (amendment):**
+
+- Calendly **Prenotazione** on Scheda Esperienza applies only when `kind` is `tour`.
+- For a tour, the effective URL is the entry's `calendly_url` when non-empty, else the default on Impostazioni sito, else no embed. `kind` governs whether Calendly may appear; an empty `calendly_url` does not mean «not a tour».
+- For `kind` other, Calendly is never embedded; `calendly_url` is ignored even if set.
+- The Impostazioni sito default Calendly URL is a **fallback for tours only**, not a way to make every catalog entry bookable.
+
+**Supersedes (within this ADR):** «With a default set, every Tour without its own URL is bookable; there is no per-tour opt-out until a real case needs one.» Per-offer non-tour experiences are the real case; opt-out is `kind` other, not an empty URL.
+
+**Status:** amendment `proposed` — Giovanni sign-off required before merge ([adr-plan](../wiki/experience-rename-99/adr-plan.md)).

@@ -1,12 +1,12 @@
 # Spaghetti ABC
 
-Dominio del sito di Flavia: tour e contenuti editoriali presentati tramite EmDash.
+Dominio del sito di Flavia: esperienze sul cibo e contenuti editoriali presentati tramite EmDash.
 
 ## Language
 
 **Locale**:
 Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue traduzioni dei contenuti e dell’interfaccia. Default pubblico: inglese.
-_Avoid_: confondere con la lingua parlata di un Tour
+_Avoid_: confondere con la lingua parlata di un’Esperienza
 
 **Public route map**:
 The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/tours`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
@@ -40,36 +40,44 @@ _Avoid_: product page; pagina del Libro (come se l’opera avesse una sola pagin
 Dati di presentazione assemblati da Edizione + locale (`buildSchedaEdizione`): parti del titolo (opera / edizione), copertina, CTA di acquisto, body. Lo consuma il modulo di presentazione Scheda Edizione; la route solo carica e fa SEO. Il parse del titolo (`parseEdizioneTitle`) è condiviso con la Sezione Libro.
 _Avoid_: props bag della page; confondere con lo schema CMS di `libri`
 
+**Esperienza**:
+Voce di catalogo per un’offerta vissuta di Flavia sul cibo e il territorio. **Tour** ne è un tipo (`kind` tour); altre voci usano `kind` other (cena narrativa, MICE, su misura, …). Si presenta con Scheda Esperienza e compare nel Catalogo Tour ed Esperienze.
+_Avoid_: prodotto, servizio generico; usare «Tour» per ogni voce di catalogo
+
 **Tour**:
-Esperienza cibo guidata di Flavia: di solito in un paese pugliese, a volte un formato speciale senza singolo paese (cena narrativa, MICE, su misura). Non è un itinerario di viaggio plurigiornaliero in Italia.
-_Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio)
+Tipo di Esperienza (`kind` tour): di solito in un paese pugliese, con **Prenotazione** Calendly sulla Scheda. I formati speciali senza singolo paese che restano prenotabili su Calendly sono tour; gli altri sono `kind` other. Non è un itinerario di viaggio plurigiornaliero in Italia.
+_Avoid_: viaggio, pacchetto (salvo copy marketing), itinerario (come termine definitorio); sinonimo di Esperienza
 
-**Catalogo Tour**:
-La pagina che elenca tutti i Tour, con teaser verso le Schede Tour. Il body vive in `src/surfaces/tour/catalogo/catalogo-tour.astro`; la route solo carica e fa SEO.
-_Avoid_: lista tour; product listing; «catalogo» per indicare una collection CMS
+**Catalogo Tour ed Esperienze**:
+La pagina che elenca tutte le Esperienze (tour e altre), con teaser verso le Schede Esperienza. Copy pubblico: EN «Tours & Experiences», IT «Tour ed Esperienze». Il body vive in `src/surfaces/tour/catalogo/catalogo-tour.astro`; la route solo carica e fa SEO.
+_Avoid_: Catalogo Tour (nome di dominio superato); lista tour; product listing; «catalogo» per indicare una collection CMS
 
-**Modello Catalogo Tour**:
-Dati di presentazione assemblati da una pagina di Tour + ordine `featured_tours` + locale (`buildCatalogoTour`): ranking featured→resto, intro, empty, pager. Lo consuma il modulo di presentazione Catalogo Tour.
-_Avoid_: sort inline nella route; confondere con Sezione Tour (solo featured, senza catalogo completo)
+**Modello Catalogo Tour ed Esperienze**:
+Dati di presentazione assemblati da una pagina catalogo + ordine `featured_tours` + locale (`buildCatalogoTour`): ranking featured→resto, intro, empty, pager. Lo consuma il modulo di presentazione Catalogo Tour ed Esperienze.
+_Avoid_: sort inline nella route; confondere con Sezione Tour ed Esperienze (solo featured, senza catalogo completo); Modello Catalogo Tour (nome superato)
 
-**Scheda Tour**:
-La pagina dettaglio di un Tour: racconto dell’esperienza accanto alla colonna prenotazione (dettagli pratici e Prenotazione).
-_Avoid_: product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
+**Scheda Esperienza**:
+La pagina dettaglio di un’Esperienza: racconto accanto alla colonna azione (dettagli pratici condivisi; **Prenotazione** se `kind` tour, **Richiesta** se `kind` other).
+_Avoid_: Scheda Tour (nome di dominio superato); product page, pagina prodotto, PDP, tour detail (come nome di dominio); Add to cart
 
-**Modello Scheda Tour**:
-Dati di presentazione assemblati da Tour + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, URL Prenotazione, body, FAQ. Lo consuma il modulo di presentazione Scheda Tour; la route solo carica e fa SEO.
-_Avoid_: props bag della page; PDP view-model generico; confondere con lo schema CMS del Tour
+**Modello Scheda Esperienza**:
+Dati di presentazione assemblati da Esperienza + Impostazioni sito + locale (`buildSchedaTour`): gallery, specs, colonna Prenotazione o Richiesta, body, FAQ. Lo consuma il modulo di presentazione Scheda Esperienza; la route solo carica e fa SEO.
+_Avoid_: Modello Scheda Tour (nome superato); props bag della page; PDP view-model generico; confondere con lo schema CMS dell’Esperienza
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer, la Scheda Tour FAQ e Calendly predefinito.
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio.
 _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome
 
 **Prenotazione**:
-Richiesta su Calendly dalla colonna prenotazione della Scheda Tour, dietro Consent Gate. Vale l’URL Calendly del Tour, altrimenti quello predefinito in Impostazioni sito. Il pagamento passa da Stripe dentro Calendly.
-_Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio)
+Prenotazione su Calendly dalla colonna Prenotazione della Scheda Esperienza, solo per `kind` tour, dietro Consent Gate. Vale l’URL Calendly dell’Esperienza, altrimenti quello predefinito in Impostazioni sito; senza URL risolvibile non c’è embed. Il pagamento passa da Stripe dentro Calendly. Le Esperienze `kind` other non hanno Prenotazione né Calendly (`calendly_url` ignorato).
+_Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio); Richiesta (colonna diversa)
+
+**Richiesta**:
+Messaggio di interesse inviato dal visitatore dalla colonna Richiesta della Scheda Esperienza (solo `kind` other): riusa il modulo contatto ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)); niente Calendly né Consent Gate per quella colonna; deve funzionare senza JavaScript. In inglese: Enquiry.
+_Avoid_: prenotazione, booking; form esperienza separato dal contatto
 
 **Consent Gate**:
-Shared first-party gate in front of every third-party embed (`src/platform/consent-gate/`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda mounts the cookie-aware Calendly host as a server island (`src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro`) so route caching can share the tour shell.
+Shared first-party gate in front of every third-party embed (`src/platform/consent-gate/`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda Esperienza (`kind` tour) mounts the cookie-aware Calendly host as a server island (`src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro`) so route caching can share the scheda shell.
 _Avoid_: CMP; site-wide cookie banner; per-vendor consent modules that reimplement grant/cookie/return-path; inventing a second DOM boot adapter before a second embed exists; baking grant state into a shared cached Scheda HTML
 
 **Fase embed Prenotazione**:
@@ -77,20 +85,20 @@ Stadio dello shell Calendly nella colonna Prenotazione (`boot` → `calendar` �
 _Avoid_: step Calendly generico; fase di schema migration (Pre/Post phase); fan-out altezza a tutti gli host
 
 **URL embed Prenotazione**:
-URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto del Tour; la decorazione è interna al modulo embed. `hide_gdpr_banner` solo dopo grant Consent Gate.
-_Avoid_: calendly_url grezzo del Tour; link SumUp
+URL Calendly già decorato per l’iframe/widget (flag hide-chrome, colori, testo pulsante). L’host riceve l’URL risolto dell’Esperienza tour; la decorazione è interna al modulo embed. `hide_gdpr_banner` solo dopo grant Consent Gate.
+_Avoid_: calendly_url grezzo dell’entry; link SumUp
 
 **Modello Homepage**:
 Dati di presentazione assemblati da entry homepage + featured refs + identità sito (`buildHomepage`): bag per ciascuna Sezione e SEO. Lo consumano le Sezioni; la route solo carica e fa SEO.
 _Avoid_: props bag della page; confondere con lo schema CMS di `homepage`; ridisegnare le Sezioni
 
 **Sezione Hero**:
-Blocco di apertura della homepage (titolo, sottotitolo, immagine, CTA verso Catalogo Tour e Sezione Libro). Non è l’`editorial_hero` delle Pages.
+Blocco di apertura della homepage (titolo, sottotitolo, immagine, CTA verso Catalogo Tour ed Esperienze e Sezione Libro). Non è l’`editorial_hero` delle Pages.
 _Avoid_: hero generico; confondere con editorial_hero / SchedaTourHero
 
-**Sezione Tour**:
-Blocco della homepage che presenta i Tour in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour.
-_Avoid_: lista tour; chiamare questo blocco «Catalogo Tour»; product grid
+**Sezione Tour ed Esperienze**:
+Blocco della homepage che presenta le Esperienze in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour ed Esperienze. Copy pubblico allineato al catalogo (EN «Tours & Experiences», IT «Tour ed Esperienze»).
+_Avoid_: Sezione Tour (nome di dominio superato); lista tour; chiamare questo blocco «Catalogo Tour ed Esperienze»; product grid
 
 **Cornice**:
 Lo chrome arrotondato con sfondo superficie intorno a un’immagine del kit editoriale (Testo e immagine, Immagine, Galleria). Di default presente; l’editor può toglierla per immagine («Immagine senza cornice»).
@@ -113,11 +121,11 @@ Marchio di un’azienda o organizzazione con cui Flavia ha collaborato, mostrato
 _Avoid_: sponsor, cliente (salvo copy)
 
 **Punteggio Google**:
-Valutazione aggregata del profilo Google di Flavia (voto, numero di recensioni, link al profilo) dal plugin `@spaghettiabc/google-reviews`, mostrata nella Sezione Tour accanto alle Recensioni Google. Non è un campo CMS sulla homepage.
+Valutazione aggregata del profilo Google di Flavia (voto, numero di recensioni, link al profilo) dal plugin `@spaghettiabc/google-reviews`, mostrata nella Sezione Tour ed Esperienze accanto alle Recensioni Google. Non è un campo CMS sulla homepage.
 _Avoid_: rating globale, score widget; campi `google_*` sulla homepage
 
 **Recensione Google**:
-Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghettiabc/google-reviews` (Business Profile; in locale anche mock sync), con selezione «in evidenza» e testo display editabile in admin; mostrata nello strip della Sezione Tour. In pubblico niente avatar (nome autore only; media first-party possibile più avanti — #75); l’URI foto Google non va in pagina. Non vive in una content collection né come repeater sulla homepage.
+Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghettiabc/google-reviews` (Business Profile; in locale anche mock sync), con selezione «in evidenza» e testo display editabile in admin; mostrata nello strip della Sezione Tour ed Esperienze. In pubblico niente avatar (nome autore only; media first-party possibile più avanti — #75); l’URI foto Google non va in pagina. Non vive in una content collection né come repeater sulla homepage.
 _Avoid_: Testimonianza, testimonial, review widget Google; paste di link di condivisione Maps (#4, scartato); seed/demo quotes CMS; hotlink `authorPhotoUri` sul pubblico
 
 **Newsletter**:

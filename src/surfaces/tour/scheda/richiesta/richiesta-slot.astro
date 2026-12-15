@@ -1,0 +1,46 @@
+---
+/**
+ * Richiesta column mount point until issue #87 lands.
+ * Replace the inner markup by importing the shared contact form component from #87
+ * (same delivery, spam, and privacy path). Attribute submissions with
+ * data-experience-slug / data-experience-title (or the #87 API’s equivalent).
+ */
+import { resolveLocale, t } from "../../../../platform/i18n/utils";
+
+type Props = {
+	experienceSlug: string;
+	experienceTitle: string;
+	locale?: string;
+};
+
+const { experienceSlug, experienceTitle, locale: localeProp } = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+---
+
+<div
+	class="richiesta-slot"
+	data-richiesta-slot
+	data-experience-slug={experienceSlug}
+	data-experience-title={experienceTitle}
+>
+	<p class="mono richiesta-slot__pending">{t(locale, "schedaEnquiryPending")}</p>
+</div>
+
+<style>
+	.richiesta-slot {
+		width: 100%;
+		padding: 1rem;
+		overflow: hidden;
+		border-radius: 0.75rem;
+		border: 1px solid var(--title);
+		box-sizing: border-box;
+		background: #fff;
+	}
+
+	.richiesta-slot__pending {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+</style>

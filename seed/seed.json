@@ -395,7 +395,7 @@
 				},
 				{
 					"slug": "form_heading_tour",
-					"label": "Tour",
+					"label": "Tours & Experiences",
 					"type": "boolean",
 					"required": false,
 					"defaultValue": false,
@@ -415,7 +415,7 @@
 				},
 				{
 					"slug": "featured_tours",
-					"label": "Tour in evidenza",
+					"label": "Esperienze in evidenza",
 					"type": "reference",
 					"validation": {
 						"targetCollection": "tours",
@@ -564,8 +564,8 @@
 		},
 		{
 			"slug": "tours",
-			"label": "Tour",
-			"labelSingular": "Tour",
+			"label": "Tours & Experiences",
+			"labelSingular": "Experience",
 			"icon": "map-trifold",
 			"sortOrder": 20,
 			"urlPattern": "/tours/{slug}",
@@ -632,6 +632,19 @@
 					"slug": "price",
 					"label": "Price",
 					"type": "string"
+				},
+				{
+					"slug": "kind",
+					"label": "Type",
+					"type": "select",
+					"translatable": false,
+					"defaultValue": "tour",
+					"validation": {
+						"options": [
+							"tour",
+							"other"
+						]
+					}
 				},
 				{
 					"slug": "calendly_url",
@@ -866,7 +879,7 @@
 				},
 				{
 					"type": "custom",
-					"label": "Tours",
+					"label": "Tours & Experiences",
 					"url": "/tours"
 				},
 				{
@@ -895,7 +908,7 @@
 				},
 				{
 					"type": "custom",
-					"label": "Tour",
+					"label": "Tour ed Esperienze",
 					"url": "/it/tours"
 				},
 				{
@@ -923,7 +936,7 @@
 					"children": [
 						{
 							"type": "custom",
-							"label": "Tours",
+							"label": "Tours & Experiences",
 							"url": "/tours"
 						},
 						{
@@ -972,7 +985,7 @@
 					"children": [
 						{
 							"type": "custom",
-							"label": "Tour",
+							"label": "Tour ed Esperienze",
 							"url": "/it/tours"
 						},
 						{
@@ -1510,6 +1523,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Narrative dinner",
 					"excerpt": "A storytelling dinner: dishes, stories, and Apulian landscapes at the table, in an intimate evening experience.",
 					"destination": "Narrative dinner",
@@ -1547,6 +1561,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Cena narrata",
 					"excerpt": "Una cena raccontata: piatti, storie e paesaggi pugliesi a tavola, in un’esperienza serale intima.",
 					"destination": "Cena narrata",
@@ -1585,6 +1600,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "MICE and team building — Sensory food quiz",
 					"excerpt": "A sensory food quiz for teams and corporate groups: taste, storytelling, and collaboration around the table.",
 					"destination": "MICE & team building",
@@ -1622,6 +1638,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "MICE e team building — Quiz sensoriale",
 					"excerpt": "Quiz sensoriale sul cibo per team e gruppi aziendali: gusto, racconto e collaborazione intorno alla tavola.",
 					"destination": "MICE & team building",
@@ -1660,6 +1677,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Customized experience",
 					"excerpt": "A tailored experience around Apulian food: itinerary, pace, and tastings built together with you.",
 					"destination": "Tailored",
@@ -1697,6 +1715,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Esperienza su misura",
 					"excerpt": "Un’esperienza su misura intorno al cibo pugliese: itinerario, ritmo e degustazioni costruiti insieme a te.",
 					"destination": "Su misura",
@@ -3014,8 +3033,8 @@
 							"filename": "cover-newsletter-ingredient.jpg"
 						}
 					},
-					"tour_title": "Flavia’s tours",
-					"tour_subtitle": "Guided experiences in one Puglia town, among local flavours and encounters",
+					"tour_title": "Tours & experiences",
+					"tour_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters",
 					"tour_cta_label": "See all tours",
 					"featured_tours": [
 						"$ref:tour-polignano",
@@ -3130,8 +3149,8 @@
 							"filename": "cover-newsletter-ingredient.jpg"
 						}
 					},
-					"tour_title": "I tour di Flavia",
-					"tour_subtitle": "Esperienze guidate in un paese della Puglia, tra sapori locali e incontri",
+					"tour_title": "Tour ed esperienze",
+					"tour_subtitle": "Tour guidati ed esperienze su misura in Puglia — sapori, storie e incontri",
 					"tour_cta_label": "Vedi tutti i tour",
 					"featured_tours": [
 						"$ref:tour-polignano",

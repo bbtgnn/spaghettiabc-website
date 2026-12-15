@@ -47,3 +47,5 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0010 — Composable Pages live in a `pages` collection](0010-pages-blocks-composer.md)
 - [0011 — Shared Consent Gate for third-party embeds](0011-consent-gate.md)
 - [0012 — Legal pages are `pages` entries at fixed public slugs](0012-legal-pages.md)
+- 0013 — reserved for [#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87) contact-form ADR (`0013-contact-form-email.md` on that WIP; not in this branch yet)
+- [0014 — Experience rename phase 1 — language without URL churn](0014-experience-rename-phase-one-urls.md) (`proposed`, [#99](https://github.com/bbtgnn/spaghettiabc-website/issues/99))

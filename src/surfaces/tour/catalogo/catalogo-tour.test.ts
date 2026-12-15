@@ -47,14 +47,14 @@ describe("buildCatalogoTour", () => {
 
 	it("assembles intro and empty copy for the locale", () => {
 		const en = buildCatalogoTour([], [], "en");
-		assert.equal(en.intro.title, "Tour catalog");
+		assert.equal(en.intro.title, "Tours & experiences");
 		assert.match(en.intro.lede, /Puglia/);
-		assert.equal(en.empty.message, "No tours yet.");
+		assert.equal(en.empty.message, "No tours or experiences yet.");
 		assert.equal(en.empty.createLabel, "Create one");
 		assert.equal(en.empty.createHref, "/_emdash/admin/content/tours/new");
 
 		const it = buildCatalogoTour([], [], "it");
-		assert.equal(it.intro.title, "Catalogo tour");
+		assert.equal(it.intro.title, "Tour ed esperienze");
 		assert.equal(it.empty.createLabel, "Creane uno");
 	});
 
