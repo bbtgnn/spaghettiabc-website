@@ -5,15 +5,14 @@
  */
 import TourLargeCard from "./tour-large-card.astro";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
-import { entrySlug, tourEntryPath } from "../../../platform/public-routes";
+import { tourEntryPath } from "../../../platform/public-routes";
 
-/** Trial: immersive hover still for Ostuni only (compare against zoom). */
-const OSTUNI_HOVER_SRC = "/tour-hover/ostuni3.jpg";
-const ostuniHoverSrc = (id: string) => {
-	const slug = entrySlug(id);
-	return slug === "ostuni-food-tour" || slug === "tour-enogastronomico-ostuni"
-		? OSTUNI_HOVER_SRC
-		: null;
+type TeaserImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	width?: number;
+	height?: number;
 };
 
 export interface TourTeaserEntry {
@@ -21,13 +20,8 @@ export interface TourTeaserEntry {
 	data: {
 		title: string;
 		excerpt?: string | null;
-		featured_image?: {
-			id: string;
-			src?: string;
-			alt?: string;
-			width?: number;
-			height?: number;
-		} | null;
+		featured_image?: TeaserImage | null;
+		hover_image?: TeaserImage | null;
 	};
 }
 
@@ -68,7 +62,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
-					hoverImageSrc={ostuniHoverSrc(tour.id)}
+					hoverImage={tour.data.hover_image}
 					showCta={showCta}
 					index={index}
 					locale={locale}
@@ -95,7 +89,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 							href={tourHref(tour.id)}
 							title={tour.data.title}
 							image={tour.data.featured_image}
-							hoverImageSrc={ostuniHoverSrc(tour.id)}
+							hoverImage={tour.data.hover_image}
 							compact
 							showCta={showCta}
 							index={FEATURED_COUNT + index}
@@ -117,7 +111,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
-					hoverImageSrc={ostuniHoverSrc(tour.id)}
+					hoverImage={tour.data.hover_image}
 					showCta={showCta}
 					ctaIconOnly
 					index={FEATURED_COUNT + index}

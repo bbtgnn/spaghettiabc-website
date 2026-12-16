@@ -3,28 +3,27 @@ import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { Image } from "emdash/ui";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
 
+type TeaserImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	width?: number;
+	height?: number;
+};
+
 interface Props {
 	href: string;
 	title: string;
 	excerpt?: string | null;
-	image?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-	} | null;
+	image?: TeaserImage | null;
 	/** Compact thumb + title for the secondary rail. */
 	compact?: boolean;
 	/** Corner Discover / arrow CTA (homepage + Catalogo). */
 	showCta?: boolean;
 	/** Arrow-only corner CTA; defaults to compact. Catalogo grid turns this on. */
 	ctaIconOnly?: boolean;
-	/**
-	 * Optional immersive still (public URL). On hover, crossfades over the
-	 * featured panorama — trial wiring for Ostuni only.
-	 */
-	hoverImageSrc?: string | null;
+	/** Optional immersive still; page-turns over the featured image on hover. */
+	hoverImage?: TeaserImage | null;
 	index?: number;
 	locale?: string;
 }
@@ -37,13 +36,15 @@ const {
 	compact = false,
 	showCta = true,
 	ctaIconOnly: ctaIconOnlyProp,
-	hoverImageSrc = null,
+	hoverImage = null,
 	index = 0,
 	locale: localeProp,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const hasHoverSwap = Boolean(hoverImageSrc);
+const hasHoverSwap = Boolean(hoverImage);
 const ctaIconOnly = ctaIconOnlyProp ?? compact;
+const photoWidth = compact ? 480 : 1200;
+const photoHeight = compact ? 480 : 900;
 ---
 
 <article
@@ -60,21 +61,19 @@ const ctaIconOnly = ctaIconOnlyProp ?? compact;
 					<div class="tour-card__frame">
 						<Image
 							image={image}
-							width={compact ? 480 : 1200}
-							height={compact ? 480 : 900}
+							width={photoWidth}
+							height={photoHeight}
 							loading={index < 2 ? "eager" : "lazy"}
 							priority={index < 2}
 							class="tour-card__photo"
 						/>
-						{hasHoverSwap && (
-							<img
-								class="tour-card__photo tour-card__photo--hover"
-								src={hoverImageSrc!}
-								alt=""
-								width={compact ? 480 : 1200}
-								height={compact ? 480 : 900}
+						{hasHoverSwap && hoverImage && (
+							<Image
+								image={hoverImage}
+								width={photoWidth}
+								height={photoHeight}
 								loading="lazy"
-								decoding="async"
+								class="tour-card__photo tour-card__photo--hover"
 								aria-hidden="true"
 							/>
 						)}
