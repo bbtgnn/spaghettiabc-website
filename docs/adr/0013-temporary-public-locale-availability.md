@@ -6,10 +6,10 @@ ADR [0007](0007-bilingual-site.md) keeps the site bilingual in EmDash (EN + IT, 
 
 **Decision:**
 
-- **Public locale availability** is separate from CMS/Astro locale membership: a single public allowlist (`publicLocales`) decides what visitors get (routes, switcher, SEO). Admin and seed stay EN+IT.
-- When a locale is not public, do not serve its content on the public site. Requests under that locale’s prefix (today `/it/...`) **302** to the English equivalent using the ADR 0007 switcher rule inverted: **paired EN entry if known, else EN home `/`**. Prefer 302 while the hide is temporary (not 301).
-- With only one public locale, the language switcher is omitted entirely from Site Chrome (no EN/IT navbar controls). Public SEO lists only public locales (no IT alternates / sitemap entries for a hidden IT).
-- Keep generating `it/` page mirrors; the allowlist + gate hide them. Re-enable by putting `it` back on the allowlist in a dedicated change — do not delete Italian content to hide it.
+- **Public locale availability** is separate from CMS/Astro locale membership: a single public allowlist (`PUBLIC_LOCALES` in `src/platform/public-locales.ts`) decides what visitors get (routes, switcher, SEO). Admin and seed stay EN+IT.
+- When a locale is not public, do not serve its content on the public site. Requests under that locale’s prefix (today `/it/...`) **302** to the English equivalent using the ADR 0007 switcher rule inverted: **paired EN entry if known, else EN home `/`**. Prefer 302 while the hide is temporary (not 301). **Middleware** owns that redirect for every non-public locale path (layouts cannot `Astro.redirect()` under HTML streaming).
+- With only one public locale, the language switcher is omitted entirely from Site Chrome (no EN/IT navbar controls). Public SEO lists only public locales: site-owned sitemap and head hreflang filter via the same allowlist (no IT alternates / sitemap entries for a hidden IT).
+- Keep generating `it/` page mirrors; the allowlist + middleware gate hide them. Re-enable by putting `it` back on the allowlist in a dedicated change — do not delete Italian content to hide it.
 
 **Rejected:**
 
@@ -17,4 +17,5 @@ ADR [0007](0007-bilingual-site.md) keeps the site bilingual in EmDash (EN + IT, 
 - Emptying only the locale page allowlist / stopping `it/` sync as the hide (incomplete; switcher and fixed mirrors still leak IT).
 - Naive `/it` prefix strip for redirects (independent per-locale slugs → wrong EN URLs / 404s).
 - 404 for all `/it/...` (breaks bookmarks and inbound links without a clear equivalent).
+- Redirect from Base/layouts (Astro HTML streaming forbids it; middleware is the sole gate).
 - Scattered one-off patches (hide switcher only, noindex IT, etc.) instead of one public allowlist.
