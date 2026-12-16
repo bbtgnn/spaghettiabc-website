@@ -5,10 +5,10 @@
  * locale root and deeper `/it/...` → paired EN (else `/`).
  */
 import { defineMiddleware } from "astro:middleware";
+import { getTranslations } from "emdash";
 import { locales, type Locale } from "./platform/i18n/ui";
 import { localePath, parseLocalePathPrefix } from "./platform/i18n/utils";
 import { isPublicLocale } from "./platform/public-locales";
-import { emdashLookupTranslations } from "./platform/site-chrome/emdash-lookup-translations";
 import { emdashResolveEntryId } from "./platform/site-chrome/emdash-resolve-entry-id";
 import { hiddenLocaleRedirectTarget } from "./platform/site-chrome/hidden-locale-redirect-target";
 
@@ -36,7 +36,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		currentLocale: parsed.code as Locale,
 		targetLocale: "en",
 		resolveEntryId: emdashResolveEntryId,
-		lookupTranslations: emdashLookupTranslations,
+		lookupTranslations: getTranslations,
 		toLocaleHref: localePath,
 	});
 	return context.redirect(target, 302);

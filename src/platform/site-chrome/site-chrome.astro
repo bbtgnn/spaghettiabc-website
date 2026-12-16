@@ -5,7 +5,7 @@ import {
 	PUBLIC_LOCALES,
 	showPublicLocaleSwitcher,
 } from "../public-locales";
-import { emdashLookupTranslations } from "./emdash-lookup-translations";
+import { getTranslations } from "emdash";
 import { localeSwitchHref } from "./locale-switch-href";
 import type { SiteChromeNavItem } from "./load-frame";
 import LangSwitcher from "./lang-switcher.astro";
@@ -56,7 +56,7 @@ const langLinks = showLangSwitcher
 					targetLocale: code,
 					currentPath,
 					content,
-					lookupTranslations: emdashLookupTranslations,
+					lookupTranslations: getTranslations,
 					toLocaleHref: localePath,
 				}),
 				label: t(locale, code === "en" ? "langEn" : "langIt"),
