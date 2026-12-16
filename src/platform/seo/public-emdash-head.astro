@@ -1,0 +1,110 @@
+---
+/**
+ * Site-owned EmDashHead (overrides emdash/ui EmDashHead in Base).
+ * Vendored from emdash `EmDashHead.astro`: core always emits hreflang for every
+ * Astro i18n locale, so public-locale filtering must happen here (ADR 0013).
+ */
+import type { PublicPageContext, PageMetadataContribution } from "../../../node_modules/emdash/src/plugins/types.ts";
+// @ts-ignore - virtual module
+import virtualConfig from "virtual:emdash/config";
+import {
+	registerJsonLdCspHashes,
+	resolvePageMetadata,
+	renderPageMetadata,
+	type ResolvedPageMetadata,
+} from "../../../node_modules/emdash/src/page/metadata.ts";
+import { renderFragments } from "../../../node_modules/emdash/src/page/fragments.ts";
+import JsonLdScript from "../../../node_modules/emdash/src/components/JsonLdScript.astro";
+import {
+	generateBaseSeoContributions,
+	generateSiteSeoContributions,
+	resolveSeoPanelPage,
+} from "../../../node_modules/emdash/src/page/seo-contributions.ts";
+import { renderSiteIdentity } from "../../../node_modules/emdash/src/page/site-identity.ts";
+import { getPageRuntime } from "../../../node_modules/emdash/src/page/index.ts";
+import { getSiteSettings } from "../../../node_modules/emdash/src/settings/index.ts";
+import { absolutizeMediaUrl } from "../../../node_modules/emdash/src/page/absolute-url.ts";
+import { getHreflangAlternates } from "emdash";
+import { isI18nEnabled } from "emdash";
+import { filterHreflangAlternatesToPublicLocales } from "./filter-hreflang-alternates-to-public-locales.ts";
+
+interface Props {
+	page: PublicPageContext;
+}
+
+const { page } = Astro.props;
+const runtime = getPageRuntime(Astro.locals as Record<string, unknown>);
+
+let metadataHtml = "";
+let siteIdentityHtml = "";
+let fragmentsHtml = "";
+let jsonLdScripts: ResolvedPageMetadata["jsonld"] = [];
+
+if (runtime) {
+	const siteSettings = await getSiteSettings();
+	const siteUrl =
+		page.siteUrl || siteSettings.url || (URL.canParse(page.url) ? new URL(page.url).origin : "");
+
+	const resolvedPage = await resolveSeoPanelPage(page, siteUrl);
+
+	const [pluginContributions, fragments] = await Promise.all([
+		runtime.collectPageMetadata(resolvedPage),
+		runtime.collectPageFragments(resolvedPage),
+	]);
+
+	const defaultOgImage = absolutizeMediaUrl(
+		siteSettings.seo?.defaultOgImage?.url,
+		siteSettings.url,
+		resolvedPage,
+	);
+	const baseContributions: PageMetadataContribution[] = generateBaseSeoContributions(
+		resolvedPage,
+		defaultOgImage,
+	);
+
+	let hreflangContributions: PageMetadataContribution[] = [];
+	if (page.content && isI18nEnabled()) {
+		const alternates = await getHreflangAlternates(page.content.collection, page.content.id, {
+			siteUrl,
+			trailingSlash: virtualConfig?.trailingSlash,
+		});
+		hreflangContributions = filterHreflangAlternatesToPublicLocales(alternates).map((a) => ({
+			kind: "link" as const,
+			rel: "alternate" as const,
+			href: a.href,
+			hreflang: a.hreflang,
+		}));
+	}
+
+	const siteContributions = generateSiteSeoContributions(siteSettings.seo);
+	const stagingContributions: PageMetadataContribution[] = siteSettings.staging
+		? [{ kind: "meta", name: "robots", content: "noindex, nofollow" }]
+		: [];
+	const allContributions = [
+		...stagingContributions,
+		...pluginContributions,
+		...siteContributions,
+		...baseContributions,
+		...hreflangContributions,
+	];
+	const resolved = resolvePageMetadata(allContributions);
+	jsonLdScripts = resolved.jsonld;
+	metadataHtml = renderPageMetadata(resolved, { includeJsonLd: false });
+	siteIdentityHtml = renderSiteIdentity({ favicon: siteSettings.favicon });
+	fragmentsHtml = renderFragments(fragments, "head");
+} else {
+	const baseContributions: PageMetadataContribution[] = generateBaseSeoContributions(page);
+	const resolved = resolvePageMetadata(baseContributions);
+	jsonLdScripts = resolved.jsonld;
+	metadataHtml = renderPageMetadata(resolved, { includeJsonLd: false });
+}
+
+await registerJsonLdCspHashes(virtualConfig.astroCspEnabled === true, () => Astro.csp, jsonLdScripts);
+---
+
+<Fragment set:html={metadataHtml} />
+{
+	jsonLdScripts.map(({ json }) => <JsonLdScript json={json} />)
+}
+<Fragment set:html={siteIdentityHtml} />
+<Fragment set:html={fragmentsHtml} />
