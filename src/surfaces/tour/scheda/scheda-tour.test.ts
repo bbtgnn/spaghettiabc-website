@@ -13,6 +13,7 @@ function tourSource(
 	return {
 		data: {
 			title: "Polignano sensory food tour",
+			slug: null,
 			...overrides,
 		},
 		edit,
