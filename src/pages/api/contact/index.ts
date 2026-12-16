@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { resolveLocale, type Locale } from "../../../platform/i18n/ui.ts";
+import type { Locale } from "../../../platform/i18n/ui.ts";
+import { resolveLocale } from "../../../platform/i18n/utils.ts";
 import {
 	allowContactSubmission,
 	buildContactMailPayload,
