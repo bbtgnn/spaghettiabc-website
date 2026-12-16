@@ -172,6 +172,8 @@ const topicOptions = [
 	}
 
 	.contact-form {
+		--contact-input-height: 2.75rem;
+		--contact-input-radius: calc(var(--contact-input-height) / 4);
 		display: grid;
 		gap: var(--space-4);
 	}
@@ -185,7 +187,15 @@ const topicOptions = [
 		background: #fff;
 		padding: 0.75rem 1rem;
 		border: 1px solid var(--line-strong);
-		border-radius: 9999px;
+		box-sizing: border-box;
+	}
+
+	/* Simple inputs: radius = half of field height. */
+	.contact-form :global(input.field),
+	.contact-form :global(select.field) {
+		height: var(--contact-input-height);
+		padding-block: 0;
+		border-radius: var(--contact-input-radius);
 	}
 
 	.contact-form :global(textarea.field) {
