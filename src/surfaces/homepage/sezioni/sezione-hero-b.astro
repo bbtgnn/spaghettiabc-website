@@ -1,0 +1,190 @@
+---
+/**
+ * Bake-off B hero: Chiara's composed illustrations (desktop + mobile).
+ * Used by `/b` while the production Sezione Hero stays on index.
+ */
+interface Props {
+	title?: string | null;
+	subtitle?: string | null;
+	edit?: {
+		hero_title?: Record<string, unknown>;
+		hero_subtitle?: Record<string, unknown>;
+	};
+}
+
+const { title, subtitle, edit } = Astro.props;
+
+/** Mobile stacked breaks Chiara locked for the bake-off; desktop stays one line. */
+const titleBreaks: Record<string, string[]> = {
+	"Puglia: Beyond the Plate": ["Puglia: Beyond", "the Plate"],
+	"Puglia: oltre il piatto": ["Puglia: oltre", "il piatto"],
+};
+const subtitleBreaks: Record<string, string[]> = {
+	"Culinary Experiences Curated by Flavia Giordano": [
+		"Culinary experiences",
+		"curated by Flavia Giordano",
+	],
+	"Esperienze culinarie a cura di Flavia Giordano": [
+		"Esperienze culinarie",
+		"a cura di Flavia Giordano",
+	],
+};
+
+const titleLines = (title && titleBreaks[title]) || (title ? [title] : []);
+const subtitleLines =
+	(subtitle && subtitleBreaks[subtitle]) || (subtitle ? [subtitle] : []);
+---
+
+<section class="hero-b" aria-labelledby="hero-b-title">
+	<div class="hero-b__stage">
+		<picture>
+			<source
+				media="(max-width: 424px)"
+				srcset="/illustrations/hero-mobile.svg?v=9"
+				width="483"
+				height="446"
+			/>
+			<img
+				class="hero-b__art"
+				src="/illustrations/hero-desktop.svg?v=9"
+				alt=""
+				width="1389"
+				height="814"
+				decoding="async"
+				fetchpriority="high"
+			/>
+		</picture>
+	</div>
+	<div class="hero-b__copy">
+		<h1 class="type-hero hero-b__title" id="hero-b-title" {...edit?.hero_title}>
+			{
+				titleLines.map((line, i) => (
+					<>
+						{i > 0 && " "}
+						<span class="hero-b__line">{line}</span>
+					</>
+				))
+			}
+		</h1>
+		{
+			subtitleLines.length > 0 && (
+				<p class="type-lead hero-b__lede" {...edit?.hero_subtitle}>
+					{subtitleLines.map((line, i) => (
+						<>
+							{i > 0 && " "}
+							<span class="hero-b__line">{line}</span>
+						</>
+					))}
+				</p>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.hero-b {
+		padding-block: 1.5rem 4rem;
+		padding-inline: var(--gutter);
+	}
+
+	.hero-b + :global(.section-ornament) {
+		margin-top: 1.25rem;
+	}
+
+	.hero-b__stage {
+		width: min(100%, 54rem);
+		margin-inline: auto;
+	}
+
+	.hero-b__art {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-width: none;
+	}
+
+	.hero-b__copy {
+		margin-top: 1rem;
+		text-align: center;
+		width: max-content;
+		max-width: 100%;
+		margin-inline: auto;
+	}
+
+	.hero-b__title {
+		white-space: nowrap;
+		font-size: clamp(1.65rem, 4.5vw, 3.75rem);
+		line-height: 1.05;
+	}
+
+	.hero-b__lede {
+		margin-top: 0.85rem;
+		margin-inline: auto;
+		max-width: none;
+		white-space: nowrap;
+		font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+		color: var(--ink);
+	}
+
+	.hero-b__line {
+		display: inline;
+	}
+
+	/* Mobile L (DevTools) = 425px — from there up, desktop hero + single-line copy */
+	@media (max-width: 424px) {
+		.hero-b {
+			/*
+			 * Stage breaks out of the gutter (and a bit past) on both sides.
+			 * overflow-x: clip keeps that bleed from widening the page / shifting
+			 * the navbar — that was the side-scroll regression.
+			 */
+			--hero-b-bleed: 4vw;
+			/* Frame 6 arch left edge ≈ 68.19 in a 483-wide viewBox */
+			--hero-b-arch-inset: calc(
+				(68.19 / 483) *
+					(100% + 2 * var(--gutter) + 2 * var(--hero-b-bleed)) -
+					var(--gutter) - var(--hero-b-bleed)
+			);
+			overflow-x: clip;
+			padding-inline: var(--gutter);
+		}
+
+		.hero-b__stage {
+			width: calc(100% + 2 * var(--gutter) + 2 * var(--hero-b-bleed));
+			max-width: none;
+			margin-inline-start: calc(-1 * var(--gutter) - var(--hero-b-bleed));
+		}
+
+		.hero-b__art {
+			width: 100%;
+			max-width: none;
+		}
+
+		.hero-b__copy {
+			width: 100%;
+			max-width: none;
+			margin-inline: 0;
+			/* Title starts under the photo arch, past the left nodi */
+			padding-inline-start: max(0px, var(--hero-b-arch-inset));
+			text-align: left;
+		}
+
+		.hero-b__title {
+			white-space: normal;
+			font-size: clamp(2.85rem, 15vw, 3.65rem);
+			line-height: 1.04;
+		}
+
+		.hero-b__lede {
+			margin-inline: 0;
+			padding-inline: 0;
+			white-space: normal;
+			font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+			line-height: 1.3;
+		}
+
+		.hero-b__line {
+			display: block;
+		}
+	}
+</style>
