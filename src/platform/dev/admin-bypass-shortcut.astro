@@ -1,0 +1,39 @@
+---
+/**
+ * Temporary local-only shortcut into EmDash admin via setup/dev-bypass.
+ * Remove when the site no longer needs day-to-day CMS hopping.
+ */
+const href = "/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin";
+---
+
+<a class="admin-bypass-shortcut" href={href}>Admin</a>
+
+<style>
+	.admin-bypass-shortcut {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 10000;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--ink, #101010);
+		background: var(--accent, #c43c2c);
+		color: var(--accent-ink, #fff);
+		font-family: var(--font-ui, "Fira Sans", sans-serif);
+		font-size: var(--font-ui-size, 0.6875rem);
+		font-weight: 600;
+		letter-spacing: var(--font-ui-tracking-btn, 0.03em);
+		text-decoration: none;
+		text-transform: uppercase;
+		box-shadow: 0 0.35rem 1rem color-mix(in oklab, var(--ink, #101010) 22%, transparent);
+	}
+
+	.admin-bypass-shortcut:hover,
+	.admin-bypass-shortcut:focus-visible {
+		background: color-mix(in oklab, var(--accent, #c43c2c) 82%, var(--ink, #101010));
+		outline: 2px solid var(--ink, #101010);
+		outline-offset: 2px;
+	}
+</style>
