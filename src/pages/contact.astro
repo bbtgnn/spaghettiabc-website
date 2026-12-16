@@ -86,7 +86,7 @@ const introProse = intro.filter(
 				/>
 			</div>
 			<div class="contact-page__illust" aria-hidden="true">
-				{/* Mobile S → tablet: metà; desktop (≥900px): full transparent */}
+				{/* Below laptop: metà (or full from 900px in one column); ≥1024px: full beside copy */}
 				<picture>
 					<source
 						media="(min-width: 900px)"
@@ -152,8 +152,8 @@ const introProse = intro.filter(
 
 	.contact-page__illust {
 		width: min(100%, 40rem);
-		justify-self: end;
-		/* Mobile: illustration above Contact title. */
+		justify-self: center;
+		/* Below laptop: single column, illustration above Contact. */
 		order: -1;
 	}
 
@@ -169,26 +169,23 @@ const introProse = intro.filter(
 		padding-block: var(--space-4) 0;
 	}
 
-	/* From 600px: copy left, illustration right. */
-	@media (min-width: 600px) {
+	@media (min-width: 900px) {
+		.contact-page {
+			padding-block-start: var(--space-7);
+		}
+	}
+
+	/* Laptop → desktop only: copy left, illustration right. */
+	@media (min-width: 1024px) {
 		.contact-page__masthead {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-			gap: var(--space-5);
+			gap: var(--space-6);
 			align-items: start;
 		}
 
 		.contact-page__illust {
 			order: 0;
-		}
-	}
-
-	@media (min-width: 900px) {
-		.contact-page {
-			padding-block-start: var(--space-7);
-		}
-
-		.contact-page__masthead {
-			gap: var(--space-6);
+			justify-self: end;
 		}
 	}
 </style>
