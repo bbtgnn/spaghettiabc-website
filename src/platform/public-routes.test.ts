@@ -6,6 +6,7 @@ import {
 	entrySlug,
 	legalPagePath,
 	LEGAL_PAGE_SLUGS,
+	matchPublicContentPath,
 	tourEntryPath,
 	toursCatalogPath,
 	trainingPath,
@@ -41,5 +42,26 @@ describe("call-site path helpers", () => {
 	it("keeps libri empty-slug fallthrough (no books hub)", () => {
 		assert.equal(bookEntryPath(""), "");
 		assert.equal(contentPublicPath("libri", null), "");
+	});
+});
+
+describe("matchPublicContentPath", () => {
+	it("matches entry routes and ignores catalogs/home/reserved", () => {
+		assert.deepEqual(matchPublicContentPath("/tours/polignano/"), {
+			collection: "tours",
+			slug: "polignano",
+		});
+		assert.deepEqual(matchPublicContentPath("/books/puglia"), {
+			collection: "libri",
+			slug: "puglia",
+		});
+		assert.deepEqual(matchPublicContentPath("/training/"), {
+			collection: "pages",
+			slug: "training",
+		});
+		assert.equal(matchPublicContentPath("/"), null);
+		assert.equal(matchPublicContentPath("/tours"), null);
+		assert.equal(matchPublicContentPath("/tours/"), null);
+		assert.equal(matchPublicContentPath("/api"), null);
 	});
 });

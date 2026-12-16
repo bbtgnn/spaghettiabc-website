@@ -93,6 +93,43 @@ export function contentPublicPath(
 	return route.path(s);
 }
 
+export type PublicContentRef = {
+	collection: string;
+	slug: string;
+};
+
+/** Normalize to a leading slash, no trailing slash (except `/`). */
+function normalizePublicPathname(pathname: string): string {
+	const withLead = pathname.startsWith("/") ? pathname : `/${pathname}`;
+	if (withLead.length > 1 && withLead.endsWith("/")) {
+		return withLead.slice(0, -1);
+	}
+	return withLead || "/";
+}
+
+/**
+ * Inverse of entry {@link contentPublicPath}: locale-stripped pathname →
+ * collection + slug when the path is an entry URL (not home/catalog/hub).
+ */
+export function matchPublicContentPath(
+	pathname: string,
+): PublicContentRef | null {
+	const path = normalizePublicPathname(pathname);
+
+	const tour = /^\/tours\/([^/]+)$/.exec(path);
+	if (tour?.[1]) return { collection: "tours", slug: tour[1] };
+
+	const book = /^\/books\/([^/]+)$/.exec(path);
+	if (book?.[1]) return { collection: "libri", slug: book[1] };
+
+	const page = /^\/([^/]+)$/.exec(path);
+	if (page?.[1] && !RESERVED_ROOT_SEGMENTS.has(page[1])) {
+		return { collection: "pages", slug: page[1] };
+	}
+
+	return null;
+}
+
 /** Catalogo Tour index path (no leading slash; pass through `localePath`). */
 export function toursCatalogPath(): string {
 	return contentPublicPath("tours", "");

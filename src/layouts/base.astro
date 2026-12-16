@@ -4,10 +4,7 @@ import { createPublicPageContext } from "emdash/page";
 import SiteChrome from "../platform/site-chrome/site-chrome.astro";
 import SiteFooter from "../platform/site-chrome/site-footer.astro";
 import { localePath, resolveLocale, t } from "../platform/i18n/utils";
-import { isPublicLocale } from "../platform/public-locales";
 import PublicEmDashHead from "../platform/seo/public-emdash-head.astro";
-import { emdashLookupTranslations } from "../platform/site-chrome/emdash-lookup-translations";
-import { localeSwitchHref } from "../platform/site-chrome/locale-switch-href";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/consent";
 import {
 	loadSiteChromeFrame,
@@ -46,18 +43,8 @@ const {
 } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 
-// ADR 0013: non-public locales 302 to paired EN entry, else EN home.
-if (!isPublicLocale(locale)) {
-	const target = await localeSwitchHref({
-		currentLocale: locale,
-		targetLocale: "en",
-		currentPath: Astro.url.pathname,
-		content,
-		lookupTranslations: emdashLookupTranslations,
-		toLocaleHref: localePath,
-	});
-	return Astro.redirect(target, 302);
-}
+// Non-public locale requests never reach Base: middleware 302s first
+// (Astro.redirect from a layout throws ResponseSentError under streaming).
 
 const chromeFrame =
 	chromeFrameProp ??

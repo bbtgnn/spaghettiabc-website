@@ -84,13 +84,15 @@ Settled **2026-12-14** (user accepted all Round 4 recommendations). Redirect tar
 
 **2026-12-14:** Map `/it/...` → English by the **ADR 0007** pairing rule inverted: resolve the **paired EN entry**, else EN home `/`. Do **not** naively strip the `/it` prefix.
 
-## Q14 — `publicLocales` single source; Base/shell early redirect + middleware safety net
+## Q14 — `publicLocales` single source; middleware redirect gate (not Base)
 
 **2026-12-14:**
 
 - One **`publicLocales`** allowlist as the single source of truth, plus a shared helper for callers.
 - **Early redirect** in Base/shell when content context is available for pairing (ADR 0007 inverted).
 - **Safety-net middleware** redirects to EN home `/` when there is no content context for pairing.
+
+**2026-12-16 (amend):** Astro HTML streaming forbids `Astro.redirect()` from layouts (`ResponseSentError`). The public gate is **middleware only**: resolve paired EN via path→entry + `localeSwitchHref`, else `/`. Base no longer redirects.
 
 ## Q15 — Draft ADR first; code after Giovanni ok (or explicit proceed-in-parallel)
 
