@@ -1,5 +1,4 @@
 ---
-import { Image } from "emdash/ui";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { trainingPath } from "../../../platform/public-routes";
@@ -28,7 +27,6 @@ const {
 	title,
 	subtitle,
 	ctaLabel,
-	image,
 	locale: localeProp,
 	edit,
 } = Astro.props;
@@ -37,29 +35,8 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const trainingHref = localePath(locale, trainingPath());
 ---
 
-<section class="shell section sezione-formazione sezione-formazione--flip">
-	<div class="rule" data-reveal="line" />
+<section class="shell section sezione-formazione">
 	<div class="sezione-formazione__layout">
-		<a
-			href={trainingHref}
-			class="sezione-formazione__media"
-			data-reveal="mask"
-			aria-label={title ?? t(locale, "trainingEmptyTitle")}
-		>
-			{
-				image ? (
-					<div {...edit?.training_image}>
-						<Image image={image} />
-					</div>
-				) : (
-					<div
-						class="sezione-formazione__placeholder"
-						aria-hidden="true"
-						{...edit?.training_image}
-					/>
-				)
-			}
-		</a>
 		<div class="sezione-formazione__copy" data-reveal>
 			{
 				title && (
@@ -88,12 +65,27 @@ const trainingHref = localePath(locale, trainingPath());
 				)
 			}
 		</div>
+		<a
+			href={trainingHref}
+			class="sezione-formazione__media sezione-formazione__media--illust"
+			data-reveal="mask"
+			aria-label={title ?? t(locale, "trainingEmptyTitle")}
+		>
+			<img
+				class="sezione-formazione__illust"
+				src="/illustrations/festa_patronale_tavola.svg"
+				alt=""
+				width="932"
+				height="438"
+				decoding="async"
+			/>
+		</a>
 	</div>
 </section>
 
 <style>
 	.sezione-formazione__layout {
-		margin-top: 2.5rem;
+		margin-top: 0;
 		display: grid;
 		gap: 2.5rem;
 		align-items: center;
@@ -101,16 +93,9 @@ const trainingHref = localePath(locale, trainingPath());
 
 	@media (min-width: 900px) {
 		.sezione-formazione__layout {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			gap: 3rem;
-		}
-
-		.sezione-formazione--flip .sezione-formazione__media {
-			order: 2;
-		}
-
-		.sezione-formazione--flip .sezione-formazione__copy {
-			order: 1;
+			align-items: center;
 		}
 	}
 
@@ -120,26 +105,26 @@ const trainingHref = localePath(locale, trainingPath());
 		background: var(--surface);
 	}
 
-	.sezione-formazione__media :global(img),
-	.sezione-formazione__placeholder {
+	.sezione-formazione__media--illust {
+		background: transparent;
+		overflow: visible;
+	}
+
+	.sezione-formazione__illust {
+		display: block;
 		width: 100%;
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
+		height: auto;
 		transition: transform 1100ms var(--ease-out-expo);
 	}
 
-	.sezione-formazione__placeholder {
-		background: var(--surface-strong);
-	}
-
-	.sezione-formazione__media:hover :global(img) {
-		transform: scale(1.04);
+	.sezione-formazione__media--illust:hover .sezione-formazione__illust {
+		transform: scale(1.03);
 	}
 
 	.sezione-formazione__copy {
 		display: grid;
 		gap: 1.25rem;
-		align-content: start;
+		align-content: center;
 	}
 
 	.sezione-formazione__copy .type-lead {
