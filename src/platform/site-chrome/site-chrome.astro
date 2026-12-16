@@ -1,11 +1,11 @@
 ---
-import { getTranslations } from "emdash";
 import { type Locale } from "../i18n/ui";
 import { localePath, resolveLocale, t } from "../i18n/utils";
 import {
 	PUBLIC_LOCALES,
 	showPublicLocaleSwitcher,
 } from "../public-locales";
+import { emdashLookupTranslations } from "./emdash-lookup-translations";
 import { localeSwitchHref } from "./locale-switch-href";
 import type { SiteChromeNavItem } from "./load-frame";
 import LangSwitcher from "./lang-switcher.astro";
@@ -56,13 +56,7 @@ const langLinks = showLangSwitcher
 					targetLocale: code,
 					currentPath,
 					content,
-					lookupTranslations: async (collection, id) => {
-						const { translations, error } = await getTranslations(
-							collection,
-							id,
-						);
-						return { translations, error };
-					},
+					lookupTranslations: emdashLookupTranslations,
 					toLocaleHref: localePath,
 				}),
 				label: t(locale, code === "en" ? "langEn" : "langIt"),

@@ -4,18 +4,19 @@
  * so Base can 302 to the paired EN entry when content context exists.
  */
 import { defineMiddleware } from "astro:middleware";
+import { parseLocalePathPrefix } from "./platform/i18n/utils";
 import { isPublicLocale } from "./platform/public-locales";
 
 export const onRequest = defineMiddleware((context, next) => {
-	const { pathname } = context.url;
-	const match = pathname.match(/^\/([a-z]{2})(\/|$)/i);
-	if (!match) return next();
+	// anyTwoLetter: unknown roots like `/fr` still 302 → `/` (pre-DRY behaviour).
+	const parsed = parseLocalePathPrefix(context.url.pathname, {
+		anyTwoLetter: true,
+	});
+	if (!parsed) return next();
 
-	const code = match[1].toLowerCase();
-	if (isPublicLocale(code)) return next();
+	if (isPublicLocale(parsed.code)) return next();
 
-	const rest = pathname.slice(match[0].length);
-	const isLocaleRoot = rest === "" || rest === "/";
+	const isLocaleRoot = parsed.rest === "" || parsed.rest === "/";
 	if (isLocaleRoot) {
 		return context.redirect("/", 302);
 	}
