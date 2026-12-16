@@ -1,5 +1,5 @@
 import { getEmDashEntry } from "emdash";
-import type { ResolveEntryId } from "./hidden-locale-redirect-target.ts";
+import type { ResolveEntryId } from "../public-locale-availability";
 
 /** Live EmDash adapter: slug → database id for hidden-locale pairing. */
 export const emdashResolveEntryId: ResolveEntryId = async (

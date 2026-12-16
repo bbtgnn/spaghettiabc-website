@@ -9,7 +9,7 @@ import { getI18nConfig, isI18nEnabled } from "emdash";
 // @ts-expect-error — virtual module provided by the EmDash Astro integration
 import virtualConfig from "virtual:emdash/config";
 
-import { filterSitemapEntriesToPublicLocales } from "../platform/seo/filter-sitemap-entries-to-public-locales.ts";
+import { projectSitemapEntries } from "../platform/public-locale-availability";
 import {
 	buildSeoImageUrl,
 	getPublicSiteUrl,
@@ -74,7 +74,7 @@ export const GET: APIRoute = async ({ params, locals, url }) => {
 		const i18nConfig = getI18nConfig();
 
 		type Entry = (typeof col.entries)[number];
-		const pageEntries = filterSitemapEntriesToPublicLocales(col.entries);
+		const pageEntries = projectSitemapEntries(col.entries);
 		const groups = new Map<string, Entry[]>();
 		const ungrouped: Entry[] = [];
 		for (const entry of pageEntries) {
@@ -88,7 +88,7 @@ export const GET: APIRoute = async ({ params, locals, url }) => {
 		}
 
 		const alternatesByGroup = new Map<string, Entry[]>();
-		const all = filterSitemapEntriesToPublicLocales([
+		const all = projectSitemapEntries([
 			...col.entries,
 			...col.translations,
 		]).toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));

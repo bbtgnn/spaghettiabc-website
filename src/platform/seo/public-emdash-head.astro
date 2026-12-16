@@ -26,7 +26,7 @@ import { getSiteSettings } from "../../../node_modules/emdash/src/settings/index
 import { absolutizeMediaUrl } from "../../../node_modules/emdash/src/page/absolute-url.ts";
 import { getHreflangAlternates } from "emdash";
 import { isI18nEnabled } from "emdash";
-import { filterHreflangAlternatesToPublicLocales } from "./filter-hreflang-alternates-to-public-locales.ts";
+import { projectHreflangAlternates } from "../public-locale-availability";
 
 interface Props {
 	page: PublicPageContext;
@@ -68,7 +68,7 @@ if (runtime) {
 			siteUrl,
 			trailingSlash: virtualConfig?.trailingSlash,
 		});
-		hreflangContributions = filterHreflangAlternatesToPublicLocales(alternates).map((a) => ({
+		hreflangContributions = projectHreflangAlternates(alternates).map((a) => ({
 			kind: "link" as const,
 			rel: "alternate" as const,
 			href: a.href,

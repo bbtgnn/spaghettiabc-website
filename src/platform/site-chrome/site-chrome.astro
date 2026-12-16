@@ -1,10 +1,7 @@
 ---
 import { type Locale } from "../i18n/ui";
 import { localePath, resolveLocale, t } from "../i18n/utils";
-import {
-	PUBLIC_LOCALES,
-	showPublicLocaleSwitcher,
-} from "../public-locales";
+import { localeSwitcherPolicy } from "../public-locale-availability";
 import { getTranslations } from "emdash";
 import { localeSwitchHref } from "./locale-switch-href";
 import type { SiteChromeNavItem } from "./load-frame";
@@ -46,25 +43,27 @@ const langFlagSrc: Record<Locale, string> = {
 	it: "/flags/it.svg",
 };
 
-const showLangSwitcher = showPublicLocaleSwitcher();
-const langLinks = showLangSwitcher
-	? await Promise.all(
-			PUBLIC_LOCALES.map(async (code) => ({
-				code,
-				href: await localeSwitchHref({
-					currentLocale: locale,
-					targetLocale: code,
-					currentPath,
-					content,
-					lookupTranslations: getTranslations,
-					toLocaleHref: localePath,
-				}),
-				label: t(locale, code === "en" ? "langEn" : "langIt"),
-				flagSrc: langFlagSrc[code as Locale],
-				current: code === locale,
-			})),
-		)
-	: [];
+const switcher = localeSwitcherPolicy();
+const showLangSwitcher = switcher.kind === "show";
+const langLinks =
+	switcher.kind === "show"
+		? await Promise.all(
+				switcher.locales.map(async (code) => ({
+					code,
+					href: await localeSwitchHref({
+						currentLocale: locale,
+						targetLocale: code,
+						currentPath,
+						content,
+						lookupTranslations: getTranslations,
+						toLocaleHref: localePath,
+					}),
+					label: t(locale, code === "en" ? "langEn" : "langIt"),
+					flagSrc: langFlagSrc[code as Locale],
+					current: code === locale,
+				})),
+			)
+		: [];
 
 ---
 
