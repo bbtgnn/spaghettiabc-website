@@ -22,7 +22,8 @@ export type TourCtaSource = {
 export function resolveTourCtaCard(
 	source: TourCtaSource | null | undefined,
 ): TourCtaCard | undefined {
-	const title = source?.data.tour_cta_title?.trim();
+	if (!source) return undefined;
+	const title = source.data.tour_cta_title?.trim();
 	if (!title) return undefined;
 	return {
 		title,
