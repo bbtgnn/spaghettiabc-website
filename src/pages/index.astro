@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/base.astro";
+import SectionOrnament from "../surfaces/homepage/section-ornament.astro";
 import SezioneDicono from "../surfaces/homepage/sezioni/sezione-dicono.astro";
 import SezioneFormazione from "../surfaces/homepage/sezioni/sezione-formazione.astro";
 import SezioneHero from "../surfaces/homepage/sezioni/sezione-hero.astro";
@@ -60,10 +61,15 @@ const pageDescription = homepage?.seo.description ?? siteTagline;
 		homepage ? (
 			<>
 				<SezioneHero {...homepage.hero} />
+				<SectionOrnament name="pomodori-foglie" />
 				<SezioneTour {...homepage.tour} />
+				<SectionOrnament name="nodi" />
 				<SezioneLibro {...homepage.libro} />
+				<SectionOrnament name="pesci" />
 				<SezioneFormazione {...homepage.formazione} />
+				<SectionOrnament name="pomodori-foglie" />
 				<SezioneDicono {...homepage.dicono} />
+				<SectionOrnament name="mandarini" />
 				<SezioneNewsletter {...homepage.newsletter} />
 			</>
 		) : (

@@ -512,9 +512,54 @@ html[data-shell="site"] {
 	}
 
 	/* Homepage Sezione blocks — padding lives here because Astro scoped page
-	   styles do not pierce Sezione modules. */
-	.shell.section {
-		padding-block: 0 2.5rem;
+	   styles do not pierce Sezione modules. Split so SectionOrnament sits mid-gap.
+	   Override --section-pad-block (or -start/-end) on the section root. */
+	.shell.section,
+	.sezione-newsletter {
+		--section-pad-block: 6rem;
+		padding-block: var(--section-pad-block-start, var(--section-pad-block))
+			var(--section-pad-block-end, var(--section-pad-block));
+	}
+
+	/* Section divider — ornament with hairlines to each side (replaces section rules). */
+	.section-ornament {
+		--section-ornament-px: clamp(0.0132rem, 0.0489vw, 0.0245rem);
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		width: 100%;
+		max-width: var(--shell);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+		pointer-events: none;
+	}
+
+	.sezione-hero + .section-ornament {
+		margin-top: 1.25rem;
+	}
+
+	.section-ornament::before,
+	.section-ornament::after {
+		content: "";
+		flex: 1 1 0;
+		height: 1px;
+		min-width: 1.5rem;
+		background: var(--line);
+	}
+
+	.section-ornament__img {
+		display: block;
+		flex: 0 0 auto;
+		width: calc(
+			var(--section-ornament-design-width) * var(--section-ornament-px)
+		);
+		height: auto;
+		max-width: min(
+			100%,
+			calc(
+				var(--section-ornament-design-width) * var(--section-ornament-px)
+			)
+		);
 	}
 
 	/* Shared edge fade for horizontal rails (tour secondary + review strip). */

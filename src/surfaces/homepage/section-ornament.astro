@@ -1,0 +1,47 @@
+---
+/**
+ * Decorative section divider. Pass the ornament id — WebP from
+ * `npm run assets:illustrations-webp` (masters in illustrations/source/).
+ * Size follows SVG export proportions (shared density in the convert script).
+ */
+import mandarini from "/src/assets/illustrations/mandarini.webp";
+import nodi from "/src/assets/illustrations/nodi.webp";
+import pesci from "/src/assets/illustrations/pesci.webp";
+import pomodoriFoglie from "/src/assets/illustrations/pomodori-foglie.webp";
+
+const ornaments = {
+	mandarini,
+	nodi,
+	pesci,
+	"pomodori-foglie": pomodoriFoglie,
+} as const;
+
+/** Must match convert-illustration-webp ORNAMENT_DENSITY (scale is baked into WebP width). */
+const ORNAMENT_DENSITY = 3;
+
+type OrnamentName = keyof typeof ornaments;
+
+interface Props {
+	name: OrnamentName;
+}
+
+const { name } = Astro.props;
+const asset = ornaments[name];
+const designWidth = asset.width / ORNAMENT_DENSITY;
+---
+
+<div
+	class="section-ornament"
+	style={`--section-ornament-design-width: ${designWidth}`}
+	aria-hidden="true"
+>
+	<img
+		class="section-ornament__img"
+		src={asset.src}
+		alt=""
+		width={asset.width}
+		height={asset.height}
+		loading="lazy"
+		decoding="async"
+	/>
+</div>
