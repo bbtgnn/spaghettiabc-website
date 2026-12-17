@@ -377,11 +377,6 @@
 					"translatable": false
 				},
 				{
-					"slug": "hero_image",
-					"label": "Immagine",
-					"type": "image"
-				},
-				{
 					"slug": "hero_title",
 					"label": "Titolo",
 					"type": "string",
@@ -3066,13 +3061,6 @@
 				"data": {
 					"hero_title": "Puglia: Beyond the Plate",
 					"hero_subtitle": "Culinary Experiences Curated by Flavia Giordano",
-					"hero_image": {
-						"$media": {
-							"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/cover-newsletter-ingredient.jpg",
-							"alt": "Ingredients and oil — Spaghetti ABC homepage hero",
-							"filename": "cover-newsletter-ingredient.jpg"
-						}
-					},
 					"tour_title": "Tours & experiences",
 					"tour_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters",
 					"tour_cta_label": "See all tours",
@@ -3182,13 +3170,6 @@
 				"data": {
 					"hero_title": "Puglia: oltre il piatto",
 					"hero_subtitle": "Esperienze culinarie a cura di Flavia Giordano",
-					"hero_image": {
-						"$media": {
-							"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/cover-newsletter-ingredient.jpg",
-							"alt": "Ingredienti e olio — hero homepage Spaghetti ABC",
-							"filename": "cover-newsletter-ingredient.jpg"
-						}
-					},
 					"tour_title": "Tour ed esperienze",
 					"tour_subtitle": "Tour guidati ed esperienze su misura in Puglia — sapori, storie e incontri",
 					"tour_cta_label": "Vedi tutti i tour",
