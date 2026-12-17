@@ -1,0 +1,43 @@
+---
+/**
+ * Decorative section divider. Pass the ornament id — WebP from
+ * `npm run assets:hero-webp` (masters in illustrations/source/).
+ */
+import mandarini from "/src/assets/illustrations/mandarini.webp";
+import nodi from "/src/assets/illustrations/nodi.webp";
+import pesci from "/src/assets/illustrations/pesci.webp";
+import pomodoriFoglie from "/src/assets/illustrations/pomodori-foglie.webp";
+
+const ornaments = {
+	mandarini,
+	nodi,
+	pesci,
+	"pomodori-foglie": pomodoriFoglie,
+} as const;
+
+type OrnamentName = keyof typeof ornaments;
+
+interface Props {
+	name: OrnamentName;
+}
+
+const { name } = Astro.props;
+const asset = ornaments[name];
+const ratio = asset.height / asset.width;
+---
+
+<div
+	class="section-ornament"
+	style={`--section-ornament-ratio: ${ratio}`}
+	aria-hidden="true"
+>
+	<img
+		class="section-ornament__img"
+		src={asset.src}
+		alt=""
+		width={asset.width}
+		height={asset.height}
+		loading="lazy"
+		decoding="async"
+	/>
+</div>

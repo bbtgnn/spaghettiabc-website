@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 /**
- * One-shot: rasterize homepage hero SVGs → WebP for `astro:assets`.
+ * Rasterize illustration SVGs → WebP for `astro:assets`.
  *
- * Sources (edit these, then re-run): src/assets/illustrations/source/hero-{desktop,mobile}.svg
- * Outputs (imported by sezione-hero): src/assets/illustrations/hero-{desktop,mobile}.webp
+ * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
+ * Outputs (imported by hero / SectionOrnament): src/assets/illustrations/*.webp
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
- * run this conversion. Re-run after Chiara drops new Frame 5/6 masters.
+ * run this conversion. Re-run after Chiara drops new masters.
  *
- * Widths (CSS layout × 2x, SVG is vector so higher than viewBox is fine):
- *   desktop — max stage is 54rem (864px) → 1728
- *   mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
+ * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
+ *   hero-desktop — max stage is 54rem (864px) → 1728
+ *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
+ *   ornaments    — section ornament long edge ≤11.7rem (~187px) → 720
  *
  * Usage: npm run assets:hero-webp
  * Env:   HERO_WEBP_QUALITY (default 82), HERO_WEBP_EFFORT (default 6)
@@ -31,6 +32,10 @@ const effort = Number(process.env.HERO_WEBP_EFFORT) || 6;
 const jobs = [
 	{ name: "hero-desktop", width: 1728 },
 	{ name: "hero-mobile", width: 1000 },
+	{ name: "mandarini", width: 720 },
+	{ name: "nodi", width: 720 },
+	{ name: "pesci", width: 720 },
+	{ name: "pomodori-foglie", width: 720 },
 ];
 
 function fmtBytes(n) {
