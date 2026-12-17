@@ -1,0 +1,40 @@
+---
+import { Image } from "emdash/ui";
+import type { PageContentEditorialImageBlock } from "../../../emdash-env";
+
+type Props = {
+	image: PageContentEditorialImageBlock["image"];
+	caption?: string | null;
+	frameless?: boolean | null;
+	class?: string;
+	frameClass?: string;
+	id?: string;
+};
+
+const {
+	image,
+	caption,
+	frameless,
+	class: className,
+	frameClass,
+	id,
+} = Astro.props;
+const captionText = caption?.trim();
+---
+
+<figure class:list={["editorial-media", className]} id={id}>
+	<div
+		class:list={[
+			"editorial-media__frame",
+			frameless === true && "editorial-media__frame--frameless",
+			frameClass,
+		]}
+	>
+		<Image image={image} />
+	</div>
+	{
+		captionText && (
+			<figcaption class="editorial-media__caption">{captionText}</figcaption>
+		)
+	}
+</figure>

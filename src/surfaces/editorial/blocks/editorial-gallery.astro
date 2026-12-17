@@ -1,6 +1,7 @@
 ---
-import { Image, type BlockComponentProps } from "emdash/ui";
+import { type BlockComponentProps } from "emdash/ui";
 import type { PageContentEditorialGalleryBlock } from "../../../../emdash-env";
+import EditorialMedia from "../editorial-media.astro";
 
 type Props = BlockComponentProps<PageContentEditorialGalleryBlock>;
 
@@ -26,17 +27,15 @@ const images = Array.isArray(value.images) ? value.images : [];
 			<ul class="editorial-gallery__grid" role="list">
 				{images.map((row) => {
 					if (!row?.image?.id) return null;
-					const caption = row.caption?.trim();
 					return (
 						<li class="editorial-gallery__item">
-							<figure class="editorial-gallery__figure editorial-media">
-								<div class="editorial-gallery__frame editorial-media__frame">
-									<Image image={row.image} />
-								</div>
-								{caption && (
-									<figcaption class="editorial-media__caption">{caption}</figcaption>
-								)}
-							</figure>
+							<EditorialMedia
+								class="editorial-gallery__figure"
+								frameClass="editorial-gallery__frame"
+								image={row.image}
+								caption={row.caption}
+								frameless={row.frameless}
+							/>
 						</li>
 					);
 				})}
@@ -71,11 +70,11 @@ const images = Array.isArray(value.images) ? value.images : [];
 		min-width: 0;
 	}
 
-	.editorial-gallery__figure {
+	.editorial-gallery :global(.editorial-gallery__figure) {
 		height: 100%;
 	}
 
-	.editorial-gallery__frame :global(img) {
+	.editorial-gallery :global(.editorial-gallery__frame img) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}

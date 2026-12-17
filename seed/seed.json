@@ -120,6 +120,11 @@
 							"type": "string"
 						},
 						{
+							"slug": "frameless",
+							"label": "Immagine senza cornice",
+							"type": "boolean"
+						},
+						{
 							"slug": "image_first",
 							"label": "Immagine per prima",
 							"type": "boolean"
@@ -154,6 +159,11 @@
 							"slug": "image_caption",
 							"label": "Didascalia",
 							"type": "string"
+						},
+						{
+							"slug": "frameless",
+							"label": "Immagine senza cornice",
+							"type": "boolean"
 						},
 						{
 							"slug": "anchor_id",
@@ -197,6 +207,11 @@
 										"slug": "caption",
 										"label": "Didascalia",
 										"type": "string"
+									},
+									{
+										"slug": "frameless",
+										"label": "Immagine senza cornice",
+										"type": "boolean"
 									}
 								]
 							}

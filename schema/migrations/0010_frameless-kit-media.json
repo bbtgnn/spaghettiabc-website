@@ -1,0 +1,120 @@
+{
+	"id": "0010_frameless-kit-media",
+	"description": "updateBlockType editorial_gallery; updateBlockType editorial_image; updateBlockType editorial_split",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_gallery",
+			"set": {
+				"fields": [
+					{
+						"slug": "heading",
+						"label": "Titolo",
+						"type": "string"
+					},
+					{
+						"slug": "images",
+						"label": "Immagini",
+						"type": "repeater",
+						"required": true,
+						"validation": {
+							"subFields": [
+								{
+									"slug": "image",
+									"label": "Immagine",
+									"type": "image",
+									"required": true
+								},
+								{
+									"slug": "caption",
+									"label": "Didascalia",
+									"type": "string"
+								},
+								{
+									"slug": "frameless",
+									"label": "Immagine senza cornice",
+									"type": "boolean"
+								}
+							]
+						}
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_image",
+			"set": {
+				"fields": [
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "frameless",
+						"label": "Immagine senza cornice",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"op": "updateBlockType",
+			"slug": "editorial_split",
+			"set": {
+				"fields": [
+					{
+						"slug": "body",
+						"label": "Testo",
+						"type": "portableText",
+						"required": true
+					},
+					{
+						"slug": "image",
+						"label": "Immagine",
+						"type": "image",
+						"required": true
+					},
+					{
+						"slug": "image_caption",
+						"label": "Didascalia",
+						"type": "string"
+					},
+					{
+						"slug": "frameless",
+						"label": "Immagine senza cornice",
+						"type": "boolean"
+					},
+					{
+						"slug": "image_first",
+						"label": "Immagine per prima",
+						"type": "boolean"
+					},
+					{
+						"slug": "anchor_id",
+						"label": "ID ancora",
+						"type": "string"
+					}
+				]
+			}
+		}
+	]
+}
