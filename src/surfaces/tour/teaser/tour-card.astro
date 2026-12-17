@@ -1,4 +1,11 @@
 ---
+/**
+ * Single Tour teaser card. Same structure everywhere; three variants:
+ * - featured — highlight pair (homepage + Catalogo)
+ * - grid — Catalogo rest (4:3 media)
+ * - rail — homepage secondary (same as grid, fixed square media)
+ * Corner CTA: arrow on all; Discover/Scopri label only on featured.
+ */
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { Image } from "emdash/ui";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
@@ -11,17 +18,14 @@ type TeaserImage = {
 	height?: number;
 };
 
+export type TourCardVariant = "featured" | "grid" | "rail";
+
 interface Props {
 	href: string;
 	title: string;
 	excerpt?: string | null;
 	image?: TeaserImage | null;
-	/** Compact thumb + title for the secondary rail. */
-	compact?: boolean;
-	/** Corner Discover / arrow CTA (homepage + Catalogo). */
-	showCta?: boolean;
-	/** Arrow-only corner CTA; defaults to compact. Catalogo grid turns this on. */
-	ctaIconOnly?: boolean;
+	variant: TourCardVariant;
 	/** Optional immersive still; page-turns over the featured image on hover. */
 	hoverImage?: TeaserImage | null;
 	index?: number;
@@ -33,24 +37,24 @@ const {
 	title,
 	excerpt,
 	image,
-	compact = false,
-	showCta = true,
-	ctaIconOnly: ctaIconOnlyProp,
+	variant,
 	hoverImage = null,
 	index = 0,
 	locale: localeProp,
 } = Astro.props;
+
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const hasHoverSwap = Boolean(hoverImage);
-const ctaIconOnly = ctaIconOnlyProp ?? compact;
-const photoWidth = compact ? 480 : 1200;
-const photoHeight = compact ? 480 : 900;
+const ctaWithLabel = variant === "featured";
+const squareMedia = variant === "rail";
+const photoWidth = variant === "featured" ? 1200 : squareMedia ? 480 : 1200;
+const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 ---
 
 <article
 	class:list={[
 		"tour-card",
-		compact && "tour-card--compact",
+		`tour-card--${variant}`,
 		hasHoverSwap && "tour-card--hover-swap",
 	]}
 >
@@ -81,30 +85,24 @@ const photoHeight = compact ? 480 : 900;
 				</div>
 			)
 		}
-		{
-			showCta && (
-				<span class="tour-card__cta-pad">
-					{ctaIconOnly ? (
-						<span class="visually-hidden">{t(locale, "tourDiscover")}</span>
-					) : (
-						<span class="tour-card__cta-label">{t(locale, "tourDiscover")}</span>
-					)}
-					<ArrowRight
-						class="tour-card__cta-arrow"
-						size={ctaIconOnly ? 20 : 15}
-						stroke-width={1.5}
-						aria-hidden="true"
-					/>
-				</span>
-			)
-		}
-		<div class="tour-card__body">
-			<h3 class="type-h3 tour-card__title">{title}</h3>
+		<span class="tour-card__cta-pad">
 			{
-				!compact && excerpt && (
-					<p class="type-body tour-card__excerpt">{excerpt}</p>
+				ctaWithLabel ? (
+					<span class="tour-card__cta-label">{t(locale, "tourDiscover")}</span>
+				) : (
+					<span class="visually-hidden">{t(locale, "tourDiscover")}</span>
 				)
 			}
+			<ArrowRight
+				class="tour-card__cta-arrow"
+				size={ctaWithLabel ? 15 : 20}
+				stroke-width={1.5}
+				aria-hidden="true"
+			/>
+		</span>
+		<div class="tour-card__body">
+			<h3 class="type-h3 tour-card__title">{title}</h3>
+			{excerpt && <p class="type-body tour-card__excerpt">{excerpt}</p>}
 		</div>
 	</a>
 </article>
@@ -152,6 +150,10 @@ const photoHeight = compact ? 480 : 900;
 		aspect-ratio: 4 / 3;
 		min-height: 0;
 		height: 100%;
+	}
+
+	.tour-card--rail .tour-card__frame {
+		aspect-ratio: 1 / 1;
 	}
 
 	.tour-card__media .tour-card__photo {
@@ -211,7 +213,7 @@ const photoHeight = compact ? 480 : 900;
 		}
 	}
 
-	/* White corner pad flush to card edges: Discover + arrow. */
+	/* White corner pad flush to card edges: Discover + arrow, or arrow-only. */
 	.tour-card__cta-pad {
 		position: absolute;
 		top: 0;
@@ -267,12 +269,14 @@ const photoHeight = compact ? 480 : 900;
 		font-size: 0.9375rem;
 	}
 
-	/* Appearance when composed under `.tour-highlight` (Sezione Tour / Catalogo). */
+	/* Featured: composed under `.tour-highlight` (Sezione Tour / Catalogo). */
+	.tour-card--featured .tour-card__title,
 	:global(.tour-highlight) .tour-card__title {
 		font-size: 1.35rem;
 		line-height: 1.15;
 	}
 
+	.tour-card--featured .tour-card__excerpt,
 	:global(.tour-highlight) .tour-card__excerpt {
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
@@ -312,50 +316,55 @@ const photoHeight = compact ? 480 : 900;
 		}
 	}
 
-	/* Vertical thumb: media-dominant stack (size only; no meta/pill). */
-	.tour-card--compact {
+	/* Grid (Catalogo rest) + rail: height follows content; no pad under photo. */
+	.tour-card--grid,
+	.tour-card--rail {
+		height: auto;
+		min-height: 0;
+		align-self: flex-start;
+	}
+
+	.tour-card--grid .tour-card__link,
+	.tour-card--rail .tour-card__link {
+		height: auto;
+		min-height: 0;
+	}
+
+	.tour-card--grid .tour-card__media,
+	.tour-card--rail .tour-card__media {
+		flex: 0 0 auto;
+		height: auto;
+		padding: var(--tour-card-media-pad) var(--tour-card-media-pad) 0;
+	}
+
+	.tour-card--grid .tour-card__frame,
+	.tour-card--rail .tour-card__frame {
+		flex: 0 0 auto;
 		height: auto;
 	}
 
-	.tour-card--compact .tour-card__link {
-		flex-direction: column;
-		align-items: stretch;
-		height: auto;
-	}
-
-	.tour-card--compact .tour-card__media {
-		--tour-card-media-pad: 0.5rem;
-		--tour-card-media-radius: 0.5rem;
+	.tour-card--grid .tour-card__body,
+	.tour-card--rail .tour-card__body {
 		flex: 0 0 auto;
-		width: 100%;
-		height: auto;
-		align-self: stretch;
-		display: flex;
-		flex-direction: column;
-		padding-bottom: 0;
 	}
 
-	.tour-card--compact .tour-card__frame {
-		aspect-ratio: 1 / 1;
-		flex: 0 0 auto;
-		width: 100%;
-	}
-
-	.tour-card--compact .tour-card__body {
-		justify-content: flex-start;
-		gap: 0;
-		flex: 0 0 auto;
-		padding: 0.7rem 0.85rem;
-	}
-
-	.tour-card--compact .tour-card__title {
+	.tour-card--rail .tour-card__title {
 		font-size: 1.1875rem;
 		line-height: 1.25;
 	}
 
 	@media (min-width: 768px) {
-		.tour-card--compact .tour-card__title {
+		.tour-card--rail .tour-card__title {
 			font-size: 1.25rem;
 		}
+	}
+
+	.tour-card--rail .tour-card__excerpt {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		font-size: 0.875rem;
+		line-height: 1.4;
 	}
 </style>
