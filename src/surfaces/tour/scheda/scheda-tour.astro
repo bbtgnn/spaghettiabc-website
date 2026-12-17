@@ -12,6 +12,7 @@ import {
 	type SchedaTourGlobalsSource,
 	type SchedaTourSource,
 } from "./scheda-tour";
+import { kindCopy } from "../experience-kind";
 
 type Props = {
 	tour: SchedaTourSource;
@@ -22,8 +23,7 @@ type Props = {
 const { tour, globals, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const scheda = buildSchedaTour(tour, globals, locale);
-const bodyHeadingKey =
-	scheda.hero.kind === "other" ? "experienceBodyHeading" : "tourBodyHeading";
+const { bodyHeadingKey } = kindCopy(scheda.hero.kind);
 ---
 
 <article class="shell scheda-tour" data-scheda-tour>

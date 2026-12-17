@@ -9,6 +9,12 @@ import {
 	type Locale,
 	type UiKey,
 } from "../../../platform/i18n/ui.ts";
+import {
+	resolveExperienceKind,
+	type ExperienceKind,
+} from "../experience-kind.ts";
+
+export type { ExperienceKind } from "../experience-kind.ts";
 
 export type SchedaTourSpecKey =
 	| "place"
@@ -17,8 +23,6 @@ export type SchedaTourSpecKey =
 	| "language"
 	| "included"
 	| "price";
-
-export type ExperienceKind = "tour" | "other";
 
 export type SchedaTourImage = NonNullable<Tour["featured_image"]>;
 
@@ -156,12 +160,6 @@ function buildSpecs(
 		});
 	}
 	return specs;
-}
-
-function resolveExperienceKind(
-	value: SchedaTourSource["data"]["kind"],
-): ExperienceKind {
-	return value === "other" ? "other" : "tour";
 }
 
 function buildFaq(

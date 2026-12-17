@@ -20,6 +20,7 @@ import type {
 	SchedaTourHero,
 	SchedaTourSpecKey,
 } from "./scheda-tour";
+import { kindCopy } from "../experience-kind";
 
 const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 	place: MapPin,
@@ -48,9 +49,8 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const toursHref = localePath(locale, toursCatalogPath());
 const isTourKind = kind === "tour";
 const hasPrenota = isTourKind && Boolean(calendlyUrl);
-const asideLabel = isTourKind
-	? t(locale, "schedaBook")
-	: t(locale, "schedaEnquire");
+const { asideKey } = kindCopy(kind);
+const asideLabel = t(locale, asideKey);
 const leadImage = galleryImages[0];
 const extraImages = galleryImages.slice(1);
 ---

@@ -41,7 +41,6 @@ export const ui = {
 		experienceBodyHeading: "The experience",
 		schedaBackCatalog: "Tours & experiences",
 		schedaBreadcrumb: "Breadcrumb",
-		schedaBook: "Book",
 		schedaEnquire: "Enquiry",
 		schedaEnquiryPending:
 			"Enquiry form coming soon (issue #87). This slot will mount the shared contact form and attribute your message to this experience.",
@@ -126,7 +125,6 @@ export const ui = {
 		experienceBodyHeading: "L'esperienza",
 		schedaBackCatalog: "Tour ed esperienze",
 		schedaBreadcrumb: "Breadcrumb",
-		schedaBook: "Prenota",
 		schedaEnquire: "Richiesta",
 		schedaEnquiryPending:
 			"Modulo di richiesta in arrivo (issue #87). Qui verrà montato il form contatti condiviso, collegato a questa esperienza.",

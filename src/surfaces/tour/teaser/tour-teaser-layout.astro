@@ -7,6 +7,10 @@
 import TourCard from "./tour-card.astro";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../platform/public-routes";
+import {
+	resolveExperienceKind,
+	type ExperienceKind,
+} from "../experience-kind";
 
 type TeaserImage = {
 	id: string;
@@ -20,7 +24,7 @@ export interface TourTeaserEntry {
 	id: string;
 	data: {
 		title: string;
-		kind?: "tour" | "other" | string | null;
+		kind?: ExperienceKind | null;
 		excerpt?: string | null;
 		featured_image?: TeaserImage | null;
 		hover_image?: TeaserImage | null;
@@ -60,7 +64,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					variant="featured"
 					href={tourHref(tour.id)}
 					title={tour.data.title}
-					kind={tour.data.kind === "other" ? "other" : "tour"}
+					kind={resolveExperienceKind(tour.data.kind)}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
 					hoverImage={tour.data.hover_image}
@@ -89,7 +93,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 							variant="rail"
 							href={tourHref(tour.id)}
 							title={tour.data.title}
-							kind={tour.data.kind === "other" ? "other" : "tour"}
+							kind={resolveExperienceKind(tour.data.kind)}
 							excerpt={tour.data.excerpt}
 							image={tour.data.featured_image}
 							hoverImage={tour.data.hover_image}
@@ -111,7 +115,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					variant="grid"
 					href={tourHref(tour.id)}
 					title={tour.data.title}
-					kind={tour.data.kind === "other" ? "other" : "tour"}
+					kind={resolveExperienceKind(tour.data.kind)}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
 					hoverImage={tour.data.hover_image}
