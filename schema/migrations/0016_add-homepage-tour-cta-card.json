@@ -1,0 +1,61 @@
+{
+	"id": "0016_add-homepage-tour-cta-card",
+	"description": "addField homepage.tour_cta_card_title; addField homepage.tour_cta_card_image; reorderFields homepage",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "tour_cta_card_title",
+				"label": "Titolo card CTA",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "tour_cta_card_image",
+				"label": "Illustrazione card CTA",
+				"type": "image",
+				"translatable": false
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "homepage",
+			"slugs": [
+				"form_heading_hero",
+				"hero_title",
+				"hero_subtitle",
+				"form_heading_tour",
+				"tour_title",
+				"tour_subtitle",
+				"featured_tours",
+				"tour_cta_label",
+				"tour_cta_card_title",
+				"tour_cta_card_image",
+				"form_heading_book",
+				"book_title",
+				"book_subtitle",
+				"featured_books",
+				"book_cta_label",
+				"form_heading_training",
+				"training_title",
+				"training_subtitle",
+				"training_image",
+				"training_cta_label",
+				"form_heading_dicono",
+				"dicono_title",
+				"dicono_subtitle",
+				"partner_logos",
+				"form_heading_newsletter",
+				"newsletter_title",
+				"newsletter_subtitle",
+				"newsletter_button_label",
+				"newsletter_email_placeholder"
+			]
+		}
+	]
+}

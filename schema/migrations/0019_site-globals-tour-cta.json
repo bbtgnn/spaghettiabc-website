@@ -1,0 +1,38 @@
+{
+	"id": "0019_site-globals-tour-cta",
+	"description": "addField site_globals.form_heading_tour_cta; addField site_globals.tour_cta_title; addField site_globals.tour_cta_image",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "form_heading_tour_cta",
+				"label": "Esperienza su misura",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "tour_cta_title",
+				"label": "Titolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "tour_cta_image",
+				"label": "Illustrazione",
+				"type": "image",
+				"translatable": false
+			}
+		}
+	]
+}

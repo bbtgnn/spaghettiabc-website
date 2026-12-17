@@ -5,6 +5,7 @@
  */
 import TourTeaserLayout from "../teaser/tour-teaser-layout.astro";
 import type { TourTeaserEntry } from "../teaser/tour-teaser-layout.astro";
+import type { TourCtaCard } from "../../../platform/impostazioni-sito/tour-cta";
 import { localePath, resolveLocale } from "../../../platform/i18n/utils";
 import { toursCatalogPath } from "../../../platform/public-routes";
 import { buildCatalogoTour } from "./catalogo-tour";
@@ -13,6 +14,7 @@ type Props = {
 	tours: TourTeaserEntry[];
 	/** Homepage Sezione Tour curated order (`featured_tours` ids). */
 	featuredIds: readonly string[];
+	ctaCard?: TourCtaCard | null;
 	cursor?: string;
 	nextCursor?: string | null;
 	locale?: string;
@@ -21,6 +23,7 @@ type Props = {
 const {
 	tours,
 	featuredIds,
+	ctaCard = null,
 	cursor,
 	nextCursor,
 	locale: localeProp,
@@ -53,6 +56,7 @@ const catalog = buildCatalogoTour(tours, featuredIds, locale, {
 			<TourTeaserLayout
 				tours={catalog.tours}
 				rest="grid"
+				ctaCard={ctaCard}
 				locale={locale}
 			/>
 		)

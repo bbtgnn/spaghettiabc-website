@@ -9,6 +9,7 @@ describe("resolveExperienceKind", () => {
 	it("treats only explicit other as other; everything else is tour", () => {
 		assert.equal(resolveExperienceKind("other"), "other");
 		assert.equal(resolveExperienceKind("tour"), "tour");
+		assert.equal(resolveExperienceKind("cta"), "tour");
 		assert.equal(resolveExperienceKind(undefined), "tour");
 		assert.equal(resolveExperienceKind(null), "tour");
 		assert.equal(resolveExperienceKind(""), "tour");

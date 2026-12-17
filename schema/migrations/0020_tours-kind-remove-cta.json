@@ -1,0 +1,20 @@
+{
+	"id": "0020_tours-kind-remove-cta",
+	"description": "updateField tours.kind",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "tours",
+			"field": "kind",
+			"set": {
+				"validation": {
+					"options": [
+						"tour",
+						"other"
+					]
+				}
+			}
+		}
+	]
+}

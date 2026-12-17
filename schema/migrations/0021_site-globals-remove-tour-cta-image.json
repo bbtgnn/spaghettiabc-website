@@ -1,0 +1,12 @@
+{
+	"id": "0021_site-globals-remove-tour-cta-image",
+	"description": "removeField site_globals.tour_cta_image",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "removeField",
+			"collection": "site_globals",
+			"field": "tour_cta_image"
+		}
+	]
+}
