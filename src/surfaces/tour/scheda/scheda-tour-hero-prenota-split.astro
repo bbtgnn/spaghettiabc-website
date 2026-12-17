@@ -12,6 +12,7 @@ import Languages from "@lucide/astro/icons/languages";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
 import PrenotazioneEmbed from "./prenotazione/prenotazione-embed.astro";
+import RichiestaSlot from "./richiesta/richiesta-slot.astro";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { toursCatalogPath } from "../../../platform/public-routes";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "./prenotazione/calendly-embed/consent";
@@ -19,6 +20,7 @@ import type {
 	SchedaTourHero,
 	SchedaTourSpecKey,
 } from "./scheda-tour";
+import { kindCopy } from "../experience-kind";
 
 const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 	place: MapPin,
@@ -33,6 +35,8 @@ type Props = SchedaTourHero;
 
 const {
 	title,
+	slug,
+	kind,
 	excerpt,
 	galleryImages,
 	specs,
@@ -43,7 +47,10 @@ const {
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const toursHref = localePath(locale, toursCatalogPath());
-const hasPrenota = Boolean(calendlyUrl);
+const isTourKind = kind === "tour";
+const hasPrenota = isTourKind && Boolean(calendlyUrl);
+const { asideKey } = kindCopy(kind);
+const asideLabel = t(locale, asideKey);
 const leadImage = galleryImages[0];
 const extraImages = galleryImages.slice(1);
 ---
@@ -132,8 +139,8 @@ const extraImages = galleryImages.slice(1);
 			<aside
 				id={hasPrenota ? PRENOTAZIONE_BOOKING_ANCHOR : undefined}
 				class="sth-prenota__book"
-				aria-label={t(locale, "schedaBook")}
-				aria-live={hasPrenota ? undefined : "polite"}
+				aria-label={asideLabel}
+				aria-live={isTourKind && !hasPrenota ? "polite" : undefined}
 				{...(hasPrenota ? edit.calendly_url : {})}
 			>
 				{
@@ -164,12 +171,20 @@ const extraImages = galleryImages.slice(1);
 					)
 				}
 				{
-					hasPrenota ? (
-						<PrenotazioneEmbed url={calendlyUrl} locale={locale} />
+					isTourKind ? (
+						hasPrenota ? (
+							<PrenotazioneEmbed url={calendlyUrl} locale={locale} />
+						) : (
+							<p class="mono sth-prenota__empty">
+								{t(locale, "schedaBookingUnavailable")}
+							</p>
+						)
 					) : (
-						<p class="mono sth-prenota__empty">
-							{t(locale, "schedaBookingUnavailable")}
-						</p>
+						<RichiestaSlot
+							experienceSlug={slug}
+							experienceTitle={title}
+							locale={locale}
+						/>
 					)
 				}
 			</aside>

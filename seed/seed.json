@@ -395,7 +395,7 @@
 				},
 				{
 					"slug": "form_heading_tour",
-					"label": "Tour",
+					"label": "Tour & Esperienze",
 					"type": "boolean",
 					"required": false,
 					"defaultValue": false,
@@ -415,7 +415,7 @@
 				},
 				{
 					"slug": "featured_tours",
-					"label": "Tour in evidenza",
+					"label": "Esperienze in evidenza",
 					"type": "reference",
 					"validation": {
 						"targetCollection": "tours",
@@ -564,11 +564,11 @@
 		},
 		{
 			"slug": "tours",
-			"label": "Tour",
-			"labelSingular": "Tour",
+			"label": "Tour & Esperienze",
+			"labelSingular": "Esperienza",
 			"icon": "map-trifold",
 			"sortOrder": 20,
-			"urlPattern": "/tours/{slug}",
+			"urlPattern": "/experiences/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -632,6 +632,19 @@
 					"slug": "price",
 					"label": "Price",
 					"type": "string"
+				},
+				{
+					"slug": "kind",
+					"label": "Tipo",
+					"type": "select",
+					"translatable": false,
+					"defaultValue": "tour",
+					"validation": {
+						"options": [
+							"tour",
+							"other"
+						]
+					}
 				},
 				{
 					"slug": "calendly_url",
@@ -866,8 +879,8 @@
 				},
 				{
 					"type": "custom",
-					"label": "Tours",
-					"url": "/tours"
+					"label": "Tours & Experiences",
+					"url": "/experiences"
 				},
 				{
 					"type": "custom",
@@ -895,8 +908,8 @@
 				},
 				{
 					"type": "custom",
-					"label": "Tour",
-					"url": "/it/tours"
+					"label": "Tour ed Esperienze",
+					"url": "/it/experiences"
 				},
 				{
 					"type": "custom",
@@ -923,8 +936,8 @@
 					"children": [
 						{
 							"type": "custom",
-							"label": "Tours",
-							"url": "/tours"
+							"label": "Tours & Experiences",
+							"url": "/experiences"
 						},
 						{
 							"type": "custom",
@@ -972,8 +985,8 @@
 					"children": [
 						{
 							"type": "custom",
-							"label": "Tour",
-							"url": "/it/tours"
+							"label": "Tour ed Esperienze",
+							"url": "/it/experiences"
 						},
 						{
 							"type": "custom",
@@ -1008,6 +1021,36 @@
 			]
 		}
 	],
+	"redirects": [
+		{
+			"source": "/tours",
+			"destination": "/experiences",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/tours/[slug]",
+			"destination": "/experiences/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/it/tours",
+			"destination": "/it/experiences",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/it/tours/[slug]",
+			"destination": "/it/experiences/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		}
+	],
 	"widgetAreas": [
 		{
 			"name": "sidebar",
@@ -1030,6 +1073,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Polignano food tour",
 					"excerpt": "Discover Apulian cuisine with all your senses",
 					"destination": "Polignano a Mare",
@@ -1116,6 +1160,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Polignano",
 					"excerpt": "Scopri la cucina pugliese con tutti i sensi",
 					"destination": "Polignano a Mare",
@@ -1203,6 +1248,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Bari food tour",
 					"excerpt": "Between Bari Vecchia and the markets: focaccia, orecchiette, and street food of the Apulian capital.",
 					"destination": "Bari",
@@ -1240,6 +1286,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Bari",
 					"excerpt": "Tra Bari Vecchia e i mercati: focaccia, orecchiette e street food del capoluogo pugliese.",
 					"destination": "Bari",
@@ -1278,6 +1325,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Ostuni food tour",
 					"excerpt": "In the White City: olives, cheeses, and flavours of the Brindisi countryside among whitewashed alleys.",
 					"destination": "Ostuni",
@@ -1322,6 +1370,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Ostuni",
 					"excerpt": "Nella Città Bianca: olive, formaggi e sapori della campagna brindisina tra i vicoli imbiancati.",
 					"destination": "Ostuni",
@@ -1360,6 +1409,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Altamura food tour",
 					"excerpt": "PDO bread, wood-fired ovens, and Murgia flavours in Altamura’s historic centre.",
 					"destination": "Altamura",
@@ -1397,6 +1447,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Altamura",
 					"excerpt": "Pane DOP, forni a legna e sapori della Murgia nel centro storico di Altamura.",
 					"destination": "Altamura",
@@ -1435,6 +1486,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Monopoli food tour",
 					"excerpt": "From the old harbour to the shops: fish, fritters, and specialties of Monopoli’s historic centre.",
 					"destination": "Monopoli",
@@ -1472,6 +1524,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Monopoli",
 					"excerpt": "Dal porto antico alle botteghe: pesce, fritti e specialità del centro storico di Monopoli.",
 					"destination": "Monopoli",
@@ -1510,6 +1563,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Narrative dinner",
 					"excerpt": "A storytelling dinner: dishes, stories, and Apulian landscapes at the table, in an intimate evening experience.",
 					"destination": "Narrative dinner",
@@ -1547,6 +1601,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Cena narrata",
 					"excerpt": "Una cena raccontata: piatti, storie e paesaggi pugliesi a tavola, in un’esperienza serale intima.",
 					"destination": "Cena narrata",
@@ -1585,6 +1640,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "MICE and team building — Sensory food quiz",
 					"excerpt": "A sensory food quiz for teams and corporate groups: taste, storytelling, and collaboration around the table.",
 					"destination": "MICE & team building",
@@ -1622,6 +1678,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "MICE e team building — Quiz sensoriale",
 					"excerpt": "Quiz sensoriale sul cibo per team e gruppi aziendali: gusto, racconto e collaborazione intorno alla tavola.",
 					"destination": "MICE & team building",
@@ -1660,6 +1717,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Customized experience",
 					"excerpt": "A tailored experience around Apulian food: itinerary, pace, and tastings built together with you.",
 					"destination": "Tailored",
@@ -1697,6 +1755,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "other",
 					"title": "Esperienza su misura",
 					"excerpt": "Un’esperienza su misura intorno al cibo pugliese: itinerario, ritmo e degustazioni costruiti insieme a te.",
 					"destination": "Su misura",
@@ -3014,8 +3073,8 @@
 							"filename": "cover-newsletter-ingredient.jpg"
 						}
 					},
-					"tour_title": "Flavia’s tours",
-					"tour_subtitle": "Guided experiences in one Puglia town, among local flavours and encounters",
+					"tour_title": "Tours & experiences",
+					"tour_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters",
 					"tour_cta_label": "See all tours",
 					"featured_tours": [
 						"$ref:tour-polignano",
@@ -3130,8 +3189,8 @@
 							"filename": "cover-newsletter-ingredient.jpg"
 						}
 					},
-					"tour_title": "I tour di Flavia",
-					"tour_subtitle": "Esperienze guidate in un paese della Puglia, tra sapori locali e incontri",
+					"tour_title": "Tour ed esperienze",
+					"tour_subtitle": "Tour guidati ed esperienze su misura in Puglia — sapori, storie e incontri",
 					"tour_cta_label": "Vedi tutti i tour",
 					"featured_tours": [
 						"$ref:tour-polignano",

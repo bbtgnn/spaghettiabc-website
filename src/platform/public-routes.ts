@@ -45,10 +45,10 @@ const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 		path: () => "",
 	},
 	tours: {
-		urlPattern: "/tours/{slug}",
-		reservedSegment: "tours",
-		localePages: ["tours/index.astro", "tours/[slug].astro"],
-		path: (slug) => (slug ? `tours/${slug}` : "tours"),
+		urlPattern: "/experiences/{slug}",
+		reservedSegment: "experiences",
+		localePages: ["experiences/index.astro", "experiences/[slug].astro"],
+		path: (slug) => (slug ? `experiences/${slug}` : "experiences"),
 	},
 	libri: {
 		urlPattern: "/books/{slug}",

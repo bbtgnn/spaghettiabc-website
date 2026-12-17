@@ -9,6 +9,7 @@
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { Image } from "emdash/ui";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
+import { kindCopy, type ExperienceKind } from "../experience-kind";
 
 type TeaserImage = {
 	id: string;
@@ -23,6 +24,7 @@ export type TourCardVariant = "featured" | "grid" | "rail";
 interface Props {
 	href: string;
 	title: string;
+	kind?: ExperienceKind;
 	excerpt?: string | null;
 	image?: TeaserImage | null;
 	variant: TourCardVariant;
@@ -35,6 +37,7 @@ interface Props {
 const {
 	href,
 	title,
+	kind = "tour",
 	excerpt,
 	image,
 	variant,
@@ -46,6 +49,7 @@ const {
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const hasHoverSwap = Boolean(hoverImage);
 const ctaWithLabel = variant === "featured";
+const { ctaKey } = kindCopy(kind);
 const squareMedia = variant === "rail";
 const photoWidth = variant === "featured" ? 1200 : squareMedia ? 480 : 1200;
 const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
@@ -88,9 +92,9 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 		<span class="tour-card__cta-pad">
 			{
 				ctaWithLabel ? (
-					<span class="tour-card__cta-label">{t(locale, "tourDiscover")}</span>
+					<span class="tour-card__cta-label">{t(locale, ctaKey)}</span>
 				) : (
-					<span class="visually-hidden">{t(locale, "tourDiscover")}</span>
+					<span class="visually-hidden">{t(locale, ctaKey)}</span>
 				)
 			}
 			<ArrowRight

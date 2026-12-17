@@ -13,6 +13,7 @@ function tourSource(
 	return {
 		data: {
 			title: "Polignano sensory food tour",
+			slug: null,
 			...overrides,
 		},
 		edit,
@@ -71,6 +72,29 @@ describe("buildSchedaTour", () => {
 		assert.equal("price" in model.hero, false);
 		assert.equal("destination" in model.hero.edit, false);
 		assert.equal("price" in model.hero.edit, false);
+	});
+
+	it("defaults kind to tour; other ignores calendly even when set", () => {
+		const tourKind = buildSchedaTour(
+			tourSource({ kind: "tour" }),
+			null,
+			"en",
+		);
+		assert.equal(tourKind.hero.kind, "tour");
+
+		const other = buildSchedaTour(
+			tourSource({
+				kind: "other",
+				calendly_url: "https://calendly.com/ignored",
+			}),
+			{
+				data: { calendly_url: "https://calendly.com/global" },
+				edit: {},
+			},
+			"en",
+		);
+		assert.equal(other.hero.kind, "other");
+		assert.equal(other.hero.calendlyUrl, "");
 	});
 
 	it("resolves Prenotazione URL tour → globals → empty", () => {

@@ -108,8 +108,8 @@ Domains listed only where they appear in code/seed or are vendor-documented for 
 | Page type | First-party | Likely third-party on view | Terminal storage (repo-evidenced) | PII |
 |---|---|---|---|---|
 | **Homepage** `/` | HTML/CSS/JS; `/_emdash/api/media/file` if media local; SSR Google proof | Avatar hosts from `authorPhotoUri` (often Google CDN or Unsplash mock); outbound Maps/profile links on click; seed may hotlink Unsplash/Wikimedia/GitHub raw | None in prod (newsletter client-only) | Newsletter email **not sent**; review author names displayed |
-| **Catalogo Tour** `/tours` | Same shell | Same media hosts as content | None | None beyond browsing |
-| **Scheda Tour** `/tours/[slug]` (**booking path**) | Same + Calendly embed | **`calendly.com` iframe**; **`assets.calendly.com/widget.js`**; Calendly cookie/analytics domains (**unknown list**) | Calendly cookies/similar on load (vendor: even if banner hidden) | Booking PII inside Calendly after submit |
+| **Catalogo Tour** `/experiences` | Same shell | Same media hosts as content | None | None beyond browsing |
+| **Scheda Tour** `/experiences/[slug]` (**booking path**) | Same + Calendly embed | **`calendly.com` iframe**; **`assets.calendly.com/widget.js`**; Calendly cookie/analytics domains (**unknown list**) | Calendly cookies/similar on load (vendor: even if banner hidden) | Booking PII inside Calendly after submit |
 | **Libro** `/books/[slug]` | Same | Outbound `buy_url` on click only | None | None on-site |
 | **Formazione** `/training` | Same | Content media only | None | No form in `src/` |
 | **Admin** `/_emdash/admin` | EmDash UI + APIs | Google OAuth/`mybusiness.googleapis.com` on **sync** (server); not visitor marketing path | Session cookies (**names unknown** in repo); `SESSION` KV | Editor accounts; OAuth secrets |

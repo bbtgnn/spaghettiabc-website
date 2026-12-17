@@ -9,6 +9,12 @@ import {
 	type Locale,
 	type UiKey,
 } from "../../../platform/i18n/ui.ts";
+import {
+	resolveExperienceKind,
+	type ExperienceKind,
+} from "../experience-kind.ts";
+
+export type { ExperienceKind } from "../experience-kind.ts";
 
 export type SchedaTourSpecKey =
 	| "place"
@@ -37,10 +43,12 @@ export type SchedaTourHeroEdit = {
 /** Props bag for the Scheda Tour hero | Prenotazione split. Specs own place/price. */
 export type SchedaTourHero = {
 	title: string;
+	slug: string;
+	kind: ExperienceKind;
 	excerpt?: string;
 	galleryImages: SchedaTourImage[];
 	specs: SchedaTourSpec[];
-	/** Empty string = muted empty state (no embed). */
+	/** Tour kind only; empty = muted empty state (no embed). Ignored when kind is other. */
 	calendlyUrl: string;
 	locale: Locale;
 	edit: SchedaTourHeroEdit;
@@ -81,8 +89,10 @@ export type SchedaTourSource = {
 		| "language"
 		| "included"
 		| "price"
+		| "kind"
 		| "calendly_url"
 		| "content"
+		| "slug"
 	>;
 	edit: {
 		title?: Record<string, unknown>;
@@ -182,6 +192,7 @@ export function buildSchedaTour(
 			}
 		: null;
 
+	const kind = resolveExperienceKind(tour.data.kind);
 	const fromTour =
 		typeof tour.data.calendly_url === "string"
 			? tour.data.calendly_url.trim()
@@ -190,14 +201,22 @@ export function buildSchedaTour(
 		typeof globals?.data.calendly_url === "string"
 			? globals.data.calendly_url.trim()
 			: "";
+	const calendlyUrl =
+		kind === "tour" ? fromTour || fromGlobal : "";
+	const slug =
+		typeof tour.data.slug === "string" && tour.data.slug.trim()
+			? tour.data.slug.trim()
+			: "";
 
 	return {
 		hero: {
 			title: tour.data.title,
+			slug,
+			kind,
 			excerpt: tour.data.excerpt ?? undefined,
 			galleryImages: buildGalleryImages(tour.data),
 			specs: buildSpecs(tour, locale),
-			calendlyUrl: fromTour || fromGlobal,
+			calendlyUrl,
 			locale,
 			edit: {
 				title: tour.edit.title,

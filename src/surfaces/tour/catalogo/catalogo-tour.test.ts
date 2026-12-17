@@ -47,14 +47,14 @@ describe("buildCatalogoTour", () => {
 
 	it("assembles intro and empty copy for the locale", () => {
 		const en = buildCatalogoTour([], [], "en");
-		assert.equal(en.intro.title, "Tour catalog");
+		assert.equal(en.intro.title, "Tours & experiences");
 		assert.match(en.intro.lede, /Puglia/);
-		assert.equal(en.empty.message, "No tours yet.");
+		assert.equal(en.empty.message, "No tours or experiences yet.");
 		assert.equal(en.empty.createLabel, "Create one");
 		assert.equal(en.empty.createHref, "/_emdash/admin/content/tours/new");
 
 		const it = buildCatalogoTour([], [], "it");
-		assert.equal(it.intro.title, "Catalogo tour");
+		assert.equal(it.intro.title, "Tour ed esperienze");
 		assert.equal(it.empty.createLabel, "Creane uno");
 	});
 
@@ -62,30 +62,30 @@ describe("buildCatalogoTour", () => {
 		assert.equal(buildCatalogoTour([], [], "en").pager, null);
 		assert.equal(
 			buildCatalogoTour([], [], "en", {
-				catalogHref: "/tours",
+				catalogHref: "/experiences",
 			}).pager,
 			null,
 		);
 
 		const withCursor = buildCatalogoTour([], [], "en", {
 			cursor: "abc",
-			catalogHref: "/tours",
+			catalogHref: "/experiences",
 		});
 		assert.deepEqual(withCursor.pager, {
 			ariaLabel: "Pagination",
-			first: { href: "/tours", label: "First page" },
+			first: { href: "/experiences", label: "First page" },
 			next: undefined,
 		});
 
 		const withNext = buildCatalogoTour([], [], "it", {
 			nextCursor: "x y",
-			catalogHref: "/it/tours",
+			catalogHref: "/it/experiences",
 		});
 		assert.deepEqual(withNext.pager, {
 			ariaLabel: "Paginazione",
 			first: undefined,
 			next: {
-				href: "/it/tours?cursor=x%20y",
+				href: "/it/experiences?cursor=x%20y",
 				label: "Pagina successiva",
 			},
 		});

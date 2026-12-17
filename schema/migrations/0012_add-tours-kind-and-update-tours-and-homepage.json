@@ -1,0 +1,68 @@
+{
+	"id": "0012_add-tours-kind-and-update-tours-and-homepage",
+	"description": "updateCollection tours; addField tours.kind; reorderFields tours; updateField homepage.form_heading_tour; updateField homepage.featured_tours",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateCollection",
+			"collection": "tours",
+			"set": {
+				"label": "Tours & Experiences",
+				"labelSingular": "Experience"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "tours",
+			"field": {
+				"slug": "kind",
+				"label": "Type",
+				"type": "select",
+				"translatable": false,
+				"defaultValue": "tour",
+				"validation": {
+					"options": [
+						"tour",
+						"other"
+					]
+				}
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "tours",
+			"slugs": [
+				"title",
+				"featured_image",
+				"hover_image",
+				"excerpt",
+				"destination",
+				"duration",
+				"group_size",
+				"language",
+				"included",
+				"price",
+				"kind",
+				"calendly_url",
+				"gallery",
+				"content"
+			]
+		},
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "form_heading_tour",
+			"set": {
+				"label": "Tours & Experiences"
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "featured_tours",
+			"set": {
+				"label": "Esperienze in evidenza"
+			}
+		}
+	]
+}

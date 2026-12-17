@@ -79,11 +79,14 @@ describe("consent grants cookie", () => {
 
 describe("safeConsentReturnPath", () => {
 	it("keeps same-origin relative paths", () => {
-		assert.equal(safeConsentReturnPath("/tours/foo"), "/tours/foo");
-		assert.equal(safeConsentReturnPath("/it/tours/foo?x=1"), "/it/tours/foo?x=1");
+		assert.equal(safeConsentReturnPath("/experiences/foo"), "/experiences/foo");
 		assert.equal(
-			safeConsentReturnPath("/tours/foo#prenota-calendly"),
-			"/tours/foo#prenota-calendly",
+			safeConsentReturnPath("/it/experiences/foo?x=1"),
+			"/it/experiences/foo?x=1",
+		);
+		assert.equal(
+			safeConsentReturnPath("/experiences/foo#prenota-calendly"),
+			"/experiences/foo#prenota-calendly",
 		);
 	});
 
@@ -91,12 +94,12 @@ describe("safeConsentReturnPath", () => {
 		assert.equal(safeConsentReturnPath("//evil.test"), "/");
 		assert.equal(safeConsentReturnPath("https://evil.test/"), "/");
 		assert.equal(safeConsentReturnPath("/\\evil"), "/");
-		assert.equal(safeConsentReturnPath("tours/foo"), "/");
+		assert.equal(safeConsentReturnPath("experiences/foo"), "/");
 		assert.equal(safeConsentReturnPath("/ok\nLocation: https://evil.test"), "/");
 	});
 
 	it("uses custom fallback when raw is empty", () => {
-		assert.equal(safeConsentReturnPath(null, "/tours"), "/tours");
-		assert.equal(safeConsentReturnPath("  ", "/tours"), "/tours");
+		assert.equal(safeConsentReturnPath(null, "/experiences"), "/experiences");
+		assert.equal(safeConsentReturnPath("  ", "/experiences"), "/experiences");
 	});
 });
