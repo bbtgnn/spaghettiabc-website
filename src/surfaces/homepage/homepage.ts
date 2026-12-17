@@ -25,7 +25,6 @@ export type HomepageSource = {
 		| "training_title"
 		| "training_subtitle"
 		| "training_cta_label"
-		| "training_image"
 		| "dicono_title"
 		| "dicono_subtitle"
 		| "partner_logos"
@@ -46,7 +45,6 @@ export type HomepageSource = {
 		training_title?: Record<string, unknown>;
 		training_subtitle?: Record<string, unknown>;
 		training_cta_label?: Record<string, unknown>;
-		training_image?: Record<string, unknown>;
 		dicono_title?: Record<string, unknown>;
 		dicono_subtitle?: Record<string, unknown>;
 		partner_logos?: Record<string, unknown>;
@@ -101,13 +99,11 @@ export type HomepageFormazione = {
 	title?: string;
 	subtitle?: string;
 	ctaLabel?: string;
-	image?: Homepage["training_image"];
 	locale: Locale;
 	edit: {
 		training_title?: Record<string, unknown>;
 		training_subtitle?: Record<string, unknown>;
 		training_cta_label?: Record<string, unknown>;
-		training_image?: Record<string, unknown>;
 	};
 };
 
@@ -201,13 +197,11 @@ export function buildHomepage<TTour, TBook>(
 			title: home.data.training_title,
 			subtitle: home.data.training_subtitle,
 			ctaLabel: home.data.training_cta_label,
-			image: home.data.training_image,
 			locale,
 			edit: {
 				training_title: home.edit.training_title,
 				training_subtitle: home.edit.training_subtitle,
 				training_cta_label: home.edit.training_cta_label,
-				training_image: home.edit.training_image,
 			},
 		},
 		dicono: {

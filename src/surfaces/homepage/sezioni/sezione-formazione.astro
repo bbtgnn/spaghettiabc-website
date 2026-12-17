@@ -1,26 +1,17 @@
 ---
-import { Image } from "emdash/ui";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
-import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
+import { localePath, resolveLocale } from "../../../platform/i18n/utils";
 import { trainingPath } from "../../../platform/public-routes";
 
 interface Props {
 	title?: string | null;
 	subtitle?: string | null;
 	ctaLabel?: string | null;
-	image?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-	} | null;
 	locale?: string;
 	edit?: {
 		training_title?: Record<string, unknown>;
 		training_subtitle?: Record<string, unknown>;
 		training_cta_label?: Record<string, unknown>;
-		training_image?: Record<string, unknown>;
 	};
 }
 
@@ -28,7 +19,6 @@ const {
 	title,
 	subtitle,
 	ctaLabel,
-	image,
 	locale: localeProp,
 	edit,
 } = Astro.props;
@@ -37,29 +27,9 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const trainingHref = localePath(locale, trainingPath());
 ---
 
-<section class="shell section sezione-formazione sezione-formazione--flip">
-	<div class="sezione-formazione__layout">
-		<a
-			href={trainingHref}
-			class="sezione-formazione__media"
-			data-reveal="mask"
-			aria-label={title ?? t(locale, "trainingEmptyTitle")}
-		>
-			{
-				image ? (
-					<div {...edit?.training_image}>
-						<Image image={image} />
-					</div>
-				) : (
-					<div
-						class="sezione-formazione__placeholder"
-						aria-hidden="true"
-						{...edit?.training_image}
-					/>
-				)
-			}
-		</a>
-		<div class="sezione-formazione__copy" data-reveal>
+<section class="shell section sezione-formazione">
+	<div class="sezione-formazione__intro" data-reveal>
+		<div class="sezione-formazione__copy">
 			{
 				title && (
 					<h2 class="type-h2" {...edit?.training_title}>
@@ -69,7 +39,7 @@ const trainingHref = localePath(locale, trainingPath());
 			}
 			{
 				subtitle && (
-					<p class="type-lead" {...edit?.training_subtitle}>
+					<p class="type-lead sezione-formazione__lede" {...edit?.training_subtitle}>
 						{subtitle}
 					</p>
 				)
@@ -91,56 +61,27 @@ const trainingHref = localePath(locale, trainingPath());
 </section>
 
 <style>
-	.sezione-formazione__layout {
+	.sezione-formazione__intro {
 		display: grid;
-		gap: 2.5rem;
-		align-items: center;
-	}
-
-	@media (min-width: 900px) {
-		.sezione-formazione__layout {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			gap: 3rem;
-		}
-
-		.sezione-formazione--flip .sezione-formazione__media {
-			order: 2;
-		}
-
-		.sezione-formazione--flip .sezione-formazione__copy {
-			order: 1;
-		}
-	}
-
-	.sezione-formazione__media {
-		display: block;
-		overflow: hidden;
-		background: var(--surface);
-	}
-
-	.sezione-formazione__media :global(img),
-	.sezione-formazione__placeholder {
-		width: 100%;
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		transition: transform 1100ms var(--ease-out-expo);
-	}
-
-	.sezione-formazione__placeholder {
-		background: var(--surface-strong);
-	}
-
-	.sezione-formazione__media:hover :global(img) {
-		transform: scale(1.04);
+		justify-items: center;
+		text-align: center;
 	}
 
 	.sezione-formazione__copy {
 		display: grid;
+		justify-items: center;
 		gap: 1.25rem;
-		align-content: start;
+		min-width: 0;
 	}
 
-	.sezione-formazione__copy .type-lead {
+	.sezione-formazione__copy .type-h2 {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	.sezione-formazione__lede {
+		margin: 0;
+		max-width: 48ch;
 		text-wrap: balance;
 	}
 </style>

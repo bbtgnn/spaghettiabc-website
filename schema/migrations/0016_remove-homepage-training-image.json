@@ -1,0 +1,12 @@
+{
+	"id": "0016_remove-homepage-training-image",
+	"description": "removeField homepage.training_image",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "training_image"
+		}
+	]
+}
