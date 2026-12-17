@@ -1,5 +1,5 @@
 {
-	"id": "0010_add-tour-hover-image",
+	"id": "0011_add-tour-hover-image",
 	"description": "addField tours.hover_image; reorderFields tours",
 	"destructive": false,
 	"ops": [
