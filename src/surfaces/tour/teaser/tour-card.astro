@@ -351,14 +351,14 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 		flex: 0 0 auto;
 	}
 
-	/* Rail: one inset for body pad and title↔excerpt gap. */
+	/* Rail: shared body pad; title↔excerpt gap is half that inset. */
 	.tour-card--rail {
 		--tour-card-rail-inset: 0.85rem;
 	}
 
 	.tour-card--rail .tour-card__body {
 		padding: var(--tour-card-rail-inset);
-		gap: var(--tour-card-rail-inset);
+		gap: calc(var(--tour-card-rail-inset) / 2);
 	}
 
 	.tour-card--rail .tour-card__title {
