@@ -78,14 +78,13 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 
 <style>
 	.newsletter {
-		margin-top: 0;
-		padding-block: 5rem;
+		--section-pad-block: 5rem;
 		text-align: center;
 	}
 
 	@media (min-width: 768px) {
 		.newsletter {
-			padding-block: 7rem;
+			--section-pad-block: 7rem;
 		}
 	}
 

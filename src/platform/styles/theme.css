@@ -512,9 +512,13 @@ html[data-shell="site"] {
 	}
 
 	/* Homepage Sezione blocks — padding lives here because Astro scoped page
-	   styles do not pierce Sezione modules. Split so SectionOrnament sits mid-gap. */
-	.shell.section {
-		padding-block: 6rem;
+	   styles do not pierce Sezione modules. Split so SectionOrnament sits mid-gap.
+	   Override --section-pad-block (or -start/-end) on the section root. */
+	.shell.section,
+	.sezione-newsletter {
+		--section-pad-block: 6rem;
+		padding-block: var(--section-pad-block-start, var(--section-pad-block))
+			var(--section-pad-block-end, var(--section-pad-block));
 	}
 
 	/* Section divider — ornament with hairlines to each side (replaces section rules). */
@@ -528,6 +532,10 @@ html[data-shell="site"] {
 		margin-inline: auto;
 		padding-inline: var(--gutter);
 		pointer-events: none;
+	}
+
+	.sezione-hero + .section-ornament {
+		margin-top: 1.25rem;
 	}
 
 	.section-ornament::before,
