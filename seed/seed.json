@@ -477,11 +477,6 @@
 					"type": "string"
 				},
 				{
-					"slug": "training_image",
-					"label": "Immagine",
-					"type": "image"
-				},
-				{
 					"slug": "training_cta_label",
 					"label": "Testo CTA",
 					"type": "string"
@@ -3189,13 +3184,6 @@
 					"book_cta_label": "Discover the book",
 					"training_title": "Training",
 					"training_subtitle": "Paths and meetings for companies and professionals, around food culture",
-					"training_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-							"alt": "Set table — training section on Spaghetti ABC homepage",
-							"filename": "training-homepage.jpg"
-						}
-					},
 					"training_cta_label": "Discover training",
 					"dicono_title": "They say about me",
 					"dicono_subtitle": "Partners and reviews from those who shared table, markets, and stories with Flavia",
@@ -3298,13 +3286,6 @@
 					"book_cta_label": "Scopri il libro",
 					"training_title": "Formazione",
 					"training_subtitle": "Percorsi e incontri per aziende e professionisti, intorno alla cultura del cibo",
-					"training_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
-							"alt": "Tavola apparecchiata — sezione formazione homepage Spaghetti ABC",
-							"filename": "training-homepage.jpg"
-						}
-					},
 					"training_cta_label": "Scopri la formazione",
 					"dicono_title": "Dicono di me",
 					"dicono_subtitle": "Partner e recensioni di chi ha condiviso tavola, mercati e storie con Flavia",
