@@ -2,6 +2,7 @@
 /**
  * Decorative section divider. Pass the ornament id — WebP from
  * `npm run assets:hero-webp` (masters in illustrations/source/).
+ * Size follows SVG export proportions (shared density in the convert script).
  */
 import mandarini from "/src/assets/illustrations/mandarini.webp";
 import nodi from "/src/assets/illustrations/nodi.webp";
@@ -15,6 +16,9 @@ const ornaments = {
 	"pomodori-foglie": pomodoriFoglie,
 } as const;
 
+/** Must match convert-hero-webp ORNAMENT_DENSITY. */
+const ORNAMENT_DENSITY = 3;
+
 type OrnamentName = keyof typeof ornaments;
 
 interface Props {
@@ -23,12 +27,12 @@ interface Props {
 
 const { name } = Astro.props;
 const asset = ornaments[name];
-const ratio = asset.height / asset.width;
+const designWidth = asset.width / ORNAMENT_DENSITY;
 ---
 
 <div
 	class="section-ornament"
-	style={`--section-ornament-ratio: ${ratio}`}
+	style={`--section-ornament-design-width: ${designWidth}`}
 	aria-hidden="true"
 >
 	<img

@@ -11,12 +11,12 @@
  * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
- *   ornaments    — section ornament long edge ≤11.7rem (~187px) → 720
+ *   ornaments    — SVG export size × ORNAMENT_DENSITY (keeps Chiara’s relative proportions)
  *
  * Usage: npm run assets:hero-webp
  * Env:   HERO_WEBP_QUALITY (default 82), HERO_WEBP_EFFORT (default 6)
  */
-import { mkdir, stat } from "node:fs/promises";
+import { mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -28,15 +28,16 @@ const outDir = path.join(root, "src/assets/illustrations");
 const quality = Number(process.env.HERO_WEBP_QUALITY) || 82;
 const effort = Number(process.env.HERO_WEBP_EFFORT) || 6;
 
+/** Must match SectionOrnament (WebP px → design units). */
+const ORNAMENT_DENSITY = 3;
+
 /** @type {{ name: string; width: number }[]} */
-const jobs = [
+const heroJobs = [
 	{ name: "hero-desktop", width: 1728 },
 	{ name: "hero-mobile", width: 1000 },
-	{ name: "mandarini", width: 720 },
-	{ name: "nodi", width: 720 },
-	{ name: "pesci", width: 720 },
-	{ name: "pomodori-foglie", width: 720 },
 ];
+
+const ornamentNames = ["mandarini", "nodi", "pesci", "pomodori-foglie"];
 
 function fmtBytes(n) {
 	if (n < 1024) return `${n} B`;
@@ -44,7 +45,26 @@ function fmtBytes(n) {
 	return `${(n / 1024 ** 2).toFixed(2)} MB`;
 }
 
+/** Design width from SVG `viewBox` or `width` (Chiara’s export units). */
+function svgDesignWidth(svgText) {
+	const viewBox = svgText.match(/viewBox=["']\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)/);
+	if (viewBox) return Number(viewBox[3]);
+	const width = svgText.match(/\bwidth=["']([\d.]+)/);
+	if (width) return Number(width[1]);
+	throw new Error("SVG has no viewBox or width");
+}
+
 await mkdir(outDir, { recursive: true });
+
+/** @type {{ name: string; width: number }[]} */
+const jobs = [...heroJobs];
+for (const name of ornamentNames) {
+	const svgText = await readFile(path.join(sourceDir, `${name}.svg`), "utf8");
+	jobs.push({
+		name,
+		width: Math.round(svgDesignWidth(svgText) * ORNAMENT_DENSITY),
+	});
+}
 
 for (const { name, width } of jobs) {
 	const input = path.join(sourceDir, `${name}.svg`);

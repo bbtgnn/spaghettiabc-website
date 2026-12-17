@@ -517,29 +517,22 @@ html[data-shell="site"] {
 		padding-block: 6rem;
 	}
 
-	/* Section divider art — long edge clamp; height from asset ratio */
+	/* Section divider art — scale SVG export units together (pesci is wider in source). */
 	.section-ornament {
-		--section-ornament-long: clamp(6.3rem, 23.4vw, 11.7rem);
-		--section-ornament-ratio: 0.3;
-		--section-ornament-short: calc(
-			var(--section-ornament-long) * var(--section-ornament-ratio)
-		);
-		position: relative;
-		width: var(--section-ornament-long);
-		height: var(--section-ornament-short);
+		--section-ornament-px: clamp(0.0132rem, 0.0489vw, 0.0245rem);
+		width: fit-content;
+		max-width: 100%;
 		margin-inline: auto;
 		pointer-events: none;
 	}
 
 	.section-ornament__img {
-		position: absolute;
-		left: 50%;
-		top: 50%;
 		display: block;
-		width: var(--section-ornament-long);
-		height: var(--section-ornament-short);
-		max-width: none;
-		transform: translate(-50%, -50%);
+		width: calc(
+			var(--section-ornament-design-width) * var(--section-ornament-px)
+		);
+		height: auto;
+		max-width: 100%;
 	}
 
 	/* Shared edge fade for horizontal rails (tour secondary + review strip). */
