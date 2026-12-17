@@ -1,0 +1,12 @@
+{
+	"id": "0010_remove-homepage-hero-image",
+	"description": "removeField homepage.hero_image",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "hero_image"
+		}
+	]
+}
