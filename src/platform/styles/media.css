@@ -55,6 +55,19 @@ html[data-shell="site"] .media-lightbox__img {
 	border-radius: var(--radius);
 }
 
+html[data-shell="site"] .media-lightbox__status {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	color: color-mix(in oklab, #fff 68%, transparent);
+	text-align: center;
+}
+
+html[data-shell="site"] .media-lightbox__status[hidden] {
+	display: none;
+}
+
 html[data-shell="site"] .media-lightbox__caption {
 	margin: 0;
 	max-width: 48ch;

@@ -9,9 +9,15 @@ const labelDialog = t(locale, "mediaLightboxDialog");
 const labelClose = t(locale, "mediaLightboxClose");
 const labelPrev = t(locale, "mediaLightboxPrev");
 const labelNext = t(locale, "mediaLightboxNext");
+// Template for client-side "N of M" (placeholders filled in media-lightbox-client).
+const positionTemplate = t(locale, "mediaLightboxPosition");
 ---
 
-<div class="media-lightbox" data-media-lightbox-root>
+<div
+	class="media-lightbox"
+	data-media-lightbox-root
+	data-media-lightbox-position-template={positionTemplate}
+>
 	<dialog
 		class="media-lightbox__dialog"
 		aria-label={labelDialog}
@@ -43,11 +49,22 @@ const labelNext = t(locale, "mediaLightboxNext");
 				alt=""
 				decoding="async"
 			/>
+			<p
+				class="media-lightbox__status"
+				data-media-lightbox-status
+				hidden
+			></p>
 			<figcaption
 				class="media-lightbox__caption"
 				data-media-lightbox-caption
 				hidden
 			></figcaption>
+			<div
+				class="sr-only"
+				data-media-lightbox-live
+				aria-live="polite"
+				aria-atomic="true"
+			></div>
 		</figure>
 
 		<button

@@ -91,6 +91,7 @@ export const ui = {
 		mediaLightboxClose: "Close",
 		mediaLightboxPrev: "Previous image",
 		mediaLightboxNext: "Next image",
+		mediaLightboxPosition: "{n} of {m}",
 	},
 	it: {
 		skipToContent: "Vai al contenuto",
@@ -178,6 +179,7 @@ export const ui = {
 		mediaLightboxClose: "Chiudi",
 		mediaLightboxPrev: "Immagine precedente",
 		mediaLightboxNext: "Immagine successiva",
+		mediaLightboxPosition: "{n} di {m}",
 	},
 } as const satisfies Record<Locale, Record<string, string>>;
 

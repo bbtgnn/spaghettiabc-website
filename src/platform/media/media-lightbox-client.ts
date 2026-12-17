@@ -5,11 +5,25 @@ function bindLightbox(parts: {
 	dialog: HTMLDialogElement;
 	img: HTMLImageElement;
 	caption: HTMLElement;
+	status: HTMLElement;
+	live: HTMLElement;
 	btnClose: HTMLButtonElement;
 	btnPrev: HTMLButtonElement;
 	btnNext: HTMLButtonElement;
+	positionTemplate: string;
 }) {
-	const { root, dialog, img, caption, btnClose, btnPrev, btnNext } = parts;
+	const {
+		root,
+		dialog,
+		img,
+		caption,
+		status,
+		live,
+		btnClose,
+		btnPrev,
+		btnNext,
+		positionTemplate,
+	} = parts;
 	let lastFocused: HTMLElement | null = null;
 	let slides: Slide[] = [];
 	let index = 0;
@@ -56,6 +70,22 @@ function bindLightbox(parts: {
 		return null;
 	}
 
+	/** Resolve a lightbox image from a keyboard focus target (img or wrapping link). */
+	function findKeyboardImage(target: Element): HTMLImageElement | null {
+		if (target instanceof HTMLImageElement) return target;
+		if (target instanceof HTMLAnchorElement) {
+			const wrapped = target.querySelector(":scope > img");
+			if (wrapped instanceof HTMLImageElement) return wrapped;
+		}
+		return null;
+	}
+
+	function formatPosition(n: number, m: number): string {
+		return positionTemplate
+			.replaceAll("{n}", String(n))
+			.replaceAll("{m}", String(m));
+	}
+
 	function renderSlide() {
 		const slide = slides[index];
 		if (!slide) return;
@@ -67,6 +97,12 @@ function bindLightbox(parts: {
 		const showNav = slides.length > 1;
 		btnPrev.hidden = !showNav;
 		btnNext.hidden = !showNav;
+
+		const position = formatPosition(index + 1, slides.length);
+		status.hidden = !showNav;
+		status.textContent = showNav ? position : "";
+		const desc = slide.caption || slide.alt;
+		live.textContent = desc ? `${position}. ${desc}` : position;
 	}
 
 	function openAt(mediaRoot: Element, startImg: HTMLImageElement) {
@@ -93,6 +129,9 @@ function bindLightbox(parts: {
 		img.removeAttribute("src");
 		caption.hidden = true;
 		caption.textContent = "";
+		status.hidden = true;
+		status.textContent = "";
+		live.textContent = "";
 		if (lastFocused) {
 			lastFocused.focus({ preventScroll: true });
 		}
@@ -107,20 +146,59 @@ function bindLightbox(parts: {
 		renderSlide();
 	}
 
+	function tryOpenFrom(target: Element, event: Event) {
+		const clicked = findClickedImage(target);
+		if (!clicked) return false;
+
+		const mediaRoot = clicked.closest("[data-media-root]");
+		if (!mediaRoot) return false;
+		if (shouldSkip(clicked)) return false;
+
+		event.preventDefault();
+		openAt(mediaRoot, clicked);
+		return true;
+	}
+
+	/** Unlinked images need a tab stop; links already provide one. */
+	function enhanceKeyboardTargets() {
+		for (const mediaRoot of document.querySelectorAll("[data-media-root]")) {
+			for (const node of mediaRoot.querySelectorAll("img")) {
+				if (!(node instanceof HTMLImageElement)) continue;
+				if (shouldSkip(node)) continue;
+				if (node.closest("a[href], button")) continue;
+				node.tabIndex = 0;
+			}
+		}
+	}
+
+	enhanceKeyboardTargets();
+
 	document.addEventListener("click", (event) => {
 		const target = event.target;
 		if (!(target instanceof Element)) return;
 		if (root.contains(target)) return;
+		tryOpenFrom(target, event);
+	});
 
-		const clicked = findClickedImage(target);
-		if (!clicked) return;
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Enter" && event.key !== " ") return;
+		if (event.defaultPrevented) return;
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		if (root.contains(target)) return;
 
-		const mediaRoot = clicked.closest("[data-media-root]");
-		if (!mediaRoot) return;
-		if (shouldSkip(clicked)) return;
+		const imgTarget = findKeyboardImage(target);
+		if (!imgTarget) return;
+		// Linked images: Enter matches click (open lightbox). Space on <a>
+		// normally scrolls — only treat Space as open when focus is on the img.
+		if (
+			event.key === " " &&
+			target instanceof HTMLAnchorElement
+		) {
+			return;
+		}
 
-		event.preventDefault();
-		openAt(mediaRoot, clicked);
+		tryOpenFrom(imgTarget, event);
 	});
 
 	btnClose.addEventListener("click", () => close());
@@ -156,6 +234,8 @@ export function initMediaLightbox() {
 	const dialog = document.querySelector("[data-media-lightbox-dialog]");
 	const img = document.querySelector("[data-media-lightbox-img]");
 	const caption = document.querySelector("[data-media-lightbox-caption]");
+	const status = document.querySelector("[data-media-lightbox-status]");
+	const live = document.querySelector("[data-media-lightbox-live]");
 	const btnClose = document.querySelector("[data-media-lightbox-close]");
 	const btnPrev = document.querySelector("[data-media-lightbox-prev]");
 	const btnNext = document.querySelector("[data-media-lightbox-next]");
@@ -165,10 +245,26 @@ export function initMediaLightbox() {
 		dialog instanceof HTMLDialogElement &&
 		img instanceof HTMLImageElement &&
 		caption instanceof HTMLElement &&
+		status instanceof HTMLElement &&
+		live instanceof HTMLElement &&
 		btnClose instanceof HTMLButtonElement &&
 		btnPrev instanceof HTMLButtonElement &&
 		btnNext instanceof HTMLButtonElement
 	) {
-		bindLightbox({ root, dialog, img, caption, btnClose, btnPrev, btnNext });
+		const positionTemplate =
+			root.getAttribute("data-media-lightbox-position-template")?.trim() ||
+			"{n} of {m}";
+		bindLightbox({
+			root,
+			dialog,
+			img,
+			caption,
+			status,
+			live,
+			btnClose,
+			btnPrev,
+			btnNext,
+			positionTemplate,
+		});
 	}
 }
