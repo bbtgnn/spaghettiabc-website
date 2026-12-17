@@ -1,5 +1,5 @@
 {
-	"id": "0010_add-tours-kind-and-update-tours-and-homepage",
+	"id": "0012_add-tours-kind-and-update-tours-and-homepage",
 	"description": "updateCollection tours; addField tours.kind; reorderFields tours; updateField homepage.form_heading_tour; updateField homepage.featured_tours",
 	"destructive": false,
 	"ops": [
@@ -34,6 +34,7 @@
 			"slugs": [
 				"title",
 				"featured_image",
+				"hover_image",
 				"excerpt",
 				"destination",
 				"duration",
