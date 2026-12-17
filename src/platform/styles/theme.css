@@ -19,6 +19,7 @@
 @import "@fontsource/fira-sans/latin-ext-600.css";
 @import "@fontsource/fira-sans/latin-ext-700.css";
 @import "@fontsource/ibm-plex-mono/400.css";
+@import "./media.css";
 
 html[data-shell="site"] {
 	/* Warm paper — engineering default with pomodoro; Chiara/Flavia may tweak */

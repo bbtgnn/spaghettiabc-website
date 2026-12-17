@@ -9,6 +9,7 @@ import {
 	EDITORIAL_HERO_TYPE,
 	type EditorialKitType,
 } from "./editorial-kit-membership";
+import MediaRoot from "../../platform/media/media-root.astro";
 import EditorialHero from "./blocks/editorial-hero.astro";
 import EditorialProse from "./blocks/editorial-prose.astro";
 import EditorialSplit from "./blocks/editorial-split.astro";
@@ -217,18 +218,18 @@ const titleEdit = pageTitleEdit ?? {};
 					}
 
 					return (
-						<div class="editorial-blocks__shell shell">
+						<MediaRoot class="editorial-blocks__shell shell">
 							{segment.entries.map(renderPageShellEntry)}
-						</div>
+						</MediaRoot>
 					);
 				});
 			}
 
 			return (
 				bodyEntries.length > 0 && (
-					<div class="editorial-blocks__shell shell">
+					<MediaRoot class="editorial-blocks__shell shell">
 						{bodyEntries.map(renderBodyEntry)}
-					</div>
+					</MediaRoot>
 				)
 			);
 		})()

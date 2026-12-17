@@ -1,0 +1,96 @@
+---
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import X from "@lucide/astro/icons/x";
+import { resolveLocale, t } from "../i18n/utils";
+
+const locale = resolveLocale(Astro.currentLocale);
+const labelDialog = t(locale, "mediaLightboxDialog");
+const labelClose = t(locale, "mediaLightboxClose");
+const labelPrev = t(locale, "mediaLightboxPrev");
+const labelNext = t(locale, "mediaLightboxNext");
+// Template for client-side "N of M" (placeholders filled in media-lightbox-client).
+const positionTemplate = t(locale, "mediaLightboxPosition");
+---
+
+<div
+	class="media-lightbox"
+	data-media-lightbox-root
+	data-media-lightbox-position-template={positionTemplate}
+>
+	<dialog
+		class="media-lightbox__dialog"
+		aria-label={labelDialog}
+		data-media-lightbox-dialog
+	>
+		<button
+			type="button"
+			class="media-lightbox__close"
+			data-media-lightbox-close
+			aria-label={labelClose}
+		>
+			<X size={22} stroke-width={1.75} aria-hidden="true" />
+		</button>
+
+		<button
+			type="button"
+			class="media-lightbox__nav media-lightbox__nav--prev"
+			data-media-lightbox-prev
+			aria-label={labelPrev}
+			hidden
+		>
+			<ChevronLeft size={28} stroke-width={1.75} aria-hidden="true" />
+		</button>
+
+		<figure class="media-lightbox__figure">
+			<img
+				class="media-lightbox__img"
+				data-media-lightbox-img
+				alt=""
+				decoding="async"
+			/>
+			<p
+				class="media-lightbox__status"
+				data-media-lightbox-status
+				hidden
+			></p>
+			<figcaption
+				class="media-lightbox__caption"
+				data-media-lightbox-caption
+				hidden
+			></figcaption>
+			<div
+				class="sr-only"
+				data-media-lightbox-live
+				aria-live="polite"
+				aria-atomic="true"
+			></div>
+		</figure>
+
+		<button
+			type="button"
+			class="media-lightbox__nav media-lightbox__nav--next"
+			data-media-lightbox-next
+			aria-label={labelNext}
+			hidden
+		>
+			<ChevronRight size={28} stroke-width={1.75} aria-hidden="true" />
+		</button>
+	</dialog>
+</div>
+
+<script>
+	// Processed Astro scripts are type=module (browser-deferred). Keep a tiny
+	// bootstrap here and load the lightbox only when a media root is present.
+	function loadLightbox() {
+		if (!document.querySelector("[data-media-root]")) return;
+		void import("./media-lightbox-client.ts").then((m) => m.initMediaLightbox());
+	}
+
+	const schedule =
+		typeof requestIdleCallback === "function"
+			? (cb: () => void) => requestIdleCallback(cb, { timeout: 2000 })
+			: (cb: () => void) => setTimeout(cb, 1);
+
+	schedule(loadLightbox);
+</script>
