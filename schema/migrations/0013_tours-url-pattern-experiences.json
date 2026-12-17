@@ -1,0 +1,14 @@
+{
+	"id": "0013_tours-url-pattern-experiences",
+	"description": "updateCollection tours",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateCollection",
+			"collection": "tours",
+			"set": {
+				"urlPattern": "/experiences/{slug}"
+			}
+		}
+	]
+}

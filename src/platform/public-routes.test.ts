@@ -22,9 +22,9 @@ describe("entrySlug", () => {
 
 describe("call-site path helpers", () => {
 	it("builds catalog, entry, training, and legal paths without hardcoded segments", () => {
-		assert.equal(toursCatalogPath(), "tours");
-		assert.equal(tourEntryPath("polignano"), "tours/polignano");
-		assert.equal(tourEntryPath("/it/polignano"), "tours/polignano");
+		assert.equal(toursCatalogPath(), "experiences");
+		assert.equal(tourEntryPath("polignano"), "experiences/polignano");
+		assert.equal(tourEntryPath("/it/polignano"), "experiences/polignano");
 		assert.equal(bookEntryPath("puglia"), "books/puglia");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));

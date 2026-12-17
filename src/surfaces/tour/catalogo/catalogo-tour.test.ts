@@ -62,30 +62,30 @@ describe("buildCatalogoTour", () => {
 		assert.equal(buildCatalogoTour([], [], "en").pager, null);
 		assert.equal(
 			buildCatalogoTour([], [], "en", {
-				catalogHref: "/tours",
+				catalogHref: "/experiences",
 			}).pager,
 			null,
 		);
 
 		const withCursor = buildCatalogoTour([], [], "en", {
 			cursor: "abc",
-			catalogHref: "/tours",
+			catalogHref: "/experiences",
 		});
 		assert.deepEqual(withCursor.pager, {
 			ariaLabel: "Pagination",
-			first: { href: "/tours", label: "First page" },
+			first: { href: "/experiences", label: "First page" },
 			next: undefined,
 		});
 
 		const withNext = buildCatalogoTour([], [], "it", {
 			nextCursor: "x y",
-			catalogHref: "/it/tours",
+			catalogHref: "/it/experiences",
 		});
 		assert.deepEqual(withNext.pager, {
 			ariaLabel: "Paginazione",
 			first: undefined,
 			next: {
-				href: "/it/tours?cursor=x%20y",
+				href: "/it/experiences?cursor=x%20y",
 				label: "Pagina successiva",
 			},
 		});

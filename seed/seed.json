@@ -568,7 +568,7 @@
 			"labelSingular": "Experience",
 			"icon": "map-trifold",
 			"sortOrder": 20,
-			"urlPattern": "/tours/{slug}",
+			"urlPattern": "/experiences/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -880,7 +880,7 @@
 				{
 					"type": "custom",
 					"label": "Tours & Experiences",
-					"url": "/tours"
+					"url": "/experiences"
 				},
 				{
 					"type": "custom",
@@ -909,7 +909,7 @@
 				{
 					"type": "custom",
 					"label": "Tour ed Esperienze",
-					"url": "/it/tours"
+					"url": "/it/experiences"
 				},
 				{
 					"type": "custom",
@@ -937,7 +937,7 @@
 						{
 							"type": "custom",
 							"label": "Tours & Experiences",
-							"url": "/tours"
+							"url": "/experiences"
 						},
 						{
 							"type": "custom",
@@ -986,7 +986,7 @@
 						{
 							"type": "custom",
 							"label": "Tour ed Esperienze",
-							"url": "/it/tours"
+							"url": "/it/experiences"
 						},
 						{
 							"type": "custom",
@@ -1019,6 +1019,36 @@
 					]
 				}
 			]
+		}
+	],
+	"redirects": [
+		{
+			"source": "/tours",
+			"destination": "/experiences",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/tours/[slug]",
+			"destination": "/experiences/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/it/tours",
+			"destination": "/it/experiences",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
+		},
+		{
+			"source": "/it/tours/[slug]",
+			"destination": "/it/experiences/[slug]",
+			"type": 301,
+			"enabled": true,
+			"groupName": "tours-to-experiences"
 		}
 	],
 	"widgetAreas": [

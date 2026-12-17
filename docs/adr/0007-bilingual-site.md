@@ -9,7 +9,7 @@ The site serves English-speaking visitors first and Italian ones second, with ev
 - When an entry is missing in the requested locale, the page falls back to EN, then IT, in code. Content is seeded fully in both locales; the fallback is a safety net.
 - UI chrome strings live in a code dictionary, not the CMS.
 - The language switcher jumps to the paired entry, else to that locale's homepage. There is no Accept-Language or geo detection.
-- Static path segments (`/tours`, `/books`, `/training`) stay English in both locales until [#49](https://github.com/bbtgnn/spaghettiabc-website/issues/49).
+- Static path segments (`/experiences`, `/books`, `/training`) stay English in both locales until [#49](https://github.com/bbtgnn/spaghettiabc-website/issues/49).
 
 **Rejected:**
 

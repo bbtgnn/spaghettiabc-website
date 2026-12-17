@@ -17,13 +17,13 @@ describe("localeSwitchHref", () => {
 		const href = await localeSwitchHref({
 			currentLocale: "en",
 			targetLocale: "en",
-			currentPath: "/tours/polignano",
+			currentPath: "/experiences/polignano",
 			lookupTranslations: async () => {
 				throw new Error("should not look up");
 			},
 			toLocaleHref,
 		});
-		assert.equal(href, "/tours/polignano");
+		assert.equal(href, "/experiences/polignano");
 	});
 
 	it("uses paired slug via contentPublicPath when translations match", async () => {
@@ -44,12 +44,12 @@ describe("localeSwitchHref", () => {
 		const href = await localeSwitchHref({
 			currentLocale: "en",
 			targetLocale: "it",
-			currentPath: "/tours/polignano",
+			currentPath: "/experiences/polignano",
 			content: { collection: "tours", id: "tour-en" },
 			lookupTranslations,
 			toLocaleHref,
 		});
-		assert.equal(href, "/it/tours/polignano-it");
+		assert.equal(href, "/it/experiences/polignano-it");
 	});
 
 	it("falls back to locale home when no paired row", async () => {
@@ -70,7 +70,7 @@ describe("localeSwitchHref", () => {
 		const href = await localeSwitchHref({
 			currentLocale: "it",
 			targetLocale: "en",
-			currentPath: "/it/tours/x",
+			currentPath: "/it/experiences/x",
 			content: { collection: "tours", id: "x" },
 			lookupTranslations: async () => ({
 				translations: [],

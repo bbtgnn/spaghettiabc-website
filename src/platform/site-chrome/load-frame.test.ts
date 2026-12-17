@@ -66,7 +66,7 @@ describe("loadSiteChromeFrame", () => {
 						{
 							id: "1",
 							label: "Tours",
-							url: "/tours",
+							url: "/experiences",
 							children: [],
 						},
 					],
@@ -89,7 +89,7 @@ describe("loadSiteChromeFrame", () => {
 								{
 									id: "f1a",
 									label: "Tours",
-									url: "/tours",
+									url: "/experiences",
 									children: [],
 								},
 							],
@@ -139,10 +139,10 @@ describe("loadSiteChromeFrame", () => {
 		assert.equal(frame.identity.siteTagline, "Puglia");
 		assert.deepEqual(
 			frame.navItems.map((item) => ({ label: item.label, url: item.url })),
-			[{ label: "Tours", url: "/tours" }],
+			[{ label: "Tours", url: "/experiences" }],
 		);
 		assert.equal(frame.footerItems[0]?.label, "Explore");
-		assert.equal(frame.footerItems[0]?.children?.[0]?.url, "/tours");
+		assert.equal(frame.footerItems[0]?.children?.[0]?.url, "/experiences");
 		assert.deepEqual(frame.business, {
 			businessName: "Flavia Giordano",
 			businessAddress: null,
@@ -169,7 +169,7 @@ describe("loadSiteChromeFrame", () => {
 						{
 							id: "1",
 							label: "Tour",
-							url: "/tours",
+							url: "/experiences",
 							children: [],
 						},
 					],
@@ -187,7 +187,7 @@ describe("loadSiteChromeFrame", () => {
 								{
 									id: "f1a",
 									label: "Tour",
-									url: "/tours",
+									url: "/experiences",
 									children: [],
 								},
 							],
@@ -209,8 +209,8 @@ describe("loadSiteChromeFrame", () => {
 		});
 
 		assert.equal(frame.identity.siteTitle, "My Site");
-		assert.equal(frame.navItems[0]?.url, "/it/tours");
-		assert.equal(frame.footerItems[0]?.children?.[0]?.url, "/it/tours");
+		assert.equal(frame.navItems[0]?.url, "/it/experiences");
+		assert.equal(frame.footerItems[0]?.children?.[0]?.url, "/it/experiences");
 		assert.deepEqual(frame.business, {
 			businessName: null,
 			businessAddress: null,
