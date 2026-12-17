@@ -517,7 +517,7 @@ html[data-shell="site"] {
 		padding-block: 0 2.5rem;
 	}
 
-	/* Shared edge fade for horizontal rails (tour compact + review strip). */
+	/* Shared edge fade for horizontal rails (tour secondary + review strip). */
 	.rail-track--fade {
 		scroll-padding-inline: var(--rail-fade, 1.25rem);
 		padding-inline: var(--rail-fade, 1.25rem);

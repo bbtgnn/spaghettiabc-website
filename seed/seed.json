@@ -591,6 +591,12 @@
 					"type": "image"
 				},
 				{
+					"slug": "hover_image",
+					"label": "Hover image",
+					"type": "image",
+					"translatable": false
+				},
+				{
 					"slug": "excerpt",
 					"label": "Excerpt",
 					"type": "text",
@@ -1285,6 +1291,13 @@
 							"url": "https://images.unsplash.com/photo-1634561527613-172d7489214b?w=1600&h=1067&fit=crop",
 							"alt": "Aerial view of Ostuni and olive groves",
 							"filename": "ostuni-food-tour.jpg"
+						}
+					},
+					"hover_image": {
+						"$media": {
+							"file": "media/ostuni3.jpg",
+							"alt": "Ostuni alley from a visitor’s eye level",
+							"filename": "ostuni-hover.jpg"
 						}
 					},
 					"content": [

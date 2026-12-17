@@ -1,34 +1,36 @@
 ---
 /**
- * Tour teaser layout: first-two highlight row + rest (compact rail or catalog grid).
+ * Tour teaser layout: first-two featured row + rest (rail or catalog grid).
  * Sezione Tour and Catalogo Tour compose this; empty-state copy stays with callers.
+ * Card variants live on TourCard — this file only places them.
  */
-import TourLargeCard from "./tour-large-card.astro";
+import TourCard from "./tour-card.astro";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../platform/public-routes";
+
+type TeaserImage = {
+	id: string;
+	src?: string;
+	alt?: string;
+	width?: number;
+	height?: number;
+};
 
 export interface TourTeaserEntry {
 	id: string;
 	data: {
 		title: string;
 		excerpt?: string | null;
-		featured_image?: {
-			id: string;
-			src?: string;
-			alt?: string;
-			width?: number;
-			height?: number;
-		} | null;
+		featured_image?: TeaserImage | null;
+		hover_image?: TeaserImage | null;
 	};
 }
 
 interface Props {
 	tours: TourTeaserEntry[];
-	/** Compact horizontal rail (Sezione) or three-up grid (Catalogo). */
+	/** Homepage secondary rail or Catalogo three-up grid. */
 	rest: "rail" | "grid";
-	/** Discover CTA on highlight cards; Catalogo turns this off. */
-	showCta?: boolean;
-	/** Homepage reveal hooks on highlight + rest. */
+	/** Homepage reveal hooks on featured + rest. */
 	reveal?: boolean;
 	locale?: string;
 }
@@ -38,7 +40,6 @@ const FEATURED_COUNT = 2;
 const {
 	tours,
 	rest,
-	showCta = true,
 	reveal = false,
 	locale: localeProp,
 } = Astro.props;
@@ -54,12 +55,13 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	highlightTours.length > 0 && (
 		<div class="tour-highlight" data-reveal={reveal ? "" : undefined}>
 			{highlightTours.map((tour, index) => (
-				<TourLargeCard
+				<TourCard
+					variant="featured"
 					href={tourHref(tour.id)}
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
-					showCta={showCta}
+					hoverImage={tour.data.hover_image}
 					index={index}
 					locale={locale}
 				/>
@@ -71,7 +73,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 {
 	rest === "rail" && restTours.length > 0 && (
 		<div
-			class="tour-rail tour-rail--compact"
+			class="tour-rail tour-rail--secondary"
 			data-reveal={reveal ? "" : undefined}
 		>
 			<div
@@ -81,11 +83,13 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 			>
 				{restTours.map((tour, index) => (
 					<div role="listitem">
-						<TourLargeCard
+						<TourCard
+							variant="rail"
 							href={tourHref(tour.id)}
 							title={tour.data.title}
+							excerpt={tour.data.excerpt}
 							image={tour.data.featured_image}
-							compact
+							hoverImage={tour.data.hover_image}
 							index={FEATURED_COUNT + index}
 							locale={locale}
 						/>
@@ -100,12 +104,13 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	rest === "grid" && restTours.length > 0 && (
 		<div class="tour-grid" data-reveal={reveal ? "" : undefined}>
 			{restTours.map((tour, index) => (
-				<TourLargeCard
+				<TourCard
+					variant="grid"
 					href={tourHref(tour.id)}
 					title={tour.data.title}
 					excerpt={tour.data.excerpt}
 					image={tour.data.featured_image}
-					showCta={showCta}
+					hoverImage={tour.data.hover_image}
 					index={FEATURED_COUNT + index}
 					locale={locale}
 				/>
@@ -116,7 +121,8 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 
 <style>
 	.tour-highlight {
-		--tour-highlight-h: auto;
+		/* Featured photos share one height (not aspect-ratio). */
+		--tour-highlight-media-h: 14rem;
 		margin-top: 2.25rem;
 		display: grid;
 		gap: 1rem;
@@ -126,7 +132,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	/* Two-up earlier than default tablet */
 	@media (min-width: 560px) {
 		.tour-highlight {
-			--tour-highlight-h: 25rem;
+			--tour-highlight-media-h: 15.5rem;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 1.25rem;
 			align-items: stretch;
@@ -140,8 +146,9 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 		margin-inline: calc(var(--gutter) * -1);
 	}
 
-	.tour-rail--compact {
-		--tour-rail-item: min(78%, 15.5rem);
+	.tour-rail--secondary {
+		/* Square secondary cards: narrow enough to peek the next one */
+		--tour-rail-item: min(44vw, 12.25rem);
 		--rail-fade: 1.25rem;
 		margin-top: 1.5rem;
 		/* Pull fade outside the content box so cards stay flush with highlight */
@@ -184,14 +191,30 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 		min-height: 100%;
 	}
 
+	/* Secondary rail: each card sizes to its own content (no stretch). */
+	.tour-rail--secondary .tour-rail__track {
+		align-items: flex-start;
+	}
+
+	.tour-rail--secondary .tour-rail__track > * {
+		align-items: flex-start;
+	}
+
+	.tour-rail--secondary .tour-rail__track > * > :global(*) {
+		flex: 0 0 auto;
+		width: 100%;
+		min-height: 0;
+		height: auto;
+	}
+
 	@media (min-width: 768px) {
 		.tour-rail {
 			--tour-rail-item: min(38vw, 20rem);
 			margin-top: 3.5rem;
 		}
 
-		.tour-rail--compact {
-			--tour-rail-item: 15.75rem;
+		.tour-rail--secondary {
+			--tour-rail-item: 12.5rem;
 			margin-top: 2rem;
 		}
 
@@ -201,17 +224,19 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	}
 
 	@media (min-width: 1100px) {
-		.tour-rail:not(.tour-rail--compact) {
+		.tour-rail:not(.tour-rail--secondary) {
 			--tour-rail-item: 18.5rem;
 		}
 	}
 
-	/* Same first step as `.tour-highlight` (560); then three-up */
+	/* Same first step as `.tour-highlight` (560); then three-up.
+	   align-items: start so secondary cards size to content, not row height. */
 	.tour-grid {
 		margin-top: 3rem;
 		display: grid;
 		gap: 1.75rem 1.25rem;
 		grid-template-columns: 1fr;
+		align-items: start;
 	}
 
 	@media (min-width: 560px) {
