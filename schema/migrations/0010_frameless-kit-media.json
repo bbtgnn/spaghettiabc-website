@@ -1,6 +1,6 @@
 {
-	"id": "0010_update-editorial-gallery-and-update-editorial-image-etc",
-	"description": "updateBlockType editorial_gallery; updateBlockType editorial_image; updateBlockType editorial_split; activateBlockTypeVersion editorial_gallery@2; activateBlockTypeVersion editorial_image@2; activateBlockTypeVersion editorial_split@2",
+	"id": "0010_frameless-kit-media",
+	"description": "updateBlockType editorial_gallery; updateBlockType editorial_image; updateBlockType editorial_split",
 	"destructive": false,
 	"ops": [
 		{
@@ -45,8 +45,7 @@
 						"type": "string"
 					}
 				]
-			},
-			"breaking": true
+			}
 		},
 		{
 			"op": "updateBlockType",
@@ -75,8 +74,7 @@
 						"type": "string"
 					}
 				]
-			},
-			"breaking": true
+			}
 		},
 		{
 			"op": "updateBlockType",
@@ -116,23 +114,7 @@
 						"type": "string"
 					}
 				]
-			},
-			"breaking": true
-		},
-		{
-			"op": "activateBlockTypeVersion",
-			"slug": "editorial_gallery",
-			"version": 2
-		},
-		{
-			"op": "activateBlockTypeVersion",
-			"slug": "editorial_image",
-			"version": 2
-		},
-		{
-			"op": "activateBlockTypeVersion",
-			"slug": "editorial_split",
-			"version": 2
+			}
 		}
 	]
 }
