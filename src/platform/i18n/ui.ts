@@ -62,7 +62,6 @@ export const ui = {
 		specLanguage: "Language",
 		specIncluded: "Included",
 		specPrice: "Price",
-		heroBookCta: "The book",
 		homeMissing: "Homepage not configured.",
 		homeOpenAdmin: "Open admin",
 		newsletterNote:
@@ -141,7 +140,6 @@ export const ui = {
 		specLanguage: "Lingua",
 		specIncluded: "Incluso",
 		specPrice: "Prezzo",
-		heroBookCta: "Il libro",
 		homeMissing: "Homepage non configurata.",
 		homeOpenAdmin: "Apri l’admin",
 		newsletterNote:

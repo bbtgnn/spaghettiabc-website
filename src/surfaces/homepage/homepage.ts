@@ -16,7 +16,6 @@ export type HomepageSource = {
 		Homepage,
 		| "hero_title"
 		| "hero_subtitle"
-		| "hero_image"
 		| "tour_title"
 		| "tour_subtitle"
 		| "tour_cta_label"
@@ -38,7 +37,6 @@ export type HomepageSource = {
 	edit: {
 		hero_title?: Record<string, unknown>;
 		hero_subtitle?: Record<string, unknown>;
-		hero_image?: Record<string, unknown>;
 		tour_title?: Record<string, unknown>;
 		tour_subtitle?: Record<string, unknown>;
 		tour_cta_label?: Record<string, unknown>;
@@ -67,15 +65,9 @@ export type HomepageSeo = {
 export type HomepageHero = {
 	title: string;
 	subtitle?: string;
-	image?: Homepage["hero_image"];
-	tourCtaLabel?: string;
-	siteTitle: string;
-	locale: Locale;
 	edit: {
 		hero_title?: Record<string, unknown>;
 		hero_subtitle?: Record<string, unknown>;
-		hero_image?: Record<string, unknown>;
-		tour_cta_label?: Record<string, unknown>;
 	};
 };
 
@@ -176,15 +168,9 @@ export function buildHomepage<TTour, TBook>(
 		hero: {
 			title: home.data.hero_title,
 			subtitle: home.data.hero_subtitle,
-			image: home.data.hero_image,
-			tourCtaLabel: home.data.tour_cta_label,
-			siteTitle: identity.siteTitle,
-			locale,
 			edit: {
 				hero_title: home.edit.hero_title,
 				hero_subtitle: home.edit.hero_subtitle,
-				hero_image: home.edit.hero_image,
-				tour_cta_label: home.edit.tour_cta_label,
 			},
 		},
 		tour: {

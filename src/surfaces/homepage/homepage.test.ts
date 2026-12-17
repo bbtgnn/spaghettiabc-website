@@ -29,13 +29,11 @@ describe("buildHomepage", () => {
 	it("maps sections, SEO, and pass-through featured refs", () => {
 		const tours = [{ id: "t1" }];
 		const books = [{ id: "b1" }];
-		const image = { id: "hero-1" };
 		const logos = [{ logo: { id: "logo-1" }, name: "Partner" }];
 		const model = buildHomepage(
 			homeSource(
 				{
 					hero_subtitle: "Lede",
-					hero_image: image,
 					tour_subtitle: "Tour lede",
 					tour_cta_label: "See tours",
 					book_title: "The book",
@@ -65,8 +63,7 @@ describe("buildHomepage", () => {
 			description: "Lede",
 		});
 		assert.equal(model.hero.title, "Welcome");
-		assert.equal(model.hero.siteTitle, "Spaghetti ABC");
-		assert.equal(model.hero.image, image);
+		assert.equal(model.hero.subtitle, "Lede");
 		assert.deepEqual(model.hero.edit.hero_title, {
 			"data-edit": "hero_title",
 		});
