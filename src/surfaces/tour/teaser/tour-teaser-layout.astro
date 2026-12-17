@@ -121,7 +121,8 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 
 <style>
 	.tour-highlight {
-		--tour-highlight-h: auto;
+		/* Featured photos share one height (not aspect-ratio). */
+		--tour-highlight-media-h: 14rem;
 		margin-top: 2.25rem;
 		display: grid;
 		gap: 1rem;
@@ -131,7 +132,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 	/* Two-up earlier than default tablet */
 	@media (min-width: 560px) {
 		.tour-highlight {
-			--tour-highlight-h: 25rem;
+			--tour-highlight-media-h: 15.5rem;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 1.25rem;
 			align-items: stretch;

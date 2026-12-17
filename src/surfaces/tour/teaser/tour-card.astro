@@ -286,29 +286,38 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 		overflow: hidden;
 	}
 
+	/* Featured / highlight: fixed photo height (equal across the pair);
+	 * card grows with copy so the body is never clipped. */
+	.tour-card--featured .tour-card__frame,
+	:global(.tour-highlight) .tour-card__frame {
+		aspect-ratio: auto;
+		height: var(--tour-highlight-media-h, 14rem);
+		width: 100%;
+	}
+
+	/* Mobile: same media/body pad as grid (no gap under photo). */
+	.tour-card--featured .tour-card__media,
+	:global(.tour-highlight) .tour-card__media {
+		flex: 0 0 auto;
+		padding: var(--tour-card-media-pad) var(--tour-card-media-pad) 0;
+	}
+
+	.tour-card--featured .tour-card__link,
+	:global(.tour-highlight) .tour-card__link {
+		height: auto;
+		max-height: none;
+		min-height: 100%;
+	}
+
+	.tour-card--featured .tour-card__body,
+	:global(.tour-highlight) .tour-card__body {
+		flex: 1 1 auto;
+		padding: 1.15rem 1.25rem 1.25rem;
+		gap: 0.75rem;
+	}
+
 	@media (min-width: 560px) {
-		:global(.tour-highlight) .tour-card__link {
-			height: var(--tour-highlight-h);
-			max-height: var(--tour-highlight-h);
-			min-height: 0;
-		}
-
-		:global(.tour-highlight) .tour-card__media {
-			flex: 1 1 auto;
-			min-height: 0;
-			display: flex;
-			flex-direction: column;
-		}
-
-		:global(.tour-highlight) .tour-card__frame {
-			aspect-ratio: auto;
-			flex: 1 1 auto;
-			min-height: 0;
-			width: 100%;
-		}
-
 		:global(.tour-highlight) .tour-card__body {
-			flex: 0 0 auto;
 			padding: 0.35rem 1rem 1rem;
 			gap: 0.4rem;
 		}
