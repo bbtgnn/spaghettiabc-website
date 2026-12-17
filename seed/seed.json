@@ -1110,6 +1110,61 @@
 							"_key": "tour-polignano-en-b1"
 						},
 						{
+							"_type": "image",
+							"_key": "tour-polignano-en-img0",
+							"asset": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Shared table with plates and wine",
+									"filename": "polignano-pt-table.jpg",
+									"caption": "A stop at the table"
+								}
+							},
+							"caption": "A stop at the table"
+						},
+						{
+							"_type": "gallery",
+							"_key": "tour-polignano-en-gallery",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g0",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=800&fit=crop",
+											"alt": "Plated seasonal dishes",
+											"filename": "polignano-pt-gallery-plates.jpg"
+										}
+									},
+									"caption": "Seasonal plates"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g1",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Fresh pasta on a wooden board",
+											"filename": "polignano-pt-gallery-pasta.jpg"
+										}
+									},
+									"caption": "Pasta from the mill"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g2",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&h=800&fit=crop",
+											"alt": "Wine glasses on a tasting table",
+											"filename": "polignano-pt-gallery-wine.jpg"
+										}
+									},
+									"caption": "Native grape tastings"
+								}
+							]
+						},
+						{
 							"_type": "block",
 							"style": "normal",
 							"children": [
@@ -1195,6 +1250,61 @@
 								}
 							],
 							"_key": "tour-polignano-it-b1"
+						},
+						{
+							"_type": "image",
+							"_key": "tour-polignano-it-img0",
+							"asset": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Tavola condivisa con piatti e vino",
+									"filename": "polignano-pt-table.jpg",
+									"caption": "Una sosta a tavola"
+								}
+							},
+							"caption": "Una sosta a tavola"
+						},
+						{
+							"_type": "gallery",
+							"_key": "tour-polignano-it-gallery",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-g0",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=800&fit=crop",
+											"alt": "Piatti di stagione",
+											"filename": "polignano-pt-gallery-plates.jpg"
+										}
+									},
+									"caption": "Piatti di stagione"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-g1",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Pasta fresca su tagliere",
+											"filename": "polignano-pt-gallery-pasta.jpg"
+										}
+									},
+									"caption": "Pasta dal mulino"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-it-g2",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&h=800&fit=crop",
+											"alt": "Calici di vino in degustazione",
+											"filename": "polignano-pt-gallery-wine.jpg"
+										}
+									},
+									"caption": "Degustazioni di vitigni autoctoni"
+								}
+							]
 						},
 						{
 							"_type": "block",
