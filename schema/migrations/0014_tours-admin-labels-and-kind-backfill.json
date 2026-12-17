@@ -1,0 +1,41 @@
+{
+	"id": "0014_tours-admin-labels-and-kind-backfill",
+	"description": "updateField homepage.form_heading_tour; updateField tours.kind; updateCollection tours",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "form_heading_tour",
+			"set": {
+				"label": "Tour & Esperienze"
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "tours",
+			"field": "kind",
+			"set": {
+				"label": "Tipo"
+			}
+		},
+		{
+			"op": "updateCollection",
+			"collection": "tours",
+			"set": {
+				"label": "Tour & Esperienze",
+				"labelSingular": "Esperienza"
+			}
+		}
+	],
+	"backfills": [
+		{
+			"id": "tours-kind-default-tour",
+			"collection": "tours",
+			"to": "kind",
+			"from": "kind",
+			"transform": "module",
+			"locales": "default"
+		}
+	]
+}

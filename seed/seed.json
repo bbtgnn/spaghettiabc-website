@@ -395,7 +395,7 @@
 				},
 				{
 					"slug": "form_heading_tour",
-					"label": "Tours & Experiences",
+					"label": "Tour & Esperienze",
 					"type": "boolean",
 					"required": false,
 					"defaultValue": false,
@@ -564,8 +564,8 @@
 		},
 		{
 			"slug": "tours",
-			"label": "Tours & Experiences",
-			"labelSingular": "Experience",
+			"label": "Tour & Esperienze",
+			"labelSingular": "Esperienza",
 			"icon": "map-trifold",
 			"sortOrder": 20,
 			"urlPattern": "/experiences/{slug}",
@@ -635,7 +635,7 @@
 				},
 				{
 					"slug": "kind",
-					"label": "Type",
+					"label": "Tipo",
 					"type": "select",
 					"translatable": false,
 					"defaultValue": "tour",
@@ -1073,6 +1073,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Polignano food tour",
 					"excerpt": "Discover Apulian cuisine with all your senses",
 					"destination": "Polignano a Mare",
@@ -1159,6 +1160,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Polignano",
 					"excerpt": "Scopri la cucina pugliese con tutti i sensi",
 					"destination": "Polignano a Mare",
@@ -1246,6 +1248,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Bari food tour",
 					"excerpt": "Between Bari Vecchia and the markets: focaccia, orecchiette, and street food of the Apulian capital.",
 					"destination": "Bari",
@@ -1283,6 +1286,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Bari",
 					"excerpt": "Tra Bari Vecchia e i mercati: focaccia, orecchiette e street food del capoluogo pugliese.",
 					"destination": "Bari",
@@ -1321,6 +1325,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Ostuni food tour",
 					"excerpt": "In the White City: olives, cheeses, and flavours of the Brindisi countryside among whitewashed alleys.",
 					"destination": "Ostuni",
@@ -1365,6 +1370,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Ostuni",
 					"excerpt": "Nella Città Bianca: olive, formaggi e sapori della campagna brindisina tra i vicoli imbiancati.",
 					"destination": "Ostuni",
@@ -1403,6 +1409,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Altamura food tour",
 					"excerpt": "PDO bread, wood-fired ovens, and Murgia flavours in Altamura’s historic centre.",
 					"destination": "Altamura",
@@ -1440,6 +1447,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Altamura",
 					"excerpt": "Pane DOP, forni a legna e sapori della Murgia nel centro storico di Altamura.",
 					"destination": "Altamura",
@@ -1478,6 +1486,7 @@
 				"locale": "en",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Monopoli food tour",
 					"excerpt": "From the old harbour to the shops: fish, fritters, and specialties of Monopoli’s historic centre.",
 					"destination": "Monopoli",
@@ -1515,6 +1524,7 @@
 				"locale": "it",
 				"status": "published",
 				"data": {
+					"kind": "tour",
 					"title": "Tour enogastronomico di Monopoli",
 					"excerpt": "Dal porto antico alle botteghe: pesce, fritti e specialità del centro storico di Monopoli.",
 					"destination": "Monopoli",
