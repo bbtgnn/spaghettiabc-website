@@ -109,6 +109,8 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 
 <style>
 	.tour-card {
+		--tour-card-media-pad: 0.65rem;
+		--tour-card-media-radius: 0.55rem;
 		min-width: 0;
 		height: 100%;
 	}
@@ -134,8 +136,6 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 	}
 
 	.tour-card__media {
-		--tour-card-media-pad: 0.65rem;
-		--tour-card-media-radius: 0.55rem;
 		position: relative;
 		padding: var(--tour-card-media-pad);
 		background: transparent;
@@ -349,6 +349,11 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 	.tour-card--grid .tour-card__body,
 	.tour-card--rail .tour-card__body {
 		flex: 0 0 auto;
+	}
+
+	/* Rail: align copy with media inset (tighter than grid/featured body). */
+	.tour-card--rail .tour-card__body {
+		padding-inline: var(--tour-card-media-pad);
 	}
 
 	.tour-card--rail .tour-card__title {
