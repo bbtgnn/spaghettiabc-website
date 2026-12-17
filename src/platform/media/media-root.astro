@@ -1,0 +1,14 @@
+---
+/**
+ * Opt-in lightbox discovery root for ADR 0015 / PE script (`data-media-root`).
+ */
+type Props = {
+	class?: string;
+};
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["media-root", className]} data-media-root {...rest}>
+	<slot />
+</div>

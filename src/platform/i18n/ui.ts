@@ -87,6 +87,10 @@ export const ui = {
 		notFoundHeading: "Page not found",
 		notFoundBody: "The page you're looking for doesn't exist.",
 		notFoundHome: "Go home",
+		mediaLightboxDialog: "Image viewer",
+		mediaLightboxClose: "Close",
+		mediaLightboxPrev: "Previous image",
+		mediaLightboxNext: "Next image",
 	},
 	it: {
 		skipToContent: "Vai al contenuto",
@@ -170,6 +174,10 @@ export const ui = {
 		notFoundHeading: "Pagina non trovata",
 		notFoundBody: "La pagina che stai cercando non esiste.",
 		notFoundHome: "Torna alla home",
+		mediaLightboxDialog: "Visualizzatore immagini",
+		mediaLightboxClose: "Chiudi",
+		mediaLightboxPrev: "Immagine precedente",
+		mediaLightboxNext: "Immagine successiva",
 	},
 } as const satisfies Record<Locale, Record<string, string>>;
 

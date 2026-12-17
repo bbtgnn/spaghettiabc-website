@@ -5,6 +5,7 @@
  */
 import { PortableText } from "emdash/ui";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
+import MediaRoot from "../../../platform/media/media-root.astro";
 import SchedaTourHeroPrenotaSplit from "./scheda-tour-hero-prenota-split.astro";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
 import {
@@ -38,7 +39,9 @@ const { bodyHeadingKey } = kindCopy(scheda.hero.kind);
 					<h2 id="tour-content-heading" class="type-h3 scheda-tour__content-title">
 						{t(locale, bodyHeadingKey)}
 					</h2>
-					<PortableText value={scheda.content.value} />
+					<MediaRoot>
+						<PortableText value={scheda.content.value} />
+					</MediaRoot>
 				</section>
 			)
 		}

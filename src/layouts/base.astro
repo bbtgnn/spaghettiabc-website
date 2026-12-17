@@ -4,6 +4,7 @@ import { createPublicPageContext } from "emdash/page";
 import SiteChrome from "../platform/site-chrome/site-chrome.astro";
 import SiteFooter from "../platform/site-chrome/site-footer.astro";
 import AdminBypassShortcut from "../platform/dev/admin-bypass-shortcut.astro";
+import MediaLightbox from "../platform/media/media-lightbox.astro";
 import { localePath, resolveLocale, t } from "../platform/i18n/utils";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/consent";
 import {
@@ -133,6 +134,8 @@ const pageCtx = createPublicPageContext({
 		/>
 
 		<EmDashBodyEnd page={pageCtx} />
+
+		<MediaLightbox />
 
 		{import.meta.env.DEV && <AdminBypassShortcut />}
 
