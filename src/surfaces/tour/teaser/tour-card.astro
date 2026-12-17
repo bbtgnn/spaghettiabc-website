@@ -172,10 +172,13 @@ const photoHeight = variant === "featured" ? 900 : squareMedia ? 480 : 900;
 		transform: scale(1.04);
 	}
 
-	/* Panorama → immersive: page turn in from the right. */
+	/* Panorama → immersive: page turn in from the right.
+	 * Radius on the layer itself: transformed children can escape the
+	 * frame’s overflow clip in WebKit during translateX. */
 	.tour-card__photo--hover {
 		position: absolute;
 		inset: 0;
+		border-radius: var(--tour-card-media-radius);
 		transform: translateX(100%);
 		transform-origin: right center;
 		transition: transform 560ms var(--ease-out-expo);
