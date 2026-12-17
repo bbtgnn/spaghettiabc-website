@@ -18,7 +18,4 @@ export {
 	redirectTarget,
 } from "./redirect.ts";
 
-export {
-	projectSitemapEntries,
-	projectHreflangAlternates,
-} from "./seo.ts";
+export { projectSitemapXml } from "./seo.ts";

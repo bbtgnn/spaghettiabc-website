@@ -6,8 +6,7 @@ import {
 	PUBLIC_LOCALES,
 	isPublicLocale,
 	localeSwitcherPolicy,
-	projectHreflangAlternates,
-	projectSitemapEntries,
+	projectSitemapXml,
 	redirectTarget,
 } from "./index.ts";
 
@@ -28,57 +27,66 @@ describe("publicLocaleAvailability", () => {
 		});
 	});
 
-	describe("projectSitemapEntries", () => {
-		it("keeps public-locale rows and strips non-public locs and hreflang siblings", () => {
-			const entries = [
-				{ id: "en-1", locale: "en", loc: "https://example.com/tours/a" },
-				{ id: "it-1", locale: "it", loc: "https://example.com/it/tours/a" },
-				{ id: "en-2", locale: "en", loc: "https://example.com/tours/b" },
-			];
+	describe("projectSitemapXml", () => {
+		it("drops non-public <loc> rows and strips hreflang=it / non-public xhtml", () => {
+			const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.com/tours/a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/tours/a" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://example.com/it/tours/a" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/tours/a" />
+  </url>
+  <url>
+    <loc>https://example.com/it/tours/a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/tours/a" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://example.com/it/tours/a" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/tours/a" />
+  </url>
+  <url>
+    <loc>https://example.com/tours/b</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/tours/b" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/tours/b" />
+  </url>
+</urlset>`;
 
-			const publicEntries = projectSitemapEntries(entries);
-			assert.deepEqual(
-				publicEntries.map((e) => e.locale),
-				["en", "en"],
+			const projected = projectSitemapXml(xml);
+			assert.equal(projected.includes("/it/"), false);
+			assert.equal(projected.includes('hreflang="it"'), false);
+			assert.equal(projected.includes("https://example.com/tours/a"), true);
+			assert.equal(projected.includes("https://example.com/tours/b"), true);
+			assert.equal(projected.includes('hreflang="en"'), true);
+			assert.equal(projected.includes('hreflang="x-default"'), true);
+			assert.equal((projected.match(/<url\b/g) ?? []).length, 2);
+			assert.match(
+				projected,
+				/\n    <xhtml:link rel="alternate" hreflang="x-default"/,
 			);
-			assert.ok(publicEntries.every((e) => !e.loc.includes("/it/")));
-
-			const alternates = projectSitemapEntries([
-				{ locale: "en", hreflang: "en", href: "https://example.com/tours/a" },
-				{ locale: "it", hreflang: "it", href: "https://example.com/it/tours/a" },
-			]);
-			assert.deepEqual(
-				alternates.map((a) => a.hreflang),
-				["en"],
-			);
-			assert.ok(alternates.every((a) => a.hreflang !== "it"));
-			assert.ok(alternates.every((a) => !a.href.includes("/it/")));
-		});
-	});
-
-	describe("projectHreflangAlternates", () => {
-		it("keeps public-locale and matching x-default; strips non-public hreflang", () => {
-			const alternates = projectHreflangAlternates([
-				{ hreflang: "en", href: "https://example.com/tours/a" },
-				{ hreflang: "it", href: "https://example.com/it/tours/a" },
-				{ hreflang: "x-default", href: "https://example.com/tours/a" },
-			]);
-
-			assert.deepEqual(
-				alternates.map((a) => a.hreflang),
-				["en", "x-default"],
-			);
-			assert.ok(alternates.every((a) => a.hreflang !== "it"));
-			assert.ok(alternates.every((a) => !a.href.includes("/it/")));
 		});
 
 		it("drops x-default when it only pointed at a non-public locale", () => {
-			const alternates = projectHreflangAlternates([
-				{ hreflang: "it", href: "https://example.com/it/tours/a" },
-				{ hreflang: "x-default", href: "https://example.com/it/tours/a" },
-			]);
+			const xml = `<urlset>
+  <url>
+    <loc>https://example.com/tours/a</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://example.com/it/tours/a" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/it/tours/a" />
+  </url>
+</urlset>`;
 
-			assert.deepEqual(alternates, []);
+			const projected = projectSitemapXml(xml);
+			assert.equal(projected.includes('hreflang="it"'), false);
+			assert.equal(projected.includes('hreflang="x-default"'), false);
+			assert.equal(projected.includes("<loc>https://example.com/tours/a</loc>"), true);
+		});
+
+		it("leaves sitemapindex locs untouched", () => {
+			const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://example.com/sitemap-tours.xml</loc>
+  </sitemap>
+</sitemapindex>`;
+			assert.equal(projectSitemapXml(xml), xml);
 		});
 	});
 

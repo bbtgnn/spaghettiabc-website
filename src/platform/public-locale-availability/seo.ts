@@ -1,30 +1,76 @@
+import { parseLocalePathPrefix } from "../i18n/path-prefix.ts";
 import { isPublicLocale } from "./allowlist.ts";
 
 /**
- * Sitemap rows → public locales only (ADR 0013). Sibling hreflang lists use
- * the same projector so hidden locales never appear as alternates.
+ * EmDash sitemap XML → public locales only (ADR 0013).
+ * Drops `<url>` rows whose `<loc>` is under a non-public prefix, and strips
+ * non-public xhtml alternates (including `hreflang="it"`). Keeps `en` and
+ * `x-default` when the href is still a public URL.
  */
-export function projectSitemapEntries<T extends { locale: string }>(
-	entries: readonly T[],
-): T[] {
-	return entries.filter((entry) => isPublicLocale(entry.locale));
+export function projectSitemapXml(xml: string): string {
+	const projected = xml.replace(/<url\b[^>]*>[\s\S]*?<\/url>/gi, (block) => {
+		const locMatch = block.match(/<loc>([^<]*)<\/loc>/i);
+		if (!locMatch) return block;
+		if (urlHasNonPublicLocale(decodeXmlText(locMatch[1]))) return "";
+
+		const survivingLocaleHrefs = new Set<string>();
+		let next = block.replace(/<xhtml:link\b[^>]*\/?>/gi, (tag) => {
+			const hreflang = readAttr(tag, "hreflang");
+			const href = readAttr(tag, "href");
+			if (!hreflang || href === null) return tag;
+			if (hreflang === "x-default") return tag;
+			const decodedHref = decodeXmlText(href);
+			if (!isPublicLocale(hreflang) || urlHasNonPublicLocale(decodedHref)) {
+				return "";
+			}
+			survivingLocaleHrefs.add(decodedHref);
+			return tag;
+		});
+
+		next = next.replace(/<xhtml:link\b[^>]*\/?>/gi, (tag) => {
+			const hreflang = readAttr(tag, "hreflang");
+			if (hreflang !== "x-default") return tag;
+			const href = readAttr(tag, "href");
+			if (href === null) return "";
+			const decodedHref = decodeXmlText(href);
+			if (urlHasNonPublicLocale(decodedHref)) return "";
+			if (!survivingLocaleHrefs.has(decodedHref)) return "";
+			return tag;
+		});
+
+		return next;
+	});
+
+	// Drop blank lines left by removed tags without eating the next line's indent.
+	return projected.replace(/\n[ \t]*(?=\n)/g, "");
 }
 
-/**
- * Head hreflang alternates → public locales only. Keeps `x-default` only when
- * it points at a surviving public href.
- */
-export function projectHreflangAlternates<
-	T extends { hreflang: string; href: string },
->(alternates: readonly T[]): T[] {
-	const localeAlternates = alternates.filter(
-		(a) => a.hreflang !== "x-default" && isPublicLocale(a.hreflang),
-	);
-	const publicHrefs = new Set(localeAlternates.map((a) => a.href));
-	const xDefault = alternates.find((a) => a.hreflang === "x-default");
-	const result = [...localeAlternates];
-	if (xDefault && publicHrefs.has(xDefault.href)) {
-		result.push(xDefault);
+function urlHasNonPublicLocale(rawUrl: string): boolean {
+	const pathname = pathnameOf(rawUrl);
+	const parsed = parseLocalePathPrefix(pathname);
+	if (!parsed) return false;
+	return !isPublicLocale(parsed.code);
+}
+
+function pathnameOf(rawUrl: string): string {
+	try {
+		return new URL(rawUrl).pathname;
+	} catch {
+		const path = rawUrl.startsWith("/") ? rawUrl : `/${rawUrl}`;
+		return path.split(/[?#]/, 1)[0] ?? path;
 	}
-	return result;
+}
+
+function readAttr(tag: string, name: string): string | null {
+	const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"));
+	return match ? match[1] : null;
+}
+
+function decodeXmlText(value: string): string {
+	return value
+		.replace(/&amp;/g, "&")
+		.replace(/&lt;/g, "<")
+		.replace(/&gt;/g, ">")
+		.replace(/&quot;/g, '"')
+		.replace(/&apos;/g, "'");
 }

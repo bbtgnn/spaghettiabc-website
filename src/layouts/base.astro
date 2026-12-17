@@ -1,10 +1,9 @@
 ---
-import { EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import SiteChrome from "../platform/site-chrome/site-chrome.astro";
 import SiteFooter from "../platform/site-chrome/site-footer.astro";
 import { localePath, resolveLocale, t } from "../platform/i18n/utils";
-import PublicEmDashHead from "../platform/seo/public-emdash-head.astro";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/consent";
 import {
 	loadSiteChromeFrame,
@@ -89,7 +88,7 @@ const pageCtx = createPublicPageContext({
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#f7f3ec" />
 		<title>{fullTitle}</title>
-		<PublicEmDashHead page={pageCtx} />
+		<EmDashHead page={pageCtx} />
 		<script is:inline>
 			(() => {
 				try {
