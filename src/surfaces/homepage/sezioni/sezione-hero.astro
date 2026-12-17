@@ -1,9 +1,8 @@
 ---
 /**
  * Composed Frame 5/6 hero: Chiara's illustrations (desktop + mobile).
- * WebPs from `npm run assets:hero-webp`; art-direction via getImage (not <Picture>).
+ * WebPs from `npm run assets:hero-webp`; art-direction via <picture>.
  */
-import { getImage } from "astro:assets";
 // Root-absolute so Astro's assets plugin resolves against the project root
 // (relative `../../../…` arrives unresolved and is read from cwd → ENOENT).
 import heroDesktop from "/src/assets/illustrations/hero-desktop.webp";
@@ -39,18 +38,6 @@ const subtitleBreaks: Record<string, string[]> = {
 const titleLines = (title && titleBreaks[title]) || (title ? [title] : []);
 const subtitleLines =
 	(subtitle && subtitleBreaks[subtitle]) || (subtitle ? [subtitle] : []);
-
-// layout none: hero CSS owns sizing; global constrained/responsiveStyles would fight.
-const mobileArt = await getImage({
-	src: heroMobile,
-	format: "webp",
-	layout: "none",
-});
-const desktopArt = await getImage({
-	src: heroDesktop,
-	format: "webp",
-	layout: "none",
-});
 ---
 
 <section class="sezione-hero" aria-labelledby="sezione-hero-title">
@@ -58,16 +45,16 @@ const desktopArt = await getImage({
 		<picture>
 			<source
 				media="(max-width: 424px)"
-				srcset={mobileArt.src}
-				width={mobileArt.attributes.width}
-				height={mobileArt.attributes.height}
+				srcset={heroMobile.src}
+				width={heroMobile.width}
+				height={heroMobile.height}
 			/>
 			<img
 				class="sezione-hero__art"
-				src={desktopArt.src}
+				src={heroDesktop.src}
 				alt=""
-				width={desktopArt.attributes.width}
-				height={desktopArt.attributes.height}
+				width={heroDesktop.width}
+				height={heroDesktop.height}
 				loading="eager"
 				decoding="async"
 				fetchpriority="high"
@@ -151,6 +138,13 @@ const desktopArt = await getImage({
 
 	.sezione-hero__line {
 		display: inline;
+	}
+
+	/* Sticky range: lede nowrap overflows EN/IT until ~520px. */
+	@media (min-width: 425px) and (max-width: 520px) {
+		.sezione-hero__lede {
+			white-space: normal;
+		}
 	}
 
 	/* Mobile L (DevTools) = 425px — from there up, desktop hero + single-line copy */
