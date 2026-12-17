@@ -107,6 +107,7 @@ describe("loadSiteChromeFrame", () => {
 				data: {
 					business_name: "Flavia Giordano",
 					vat_number: "IT00000000000",
+					tour_cta_title: "Tailored experience?",
 				},
 				cacheHint: { tags: ["site_globals"] },
 			};
@@ -149,6 +150,7 @@ describe("loadSiteChromeFrame", () => {
 			vatNumber: "IT00000000000",
 			contactEmail: null,
 		});
+		assert.equal(frame.tourCta?.title, "Tailored experience?");
 		assert.deepEqual(frame.cacheHints, [
 			{ tags: ["settings"] },
 			{ tags: ["menu"] },

@@ -3,8 +3,11 @@
  * Tour teaser layout: first-two featured row + rest (rail or catalog grid).
  * Sezione Tour and Catalogo Tour compose this; empty-state copy stays with callers.
  * Card variants live on TourCard — this file only places them.
+ * Impostazioni sito CTA card appends last among secondary cards.
  */
 import TourCard from "./tour-card.astro";
+import TourCtaCard from "./tour-cta-card.astro";
+import type { TourCtaCard as TourCtaCardModel } from "../../../platform/impostazioni-sito/tour-cta";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../platform/public-routes";
 import {
@@ -37,6 +40,8 @@ interface Props {
 	rest: "rail" | "grid";
 	/** Homepage reveal hooks on featured + rest. */
 	reveal?: boolean;
+	/** Last among secondary cards (from Impostazioni sito). */
+	ctaCard?: TourCtaCardModel | null;
 	locale?: string;
 }
 
@@ -46,12 +51,16 @@ const {
 	tours,
 	rest,
 	reveal = false,
+	ctaCard = null,
 	locale: localeProp,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const highlightTours = tours.slice(0, FEATURED_COUNT);
 const restTours = tours.slice(FEATURED_COUNT);
+const showCta = Boolean(ctaCard);
+const showRail = rest === "rail" && (restTours.length > 0 || showCta);
+const showGrid = rest === "grid" && (restTours.length > 0 || showCta);
 
 const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 ---
@@ -77,7 +86,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 }
 
 {
-	rest === "rail" && restTours.length > 0 && (
+	showRail && (
 		<div
 			class="tour-rail tour-rail--secondary"
 			data-reveal={reveal ? "" : undefined}
@@ -102,13 +111,23 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 						/>
 					</div>
 				))}
+				{showCta && ctaCard && (
+					<div role="listitem">
+						<TourCtaCard
+							variant="rail"
+							title={ctaCard.title}
+							edit={ctaCard.edit}
+							locale={locale}
+						/>
+					</div>
+				)}
 			</div>
 		</div>
 	)
 }
 
 {
-	rest === "grid" && restTours.length > 0 && (
+	showGrid && (
 		<div class="tour-grid" data-reveal={reveal ? "" : undefined}>
 			{restTours.map((tour, index) => (
 				<TourCard
@@ -123,6 +142,14 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 					locale={locale}
 				/>
 			))}
+			{showCta && ctaCard && (
+				<TourCtaCard
+					variant="grid"
+					title={ctaCard.title}
+					edit={ctaCard.edit}
+					locale={locale}
+				/>
+			)}
 		</div>
 	)
 }

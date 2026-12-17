@@ -1,0 +1,36 @@
+{
+	"id": "0018_tours-kind-cta-and-remove-homepage-cta-card",
+	"description": "updateField tours.kind; removeField homepage.form_heading_tour_cta_card; removeField homepage.tour_cta_card_title; removeField homepage.tour_cta_card_image",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "tours",
+			"field": "kind",
+			"set": {
+				"validation": {
+					"options": [
+						"tour",
+						"other",
+						"cta"
+					]
+				}
+			}
+		},
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "form_heading_tour_cta_card"
+		},
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "tour_cta_card_title"
+		},
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "tour_cta_card_image"
+		}
+	]
+}

@@ -1,0 +1,145 @@
+---
+/**
+ * Tailored-experience CTA from Impostazioni sito.
+ * Fixed illustration (ragazza-pomodori); title CMS-editable; Contact me → /contact.
+ */
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+// Root-absolute so Astro's assets plugin resolves against the project root
+// (relative `../../../…` arrives unresolved and is read from cwd → ENOENT).
+import ragazzaPomodori from "/src/assets/illustrations/source/ragazza-pomodori.svg";
+import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
+import { contactPath } from "../../../platform/public-routes";
+
+interface Props {
+	title: string;
+	/** Match secondary TourCard title metrics in rail vs catalog grid. */
+	variant?: "rail" | "grid";
+	locale?: string;
+	edit?: {
+		tour_cta_title?: Record<string, unknown>;
+	};
+}
+
+const {
+	title,
+	variant = "rail",
+	locale: localeProp,
+	edit,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const contactHref = localePath(locale, contactPath());
+const illustrationSrc =
+	typeof ragazzaPomodori === "string"
+		? ragazzaPomodori
+		: ragazzaPomodori.src;
+---
+
+<article class:list={["tour-cta-card", `tour-cta-card--${variant}`]}>
+	<div class="tour-cta-card__inner">
+		<div class="tour-cta-card__media">
+			<img
+				src={illustrationSrc}
+				alt=""
+				width="252"
+				height="294"
+				loading="lazy"
+				decoding="async"
+				class="tour-cta-card__illustration"
+			/>
+		</div>
+		<h3 class="type-h3 tour-cta-card__title" {...edit?.tour_cta_title}>
+			{title}
+		</h3>
+		<a class="btn btn-primary btn--arrow tour-cta-card__btn" href={contactHref}>
+			<span class="btn__label">{t(locale, "tourContactMe")}</span>
+			<ArrowRight class="btn__icon" size={16} stroke-width={1.75} aria-hidden="true" />
+		</a>
+	</div>
+</article>
+
+<style>
+	.tour-cta-card {
+		/* Match TourCard secondary footprint (radius + title tokens). */
+		--tour-cta-radius: 0.75rem;
+		--tour-cta-media-pad: 0.65rem;
+		--tour-cta-media-radius: 0.55rem;
+		--tour-cta-title-size: var(--text-base);
+		--tour-cta-title-lh: 1.25;
+		--tour-cta-body-pad: 0.85rem;
+		container-type: inline-size;
+		/* cqi must resolve on this element (same as tour-card__media inset). */
+		/* 2px = inner border (TourCard link uses the same inset). */
+		--tour-cta-frame-w: calc(100cqi - 2 * var(--tour-cta-media-pad) - 2px);
+		/* Rail: 1/1 frame height. Grid overrides below. */
+		--tour-cta-photo-h: var(--tour-cta-frame-w);
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		height: auto;
+		align-self: flex-start;
+		color: inherit;
+	}
+
+	.tour-cta-card--grid {
+		width: 100%;
+		--tour-cta-title-size: var(--text-lg);
+		--tour-cta-title-lh: 1.2;
+		--tour-cta-body-pad: 1.15rem 1.25rem 1.25rem;
+		/* Same height as TourCard grid frame: (W − 2×pad) × 3/4. */
+		--tour-cta-photo-h: calc(var(--tour-cta-frame-w) * 3 / 4);
+	}
+
+	.tour-cta-card__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+		height: auto;
+		/* Same inset top/bottom (was media-pad top vs body-pad under the button). */
+		padding: var(--tour-cta-body-pad) var(--tour-cta-media-pad);
+		border-radius: var(--tour-cta-radius);
+		border: 1px solid transparent;
+		background: #fff;
+		transition: border-color 280ms ease;
+	}
+
+	.tour-cta-card:hover .tour-cta-card__inner,
+	.tour-cta-card:focus-within .tour-cta-card__inner {
+		border-color: var(--accent);
+	}
+
+	.tour-cta-card__media {
+		flex: 0 0 auto;
+		line-height: 0;
+		border-radius: var(--tour-cta-media-radius);
+		overflow: hidden;
+		background: transparent;
+	}
+
+	.tour-cta-card__illustration {
+		display: block;
+		/* Height matches sibling TourCard frame; width from intrinsic ratio. */
+		width: auto;
+		height: var(--tour-cta-photo-h);
+		max-width: none;
+		max-height: none;
+		aspect-ratio: auto;
+		object-fit: contain;
+		object-position: center;
+	}
+
+	.tour-cta-card .tour-cta-card__title {
+		margin: 0;
+		padding: var(--tour-cta-body-pad);
+		padding-block-end: 0;
+		font-size: var(--tour-cta-title-size);
+		line-height: var(--tour-cta-title-lh);
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	.tour-cta-card__btn {
+		margin: 0.65rem 0 0;
+	}
+</style>

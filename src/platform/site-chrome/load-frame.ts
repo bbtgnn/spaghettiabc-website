@@ -5,6 +5,11 @@ import {
 	type MenuItem,
 } from "emdash";
 import type { Locale } from "../i18n/ui.ts";
+import {
+	resolveTourCtaCard,
+	type TourCtaCard,
+	type TourCtaSource,
+} from "../impostazioni-sito/tour-cta.ts";
 import { loadImpostazioniSito } from "../impostazioni-sito/load.ts";
 import {
 	resolveStarterSiteIdentity,
@@ -30,6 +35,8 @@ export type SiteChromeFrame = {
 	navItems: SiteChromeNavItem[];
 	footerItems: SiteChromeNavItem[];
 	business: SiteChromeBusiness;
+	/** Tailored-experience CTA from Impostazioni sito; omit when title empty. */
+	tourCta?: TourCtaCard;
 	cacheHints: CacheHint[];
 };
 
@@ -52,8 +59,12 @@ export type SiteGlobalsBusinessSource = {
 	contact_email?: string | null;
 };
 
+export type SiteGlobalsFrameSource = SiteGlobalsBusinessSource &
+	TourCtaSource["data"];
+
 export type LoadSiteGlobals = (locale: Locale) => Promise<{
-	data?: SiteGlobalsBusinessSource | null;
+	data?: SiteGlobalsFrameSource | null;
+	edit?: TourCtaSource["edit"];
 	cacheHint: CacheHint;
 }>;
 
@@ -94,12 +105,14 @@ const defaultLoadFooterMenu: LoadFooterMenu = (locale) =>
 	loadMenuBySlug("footer", locale);
 
 async function defaultLoadSiteGlobals(locale: Locale): Promise<{
-	data?: SiteGlobalsBusinessSource | null;
+	data?: SiteGlobalsFrameSource | null;
+	edit?: TourCtaSource["edit"];
 	cacheHint: CacheHint;
 }> {
 	const result = await loadImpostazioniSito(locale);
 	return {
 		data: result.entry?.data ?? null,
+		edit: result.entry?.edit,
 		cacheHint: result.cacheHint,
 	};
 }
@@ -166,11 +179,18 @@ export async function loadSiteChromeFrame(
 		localizeNavItem(item, locale, localizePath),
 	);
 
+	const tourCta = resolveTourCtaCard(
+		globalsResult.data
+			? { data: globalsResult.data, edit: globalsResult.edit }
+			: null,
+	);
+
 	return {
 		identity,
 		navItems,
 		footerItems,
 		business: resolveSiteChromeBusiness(globalsResult.data),
+		tourCta,
 		cacheHints: [
 			settingsResult.cacheHint,
 			menuResult.cacheHint,

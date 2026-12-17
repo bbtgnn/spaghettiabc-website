@@ -1,0 +1,71 @@
+{
+	"id": "0017_add-homepage-tour-cta-card-heading",
+	"description": "updateField homepage.tour_cta_card_title; updateField homepage.tour_cta_card_image; addField homepage.form_heading_tour_cta_card; reorderFields homepage",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "tour_cta_card_title",
+			"set": {
+				"label": "Titolo"
+			}
+		},
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "tour_cta_card_image",
+			"set": {
+				"label": "Illustrazione"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "form_heading_tour_cta_card",
+				"label": "Card CTA (rail / catalogo)",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "homepage",
+			"slugs": [
+				"form_heading_hero",
+				"hero_title",
+				"hero_subtitle",
+				"form_heading_tour",
+				"tour_title",
+				"tour_subtitle",
+				"featured_tours",
+				"tour_cta_label",
+				"form_heading_tour_cta_card",
+				"tour_cta_card_title",
+				"tour_cta_card_image",
+				"form_heading_book",
+				"book_title",
+				"book_subtitle",
+				"featured_books",
+				"book_cta_label",
+				"form_heading_training",
+				"training_title",
+				"training_subtitle",
+				"training_image",
+				"training_cta_label",
+				"form_heading_dicono",
+				"dicono_title",
+				"dicono_subtitle",
+				"partner_logos",
+				"form_heading_newsletter",
+				"newsletter_title",
+				"newsletter_subtitle",
+				"newsletter_button_label",
+				"newsletter_email_placeholder"
+			]
+		}
+	]
+}
