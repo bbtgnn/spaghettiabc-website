@@ -1,14 +1,13 @@
 ---
-import { Image, PortableText, type BlockComponentProps } from "emdash/ui";
+import { PortableText, type BlockComponentProps } from "emdash/ui";
 import type { PageContentEditorialSplitBlock } from "../../../../emdash-env";
+import EditorialMedia from "../editorial-media.astro";
 
 type Props = BlockComponentProps<PageContentEditorialSplitBlock>;
 
 const { value } = Astro.props;
 const anchorId = value.anchor_id?.trim() || undefined;
-const imageCaption = value.image_caption?.trim();
 const imageFirst = value.image_first === true;
-const frameless = "frameless" in value && value.frameless === true;
 const hasImage = Boolean(value.image?.id);
 ---
 
@@ -24,19 +23,12 @@ const hasImage = Boolean(value.image?.id);
 
 	{
 		hasImage && value.image && (
-			<figure class="editorial-split__media editorial-media">
-				<div
-					class:list={[
-						"editorial-media__frame",
-						frameless && "editorial-media__frame--frameless",
-					]}
-				>
-					<Image image={value.image} />
-				</div>
-				{imageCaption && (
-					<figcaption class="editorial-media__caption">{imageCaption}</figcaption>
-				)}
-			</figure>
+			<EditorialMedia
+				class="editorial-split__media"
+				image={value.image}
+				caption={value.image_caption}
+				frameless={value.frameless}
+			/>
 		)
 	}
 </section>
@@ -60,11 +52,11 @@ const hasImage = Boolean(value.image?.id);
 		width: 100%;
 	}
 
-	.editorial-split__media {
+	.editorial-split :global(.editorial-split__media) {
 		width: 100%;
 	}
 
-	.editorial-split__media :global(.editorial-media__frame img) {
+	.editorial-split :global(.editorial-split__media .editorial-media__frame img) {
 		object-fit: cover;
 	}
 
@@ -77,13 +69,13 @@ const hasImage = Boolean(value.image?.id);
 		}
 
 		.editorial-split__copy,
-		.editorial-split__media {
+		.editorial-split :global(.editorial-split__media) {
 			flex: 1 1 0;
 			min-width: 0;
 			max-width: var(--measure);
 		}
 
-		.editorial-split--image-first .editorial-split__media {
+		.editorial-split--image-first :global(.editorial-split__media) {
 			order: -1;
 		}
 	}
