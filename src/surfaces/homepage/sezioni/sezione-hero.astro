@@ -1,175 +1,207 @@
 ---
-import { Image } from "emdash/ui";
-import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
-import { toursCatalogPath } from "../../../platform/public-routes";
+/**
+ * Composed Frame 5/6 hero: Chiara's illustrations (desktop + mobile).
+ * WebPs from `npm run assets:hero-webp`; art-direction via <picture>.
+ */
+// Root-absolute so Astro's assets plugin resolves against the project root
+// (relative `../../../…` arrives unresolved and is read from cwd → ENOENT).
+import heroDesktop from "/src/assets/illustrations/hero-desktop.webp";
+import heroMobile from "/src/assets/illustrations/hero-mobile.webp";
 
 interface Props {
 	title?: string | null;
 	subtitle?: string | null;
-	image?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-	} | null;
-	tourCtaLabel?: string | null;
-	/** Caption brand line; page passes Site Chrome identity, hero does not load the frame. */
-	siteTitle: string;
-	locale?: string;
 	edit?: {
 		hero_title?: Record<string, unknown>;
 		hero_subtitle?: Record<string, unknown>;
-		hero_image?: Record<string, unknown>;
-		tour_cta_label?: Record<string, unknown>;
 	};
 }
 
-const {
-	title,
-	subtitle,
-	image,
-	tourCtaLabel,
-	siteTitle,
-	locale: localeProp,
-	edit,
-} = Astro.props;
+const { title, subtitle, edit } = Astro.props;
 
-const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const toursHref = localePath(locale, toursCatalogPath());
-const bookHref = `${localePath(locale, "/")}#libro`;
+/** Mobile stacked breaks Chiara locked; desktop stays one line. */
+const titleBreaks: Record<string, string[]> = {
+	"Puglia: Beyond the Plate": ["Puglia: Beyond", "the Plate"],
+	"Puglia: oltre il piatto": ["Puglia: oltre", "il piatto"],
+};
+const subtitleBreaks: Record<string, string[]> = {
+	"Culinary Experiences Curated by Flavia Giordano": [
+		"Culinary experiences",
+		"curated by Flavia Giordano",
+	],
+	"Esperienze culinarie a cura di Flavia Giordano": [
+		"Esperienze culinarie",
+		"a cura di Flavia Giordano",
+	],
+};
+
+const titleLines = (title && titleBreaks[title]) || (title ? [title] : []);
+const subtitleLines =
+	(subtitle && subtitleBreaks[subtitle]) || (subtitle ? [subtitle] : []);
 ---
 
-<section class="shell hero sezione-hero">
-	<div class="hero__copy hero-in">
-		<h1 class="type-hero" {...edit?.hero_title}>
-			{title}
+<section class="sezione-hero" aria-labelledby="sezione-hero-title">
+	<div class="sezione-hero__stage">
+		<picture>
+			<source
+				media="(max-width: 424px)"
+				srcset={heroMobile.src}
+				width={heroMobile.width}
+				height={heroMobile.height}
+			/>
+			<img
+				class="sezione-hero__art"
+				src={heroDesktop.src}
+				alt=""
+				width={heroDesktop.width}
+				height={heroDesktop.height}
+				loading="eager"
+				decoding="async"
+				fetchpriority="high"
+			/>
+		</picture>
+	</div>
+	<div class="sezione-hero__copy">
+		<h1
+			class="type-hero sezione-hero__title"
+			id="sezione-hero-title"
+			{...edit?.hero_title}
+		>
+			{
+				titleLines.map((line, i) => (
+					<>
+						{i > 0 && " "}
+						<span class="sezione-hero__line">{line}</span>
+					</>
+				))
+			}
 		</h1>
 		{
-			subtitle && (
-				<p class="type-lead hero__lede" {...edit?.hero_subtitle}>
-					{subtitle}
+			subtitleLines.length > 0 && (
+				<p class="type-lead sezione-hero__lede" {...edit?.hero_subtitle}>
+					{subtitleLines.map((line, i) => (
+						<>
+							{i > 0 && " "}
+							<span class="sezione-hero__line">{line}</span>
+						</>
+					))}
 				</p>
 			)
 		}
-		<div class="hero__actions">
-			{
-				tourCtaLabel && (
-					<a class="btn btn-primary" href={toursHref} {...edit?.tour_cta_label}>
-						{tourCtaLabel}
-					</a>
-				)
-			}
-			<a class="btn btn-outline" href={bookHref}>
-				{t(locale, "heroBookCta")}
-			</a>
-		</div>
 	</div>
-
-	{
-		image && (
-			<figure class="hero__figure hero-in" style="--reveal-delay:120ms">
-				<div class="hero__frame">
-					<div class="parallax" {...edit?.hero_image}>
-						<Image image={image} />
-					</div>
-				</div>
-				<figcaption class="mono hero__caption">
-					<span>{siteTitle}</span>
-					<span>Puglia · Italia</span>
-				</figcaption>
-			</figure>
-		)
-	}
 </section>
 
 <style>
-	.hero {
-		display: grid;
-		align-items: center;
-		gap: 2.5rem 3rem;
-		padding-block: 2rem 1rem;
+	.sezione-hero {
+		padding-block: 1.5rem 4rem;
+		padding-inline: var(--gutter);
 	}
 
-	@media (min-width: 900px) {
-		.hero {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			padding-block: 3rem 2.5rem;
-		}
+	.sezione-hero + :global(.section-ornament) {
+		margin-top: 1.25rem;
 	}
 
-	.hero__lede {
-		margin-top: 1.75rem;
-		max-width: 42ch;
+	.sezione-hero__stage {
+		width: min(100%, 54rem);
+		margin-inline: auto;
 	}
 
-	.hero__actions {
-		margin-top: 2.25rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
-	.hero__frame {
-		overflow: hidden;
-		background: var(--surface);
-	}
-
-	.hero__frame :global(img) {
+	.sezione-hero__art {
+		display: block;
 		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
+		height: auto;
+		max-width: none;
 	}
 
-	@media (min-width: 900px) {
-		.hero__frame :global(img) {
-			aspect-ratio: 8 / 7;
+	.sezione-hero__copy {
+		margin-top: 1rem;
+		text-align: center;
+		width: max-content;
+		max-width: 100%;
+		margin-inline: auto;
+	}
+
+	.sezione-hero__title {
+		white-space: nowrap;
+		font-size: clamp(1.65rem, 4.5vw, 3.75rem);
+		line-height: 1.05;
+	}
+
+	.sezione-hero__lede {
+		margin-top: 0.85rem;
+		margin-inline: auto;
+		max-width: none;
+		white-space: nowrap;
+		font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+		color: var(--ink);
+	}
+
+	.sezione-hero__line {
+		display: inline;
+	}
+
+	/* Sticky range: lede nowrap overflows EN/IT until ~520px. */
+	@media (min-width: 425px) and (max-width: 520px) {
+		.sezione-hero__lede {
+			white-space: normal;
 		}
 	}
 
-	.hero__caption {
-		margin-top: 0.75rem;
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		font-size: var(--font-ui-size-sm);
-		letter-spacing: var(--font-ui-tracking);
-		color: var(--muted);
-	}
-
-	/* Casing on each span: parent is flex, so ::first-letter would not apply there */
-	.hero__caption > span {
-		display: inline-block;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.hero-in {
-			animation: sezione-hero-in 950ms var(--ease-out-expo) both;
-			animation-delay: var(--reveal-delay, 0ms);
+	/* Mobile L (DevTools) = 425px — from there up, desktop hero + single-line copy */
+	@media (max-width: 424px) {
+		.sezione-hero {
+			/*
+			 * Stage breaks out of the gutter (and a bit past) on both sides.
+			 * overflow-x: clip keeps that bleed from widening the page / shifting
+			 * the navbar — that was the side-scroll regression.
+			 */
+			--sezione-hero-bleed: 4vw;
+			/* Frame 6 arch left edge ≈ 68.19 in a 483-wide viewBox */
+			--sezione-hero-arch-inset: calc(
+				(68.19 / 483) *
+					(100% + 2 * var(--gutter) + 2 * var(--sezione-hero-bleed)) -
+					var(--gutter) - var(--sezione-hero-bleed)
+			);
+			overflow-x: clip;
+			padding-inline: var(--gutter);
 		}
 
-		@supports (animation-timeline: view()) {
-			.parallax {
-				animation: sezione-hero-parallax linear both;
-				animation-timeline: view();
-				animation-range: entry 0% exit 100%;
-			}
+		.sezione-hero__stage {
+			width: calc(100% + 2 * var(--gutter) + 2 * var(--sezione-hero-bleed));
+			max-width: none;
+			margin-inline-start: calc(-1 * var(--gutter) - var(--sezione-hero-bleed));
 		}
-	}
 
-	@keyframes sezione-hero-in {
-		from {
-			opacity: 0;
-			transform: translate3d(0, 1.5rem, 0);
+		.sezione-hero__art {
+			width: 100%;
+			max-width: none;
 		}
-	}
 
-	@keyframes sezione-hero-parallax {
-		from {
-			transform: translate3d(0, -3.5%, 0) scale(1.1);
+		.sezione-hero__copy {
+			width: 100%;
+			max-width: none;
+			margin-inline: 0;
+			/* Title starts under the photo arch, past the left nodi */
+			padding-inline-start: max(0px, var(--sezione-hero-arch-inset));
+			text-align: left;
 		}
-		to {
-			transform: translate3d(0, 3.5%, 0) scale(1.1);
+
+		.sezione-hero__title {
+			white-space: normal;
+			font-size: clamp(2.85rem, 15vw, 3.65rem);
+			line-height: 1.04;
+		}
+
+		.sezione-hero__lede {
+			margin-inline: 0;
+			padding-inline: 0;
+			white-space: normal;
+			font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+			line-height: 1.3;
+		}
+
+		.sezione-hero__line {
+			display: block;
 		}
 	}
 </style>
