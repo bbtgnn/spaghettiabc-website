@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Wipe + seed before `astro dev`. Invoked via the npm `predev` lifecycle.
+ * Locale sync, illustration WebPs, wipe + seed before `astro dev`.
+ * Invoked via the npm `predev` lifecycle.
  * Cross-platform (macOS, Linux, Windows) — uses Node + `shell: true` for npm.cmd.
  */
 import { spawnSync } from "node:child_process";
@@ -82,5 +83,6 @@ function runNpmScript(script) {
 }
 
 runNpmScript("sync:locale-pages");
+runNpmScript("assets:illustrations-webp");
 runNpmScript("wipe:local");
 runNpmScript("seed");

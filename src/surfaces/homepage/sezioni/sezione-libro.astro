@@ -4,6 +4,7 @@ import ArrowRight from "@lucide/astro/icons/arrow-right";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { bookEntryPath } from "../../../platform/public-routes";
 import { parseEdizioneTitle } from "../../edizione/scheda-edizione";
+import pomodoriVite from "/src/assets/illustrations/pomodori-vite.webp";
 
 interface BookEntry {
 	id: string;
@@ -72,10 +73,10 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 				<div class="sezione-libro__illust" aria-hidden="true">
 					<img
 						class="sezione-libro__illust-img"
-						src="/illustrations/foglie_e_pomodori.svg"
+						src={pomodoriVite.src}
 						alt=""
-						width="517"
-						height="84"
+						width={pomodoriVite.width}
+						height={pomodoriVite.height}
 						loading="lazy"
 						decoding="async"
 					/>
@@ -201,8 +202,8 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 			position: relative;
 			width: 100%;
 			justify-items: start;
-			/* gap (3rem) + vine height: 27rem × (84/517.2) */
-			padding-bottom: calc(3rem + 27rem * 84 / 517.2);
+			/* gap (3rem) + vine height: 27rem × (160/373) from SVG viewBox */
+			padding-bottom: calc(3rem + 27rem * 160 / 373);
 		}
 
 		.sezione-libro__illust {

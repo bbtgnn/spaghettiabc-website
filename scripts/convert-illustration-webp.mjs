@@ -3,7 +3,7 @@
  * Rasterize illustration SVGs → WebP for `astro:assets`.
  *
  * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
- * Outputs (imported by hero / SectionOrnament): src/assets/illustrations/*.webp
+ * Outputs (imported by hero / SectionOrnament / libro): src/assets/illustrations/*.webp
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
  * run this conversion. Re-run after Chiara drops new masters.
@@ -11,9 +11,9 @@
  * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
- *   ornaments    — SVG export size × ORNAMENT_DENSITY (keeps Chiara’s relative proportions)
+ *   density jobs — SVG × ORNAMENT_DENSITY × optional per-name scale (ornaments + libro vine)
  *
- * Usage: npm run assets:hero-webp
+ * Usage: npm run assets:illustrations-webp
  * Env:   HERO_WEBP_QUALITY (default 82), HERO_WEBP_EFFORT (default 6)
  */
 import { mkdir, readFile, stat } from "node:fs/promises";
@@ -31,13 +31,30 @@ const effort = Number(process.env.HERO_WEBP_EFFORT) || 6;
 /** Must match SectionOrnament (WebP px → design units). */
 const ORNAMENT_DENSITY = 3;
 
+/**
+ * Per-ornament display nudge baked into WebP width (pesci / foglie read small at 1×).
+ * Libro vine (`pomodori-vite`) is density-only — do not add a scale here.
+ * @type {Record<string, number>}
+ */
+const ornamentDisplayScale = {
+	pesci: 1.2,
+	"pomodori-foglie": 1.2,
+};
+
 /** @type {{ name: string; width: number }[]} */
 const heroJobs = [
 	{ name: "hero-desktop", width: 1728 },
 	{ name: "hero-mobile", width: 1000 },
 ];
 
-const ornamentNames = ["mandarini", "nodi", "pesci", "pomodori-foglie"];
+/** Section ornaments + libro vine (same density pipeline; not all are SectionOrnament names). */
+const densityNames = [
+	"mandarini",
+	"nodi",
+	"pesci",
+	"pomodori-foglie",
+	"pomodori-vite",
+];
 
 function fmtBytes(n) {
 	if (n < 1024) return `${n} B`;
@@ -58,11 +75,12 @@ await mkdir(outDir, { recursive: true });
 
 /** @type {{ name: string; width: number }[]} */
 const jobs = [...heroJobs];
-for (const name of ornamentNames) {
+for (const name of densityNames) {
 	const svgText = await readFile(path.join(sourceDir, `${name}.svg`), "utf8");
+	const scale = ornamentDisplayScale[name] ?? 1;
 	jobs.push({
 		name,
-		width: Math.round(svgDesignWidth(svgText) * ORNAMENT_DENSITY),
+		width: Math.round(svgDesignWidth(svgText) * ORNAMENT_DENSITY * scale),
 	});
 }
 

@@ -1,7 +1,7 @@
 ---
 /**
  * Decorative section divider. Pass the ornament id — WebP from
- * `npm run assets:hero-webp` (masters in illustrations/source/).
+ * `npm run assets:illustrations-webp` (masters in illustrations/source/).
  * Size follows SVG export proportions (shared density in the convert script).
  */
 import mandarini from "/src/assets/illustrations/mandarini.webp";
@@ -16,7 +16,7 @@ const ornaments = {
 	"pomodori-foglie": pomodoriFoglie,
 } as const;
 
-/** Must match convert-hero-webp ORNAMENT_DENSITY. */
+/** Must match convert-illustration-webp ORNAMENT_DENSITY (scale is baked into WebP width). */
 const ORNAMENT_DENSITY = 3;
 
 type OrnamentName = keyof typeof ornaments;

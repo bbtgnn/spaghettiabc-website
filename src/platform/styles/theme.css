@@ -517,22 +517,41 @@ html[data-shell="site"] {
 		padding-block: 6rem;
 	}
 
-	/* Section divider art — scale SVG export units together (pesci is wider in source). */
+	/* Section divider — ornament with hairlines to each side (replaces section rules). */
 	.section-ornament {
 		--section-ornament-px: clamp(0.0132rem, 0.0489vw, 0.0245rem);
-		width: fit-content;
-		max-width: 100%;
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		width: 100%;
+		max-width: var(--shell);
 		margin-inline: auto;
+		padding-inline: var(--gutter);
 		pointer-events: none;
+	}
+
+	.section-ornament::before,
+	.section-ornament::after {
+		content: "";
+		flex: 1 1 0;
+		height: 1px;
+		min-width: 1.5rem;
+		background: var(--line);
 	}
 
 	.section-ornament__img {
 		display: block;
+		flex: 0 0 auto;
 		width: calc(
 			var(--section-ornament-design-width) * var(--section-ornament-px)
 		);
 		height: auto;
-		max-width: 100%;
+		max-width: min(
+			100%,
+			calc(
+				var(--section-ornament-design-width) * var(--section-ornament-px)
+			)
+		);
 	}
 
 	/* Shared edge fade for horizontal rails (tour secondary + review strip). */

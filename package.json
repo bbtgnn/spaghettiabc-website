@@ -16,7 +16,7 @@
     "predev": "node scripts/predev.mjs",
     "prebuild": "npm run sync:locale-pages",
     "sync:locale-pages": "node scripts/sync-locale-pages.mjs",
-    "assets:hero-webp": "node scripts/convert-hero-webp.mjs",
+    "assets:illustrations-webp": "node scripts/convert-illustration-webp.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
