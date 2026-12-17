@@ -4,11 +4,16 @@ import Base from "../../layouts/base.astro";
 import CatalogoTour from "../../surfaces/tour/catalogo/catalogo-tour.astro";
 import {
 	getEmDashEntryWithFallback,
+	localePath,
 	resolveLocale,
 	t,
 } from "../../platform/i18n/utils";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 const { entry: home, cacheHint: homeCacheHint } =
 	await getEmDashEntryWithFallback("homepage", "home", {
@@ -25,6 +30,7 @@ const {
 	cursor,
 	locale,
 });
+const chromeFrame = await chromeFramePromise;
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 	Astro.cache.set(homeCacheHint);
@@ -38,10 +44,18 @@ const pageTitle = t(locale, "tourCatalogTitle");
 const pageDescription = t(locale, "tourCatalogLede");
 ---
 
-<Base title={pageTitle} description={pageDescription}>
+<Base
+	title={pageTitle}
+	description={pageDescription}
+	chromeFrame={chromeFrame}
+	content={home
+		? { collection: "homepage", id: home.data.id, slug: home.id }
+		: undefined}
+>
 	<CatalogoTour
 		tours={tourEntries}
 		featuredIds={featuredIds}
+		ctaCard={chromeFrame.tourCta}
 		cursor={cursor}
 		nextCursor={nextCursor}
 		locale={locale}

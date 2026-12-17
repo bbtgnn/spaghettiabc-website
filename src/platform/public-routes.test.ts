@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	bookEntryPath,
+	contactPath,
+	CONTACT_PAGE_SLUG,
 	contentPublicPath,
 	entrySlug,
 	legalPagePath,
@@ -21,13 +23,15 @@ describe("entrySlug", () => {
 });
 
 describe("call-site path helpers", () => {
-	it("builds catalog, entry, training, and legal paths without hardcoded segments", () => {
+	it("builds catalog, entry, training, contact, and legal paths without hardcoded segments", () => {
 		assert.equal(toursCatalogPath(), "experiences");
 		assert.equal(tourEntryPath("polignano"), "experiences/polignano");
 		assert.equal(tourEntryPath("/it/polignano"), "experiences/polignano");
 		assert.equal(bookEntryPath("puglia"), "books/puglia");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));
+		assert.equal(contactPath(), CONTACT_PAGE_SLUG);
+		assert.equal(contactPath(), contentPublicPath("pages", "contact"));
 		assert.deepEqual(
 			[...LEGAL_PAGE_SLUGS],
 			["privacy-policy", "cookies-policy", "terms-of-service"],

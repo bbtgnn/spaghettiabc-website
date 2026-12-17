@@ -1,6 +1,6 @@
 /**
  * Impostazioni sito load: fixed site_globals/site entry with content fallback.
- * Site Chrome projects footer business; Scheda Tour uses FAQ + Calendly default.
+ * Site Chrome projects footer business + tour CTA; Scheda uses FAQ + Calendly.
  */
 import type { EntryResult } from "emdash";
 import type { SiteGlobal } from "../../../emdash-env";

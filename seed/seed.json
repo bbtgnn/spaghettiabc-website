@@ -850,6 +850,20 @@
 					"label": "Email / PEC",
 					"type": "string",
 					"translatable": false
+				},
+				{
+					"slug": "form_heading_tour_cta",
+					"label": "Esperienza su misura",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "tour_cta_title",
+					"label": "Titolo",
+					"type": "string"
 				}
 			]
 		}
@@ -3176,8 +3190,7 @@
 						"$ref:tour-altamura",
 						"$ref:tour-monopoli",
 						"$ref:tour-narrative-dinner",
-						"$ref:tour-mice-sensory",
-						"$ref:tour-customized"
+						"$ref:tour-mice-sensory"
 					],
 					"book_title": "The book",
 					"book_subtitle": "Puglia told through places, flavours, and encounters",
@@ -3278,8 +3291,7 @@
 						"$ref:tour-altamura",
 						"$ref:tour-monopoli",
 						"$ref:tour-narrative-dinner",
-						"$ref:tour-mice-sensory",
-						"$ref:tour-customized"
+						"$ref:tour-mice-sensory"
 					],
 					"book_title": "Il libro",
 					"book_subtitle": "Puglia raccontata attraverso luoghi, sapori e incontri",
@@ -4648,7 +4660,8 @@
 							"question": "What is the cancellation policy?",
 							"answer": "Free cancellation and 100% refund up to 48 hours before the tour."
 						}
-					]
+					],
+					"tour_cta_title": "Looking for a tailored experience?"
 				}
 			},
 			{
@@ -4680,7 +4693,8 @@
 							"question": "Qual è la politica di cancellazione?",
 							"answer": "Cancellazione gratuita e rimborso al 100% fino a 48 ore prima del tour."
 						}
-					]
+					],
+					"tour_cta_title": "Esperienza su misura?"
 				}
 			}
 		]
