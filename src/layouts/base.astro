@@ -42,6 +42,10 @@ const {
 	chromeFrame: chromeFrameProp,
 } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
+
+// Non-public locale requests never reach Base: middleware 302s first
+// (Astro.redirect from a layout throws ResponseSentError under streaming).
+
 const chromeFrame =
 	chromeFrameProp ??
 	(await loadSiteChromeFrame(locale, { localizePath: localePath }));

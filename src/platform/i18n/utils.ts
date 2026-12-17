@@ -19,8 +19,9 @@ import {
 	type UiKey,
 	ui,
 } from "./ui";
+import { LOCALE_PREFIX, parseLocalePathPrefix } from "./path-prefix.ts";
 
-const LOCALE_PREFIX = new RegExp(`^/(${locales.join("|")})(?=/|$)`, "i");
+export { parseLocalePathPrefix };
 
 /** Decision content fallback order when a locale row is missing. */
 export const CONTENT_FALLBACK_LOCALES: readonly Locale[] = ["en", "it"];
