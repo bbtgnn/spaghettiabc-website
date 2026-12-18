@@ -4,8 +4,10 @@
  * Same POST /api/contact delivery; return lands on this Scheda with ?status=.
  */
 import ContactForm from "../../../contact/contact-form.astro";
-import { parseContactFormStatus } from "../../../contact/index.ts";
-import { contactTurnstileSiteKey } from "../../../../platform/contact-form/index.ts";
+import {
+	contactTurnstileSiteKey,
+	parseContactSubmitStatus,
+} from "../../../../platform/contact-form/index.ts";
 import { localePath, resolveLocale, t } from "../../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../../platform/public-routes";
 
@@ -13,18 +15,16 @@ type Props = {
 	experienceSlug: string;
 	experienceTitle: string;
 	locale?: string;
-	mailtoHref?: string | null;
 };
 
 const {
 	experienceSlug,
 	experienceTitle,
 	locale: localeProp,
-	mailtoHref = null,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const returnPath = localePath(locale, tourEntryPath(experienceSlug));
-const status = parseContactFormStatus(Astro.url.searchParams.get("status"));
+const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 ---
 
@@ -44,7 +44,6 @@ const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 		privacyProse={null}
 		labelledBy="richiesta-heading"
 		turnstileSiteKey={turnstileSiteKey}
-		mailtoHref={mailtoHref}
 		experienceSlug={experienceSlug}
 		experienceTitle={experienceTitle}
 	/>

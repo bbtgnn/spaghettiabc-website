@@ -4,6 +4,7 @@ import { resolveLocale } from "../../../platform/i18n/utils.ts";
 import {
 	allowContactSubmission,
 	buildContactMailPayload,
+	clientIpFromRequest,
 	contactRateLimitKey,
 	contactRedirectUrl,
 	contactTurnstileSecret,
@@ -11,9 +12,9 @@ import {
 	createContactMailTransport,
 	parseContactForm,
 	readTurnstileToken,
-	resolveContactDestination,
 	verifyTurnstileToken,
 } from "../../../platform/contact-form/index.ts";
+import { loadContactInbox } from "../../../platform/impostazioni-sito/contact-email.ts";
 
 /**
  * Modulo contatti delivery — multipart POST, 303 back to the contact page.
@@ -42,10 +43,7 @@ export const POST: APIRoute = async ({ request, redirect, locals }) => {
 	const turnstileSecret = contactTurnstileSecret(locals);
 	if (turnstileSecret) {
 		const token = readTurnstileToken(form);
-		const remoteIp =
-			request.headers.get("cf-connecting-ip") ??
-			request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-			null;
+		const remoteIp = clientIpFromRequest(request);
 		const ok = await verifyTurnstileToken({
 			secret: turnstileSecret,
 			token,
@@ -56,13 +54,13 @@ export const POST: APIRoute = async ({ request, redirect, locals }) => {
 		}
 	}
 
-	const destination = await resolveContactDestination(locale);
-	if (!destination.ok) {
+	const inbox = await loadContactInbox(locale);
+	if (!inbox.ok) {
 		return redirect(contactRedirectUrl(returnRaw, locale, "error"), 303);
 	}
 
 	const transport = createContactMailTransport(locals);
-	const payload = buildContactMailPayload(parsed.fields, destination.to);
+	const payload = buildContactMailPayload(parsed.fields, inbox.to);
 	const sent = await transport.send(payload);
 	const status = sent.ok ? "sent" : "error";
 	return redirect(contactRedirectUrl(returnRaw, locale, status), 303);

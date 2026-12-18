@@ -2,12 +2,11 @@
 import { getSeoMeta } from "emdash";
 import Base from "../layouts/base.astro";
 import ContactPage from "../surfaces/contact/contact-page.astro";
+import { splitContactPageContent } from "../surfaces/contact/index.ts";
 import {
-	parseContactFormStatus,
-	splitContactPageContent,
-} from "../surfaces/contact/index.ts";
-import { contactTurnstileSiteKey } from "../platform/contact-form/index.ts";
-import { resolveContactInbox } from "../platform/impostazioni-sito/contact-email.ts";
+	contactTurnstileSiteKey,
+	parseContactSubmitStatus,
+} from "../platform/contact-form/index.ts";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
@@ -45,7 +44,7 @@ const seo = getSeoMeta(page, {
 	path,
 });
 
-const status = parseContactFormStatus(Astro.url.searchParams.get("status"));
+const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const { intro, privacyProse } = splitContactPageContent(page.data.content);
 const introProse = intro.filter(
 	(block): block is Extract<(typeof intro)[number], { _type: "editorial_prose" }> =>
@@ -53,8 +52,6 @@ const introProse = intro.filter(
 );
 
 const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
-const inbox = resolveContactInbox(chromeFrame.business.contactEmail);
-const mailtoHref = inbox.ok ? `mailto:${inbox.to}` : null;
 
 /** Cookie-personalized Turnstile gate — keep off shared CDN caches. */
 Astro.response.headers.set("Cache-Control", "private, no-store");
@@ -78,6 +75,5 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
 		privacyProse={privacyProse}
 		status={status}
 		turnstileSiteKey={turnstileSiteKey}
-		mailtoHref={mailtoHref}
 	/>
 </Base>

@@ -3,7 +3,6 @@ import { getSeoMeta, decodeSlug } from "emdash";
 import Base from "../../layouts/base.astro";
 import SchedaTour from "../../surfaces/tour/scheda/scheda-tour.astro";
 import { resolveExperienceKind } from "../../surfaces/tour/experience-kind";
-import { resolveContactInbox } from "../../platform/impostazioni-sito/contact-email.ts";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
@@ -56,8 +55,6 @@ const seo = getSeoMeta(tour, {
 });
 
 const isRichiesta = resolveExperienceKind(tour.data.kind) === "other";
-const inbox = resolveContactInbox(chromeFrame.business.contactEmail);
-const mailtoHref = inbox.ok ? `mailto:${inbox.to}` : null;
 
 /** Cookie-personalized Turnstile gate on Richiesta — keep off shared CDN caches. */
 if (isRichiesta) {
@@ -74,5 +71,5 @@ if (isRichiesta) {
 	chromeFrame={chromeFrame}
 	content={{ collection: "tours", id: tour.data.id, slug }}
 >
-	<SchedaTour tour={tour} globals={siteGlobals} mailtoHref={mailtoHref} />
+	<SchedaTour tour={tour} globals={siteGlobals} />
 </Base>

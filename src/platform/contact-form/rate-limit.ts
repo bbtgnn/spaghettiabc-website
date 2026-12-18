@@ -19,16 +19,7 @@ export type ContactRateLimitStore = {
 	): Promise<void>;
 };
 
-export function contactRateLimitKey(request: Request): string {
-	const cf = request.headers.get("cf-connecting-ip")?.trim();
-	if (cf) return `cf:${cf}`;
-	const forwarded = request.headers.get("x-forwarded-for");
-	if (forwarded) {
-		const first = forwarded.split(",")[0]?.trim();
-		if (first) return `xff:${first}`;
-	}
-	return "unknown";
-}
+export { contactRateLimitKey } from "./client-ip.ts";
 
 function allowInProcess(clientKey: string): boolean {
 	const now = Date.now();

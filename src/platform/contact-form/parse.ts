@@ -11,6 +11,39 @@ export const CONTACT_TOPICS = [
 ] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
+/**
+ * UI i18n key + EN mail subject/body label per allowlisted topic.
+ * Adding a topic: extend CONTACT_TOPICS, this map, and the matching ui.ts keys.
+ */
+export const CONTACT_TOPIC_LABELS = {
+	press: { uiKey: "contactTopicPress", mail: "Press" },
+	formazione: { uiKey: "contactTopicFormazione", mail: "Formazione" },
+	partnership: { uiKey: "contactTopicPartnership", mail: "Partnership" },
+	other: { uiKey: "contactTopicOther", mail: "Other" },
+} as const satisfies Record<
+	ContactTopic,
+	{ readonly uiKey: string; readonly mail: string }
+>;
+
+export type ContactTopicUiKey =
+	(typeof CONTACT_TOPIC_LABELS)[ContactTopic]["uiKey"];
+
+export type ContactTopicSelectOption = {
+	value: "" | ContactTopic;
+	labelKey: "contactTopicEmpty" | ContactTopicUiKey;
+};
+
+/** Select options: empty placeholder + one entry per CONTACT_TOPICS. */
+export function contactTopicSelectOptions(): ContactTopicSelectOption[] {
+	return [
+		{ value: "", labelKey: "contactTopicEmpty" },
+		...CONTACT_TOPICS.map((value) => ({
+			value,
+			labelKey: CONTACT_TOPIC_LABELS[value].uiKey,
+		})),
+	];
+}
+
 /** Hidden field — bots that fill it get a silent success redirect. */
 export const CONTACT_HONEYPOT_FIELD = "website";
 

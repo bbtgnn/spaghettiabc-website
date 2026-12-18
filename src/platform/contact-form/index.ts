@@ -2,19 +2,17 @@ export {
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_EXPERIENCE_TITLE_FIELD,
 	CONTACT_HONEYPOT_FIELD,
+	CONTACT_TOPIC_LABELS,
 	CONTACT_TOPICS,
+	contactTopicSelectOptions,
 	isContactTopic,
 	parseContactForm,
 	type ContactFormFields,
 	type ContactTopic,
+	type ContactTopicSelectOption,
+	type ContactTopicUiKey,
 	type ParseContactFormResult,
 } from "./parse.ts";
-export {
-	isPlaceholderContactEmail,
-	resolveContactDestination,
-	SEED_PLACEHOLDER_CONTACT_EMAIL,
-	type ContactDestinationResult,
-} from "./destination.ts";
 export {
 	CONTACT_PAGE_SLUG,
 	contactPagePathSegment,
@@ -24,6 +22,7 @@ export {
 	parseContactSubmitStatus,
 	type ContactSubmitStatus,
 } from "./return-path.ts";
+export { clientIpFromRequest } from "./client-ip.ts";
 export {
 	allowContactSubmission,
 	contactRateLimitKey,

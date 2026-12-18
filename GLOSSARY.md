@@ -73,7 +73,7 @@ Prenotazione su Calendly dalla colonna Prenotazione della Scheda Esperienza, sol
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio); Richiesta (colonna diversa)
 
 **Richiesta**:
-Messaggio di interesse inviato dal visitatore dalla colonna Richiesta della Scheda Esperienza (solo `kind` other): riusa il modulo contatto ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)); niente Calendly né Consent Gate per quella colonna; deve funzionare senza JavaScript. In inglese: Enquiry.
+Messaggio di interesse inviato dal visitatore dalla colonna Richiesta della Scheda Esperienza (solo `kind` other): riusa il modulo contatto ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)), incluso Turnstile dietro Consent Gate (`turnstile`); niente Calendly; deve funzionare senza JavaScript. In inglese: Enquiry.
 _Avoid_: prenotazione, booking; form esperienza separato dal contatto
 
 **Consent Gate**:

@@ -1,12 +1,4 @@
 import type { PageContentBlock } from "../../../emdash-env";
-import {
-	CONTACT_API_PATH,
-	parseContactSubmitStatus,
-	type ContactSubmitStatus,
-} from "../../platform/contact-form/index.ts";
-
-export { CONTACT_API_PATH, parseContactSubmitStatus };
-export type ContactFormStatus = ContactSubmitStatus;
 
 const PRIVACY_PROSE_KEY = /-privacy-prose$/;
 
@@ -34,10 +26,4 @@ export function splitContactPageContent(
 	}
 
 	return { intro, privacyProse };
-}
-
-export function parseContactFormStatus(
-	raw: string | null,
-): ContactFormStatus | null {
-	return parseContactSubmitStatus(raw);
 }

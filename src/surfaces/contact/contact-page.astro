@@ -1,7 +1,7 @@
 ---
 import { PortableText } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
-import type { ContactFormStatus } from "./index.ts";
+import type { ContactSubmitStatus } from "../../platform/contact-form/index.ts";
 import ContactForm from "./contact-form.astro";
 
 interface Props {
@@ -11,9 +11,8 @@ interface Props {
 	titleEdit?: Record<string, unknown>;
 	introProse: Extract<PageContentBlock, { _type: "editorial_prose" }>[];
 	privacyProse: Extract<PageContentBlock, { _type: "editorial_prose" }> | null;
-	status: ContactFormStatus | null;
+	status: ContactSubmitStatus | null;
 	turnstileSiteKey?: string | null;
-	mailtoHref?: string | null;
 }
 
 const {
@@ -25,7 +24,6 @@ const {
 	privacyProse,
 	status,
 	turnstileSiteKey = null,
-	mailtoHref = null,
 } = Astro.props;
 ---
 
@@ -51,7 +49,6 @@ const {
 				privacyProse={privacyProse}
 				labelledBy="contact-heading"
 				turnstileSiteKey={turnstileSiteKey}
-				mailtoHref={mailtoHref}
 			/>
 		</div>
 	</header>

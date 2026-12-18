@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { contactRedirectUrl, localeFromReturnPath } from "./return-path.ts";
+import {
+	contactRedirectUrl,
+	localeFromReturnPath,
+	parseContactSubmitStatus,
+} from "./return-path.ts";
+
+describe("parseContactSubmitStatus", () => {
+	it("accepts only known status tokens", () => {
+		assert.equal(parseContactSubmitStatus("sent"), "sent");
+		assert.equal(parseContactSubmitStatus("error"), "error");
+		assert.equal(parseContactSubmitStatus("invalid"), "invalid");
+		assert.equal(parseContactSubmitStatus("oops"), null);
+		assert.equal(parseContactSubmitStatus(null), null);
+	});
+});
 
 describe("localeFromReturnPath", () => {
 	it("detects IT prefix", () => {

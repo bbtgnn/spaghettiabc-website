@@ -10,10 +10,13 @@ import {
 	CONTACT_API_PATH,
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_EXPERIENCE_TITLE_FIELD,
+	contactTopicSelectOptions,
 	TURNSTILE_CONSENT_PURPOSE,
 	type ContactSubmitStatus,
 } from "../../platform/contact-form/index.ts";
-import { localePath, t } from "../../platform/i18n/utils";
+import { contactMailtoHref } from "../../platform/impostazioni-sito/contact-email.ts";
+import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load.ts";
+import { localePath, resolveLocale, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
 
 interface Props {
@@ -26,8 +29,6 @@ interface Props {
 	labelledBy?: string;
 	/** Public Turnstile site key; omit/null to skip the widget (local without keys). */
 	turnstileSiteKey?: string | null;
-	/** mailto: fallback when Turnstile is gated (no-JS escape hatch). */
-	mailtoHref?: string | null;
 	/** Scheda Richiesta: attribute the enquiry to this experience (email body). */
 	experienceSlug?: string | null;
 	experienceTitle?: string | null;
@@ -40,12 +41,13 @@ const {
 	privacyProse = null,
 	labelledBy,
 	turnstileSiteKey = null,
-	mailtoHref = null,
 	experienceSlug = null,
 	experienceTitle = null,
 } = Astro.props;
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
+const impostazioni = await loadImpostazioniSito(resolveLocale(locale));
+const mailtoHref = contactMailtoHref(impostazioni.entry?.data?.contact_email);
 const turnstileRequired = Boolean(turnstileSiteKey);
 const turnstileConsented =
 	!turnstileRequired ||
@@ -63,15 +65,9 @@ const statusUiKey =
 				? "contactStatusInvalid"
 				: null;
 
-const topicOptions = [
-	{ value: "", labelKey: "contactTopicEmpty" as const },
-	{ value: "press", labelKey: "contactTopicPress" as const },
-	{ value: "formazione", labelKey: "contactTopicFormazione" as const },
-	{ value: "partnership", labelKey: "contactTopicPartnership" as const },
-	{ value: "other", labelKey: "contactTopicOther" as const },
-];
+const topicOptions = contactTopicSelectOptions();
 
-const fallbackHref = mailtoHref?.trim() || privacyHref;
+const fallbackHref = mailtoHref ?? privacyHref;
 ---
 
 <section

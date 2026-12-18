@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	contactMailtoHref,
 	isPlaceholderContactEmail,
 	resolveContactInbox,
 	SEED_PLACEHOLDER_CONTACT_EMAIL,
@@ -28,5 +29,16 @@ describe("resolveContactInbox", () => {
 			reason: "placeholder",
 		});
 		assert.equal(isPlaceholderContactEmail("Hello@Example.com"), true);
+	});
+});
+
+describe("contactMailtoHref", () => {
+	it("builds mailto only for a deliverable inbox", () => {
+		assert.equal(
+			contactMailtoHref("  flavia@example.org "),
+			"mailto:flavia@example.org",
+		);
+		assert.equal(contactMailtoHref(null), null);
+		assert.equal(contactMailtoHref(SEED_PLACEHOLDER_CONTACT_EMAIL), null);
 	});
 });

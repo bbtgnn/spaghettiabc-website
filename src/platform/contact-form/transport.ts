@@ -1,5 +1,9 @@
 import { contactWorkerEnv, type ContactWorkerEnv } from "./env.ts";
-import type { ContactFormFields, ContactTopic } from "./parse.ts";
+import {
+	CONTACT_TOPIC_LABELS,
+	type ContactFormFields,
+	type ContactTopic,
+} from "./parse.ts";
 
 export type ContactMailPayload = {
 	to: string;
@@ -20,18 +24,7 @@ export type ContactMailWorkerEnv = ContactWorkerEnv;
 
 function topicLabel(topic: ContactTopic | null): string {
 	if (!topic) return "General";
-	switch (topic) {
-		case "press":
-			return "Press";
-		case "formazione":
-			return "Formazione";
-		case "partnership":
-			return "Partnership";
-		case "other":
-			return "Other";
-		default:
-			return "General";
-	}
+	return CONTACT_TOPIC_LABELS[topic].mail;
 }
 
 export function buildContactMailPayload(
