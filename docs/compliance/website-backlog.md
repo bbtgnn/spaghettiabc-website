@@ -63,6 +63,10 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 17. **Keep the form inert until Substack is wired.** When it is: an unticked consent checkbox, a link to the privacy policy, and Substack's double opt-in. A Substack embed is a third-party iframe and goes behind the consent gate; a plain link out to the Substack page needs no gate.
 
+### Modulo contatti
+
+17b. **Enquiry form + EmDash system email via Email Sending + Turnstile** ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87), ADR-0013). Code path shipped: `/contact`, `POST /api/contact`, `cloudflareEmail` on Workers (`EMAIL` binding), honeypot, SESSION KV rate limit, Turnstile behind Consent Gate purpose `turnstile`. **Still open before relying on staging/prod:** onboard sending domain; set `CONTACT_SENDING_IDENTITY` (Worker secret + CI build var), `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`; replace seed `contact_email` placeholder; counsel-ready Art. 13 notice (seed has draft basis/retention for inventory G / go-live F-2).
+
 ## Shortly after launch
 
 18. Ask for consent again when the cookie expires (at most 6 months) or when the vendor list changes (FAQ Q10).

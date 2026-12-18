@@ -28,7 +28,11 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
+      - name: Build
+        env:
+          # Verified sending identity for cloudflareEmail (same as Worker secret CONTACT_SENDING_IDENTITY).
+          CONTACT_SENDING_IDENTITY: ${{ vars.CONTACT_SENDING_IDENTITY }}
+        run: npm run build
 
       - name: Inspect EmDash migration target
         env:
