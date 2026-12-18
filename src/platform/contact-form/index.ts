@@ -49,6 +49,11 @@ export {
 	TURNSTILE_RESPONSE_FIELD,
 	verifyTurnstileToken,
 } from "./turnstile.ts";
+export {
+	submitContactEnquiry,
+	type SubmitContactEnquiryDeps,
+	type SubmitContactEnquiryInput,
+} from "./submit.ts";
 
 export const CONTACT_API_PATH = "/api/contact";
 

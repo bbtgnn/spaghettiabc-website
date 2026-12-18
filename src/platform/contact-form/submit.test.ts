@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { CONTACT_HONEYPOT_FIELD } from "./parse.ts";
+import { resetContactRateLimitForTests } from "./rate-limit.ts";
+import { submitContactEnquiry } from "./submit.ts";
+import type { ContactMailPayload, ContactMailTransport } from "./transport.ts";
+import { TURNSTILE_RESPONSE_FIELD } from "./turnstile.ts";
+
+function validForm(overrides?: Record<string, string>): FormData {
+	const form = new FormData();
+	form.set("name", "Ada");
+	form.set("email", "ada@example.org");
+	form.set("message", "Hello from the test suite");
+	form.set("topic", "other");
+	if (overrides) {
+		for (const [key, value] of Object.entries(overrides)) {
+			form.set(key, value);
+		}
+	}
+	return form;
+}
+
+function requestWithIp(ip = "203.0.113.10"): Request {
+	return new Request("https://example.test/api/contact", {
+		method: "POST",
+		headers: { "CF-Connecting-IP": ip },
+	});
+}
+
+function recordingTransport(
+	result: { ok: true } | { ok: false; reason: "not_configured" | "send_failed" } = {
+		ok: true,
+	},
+): { transport: ContactMailTransport; payloads: ContactMailPayload[] } {
+	const payloads: ContactMailPayload[] = [];
+	return {
+		payloads,
+		transport: {
+			async send(payload) {
+				payloads.push(payload);
+				return result;
+			},
+		},
+	};
+}
+
+describe("submitContactEnquiry", () => {
+	it("sends on the happy path", async () => {
+		resetContactRateLimitForTests();
+		const { transport, payloads } = recordingTransport();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm(),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				turnstileSecret: null,
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				createTransport: () => transport,
+			},
+		);
+		assert.equal(status, "sent");
+		assert.equal(payloads.length, 1);
+		assert.equal(payloads[0]?.to, "inbox@example.org");
+		assert.equal(payloads[0]?.replyTo, "ada@example.org");
+	});
+
+	it("returns sent without delivery when honeypot is filled", async () => {
+		resetContactRateLimitForTests();
+		let inboxCalls = 0;
+		let sendCalls = 0;
+		const status = await submitContactEnquiry(
+			{
+				form: validForm({ [CONTACT_HONEYPOT_FIELD]: "http://spam.test" }),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				loadInbox: async () => {
+					inboxCalls += 1;
+					return { ok: true, to: "inbox@example.org" };
+				},
+				createTransport: () => ({
+					async send() {
+						sendCalls += 1;
+						return { ok: true };
+					},
+				}),
+			},
+		);
+		assert.equal(status, "sent");
+		assert.equal(inboxCalls, 0);
+		assert.equal(sendCalls, 0);
+	});
+
+	it("returns invalid for a bad parse", async () => {
+		resetContactRateLimitForTests();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm({ email: "not-an-email" }),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				createTransport: () => recordingTransport().transport,
+			},
+		);
+		assert.equal(status, "invalid");
+	});
+
+	it("returns error when rate-limited", async () => {
+		resetContactRateLimitForTests();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm(),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				allowSubmission: async () => false,
+				turnstileSecret: null,
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				createTransport: () => recordingTransport().transport,
+			},
+		);
+		assert.equal(status, "error");
+	});
+
+	it("returns invalid when Turnstile verification fails", async () => {
+		resetContactRateLimitForTests();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm({ [TURNSTILE_RESPONSE_FIELD]: "bad-token" }),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				turnstileSecret: "test-secret",
+				verifyTurnstile: async () => false,
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				createTransport: () => recordingTransport().transport,
+			},
+		);
+		assert.equal(status, "invalid");
+	});
+
+	it("returns error when inbox is unavailable", async () => {
+		resetContactRateLimitForTests();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm(),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				turnstileSecret: null,
+				loadInbox: async () => ({ ok: false, reason: "placeholder" }),
+				createTransport: () => recordingTransport().transport,
+			},
+		);
+		assert.equal(status, "error");
+	});
+
+	it("returns error when transport send fails", async () => {
+		resetContactRateLimitForTests();
+		const status = await submitContactEnquiry(
+			{
+				form: validForm(),
+				request: requestWithIp(),
+				locale: "en",
+			},
+			{
+				turnstileSecret: null,
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				createTransport: () =>
+					recordingTransport({ ok: false, reason: "send_failed" }).transport,
+			},
+		);
+		assert.equal(status, "error");
+	});
+});
