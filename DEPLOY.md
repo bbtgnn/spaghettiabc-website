@@ -122,6 +122,25 @@ npx wrangler secret put EMDASH_ENCRYPTION_KEY
 # paste the same value as in .env
 ```
 
+### Contact form + EmDash system email + Turnstile (ADR-0013)
+
+`wrangler.jsonc` declares `send_email` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
+
+1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
+2. Set the verified From address (Worker secret) and Turnstile secret:
+
+```sh
+npx wrangler secret put CONTACT_FROM_EMAIL
+npx wrangler secret put TURNSTILE_SECRET_KEY
+```
+
+3. Set the **same** From as a **build-time** env var for CI/`astro build` (public address, not a secret) so `cloudflareEmail({ from })` is registered in the Worker bundle — e.g. GitHub Actions variable `CONTACT_FROM_EMAIL`. Without it, the CMS email plugin is omitted from the build and Settings → Email stays unconfigured.
+4. Set the public Turnstile site key as a Worker **var** (embedded in page HTML), e.g. dashboard → Worker → Settings → Variables → `TURNSTILE_SITE_KEY`.
+5. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s real inbox in admin; the form fails closed on the placeholder.
+6. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+
+Local Node: CMS mail uses EmDash’s console provider; contact transport is a sink. Without `TURNSTILE_SECRET_KEY`, Turnstile verify is skipped. For local Turnstile UI, put `TURNSTILE_SITE_KEY` in `.env.local`.
+
 ### 8. Finish EmDash setup (you first)
 
 1. Open `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin`
@@ -180,6 +199,7 @@ Or: Repo → Settings → Secrets and variables → Actions → **New repository
 | `D1_DATABASE_ID` | `npx wrangler d1 list` → UUID for `spaghettiabc-staging` |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
 | `STAGING_URL` | Public origin of the staging Worker, no trailing slash (schema loop, see below) |
+| `CONTACT_FROM_EMAIL` | Verified Cloudflare Email Sending From (public); same value as the Worker secret — registers `cloudflareEmail` at build |
 
 ```bash
 gh variable set CLOUDFLARE_ACCOUNT_ID --body '<account-id>' --repo <owner>/<repo>
@@ -344,6 +364,6 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 - [ ] `wrangler secret put EMDASH_ENCRYPTION_KEY`  
 - [ ] Admin setup completed (empty site for client UAT)  
 - [ ] GitHub secret `CLOUDFLARE_API_TOKEN` (includes **D1 Edit**)  
-- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`  
+- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`, `CONTACT_FROM_EMAIL` (verified From; enables `cloudflareEmail` at build)  
 - [ ] GitHub secret `EMDASH_TOKEN` (EmDash admin API token, schema loop)  
 - [ ] Manual **Deploy** workflow green  

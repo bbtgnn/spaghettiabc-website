@@ -243,15 +243,9 @@ const titleEdit = pageTitleEdit ?? {};
 		padding-block: var(--space-5) var(--space-7);
 	}
 
-	/* Titled non-hero pages: space-5 on mobile (catalogo / scheda), space-7 from 900px. */
+	/* Match the old page-route header: space-7 above the H1, not space-5 + space-7. */
 	.editorial-blocks--titled {
-		padding-block-start: var(--space-5);
-	}
-
-	@media (min-width: 900px) {
-		.editorial-blocks--titled {
-			padding-block-start: var(--space-7);
-		}
+		padding-block-start: var(--space-7);
 	}
 
 	.editorial-blocks__title-fallback {

@@ -1,20 +1,31 @@
 ---
 /**
- * Richiesta column mount point until issue #87 lands.
- * Replace the inner markup by importing the shared contact form component from #87
- * (same delivery, spam, and privacy path). Attribute submissions with
- * data-experience-slug / data-experience-title (or the #87 API’s equivalent).
+ * Scheda Richiesta column: shared Modulo contatti for kind=other experiences.
+ * Same POST /api/contact delivery; return lands on this Scheda with ?status=.
  */
-import { resolveLocale, t } from "../../../../platform/i18n/utils";
+import ContactForm from "../../../contact/contact-form.astro";
+import { parseContactFormStatus } from "../../../contact/index.ts";
+import { contactTurnstileSiteKey } from "../../../../platform/contact-form/index.ts";
+import { localePath, resolveLocale, t } from "../../../../platform/i18n/utils";
+import { tourEntryPath } from "../../../../platform/public-routes";
 
 type Props = {
 	experienceSlug: string;
 	experienceTitle: string;
 	locale?: string;
+	mailtoHref?: string | null;
 };
 
-const { experienceSlug, experienceTitle, locale: localeProp } = Astro.props;
+const {
+	experienceSlug,
+	experienceTitle,
+	locale: localeProp,
+	mailtoHref = null,
+} = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const returnPath = localePath(locale, tourEntryPath(experienceSlug));
+const status = parseContactFormStatus(Astro.url.searchParams.get("status"));
+const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 ---
 
 <div
@@ -23,7 +34,20 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 	data-experience-slug={experienceSlug}
 	data-experience-title={experienceTitle}
 >
-	<p class="mono richiesta-slot__pending">{t(locale, "schedaEnquiryPending")}</p>
+	<h2 class="richiesta-slot__title" id="richiesta-heading">
+		{t(locale, "schedaEnquire")}
+	</h2>
+	<ContactForm
+		locale={locale}
+		returnPath={returnPath}
+		status={status}
+		privacyProse={null}
+		labelledBy="richiesta-heading"
+		turnstileSiteKey={turnstileSiteKey}
+		mailtoHref={mailtoHref}
+		experienceSlug={experienceSlug}
+		experienceTitle={experienceTitle}
+	/>
 </div>
 
 <style>
@@ -37,10 +61,28 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 		background: #fff;
 	}
 
-	.richiesta-slot__pending {
-		margin: 0;
-		font-size: 0.875rem;
-		line-height: 1.5;
-		color: var(--muted);
+	.richiesta-slot__title {
+		margin: 0 0 0.75rem;
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
+
+	.richiesta-slot :global(.contact-form-section) {
+		max-width: none;
+		margin-inline: 0;
+		padding-block: 0;
+		gap: var(--space-3);
+	}
+
+	.richiesta-slot :global(.contact-form) {
+		gap: var(--space-3);
+	}
+
+	.richiesta-slot :global(.contact-form__textarea) {
+		min-height: 6rem;
 	}
 </style>

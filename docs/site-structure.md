@@ -4,8 +4,8 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Map
 
-- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
-- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
+- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Modulo contatti). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
+- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`), Modulo contatti delivery (`contact-form/` + `POST /api/contact`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
   - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour
@@ -13,14 +13,15 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)
   - `editorial/` — `editorial-blocks.astro`, kit membership, `blocks/`
+  - `contact/` — Modulo contatti page + form (`contact-page.astro`, `contact-form.astro`)
 - **Integrations:** `src/integrations/google-reviews/` — `tour-google-social-proof.ts` + `compact-review-rail.astro` (plugin stays in `plugins/google-reviews/`).
-- **Consent Gate:** `src/platform/consent-gate/` + `src/pages/api/consent/`. Third-party embeds wrap the slotted embed behind it; cookie and return-path are not reimplemented per provider ([ADR-0011](adr/0011-consent-gate.md)). Scheda Prenotazione mounts Calendly via `src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro` (`server:defer` island + gate fallback) so grant state is not baked into a cacheable tour document.
+- **Consent Gate:** `src/platform/consent-gate/` + `src/pages/api/consent/`. Third-party embeds wrap the slotted embed behind it; cookie and return-path are not reimplemented per provider ([ADR-0011](adr/0011-consent-gate.md)). Scheda Prenotazione mounts Calendly via `src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro` (`server:defer` island + gate fallback) so grant state is not baked into a cacheable tour document. Modulo contatti gates Turnstile with purpose `turnstile` (widget outside nested forms; mailto fallback).
 - **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/platform/site-chrome/`, theme at `src/platform/styles/theme.css`. Identity + primary nav + footer menu + footer business resolve once in `load-frame.ts`; Impostazioni sito load through `platform/impostazioni-sito/load.ts` so chrome and Scheda Tour share one fallback policy (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`; Scheda injects that same promise into the frame). Footer Cookie settings posts `intent=withdraw` to Consent Gate; legal links use Public route map `legalPagePath` (ADR-0012). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
 - **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
 ## Locales
 
-- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, …).
+- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `contactPath`, `legalPagePath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage`. The tagline is also the footer brand blurb.
 - The `primary` and `footer` menus each exist once per locale; add a new item to both locales of the same menu. Footer Legal links are hardcoded from `LEGAL_PAGE_SLUGS` (not menu items).
@@ -35,7 +36,7 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
-- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
+- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training`, Modulo contatti at `/contact`, and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	CONTACT_EXPERIENCE_SLUG_FIELD,
+	CONTACT_EXPERIENCE_TITLE_FIELD,
 	CONTACT_HONEYPOT_FIELD,
 	parseContactForm,
 } from "./parse.ts";
@@ -27,6 +29,38 @@ describe("parseContactForm", () => {
 		assert.equal(result.honeypotFilled, false);
 		assert.equal(result.fields.name, "Ada Lovelace");
 		assert.equal(result.fields.topic, null);
+		assert.equal(result.fields.experienceSlug, null);
+		assert.equal(result.fields.experienceTitle, null);
+	});
+
+	it("accepts optional experience attribution", () => {
+		const result = parseContactForm(
+			form({
+				name: "Ada",
+				email: "ada@example.org",
+				message: "Book me in.",
+				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
+				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Olive oil day",
+			}),
+		);
+		assert.equal(result.ok, true);
+		if (!result.ok) return;
+		assert.equal(result.fields.experienceSlug, "olive-oil-day");
+		assert.equal(result.fields.experienceTitle, "Olive oil day");
+	});
+
+	it("drops experience fields with newlines", () => {
+		const result = parseContactForm(
+			form({
+				name: "Ada",
+				email: "ada@example.org",
+				message: "Hi",
+				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Bad\nTitle",
+			}),
+		);
+		assert.equal(result.ok, true);
+		if (!result.ok) return;
+		assert.equal(result.fields.experienceTitle, null);
 	});
 
 	it("accepts optional topic allowlist values", () => {

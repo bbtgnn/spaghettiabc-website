@@ -36,5 +36,13 @@
 	},
 	"images": {
 		"binding": "IMAGES"
-	}
+	},
+	// CONTACT_FROM_EMAIL + TURNSTILE_SECRET_KEY: `wrangler secret put` (see DEPLOY.md).
+	// TURNSTILE_SITE_KEY: public Worker var (see DEPLOY.md).
+	// EMAIL: EmDash cloudflareEmail + Modulo contatti (same binding).
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	]
 }

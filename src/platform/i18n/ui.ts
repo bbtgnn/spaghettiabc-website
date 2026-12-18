@@ -42,8 +42,6 @@ export const ui = {
 		schedaBackCatalog: "Tours & experiences",
 		schedaBreadcrumb: "Breadcrumb",
 		schedaEnquire: "Enquiry",
-		schedaEnquiryPending:
-			"Enquiry form coming soon (issue #87). This slot will mount the shared contact form and attribute your message to this experience.",
 		schedaBookingUnavailable: "Booking unavailable",
 		schedaChooseImage: "Choose an image",
 		schedaShowView: "Show view {n}",
@@ -102,6 +100,11 @@ export const ui = {
 			"Something went wrong. Please try again in a few minutes.",
 		contactStatusInvalid:
 			"Please check the fields and try again.",
+		contactTurnstileConsentTitle: "Spam check",
+		contactTurnstileConsentBody:
+			"Load Cloudflare Turnstile to prove you are human before sending. This loads a third-party script from Cloudflare.",
+		contactTurnstileConsentLoad: "Load spam check",
+		contactTurnstileConsentMailto: "Email instead",
 		openAdmin: "Open admin",
 		notFoundTitle: "Page not found",
 		notFoundHeading: "Page not found",
@@ -150,8 +153,6 @@ export const ui = {
 		schedaBackCatalog: "Tour ed esperienze",
 		schedaBreadcrumb: "Breadcrumb",
 		schedaEnquire: "Richiesta",
-		schedaEnquiryPending:
-			"Modulo di richiesta in arrivo (issue #87). Qui verrà montato il form contatti condiviso, collegato a questa esperienza.",
 		schedaBookingUnavailable: "Prenotazione non disponibile",
 		schedaChooseImage: "Scegli un'immagine",
 		schedaShowView: "Mostra vista {n}",
@@ -210,6 +211,11 @@ export const ui = {
 			"Qualcosa non ha funzionato. Riprova tra qualche minuto.",
 		contactStatusInvalid:
 			"Controlla i campi e riprova.",
+		contactTurnstileConsentTitle: "Controllo antispam",
+		contactTurnstileConsentBody:
+			"Carica Cloudflare Turnstile per dimostrare di essere una persona prima di inviare. Viene caricato uno script di terze parti da Cloudflare.",
+		contactTurnstileConsentLoad: "Carica controllo antispam",
+		contactTurnstileConsentMailto: "Scrivi via email",
 		openAdmin: "Apri l’admin",
 		notFoundTitle: "Pagina non trovata",
 		notFoundHeading: "Pagina non trovata",

@@ -4,19 +4,19 @@ Visitors need a general enquiry path (press, partnership, formazione, other) dis
 
 **Decision:**
 
-- **Public surface:** Modulo contatti at `/contact` (EN) and `/it/contact` (IT), via a `pages` entry slug `contact`, named slug `CONTACT_PAGE_SLUG`, `contactPath()`, dedicated `contact.astro`, and a `src/surfaces/contact` form module; page intro comes from the `pages` entry.
-- **Delivery:** `POST /api/contact` on Workers uses the Cloudflare **Email Sending** `send_email` binding; success redirects with **303** to `/contact?status=…`. `contact_email` on Impostazioni sito is both the public footer mailto and the form destination.
+- **Public surface:** Modulo contatti at `/contact` (EN) and `/it/contact` (IT), via a `pages` entry slug `contact`, named slug `CONTACT_PAGE_SLUG`, `contactPath()`, dedicated `contact.astro`, and a `src/surfaces/contact` module; page intro comes from the `pages` entry.
+- **Delivery:** `POST /api/contact` on Workers uses the Cloudflare **Email Sending** `send_email` binding (`EMAIL`, shared with EmDash `cloudflareEmail` for system mail); success redirects with **303** to `/contact?status=…`. `contact_email` on Impostazioni sito is both the public footer mailto and the form destination. `CONTACT_FROM_EMAIL` is the verified From address (Worker secret + build-time env for the CMS email plugin).
 - **Fields:** name, email, message; optional topic `press` | `formazione` | `partnership` | `other`. Privacy short notice editable in seed, with link to the privacy policy ([ADR-0012](0012-legal-pages.md)).
-- **Spam v1:** honeypot + rate limit. Turnstile only if needed later, behind the shared Consent Gate ([ADR-0011](0011-consent-gate.md)).
+- **Spam:** honeypot + SESSION-KV rate limit + **Cloudflare Turnstile** behind the shared Consent Gate purpose `turnstile` ([ADR-0011](0011-consent-gate.md)). Turnstile site/secret keys from Worker env; when the secret is unset (local), verification is skipped. Mailto remains the no-JS escape hatch from the gate.
 - **Local dev:** abstract email transport on Node; no PII in logs; staging/production use the real binding ([ADR-0009](0009-node-dev-workers-prod.md)). Seed CTAs on Formazione/About and footer mailto point at the real contact path.
-- **Ops (Giovanni):** onboard the sending domain for Cloudflare Email Sending and set the approved `from` address before staging/prod send is relied on.
+- **Ops (Giovanni):** onboard the sending domain for Cloudflare Email Sending; set `CONTACT_FROM_EMAIL`, `TURNSTILE_SITE_KEY`, and `TURNSTILE_SECRET_KEY` before staging/prod send and spam check are relied on.
 
 **Rejected:**
 
-- Installing the EmDash `emdash-cloudflare-form` plugin as drop-in (JSON + Turnstile); we may mirror only the `send_email` binding idea.
+- Installing the EmDash `emdash-cloudflare-form` plugin as drop-in (JSON fields, D1/admin submissions, auto-reply); we mirror `send_email` + Turnstile siteverify only.
 - Storing submissions in D1 or surfacing them in admin for v1.
 - Auto-reply to the visitor in v1.
 - Turnstile on the public form without Consent Gate.
 - Conflating this path with Newsletter or Prenotazione ([ADR-0005](0005-prenotazione-calendly.md)).
 
-**Status:** proposed
+**Status:** accepted

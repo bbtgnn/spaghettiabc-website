@@ -82,11 +82,11 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | **D** | Google reviews display | SSR `getTourGoogleSocialProof` → public `featured` (`plugins/google-reviews`); `src/integrations/google-reviews/compact-review-rail.astro`; ADR-0008 | Author name, quote, rating, `authorPhotoUri`, Maps URIs; OAuth tokens **admin-only** | Social proof on Tour section | Display: Art. 6(1)(f) candidate + Art. **14** duties; sync: map roles under EDPB 07/2020 | Google (platform); site as republisher | Google infra; Cloud DPA if API processor |
 | **E** | Homepage newsletter | `src/surfaces/homepage/sezioni/sezione-newsletter.astro`; `docs/site-structure.md` Newsletter; `src/platform/i18n/ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
-| **G** | Contact forms | Grep: **no** enquiry form in `src/` beyond newsletter | — | — | — | — | — |
+| **G** | Contact forms (Modulo contatti) | `src/pages/contact.astro`; `src/surfaces/contact/`; `POST /api/contact`; ADR-0013 | Name, email, message, optional topic; IP for rate limit / Turnstile; no D1 store | Reply to enquiry | Art. 6(1)(b) steps prior to contract and/or Art. 6(1)(f) answering unsolicited requests — **counsel to confirm**; retention = mailbox copy until answered/deleted (Flavia practice; counsel to set period) | Cloudflare Email Sending; Flavia inbox (`contact_email`); Turnstile after Consent Gate | CF Email + Turnstile infra; CF DPA |
 
 **Confirmed absences (repo):** GA4/Plausible/Hotjar/pixels; `fonts.googleapis.com` (fonts via `@fontsource` in `theme.css`); counsel-ready privacy/cookie **policy text** (placeholder `pages` at ADR-0012 slugs only); production `document.cookie` / marketing localStorage.
 
-**Not in inventory yet (flag if added):** analytics, ad pixels, chat, A/B tools, CAPTCHA with tracking.
+**Not in inventory yet (flag if added):** analytics, ad pixels, chat, A/B tools. Turnstile CAPTCHA is in **G** (Consent Gate purpose `turnstile`).
 
 ### 4.1 Round-1 corrections (material)
 

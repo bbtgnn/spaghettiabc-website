@@ -31,7 +31,9 @@ const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 	price: Tag,
 };
 
-type Props = SchedaTourHero;
+type Props = SchedaTourHero & {
+	mailtoHref?: string | null;
+};
 
 const {
 	title,
@@ -43,6 +45,7 @@ const {
 	calendlyUrl,
 	locale: localeProp,
 	edit,
+	mailtoHref = null,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
@@ -184,6 +187,7 @@ const extraImages = galleryImages.slice(1);
 							experienceSlug={slug}
 							experienceTitle={title}
 							locale={locale}
+							mailtoHref={mailtoHref}
 						/>
 					)
 				}

@@ -1,7 +1,12 @@
 import type { PageContentBlock } from "../../../emdash-env";
-import { CONTACT_API_PATH } from "../../platform/contact-form/index.ts";
+import {
+	CONTACT_API_PATH,
+	parseContactSubmitStatus,
+	type ContactSubmitStatus,
+} from "../../platform/contact-form/index.ts";
 
-export { CONTACT_API_PATH };
+export { CONTACT_API_PATH, parseContactSubmitStatus };
+export type ContactFormStatus = ContactSubmitStatus;
 
 const PRIVACY_PROSE_KEY = /-privacy-prose$/;
 
@@ -31,11 +36,8 @@ export function splitContactPageContent(
 	return { intro, privacyProse };
 }
 
-export type ContactFormStatus = "sent" | "error" | "invalid";
-
 export function parseContactFormStatus(
 	raw: string | null,
 ): ContactFormStatus | null {
-	if (raw === "sent" || raw === "error" || raw === "invalid") return raw;
-	return null;
+	return parseContactSubmitStatus(raw);
 }

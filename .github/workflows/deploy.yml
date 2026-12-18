@@ -28,7 +28,11 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
+      - name: Build
+        env:
+          # Public From for cloudflareEmail (same address as Worker secret CONTACT_FROM_EMAIL).
+          CONTACT_FROM_EMAIL: ${{ vars.CONTACT_FROM_EMAIL }}
+        run: npm run build
 
       - name: Inspect EmDash migration target
         env:

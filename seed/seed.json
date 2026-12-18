@@ -3918,7 +3918,7 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "We use your name, email, and message only to reply to this enquiry. Seed privacy notice — replace with Flavia’s Art. 13 text and counsel review before go-live.",
+											"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
 											"_key": "contact-en-privacy-s0"
 										}
 									],
@@ -3968,7 +3968,7 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Usiamo nome, email e messaggio solo per rispondere a questa richiesta. Avviso privacy seed — sostituire con il testo Art. 13 di Flavia e revisione del consulente prima del go-live.",
+											"text": "Usiamo nome, email e messaggio solo per rispondere a questa richiesta. Basi candidate per il consulente: GDPR art. 6(1)(b) (misure precontrattuali) e/o art. 6(1)(f) (risposta a richieste non sollecitate). I messaggi sono inviati via email a Flavia e non restano nel database del sito; conservazione = copia in casella fino a risposta o cancellazione (il consulente fissa il termine). Cloudflare Turnstile può attivarsi dopo il consenso, per bloccare i bot. Bozza seed — sostituire con il testo Art. 13 di Flavia prima del go-live.",
 											"_key": "contact-it-privacy-s0"
 										}
 									],
