@@ -8,11 +8,11 @@ import {
 	loadContactInbox,
 	type ContactInboxResult,
 } from "../impostazioni-sito/contact-email.ts";
-import { clientIpFromRequest } from "./client-ip.ts";
 import { contactTurnstileSecret, contactWorkerEnv } from "./env.ts";
 import { parseContactForm } from "./parse.ts";
 import {
 	allowContactSubmission,
+	clientIpFromRequest,
 	contactRateLimitKey,
 	type ContactRateLimitStore,
 } from "./rate-limit.ts";

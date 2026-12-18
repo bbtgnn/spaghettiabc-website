@@ -22,7 +22,6 @@ export {
 	parseContactSubmitStatus,
 	type ContactSubmitStatus,
 } from "./return-path.ts";
-export { clientIpFromRequest } from "./client-ip.ts";
 export {
 	allowContactSubmission,
 	contactRateLimitKey,
