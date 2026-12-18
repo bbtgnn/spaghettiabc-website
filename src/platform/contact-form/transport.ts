@@ -77,14 +77,14 @@ class WorkersContactMailTransport implements ContactMailTransport {
 
 	async send(payload: ContactMailPayload): Promise<ContactMailSendResult> {
 		const binding = this.#env.EMAIL;
-		const from = this.#env.CONTACT_FROM_EMAIL?.trim();
-		if (!binding?.send || !from) {
+		const sendingIdentity = this.#env.CONTACT_SENDING_IDENTITY?.trim();
+		if (!binding?.send || !sendingIdentity) {
 			return { ok: false, reason: "not_configured" };
 		}
 		try {
 			await binding.send({
 				to: payload.to,
-				from,
+				from: sendingIdentity,
 				subject: payload.subject,
 				text: payload.text,
 				replyTo: payload.replyTo,

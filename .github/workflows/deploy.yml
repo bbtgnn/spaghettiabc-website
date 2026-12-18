@@ -30,8 +30,8 @@ jobs:
 
       - name: Build
         env:
-          # Public From for cloudflareEmail (same address as Worker secret CONTACT_FROM_EMAIL).
-          CONTACT_FROM_EMAIL: ${{ vars.CONTACT_FROM_EMAIL }}
+          # Verified sending identity for cloudflareEmail (same as Worker secret CONTACT_SENDING_IDENTITY).
+          CONTACT_SENDING_IDENTITY: ${{ vars.CONTACT_SENDING_IDENTITY }}
         run: npm run build
 
       - name: Inspect EmDash migration target

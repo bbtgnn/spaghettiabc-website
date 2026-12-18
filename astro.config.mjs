@@ -23,8 +23,8 @@ try {
 	process.loadEnvFile(".env.local");
 } catch {}
 
-/** Verified Cloudflare Email Sending From (public address). Same value as Worker secret CONTACT_FROM_EMAIL. */
-const cloudflareSendFrom = process.env.CONTACT_FROM_EMAIL?.trim() || "";
+/** Verified Cloudflare Email Sending identity (public address). Same value as Worker secret CONTACT_SENDING_IDENTITY. */
+const contactSendingIdentity = process.env.CONTACT_SENDING_IDENTITY?.trim() || "";
 
 
 export default defineConfig({
@@ -68,12 +68,12 @@ export default defineConfig({
 				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),
 				// Workers only: local Node keeps EmDash’s console provider (ADR-0009).
-				...(isProd && cloudflareSendFrom
+				...(isProd && contactSendingIdentity
 					? [
 							cloudflareEmail({
 								binding: "EMAIL",
 								from: {
-									email: cloudflareSendFrom,
+									email: contactSendingIdentity,
 									name: "Spaghetti ABC",
 								},
 							}),
