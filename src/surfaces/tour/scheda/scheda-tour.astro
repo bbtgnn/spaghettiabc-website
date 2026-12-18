@@ -20,9 +20,16 @@ type Props = {
 	tour: SchedaTourSource;
 	globals?: SchedaTourGlobalsSource;
 	locale?: string;
+	/** mailto: escape hatch for Turnstile Consent Gate on Richiesta. */
+	mailtoHref?: string | null;
 };
 
-const { tour, globals, locale: localeProp } = Astro.props;
+const {
+	tour,
+	globals,
+	locale: localeProp,
+	mailtoHref = null,
+} = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const scheda = buildSchedaTour(tour, globals, locale);
 const { bodyHeadingKey } = kindCopy(scheda.hero.kind);
@@ -34,7 +41,7 @@ const backlink = {
 ---
 
 <article class="shell scheda-tour" data-scheda-tour>
-	<SchedaTourHeroPrenotaSplit {...scheda.hero} backlink={backlink}>
+	<SchedaTourHeroPrenotaSplit {...scheda.hero} backlink={backlink} mailtoHref={mailtoHref}>
 		{
 			scheda.content && (
 				<section

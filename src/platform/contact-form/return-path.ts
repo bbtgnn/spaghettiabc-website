@@ -7,6 +7,13 @@ export { CONTACT_PAGE_SLUG };
 
 export type ContactSubmitStatus = "sent" | "error" | "invalid";
 
+export function parseContactSubmitStatus(
+	raw: string | null,
+): ContactSubmitStatus | null {
+	if (raw === "sent" || raw === "error" || raw === "invalid") return raw;
+	return null;
+}
+
 /** Default Modulo contatti path before `localePath` (EN unprefixed). */
 export function contactPagePathSegment(locale: Locale): string {
 	return locale === defaultLocale ? CONTACT_PAGE_SLUG : `it/${CONTACT_PAGE_SLUG}`;

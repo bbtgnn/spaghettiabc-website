@@ -51,6 +51,7 @@ Research §1 still describes pre-gate Calendly — **stale** after `#77`. Prefer
 | D-10 | Cloudflare DPA executed; zone security products noted for cookie policy | **Open** | Dashboard + vendor folder |
 | D-11 | Draft RoPA one-pager + DSAR / breach runbooks from research inventory | **Open** | Ops docs; Flavia/counsel own final |
 | D-12 | Future editorial iframe / YouTube / HTML → Consent Gate | **Guardrail** | No embed block type yet; do not add without the gate |
+| D-18 | Modulo contatti + system mail: `EMAIL` binding, `CONTACT_FROM_EMAIL` (secret + build var), Turnstile keys; real `contact_email` | **Open** | ADR-0013; `cloudflareEmail` on Workers; form fails closed on seed placeholder |
 
 ### Shortly after launch / when ready
 

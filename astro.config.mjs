@@ -7,6 +7,7 @@ import { formHeadingsPlugin } from "@spaghettiabc/form-headings";
 import { googleReviewsPlugin } from "@spaghettiabc/google-reviews";
 import { layoutConsigliatoPlugin } from "@spaghettiabc/layout-consigliato";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 
@@ -21,6 +22,10 @@ const localUploadsDir = process.env.EMDASH_UPLOADS_DIR || "./uploads";
 try {
 	process.loadEnvFile(".env.local");
 } catch {}
+
+/** Verified Cloudflare Email Sending From (public address). Same value as Worker secret CONTACT_FROM_EMAIL. */
+const cloudflareSendFrom = process.env.CONTACT_FROM_EMAIL?.trim() || "";
+
 
 export default defineConfig({
 	output: "server",
@@ -66,6 +71,18 @@ export default defineConfig({
 				formHeadingsPlugin(),
 				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),
+				// Workers only: local Node keeps EmDash’s console provider (ADR-0009).
+				...(isProd && cloudflareSendFrom
+					? [
+							cloudflareEmail({
+								binding: "EMAIL",
+								from: {
+									email: cloudflareSendFrom,
+									name: "Spaghetti ABC",
+								},
+							}),
+						]
+					: []),
 			],
 			admin: {
 				// Keep Menus + Redirects; hide unused built-in admin areas (#31).

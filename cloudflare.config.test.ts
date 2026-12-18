@@ -69,6 +69,7 @@ describe("cloudflare.config.ts shape (seam 2)", () => {
 		const media = binding(env, "MEDIA");
 		const session = binding(env, "SESSION");
 		binding(env, "IMAGES");
+		binding(env, "EMAIL");
 		const rooms = binding(env, "EMDASH_ROOMS");
 
 		assert.equal(db.id, STAGING_D1);

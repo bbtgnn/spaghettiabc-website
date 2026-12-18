@@ -1,21 +1,36 @@
 ---
 import { PortableText } from "emdash/ui";
 import type { PageContentEditorialProseBlock } from "../../../emdash-env";
-import { localePath, t } from "../../platform/i18n/utils";
-import { legalPagePath } from "../../platform/public-routes";
+import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
+import {
+	CONSENT_COOKIE,
+	hasConsentGrant,
+} from "../../platform/consent-gate/index.ts";
 import {
 	CONTACT_API_PATH,
-	type ContactFormStatus,
-} from "./index.ts";
+	CONTACT_EXPERIENCE_SLUG_FIELD,
+	CONTACT_EXPERIENCE_TITLE_FIELD,
+	TURNSTILE_CONSENT_PURPOSE,
+	type ContactSubmitStatus,
+} from "../../platform/contact-form/index.ts";
+import { localePath, t } from "../../platform/i18n/utils";
+import { legalPagePath } from "../../platform/public-routes";
 
 interface Props {
 	locale: string;
 	/** Same-origin path for POST redirect (`return` field). */
 	returnPath: string;
-	status: ContactFormStatus | null;
+	status: ContactSubmitStatus | null;
 	privacyProse?: PageContentEditorialProseBlock | null;
 	/** When set, form section is labelled by an external heading (no local h2). */
 	labelledBy?: string;
+	/** Public Turnstile site key; omit/null to skip the widget (local without keys). */
+	turnstileSiteKey?: string | null;
+	/** mailto: fallback when Turnstile is gated (no-JS escape hatch). */
+	mailtoHref?: string | null;
+	/** Scheda Richiesta: attribute the enquiry to this experience (email body). */
+	experienceSlug?: string | null;
+	experienceTitle?: string | null;
 }
 
 const {
@@ -24,9 +39,20 @@ const {
 	status,
 	privacyProse = null,
 	labelledBy,
+	turnstileSiteKey = null,
+	mailtoHref = null,
+	experienceSlug = null,
+	experienceTitle = null,
 } = Astro.props;
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
+const turnstileRequired = Boolean(turnstileSiteKey);
+const turnstileConsented =
+	!turnstileRequired ||
+	hasConsentGrant(
+		Astro.cookies.get(CONSENT_COOKIE)?.value,
+		TURNSTILE_CONSENT_PURPOSE,
+	);
 
 const statusUiKey =
 	status === "sent"
@@ -44,6 +70,8 @@ const topicOptions = [
 	{ value: "partnership", labelKey: "contactTopicPartnership" as const },
 	{ value: "other", labelKey: "contactTopicOther" as const },
 ];
+
+const fallbackHref = mailtoHref?.trim() || privacyHref;
 ---
 
 <section
@@ -65,9 +93,48 @@ const topicOptions = [
 		)
 	}
 
+	{
+		turnstileRequired && !turnstileConsented && (
+			<div class="contact-form__turnstile-gate">
+				<ConsentGate
+					consented={false}
+					purpose={TURNSTILE_CONSENT_PURPOSE}
+					title={t(locale, "contactTurnstileConsentTitle")}
+					body={t(locale, "contactTurnstileConsentBody")}
+					loadLabel={t(locale, "contactTurnstileConsentLoad")}
+					fallbackHref={fallbackHref}
+					fallbackLabel={
+						mailtoHref
+							? t(locale, "contactTurnstileConsentMailto")
+							: t(locale, "footerPrivacy")
+					}
+					returnPath={returnPath}
+				/>
+			</div>
+		)
+	}
+
 	<form class="contact-form" method="post" action={CONTACT_API_PATH}>
 		<input type="hidden" name="locale" value={locale} />
 		<input type="hidden" name="return" value={returnPath} />
+		{
+			experienceSlug && (
+				<input
+					type="hidden"
+					name={CONTACT_EXPERIENCE_SLUG_FIELD}
+					value={experienceSlug}
+				/>
+			)
+		}
+		{
+			experienceTitle && (
+				<input
+					type="hidden"
+					name={CONTACT_EXPERIENCE_TITLE_FIELD}
+					value={experienceTitle}
+				/>
+			)
+		}
 		<div class="contact-form__field">
 			<label class="field-label" for="contact-name">
 				{t(locale, "contactNameLabel")}
@@ -140,6 +207,23 @@ const topicOptions = [
 			/>
 		</div>
 
+		{
+			turnstileRequired && turnstileConsented && (
+				<div class="contact-form__turnstile">
+					<div
+						class="cf-turnstile"
+						data-sitekey={turnstileSiteKey}
+						data-theme="light"
+					/>
+					<script
+						is:inline
+						src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+						async
+						defer></script>
+				</div>
+			)
+		}
+
 		<div class="contact-form__privacy">
 			{
 				privacyProse?.body && (
@@ -155,7 +239,11 @@ const topicOptions = [
 			</p>
 		</div>
 
-		<button class="btn btn-primary" type="submit">
+		<button
+			class="btn btn-primary"
+			type="submit"
+			disabled={turnstileRequired && !turnstileConsented}
+		>
 			<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
 		</button>
 	</form>
@@ -190,7 +278,6 @@ const topicOptions = [
 		box-sizing: border-box;
 	}
 
-	/* Simple inputs: radius = half of field height. */
 	.contact-form :global(input.field),
 	.contact-form :global(select.field) {
 		height: var(--contact-input-height);
@@ -240,6 +327,14 @@ const topicOptions = [
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
+	}
+
+	.contact-form__turnstile-gate {
+		max-width: var(--measure);
+	}
+
+	.contact-form__turnstile {
+		min-height: 4.5rem;
 	}
 
 	.contact-form__privacy {

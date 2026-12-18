@@ -6,14 +6,18 @@ import {
 	buildContactMailPayload,
 	contactRateLimitKey,
 	contactRedirectUrl,
+	contactTurnstileSecret,
+	contactWorkerEnv,
 	createContactMailTransport,
 	parseContactForm,
+	readTurnstileToken,
 	resolveContactDestination,
+	verifyTurnstileToken,
 } from "../../../platform/contact-form/index.ts";
 
 /**
  * Modulo contatti delivery — multipart POST, 303 back to the contact page.
- * No submission store; honeypot + in-process rate limit (v1).
+ * No submission store; honeypot + Turnstile (when configured) + rate limit.
  */
 export const POST: APIRoute = async ({ request, redirect, locals }) => {
 	const form = await request.formData();
@@ -29,9 +33,27 @@ export const POST: APIRoute = async ({ request, redirect, locals }) => {
 		return redirect(contactRedirectUrl(returnRaw, locale, "sent"), 303);
 	}
 
+	const env = contactWorkerEnv(locals);
 	const clientKey = contactRateLimitKey(request);
-	if (!allowContactSubmission(clientKey)) {
+	if (!(await allowContactSubmission(clientKey, env?.SESSION ?? null))) {
 		return redirect(contactRedirectUrl(returnRaw, locale, "error"), 303);
+	}
+
+	const turnstileSecret = contactTurnstileSecret(locals);
+	if (turnstileSecret) {
+		const token = readTurnstileToken(form);
+		const remoteIp =
+			request.headers.get("cf-connecting-ip") ??
+			request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+			null;
+		const ok = await verifyTurnstileToken({
+			secret: turnstileSecret,
+			token,
+			remoteIp,
+		});
+		if (!ok) {
+			return redirect(contactRedirectUrl(returnRaw, locale, "invalid"), 303);
+		}
 	}
 
 	const destination = await resolveContactDestination(locale);

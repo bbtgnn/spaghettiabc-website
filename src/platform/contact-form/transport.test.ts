@@ -1,10 +1,29 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	buildContactMailPayload,
 	createContactMailTransport,
 	localContactMailDeliveryCount,
 	resetLocalContactMailSinkForTests,
 } from "./transport.ts";
+
+describe("buildContactMailPayload", () => {
+	it("includes experience attribution when present", () => {
+		const payload = buildContactMailPayload(
+			{
+				name: "Ada",
+				email: "ada@example.org",
+				message: "Hello",
+				topic: "other",
+				experienceSlug: "olive-oil-day",
+				experienceTitle: "Olive oil day",
+			},
+			"inbox@example.org",
+		);
+		assert.match(payload.text, /Experience: Olive oil day \(olive-oil-day\)/);
+		assert.match(payload.text, /Topic: Other/);
+	});
+});
 
 describe("createContactMailTransport", () => {
 	it("uses local sink without Worker runtime", async () => {

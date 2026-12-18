@@ -1,3 +1,4 @@
+import { contactWorkerEnv, type ContactWorkerEnv } from "./env.ts";
 import type { ContactFormFields, ContactTopic } from "./parse.ts";
 
 export type ContactMailPayload = {
@@ -15,26 +16,7 @@ export interface ContactMailTransport {
 	send(payload: ContactMailPayload): Promise<ContactMailSendResult>;
 }
 
-type SendEmailBinding = {
-	send(message: {
-		to: string;
-		from: string;
-		subject: string;
-		text: string;
-		replyTo?: string;
-	}): Promise<{ messageId: string }>;
-};
-
-/**
- * Worker Env slice for contact delivery (Track D adds wrangler `send_email`).
- * Binding name is `SEND_EMAIL` (also accepts legacy `EMAIL` if present).
- */
-export type ContactMailWorkerEnv = {
-	SEND_EMAIL?: SendEmailBinding;
-	EMAIL?: SendEmailBinding;
-	/** Verified sender domain — set as a Worker secret/var when Email Sending is live. */
-	CONTACT_FROM_EMAIL?: string;
-};
+export type ContactMailWorkerEnv = ContactWorkerEnv;
 
 function topicLabel(topic: ContactTopic | null): string {
 	if (!topic) return "General";
@@ -57,13 +39,22 @@ export function buildContactMailPayload(
 	to: string,
 ): ContactMailPayload {
 	const topicLine = fields.topic
-		? `Topic: ${topicLabel(fields.topic)}\n\n`
+		? `Topic: ${topicLabel(fields.topic)}\n`
 		: "";
+	const experienceLine =
+		fields.experienceTitle || fields.experienceSlug
+			? `Experience: ${fields.experienceTitle ?? fields.experienceSlug}${
+					fields.experienceSlug && fields.experienceTitle
+						? ` (${fields.experienceSlug})`
+						: ""
+				}\n`
+			: "";
+	const meta = `${topicLine}${experienceLine}`;
 	return {
 		to,
 		replyTo: fields.email,
 		subject: `[Spaghetti ABC] Contact — ${topicLabel(fields.topic)}`,
-		text: `${topicLine}Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`,
+		text: `${meta ? `${meta}\n` : ""}Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`,
 	};
 }
 
@@ -78,14 +69,14 @@ class LocalContactMailSink implements ContactMailTransport {
 }
 
 class WorkersContactMailTransport implements ContactMailTransport {
-	readonly #env: ContactMailWorkerEnv;
+	readonly #env: ContactWorkerEnv;
 
-	constructor(env: ContactMailWorkerEnv) {
+	constructor(env: ContactWorkerEnv) {
 		this.#env = env;
 	}
 
 	async send(payload: ContactMailPayload): Promise<ContactMailSendResult> {
-		const binding = this.#env.SEND_EMAIL ?? this.#env.EMAIL;
+		const binding = this.#env.EMAIL;
 		const from = this.#env.CONTACT_FROM_EMAIL?.trim();
 		if (!binding?.send || !from) {
 			return { ok: false, reason: "not_configured" };
@@ -105,18 +96,8 @@ class WorkersContactMailTransport implements ContactMailTransport {
 	}
 }
 
-function workerRuntimeEnv(
-	locals: unknown,
-): ContactMailWorkerEnv | null {
-	const runtime = (locals as { runtime?: { env?: ContactMailWorkerEnv } })
-		?.runtime;
-	const env = runtime?.env;
-	if (!env || typeof env !== "object") return null;
-	return env;
-}
-
 export function createContactMailTransport(locals: unknown): ContactMailTransport {
-	const env = workerRuntimeEnv(locals);
+	const env = contactWorkerEnv(locals);
 	if (env) {
 		return new WorkersContactMailTransport(env);
 	}

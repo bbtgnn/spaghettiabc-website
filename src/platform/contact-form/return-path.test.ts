@@ -19,6 +19,14 @@ describe("contactRedirectUrl", () => {
 			contactRedirectUrl("/it/contact", "it", "invalid"),
 			"/it/contact?status=invalid",
 		);
+		assert.equal(
+			contactRedirectUrl("/experiences/olive-oil-day", "en", "sent"),
+			"/experiences/olive-oil-day?status=sent",
+		);
+		assert.equal(
+			contactRedirectUrl("/it/experiences/olive-oil-day", "it", "error"),
+			"/it/experiences/olive-oil-day?status=error",
+		);
 	});
 
 	it("rejects open redirects", () => {

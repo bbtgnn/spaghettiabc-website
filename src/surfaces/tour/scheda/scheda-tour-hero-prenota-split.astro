@@ -33,6 +33,7 @@ const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 
 type Props = SchedaTourHero & {
 	backlink?: BackLink;
+	mailtoHref?: string | null;
 };
 
 const {
@@ -46,6 +47,7 @@ const {
 	locale: localeProp,
 	edit,
 	backlink,
+	mailtoHref = null,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
@@ -181,6 +183,7 @@ const extraImages = galleryImages.slice(1);
 							experienceSlug={slug}
 							experienceTitle={title}
 							locale={locale}
+							mailtoHref={mailtoHref}
 						/>
 					)
 				}
