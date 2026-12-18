@@ -4,10 +4,6 @@ import Base from "../layouts/base.astro";
 import ContactPage from "../surfaces/contact/contact-page.astro";
 import { splitContactPageContent } from "../surfaces/contact/index.ts";
 import {
-	contactTurnstileSiteKey,
-	parseContactSubmitStatus,
-} from "../platform/contact-form/index.ts";
-import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
@@ -44,14 +40,11 @@ const seo = getSeoMeta(page, {
 	path,
 });
 
-const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const { intro, privacyProse } = splitContactPageContent(page.data.content);
 const introProse = intro.filter(
 	(block): block is Extract<(typeof intro)[number], { _type: "editorial_prose" }> =>
 		block._type === "editorial_prose",
 );
-
-const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 
 /** Cookie-personalized Turnstile gate — keep off shared CDN caches. */
 Astro.response.headers.set("Cache-Control", "private, no-store");
@@ -73,7 +66,5 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
 		titleEdit={page.edit.title}
 		introProse={introProse}
 		privacyProse={privacyProse}
-		status={status}
-		turnstileSiteKey={turnstileSiteKey}
 	/>
 </Base>

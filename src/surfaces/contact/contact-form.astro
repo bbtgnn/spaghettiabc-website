@@ -11,8 +11,9 @@ import {
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_EXPERIENCE_TITLE_FIELD,
 	contactTopicSelectOptions,
+	contactTurnstileSiteKey,
+	parseContactSubmitStatus,
 	TURNSTILE_CONSENT_PURPOSE,
-	type ContactSubmitStatus,
 } from "../../platform/contact-form/index.ts";
 import { contactMailtoHref } from "../../platform/impostazioni-sito/contact-email.ts";
 import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load.ts";
@@ -23,12 +24,9 @@ interface Props {
 	locale: string;
 	/** Same-origin path for POST redirect (`return` field). */
 	returnPath: string;
-	status: ContactSubmitStatus | null;
 	privacyProse?: PageContentEditorialProseBlock | null;
 	/** When set, form section is labelled by an external heading (no local h2). */
 	labelledBy?: string;
-	/** Public Turnstile site key; omit/null to skip the widget (local without keys). */
-	turnstileSiteKey?: string | null;
 	/** Scheda Richiesta: attribute the enquiry to this experience (email body). */
 	experienceSlug?: string | null;
 	experienceTitle?: string | null;
@@ -37,13 +35,14 @@ interface Props {
 const {
 	locale,
 	returnPath,
-	status,
 	privacyProse = null,
 	labelledBy,
-	turnstileSiteKey = null,
 	experienceSlug = null,
 	experienceTitle = null,
 } = Astro.props;
+
+const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
+const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
 const impostazioni = await loadImpostazioniSito(resolveLocale(locale));

@@ -4,10 +4,6 @@
  * Same POST /api/contact delivery; return lands on this Scheda with ?status=.
  */
 import ContactForm from "../../../contact/contact-form.astro";
-import {
-	contactTurnstileSiteKey,
-	parseContactSubmitStatus,
-} from "../../../../platform/contact-form/index.ts";
 import { localePath, resolveLocale, t } from "../../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../../platform/public-routes";
 
@@ -24,8 +20,6 @@ const {
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const returnPath = localePath(locale, tourEntryPath(experienceSlug));
-const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
-const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 ---
 
 <div
@@ -40,10 +34,8 @@ const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 	<ContactForm
 		locale={locale}
 		returnPath={returnPath}
-		status={status}
 		privacyProse={null}
 		labelledBy="richiesta-heading"
-		turnstileSiteKey={turnstileSiteKey}
 		experienceSlug={experienceSlug}
 		experienceTitle={experienceTitle}
 	/>
