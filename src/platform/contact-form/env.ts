@@ -1,7 +1,7 @@
 /**
  * Worker / local env slice for Modulo contatti delivery and Turnstile.
- * Secrets: CONTACT_FROM_EMAIL, TURNSTILE_SECRET_KEY (wrangler secret put).
- * Public: TURNSTILE_SITE_KEY (wrangler vars or .env.local).
+ * Secrets: CONTACT_SENDING_IDENTITY, TURNSTILE_SECRET_KEY (`cf workers secrets update`).
+ * Public: TURNSTILE_SITE_KEY (Worker var or .env.local).
  */
 
 type SendEmailBinding = {
@@ -17,7 +17,7 @@ type SendEmailBinding = {
 export type ContactWorkerEnv = {
 	/** Shared with EmDash `cloudflareEmail` (system mail). */
 	EMAIL?: SendEmailBinding;
-	CONTACT_FROM_EMAIL?: string;
+	CONTACT_SENDING_IDENTITY?: string;
 	TURNSTILE_SITE_KEY?: string;
 	TURNSTILE_SECRET_KEY?: string;
 	SESSION?: {

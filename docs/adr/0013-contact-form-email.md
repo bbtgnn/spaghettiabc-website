@@ -5,11 +5,11 @@ Visitors need a general enquiry path (press, partnership, formazione, other) dis
 **Decision:**
 
 - **Public surface:** Modulo contatti at `/contact` (EN) and `/it/contact` (IT), via a `pages` entry slug `contact`, named slug `CONTACT_PAGE_SLUG`, `contactPath()`, dedicated `contact.astro`, and a `src/surfaces/contact` module; page intro comes from the `pages` entry.
-- **Delivery:** `POST /api/contact` on Workers uses the Cloudflare **Email Sending** `send_email` binding (`EMAIL`, shared with EmDash `cloudflareEmail` for system mail); success redirects with **303** to `/contact?status=…`. `contact_email` on Impostazioni sito is both the public footer mailto and the form destination. `CONTACT_FROM_EMAIL` is the verified From address (Worker secret + build-time env for the CMS email plugin).
+- **Delivery:** `POST /api/contact` on Workers uses the Cloudflare **Email Sending** `send_email` binding (`EMAIL`, shared with EmDash `cloudflareEmail` for system mail); success redirects with **303** to `/contact?status=…`. `contact_email` on Impostazioni sito is both the public footer mailto and the form destination. `CONTACT_SENDING_IDENTITY` is the verified sending identity Cloudflare may send as (Worker secret + build-time env for the CMS email plugin).
 - **Fields:** name, email, message; optional topic `press` | `formazione` | `partnership` | `other`. Privacy short notice editable in seed, with link to the privacy policy ([ADR-0012](0012-legal-pages.md)).
 - **Spam:** honeypot + SESSION-KV rate limit + **Cloudflare Turnstile** behind the shared Consent Gate purpose `turnstile` ([ADR-0011](0011-consent-gate.md)). Turnstile site/secret keys from Worker env; when the secret is unset (local), verification is skipped. Mailto remains the no-JS escape hatch from the gate.
 - **Local dev:** abstract email transport on Node; no PII in logs; staging/production use the real binding ([ADR-0009](0009-node-dev-workers-prod.md)). Seed CTAs on Formazione/About and footer mailto point at the real contact path.
-- **Ops (Giovanni):** onboard the sending domain for Cloudflare Email Sending; set `CONTACT_FROM_EMAIL`, `TURNSTILE_SITE_KEY`, and `TURNSTILE_SECRET_KEY` before staging/prod send and spam check are relied on.
+- **Ops (Giovanni):** onboard the sending domain for Cloudflare Email Sending; set `CONTACT_SENDING_IDENTITY`, `TURNSTILE_SITE_KEY`, and `TURNSTILE_SECRET_KEY` before staging/prod send and spam check are relied on.
 
 **Rejected:**
 
