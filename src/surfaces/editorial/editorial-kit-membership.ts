@@ -7,7 +7,7 @@ import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-e
  * single place the render maps follow for shared vs pages-only membership. Keep
  * seed aligned by hand:
  * - `libri.composed_body` → EDITORIAL_KIT_TYPES
- * - `pages.content` → EDITORIAL_PAGE_TYPES (pages-only + kit)
+ * - `pages.content` and `blog.content` → EDITORIAL_PAGE_TYPES (pages-only + kit)
  *
  * Hero bleed/split adapters are layout of `editorial_hero`, not kit members.
  *

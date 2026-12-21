@@ -771,6 +771,47 @@
 			]
 		},
 		{
+			"slug": "blog",
+			"label": "Blog",
+			"labelSingular": "Articolo",
+			"icon": "article",
+			"sortOrder": 45,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"titleField": "title",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_hero",
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote",
+							"editorial_duo"
+						],
+						"maxItems": 40
+					}
+				}
+			]
+		},
+		{
 			"slug": "site_globals",
 			"label": "Impostazioni sito",
 			"labelSingular": "Impostazioni sito",
@@ -4650,6 +4691,217 @@
 									"_key": "about-it-close-b3"
 								}
 							]
+						}
+					]
+				}
+			}
+		],
+		"blog": [
+			{
+				"id": "olive-oil-morning",
+				"slug": "olive-oil-morning",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "A morning with olive oil",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-oil-en-hero",
+							"layout": "bleed",
+							"subtitle": "From the mill to the table — seed notes for the Blog composer.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olive oil poured into a small bowl",
+									"filename": "blog-olive-oil.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-oil-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "This seed article exercises the same editorial blocks as Pagine: hero, prose, split, and quote. Replace the copy from the admin when the first real post is ready.",
+											"_key": "blog-oil-en-lead-s0"
+										}
+									],
+									"_key": "blog-oil-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What the mill keeps",
+											"_key": "blog-oil-en-lead-s1"
+										}
+									],
+									"_key": "blog-oil-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A short visit is enough to hear how harvest timing, stone, and rest change the oil. The blog is the place for those notes — season, producer, and the taste that stays after the bread is gone.",
+											"_key": "blog-oil-en-lead-s2"
+										}
+									],
+									"_key": "blog-oil-en-lead-b2"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-oil-en-split",
+							"image_first": true,
+							"image_caption": "Green oil, still cloudy from the press — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Bottle of olive oil beside bread",
+									"filename": "blog-olive-oil-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Taste it plain first. Pepper on the throat is a sign of freshness, not a flaw. Then bread, then a vegetable that can stand up to it.",
+											"_key": "blog-oil-en-split-s0"
+										}
+									],
+									"_key": "blog-oil-en-split-b0"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-oil-en-quote",
+							"quote": "The oil tells you the year before anyone writes it down.",
+							"attribution": "Seed note",
+							"size": "medium"
+						}
+					]
+				}
+			},
+			{
+				"id": "olive-oil-morning-it",
+				"slug": "olive-oil-morning",
+				"locale": "it",
+				"translationOf": "olive-oil-morning",
+				"status": "published",
+				"data": {
+					"title": "Una mattina con l’olio",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-oil-it-hero",
+							"layout": "bleed",
+							"subtitle": "Dal frantoio alla tavola — note seed per il composer del Blog.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olio d’oliva versato in una ciotolina",
+									"filename": "blog-olive-oil.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-oil-it-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Questo articolo seed usa gli stessi blocchi editoriali delle Pagine: hero, prosa, split e citazione. Sostituisci i testi dall’admin quando il primo pezzo vero è pronto.",
+											"_key": "blog-oil-it-lead-s0"
+										}
+									],
+									"_key": "blog-oil-it-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Cosa tiene il frantoio",
+											"_key": "blog-oil-it-lead-s1"
+										}
+									],
+									"_key": "blog-oil-it-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Basta una visita breve per sentire come il tempo di raccolta, la pietra e il riposo cambiano l’olio. Il blog è il posto per quelle note — stagione, produttore e il sapore che resta quando il pane è finito.",
+											"_key": "blog-oil-it-lead-s2"
+										}
+									],
+									"_key": "blog-oil-it-lead-b2"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-oil-it-split",
+							"image_first": true,
+							"image_caption": "Olio verde, ancora velato di frantoio — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Bottiglia d’olio accanto al pane",
+									"filename": "blog-olive-oil-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Assaggialo prima da solo. Il pepe in gola è freschezza, non un difetto. Poi il pane, poi un ortaggio che gli tenga testa.",
+											"_key": "blog-oil-it-split-s0"
+										}
+									],
+									"_key": "blog-oil-it-split-b0"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-oil-it-quote",
+							"quote": "L’olio racconta l’annata prima che qualcuno la scriva.",
+							"attribution": "Nota seed",
+							"size": "medium"
 						}
 					]
 				}

@@ -285,6 +285,120 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface BlogContentEditorialHeroV1Block {
+  _type: "editorial_hero";
+  _version: 1;
+  _key: string;
+  "layout": "bleed" | "split";
+  "subtitle"?: string | null;
+  "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "image_caption"?: string | null;
+  "image_first"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialHeroBlock = BlogContentEditorialHeroV1Block;
+
+export interface BlogContentEditorialProseV1Block {
+  _type: "editorial_prose";
+  _version: 1;
+  _key: string;
+  "body": PortableTextBlock[];
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialProseBlock = BlogContentEditorialProseV1Block;
+
+export interface BlogContentEditorialSplitV1Block {
+  _type: "editorial_split";
+  _version: 1;
+  _key: string;
+  "body": PortableTextBlock[];
+  "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "image_caption"?: string | null;
+  "frameless"?: boolean | null;
+  "image_first"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialSplitBlock = BlogContentEditorialSplitV1Block;
+
+export interface BlogContentEditorialImageV1Block {
+  _type: "editorial_image";
+  _version: 1;
+  _key: string;
+  "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "image_caption"?: string | null;
+  "frameless"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialImageBlock = BlogContentEditorialImageV1Block;
+
+export interface BlogContentEditorialGalleryV1Block {
+  _type: "editorial_gallery";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "images": { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption"?: string | null; "frameless"?: boolean | null }[];
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialGalleryBlock = BlogContentEditorialGalleryV1Block;
+
+export interface BlogContentEditorialQuoteV1Block {
+  _type: "editorial_quote";
+  _version: 1;
+  _key: string;
+  "quote": string;
+  "attribution"?: string | null;
+  "anchor_id"?: string | null;
+}
+
+export interface BlogContentEditorialQuoteV2Block {
+  _type: "editorial_quote";
+  _version: 2;
+  _key: string;
+  "quote": string;
+  "attribution"?: string | null;
+  "size": "small" | "medium" | "large";
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialQuoteBlock = BlogContentEditorialQuoteV1Block | BlogContentEditorialQuoteV2Block;
+
+export interface BlogContentEditorialDuoV1Block {
+  _type: "editorial_duo";
+  _version: 1;
+  _key: string;
+  "solo_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "solo_image_caption"?: string | null;
+  "stack_image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  "stack_image_caption"?: string | null;
+  "body": PortableTextBlock[];
+  "image_column_first"?: boolean | null;
+  "stack_image_first"?: boolean | null;
+  "anchor_id"?: string | null;
+}
+
+export type BlogContentEditorialDuoBlock = BlogContentEditorialDuoV1Block;
+
+export type BlogContentBlock = BlogContentEditorialHeroBlock | BlogContentEditorialProseBlock | BlogContentEditorialSplitBlock | BlogContentEditorialImageBlock | BlogContentEditorialGalleryBlock | BlogContentEditorialQuoteBlock | BlogContentEditorialDuoBlock;
+
+export interface Blog {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  content?: BlogContentBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface SiteGlobal {
   id: string;
   slug: string | null;
@@ -322,6 +436,7 @@ declare module "emdash" {
     tours: Tour;
     libri: Libri;
     pages: Page;
+    blog: Blog;
     site_globals: SiteGlobal;
   }
   interface EmDashCollectionReferences {

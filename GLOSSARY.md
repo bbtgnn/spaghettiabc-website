@@ -128,6 +128,10 @@ _Avoid_: rating globale, score widget; campi `google_*` sulla homepage
 Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghettiabc/google-reviews` (Business Profile; in locale anche mock sync), con selezione «in evidenza» e testo display editabile in admin; mostrata nello strip della Sezione Tour ed Esperienze. In pubblico niente avatar (nome autore only; media first-party possibile più avanti — #75); l’URI foto Google non va in pagina. Non vive in una content collection né come repeater sulla homepage.
 _Avoid_: Testimonianza, testimonial, review widget Google; paste di link di condivisione Maps (#4, scartato); seed/demo quotes CMS; hotlink `authorPhotoUri` sul pubblico
 
+**Blog**:
+Collezione CMS di articoli di Flavia. Ogni Articolo ha titolo e un body a blocchi editoriali (lo stesso kit delle Pagine, hero incluso). Per ora vive solo in admin: nessuna pagina pubblica, catalogo o voce di menu.
+_Avoid_: Pagine (composer delle landing); Newsletter; diario; journal; post come nome di dominio
+
 **Newsletter**:
 Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.
 _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
