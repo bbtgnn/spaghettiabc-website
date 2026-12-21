@@ -1,0 +1,210 @@
+---
+/**
+ * Catalogo Ricette presentation: grid of Schede + intro / empty / pager.
+ * The route loads entries and SEO only.
+ */
+import { Image } from "emdash/ui";
+import { localePath, resolveLocale } from "../../../platform/i18n/utils";
+import {
+	recipeEntryPath,
+	recipesCatalogPath,
+} from "../../../platform/public-routes";
+import { buildCatalogoRicette } from "./catalogo-ricette";
+
+type RecipeCategory = { label: string };
+
+type RecipeCard = {
+	id: string;
+	hrefSlug: string;
+	title: string;
+	featuredImage: unknown;
+	edit: { title?: object; featured_image?: object };
+	categories: RecipeCategory[];
+};
+
+type Props = {
+	recipes: RecipeCard[];
+	page?: number;
+	totalPages?: number;
+	locale?: string;
+};
+
+const {
+	recipes,
+	page = 1,
+	totalPages = 1,
+	locale: localeProp,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const catalog = buildCatalogoRicette(locale, {
+	page,
+	totalPages,
+	catalogHref: localePath(locale, recipesCatalogPath()),
+});
+---
+
+<section class="shell recipes-catalog">
+	<header class="recipes-catalog__intro">
+		<h1 class="type-hero">{catalog.intro.title}</h1>
+		<p class="type-lead recipes-catalog__lede">{catalog.intro.lede}</p>
+	</header>
+
+	{
+		recipes.length === 0 ? (
+			<p class="type-body recipes-catalog__empty">
+				{catalog.empty.message}{" "}
+				<a class="link" href={catalog.empty.createHref}>
+					{catalog.empty.createLabel}
+				</a>
+				.
+			</p>
+		) : (
+			<ul class="recipes-catalog__list">
+				{recipes.map((recipe) => (
+					<li class="recipes-catalog__item">
+						<a
+							class="recipes-catalog__link"
+							href={localePath(locale, recipeEntryPath(recipe.hrefSlug))}
+						>
+							<div
+								class="recipes-catalog__media"
+								{...recipe.edit.featured_image}
+							>
+								{recipe.featuredImage ? (
+									<Image image={recipe.featuredImage as never} />
+								) : (
+									<div
+										class="recipes-catalog__media-fallback"
+										role="img"
+										aria-label={catalog.imageFallbackLabel}
+									/>
+								)}
+							</div>
+							<h2 class="type-h3" {...recipe.edit.title}>
+								{recipe.title}
+							</h2>
+						</a>
+						{recipe.categories.length > 0 ? (
+							<p class="label recipes-catalog__cats">
+								{recipe.categories.map((c) => c.label).join(" · ")}
+							</p>
+						) : null}
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	{
+		catalog.pager && (
+			<nav class="recipes-catalog__pager" aria-label={catalog.pager.ariaLabel}>
+				{catalog.pager.pages.map((item) =>
+					item.current ? (
+						<span
+							class="recipes-catalog__page recipes-catalog__page--current"
+							aria-current="page"
+							aria-label={item.ariaLabel}
+						>
+							{item.label}
+						</span>
+					) : (
+						<a
+							class="text-link recipes-catalog__page"
+							href={item.href}
+							aria-label={item.ariaLabel}
+						>
+							{item.label}
+						</a>
+					),
+				)}
+			</nav>
+		)
+	}
+</section>
+
+<style>
+	.recipes-catalog {
+		padding-block: 2.5rem 4rem;
+		display: grid;
+		gap: 2rem;
+	}
+
+	.recipes-catalog__intro {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.recipes-catalog__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	}
+
+	.recipes-catalog__item {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.recipes-catalog__link {
+		display: grid;
+		gap: 0.75rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.recipes-catalog__link:hover .type-h3,
+	.recipes-catalog__link:focus-visible .type-h3 {
+		color: var(--accent);
+	}
+
+	/* Aspect on the frame so overflow clips every img the same way
+	 * (radius on the img alone fails when the photo doesn’t fill the box). */
+	.recipes-catalog__media {
+		overflow: hidden;
+		border-radius: 0.75rem;
+		aspect-ratio: 3 / 2;
+		line-height: 0;
+		background: var(--surface, #f3efe6);
+	}
+
+	.recipes-catalog__media :global(img),
+	.recipes-catalog__media-fallback {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: inherit;
+	}
+
+	.recipes-catalog__media-fallback {
+		background: var(--surface-strong, #e8e2d6);
+	}
+
+	.recipes-catalog__cats {
+		margin: 0;
+	}
+
+	.recipes-catalog__pager {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		margin-top: 1.75rem;
+	}
+
+	.recipes-catalog__pager .recipes-catalog__page {
+		font-family: var(--font-ui);
+		font-size: 0.8125rem;
+		letter-spacing: var(--font-ui-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.recipes-catalog__page--current {
+		color: var(--accent);
+	}
+</style>

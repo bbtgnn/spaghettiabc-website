@@ -1,0 +1,77 @@
+---
+import { getEmDashCollection, getTermsForEntries } from "emdash";
+import Base from "../../layouts/base.astro";
+import CatalogoRicette from "../../surfaces/ricetta/catalogo/catalogo-ricette.astro";
+import {
+	catalogTotalPages,
+	clampCatalogPage,
+	parseCatalogPage,
+} from "../../platform/catalog-pagination";
+import {
+	localePath,
+	resolveLocale,
+	t,
+} from "../../platform/i18n/utils";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
+
+const PER_PAGE = 20;
+const locale = resolveLocale(Astro.currentLocale);
+
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+
+async function loadRecipeEntries(contentLocale: string) {
+	return getEmDashCollection("recipes", {
+		orderBy: { published_at: "desc" },
+		locale: contentLocale,
+	});
+}
+
+// Offset queries report hasMore, not a total, so numbered pages load the
+// collection and slice. v1 seed is EN-only; fall back so /it/recipes is not empty.
+let { entries: allRecipes, cacheHint } = await loadRecipeEntries(locale);
+if (allRecipes.length === 0 && locale !== "en") {
+	({ entries: allRecipes, cacheHint } = await loadRecipeEntries("en"));
+}
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const totalPages = catalogTotalPages(allRecipes.length, PER_PAGE);
+const page = clampCatalogPage(
+	parseCatalogPage(Astro.url.searchParams.get("page")),
+	totalPages,
+);
+const recipeEntries = allRecipes.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+const categoriesByEntry = await getTermsForEntries(
+	"recipes",
+	recipeEntries.map((r) => r.data.id),
+	"recipe_category",
+);
+
+const recipes = recipeEntries.map((recipe) => ({
+	id: recipe.data.id,
+	hrefSlug: recipe.id,
+	title: recipe.data.title ?? "",
+	featuredImage: recipe.data.featured_image,
+	edit: recipe.edit,
+	categories: categoriesByEntry.get(recipe.data.id) ?? [],
+}));
+
+const chromeFrame = await chromeFramePromise;
+const pageTitle = t(locale, "recipesCatalogTitle");
+const pageDescription = t(locale, "recipesCatalogLede");
+---
+
+<Base
+	title={pageTitle}
+	description={pageDescription}
+	chromeFrame={chromeFrame}
+>
+	<CatalogoRicette
+		recipes={recipes}
+		page={page}
+		totalPages={totalPages}
+		locale={locale}
+	/>
+</Base>

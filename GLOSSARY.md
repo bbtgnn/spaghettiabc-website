@@ -128,6 +128,22 @@ _Avoid_: rating globale, score widget; campi `google_*` sulla homepage
 Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghettiabc/google-reviews` (Business Profile; in locale anche mock sync), con selezione «in evidenza» e testo display editabile in admin; mostrata nello strip della Sezione Tour ed Esperienze. In pubblico niente avatar (nome autore only; media first-party possibile più avanti — #75); l’URI foto Google non va in pagina. Non vive in una content collection né come repeater sulla homepage.
 _Avoid_: Testimonianza, testimonial, review widget Google; paste di link di condivisione Maps (#4, scartato); seed/demo quotes CMS; hotlink `authorPhotoUri` sul pubblico
 
+**Ricetta**:
+Contenuto di prima classe nel CMS: una ricetta di Flavia (collection `recipes`, URL `/recipes/{slug}`). Distinta da Post e dal canale Newsletter.
+_Avoid_: post, articolo, recipe post, `posts`
+
+**Catalogo Ricette**:
+La pagina indice che elenca le Schede Ricetta (`/recipes`).
+_Avoid_: blog ricette, archive, listing page (come nome di dominio)
+
+**Scheda Ricetta**:
+La pagina dettaglio di una Ricetta a `/recipes/{slug}`: titolo, immagine, tempo di preparazione, tempo di riposo e porzioni (stringhe CMS), ingredienti (testo semplice), eventuale curiosità sul piatto (blocchi Portable Text del method prima di «Let’s cook!» / «Cuciniamo insieme!»), procedimento (dal marker in poi), e ricette correlate per categoria.
+_Avoid_: recipe page, pagina ricetta (come nome di dominio), PDP
+
+**Categoria ricetta**:
+Taxonomy (`recipe_category`) sulle Ricette, portata dalle categorie del vecchio sito.
+_Avoid_: tag ricetta, category (generico)
+
 **Newsletter**:
 Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.
 _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)

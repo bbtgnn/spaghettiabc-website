@@ -4,7 +4,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Map
 
-- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
+- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Catalogo Ricette, Scheda Ricetta, Formazione). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
 - **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
@@ -12,6 +12,8 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
   - `tour/catalogo/` — `catalogo-tour.ts` + `catalogo-tour.astro`
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)
+  - `ricetta/catalogo/` — `catalogo-ricette.ts` + `catalogo-ricette.astro`
+  - `ricetta/scheda/` — `scheda-ricetta.ts` + `scheda-ricetta.astro`
   - `editorial/` — `editorial-blocks.astro`, kit membership, `blocks/`
 - **Integrations:** `src/integrations/google-reviews/` — `tour-google-social-proof.ts` + `compact-review-rail.astro` (plugin stays in `plugins/google-reviews/`).
 - **Consent Gate:** `src/platform/consent-gate/` + `src/pages/api/consent/`. Third-party embeds wrap the slotted embed behind it; cookie and return-path are not reimplemented per provider ([ADR-0011](adr/0011-consent-gate.md)). Scheda Prenotazione mounts Calendly via `src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro` (`server:defer` island + gate fallback) so grant state is not baked into a cacheable tour document.
@@ -35,7 +37,7 @@ The form validates on the client and sends nothing. Add a consent checkbox toget
 
 ## Seed
 
-- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
+- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/recipes/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.

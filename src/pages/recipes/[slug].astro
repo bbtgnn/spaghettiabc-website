@@ -1,0 +1,64 @@
+---
+import { decodeSlug, getSeoMeta } from "emdash";
+import SchedaRicetta from "../../surfaces/ricetta/scheda/scheda-ricetta.astro";
+import Base from "../../layouts/base.astro";
+import {
+	getEmDashEntryWithFallback,
+	localePath,
+	resolveLocale,
+} from "../../platform/i18n/utils";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
+import { loadRelatedRicette } from "../../surfaces/ricetta/scheda/related-ricette";
+
+const locale = resolveLocale(Astro.currentLocale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+const { entry: recipe, cacheHint } = await getEmDashEntryWithFallback(
+	"recipes",
+	slug,
+	{ locale },
+);
+
+if (!recipe) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const relatedRecipes = await loadRelatedRicette(
+	recipe.data.id,
+	recipe.data.terms?.recipe_category ?? [],
+	locale,
+);
+
+const chromeFrame = await chromeFramePromise;
+const path = Astro.url.pathname.replace(/\/$/, "");
+const seo = getSeoMeta(recipe, {
+	siteTitle: chromeFrame.identity.siteTitle,
+	siteUrl: Astro.url.origin,
+	path,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	chromeFrame={chromeFrame}
+	content={{ collection: "recipes", id: recipe.data.id, slug: recipe.id }}
+>
+	<SchedaRicetta
+		recipe={recipe}
+		relatedRecipes={relatedRecipes}
+		locale={locale}
+	/>
+</Base>
