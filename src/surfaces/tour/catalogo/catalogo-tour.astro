@@ -13,23 +13,23 @@ type Props = {
 	tours: TourTeaserEntry[];
 	/** Homepage Sezione Tour curated order (`featured_tours` ids). */
 	featuredIds: readonly string[];
-	cursor?: string;
-	nextCursor?: string | null;
+	page?: number;
+	hasMore?: boolean;
 	locale?: string;
 };
 
 const {
 	tours,
 	featuredIds,
-	cursor,
-	nextCursor,
+	page = 1,
+	hasMore = false,
 	locale: localeProp,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const catalog = buildCatalogoTour(tours, featuredIds, locale, {
-	cursor,
-	nextCursor,
+	page,
+	hasMore,
 	catalogHref: localePath(locale, toursCatalogPath()),
 });
 ---

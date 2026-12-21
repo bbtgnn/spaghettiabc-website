@@ -58,34 +58,38 @@ describe("buildCatalogoTour", () => {
 		assert.equal(it.empty.createLabel, "Creane uno");
 	});
 
-	it("builds pager only when cursor or nextCursor is present", () => {
+	it("builds pager from page number and hasMore", () => {
 		assert.equal(buildCatalogoTour([], [], "en").pager, null);
 		assert.equal(
 			buildCatalogoTour([], [], "en", {
+				page: 1,
+				hasMore: false,
 				catalogHref: "/experiences",
 			}).pager,
 			null,
 		);
 
-		const withCursor = buildCatalogoTour([], [], "en", {
-			cursor: "abc",
+		const mid = buildCatalogoTour([], [], "en", {
+			page: 2,
+			hasMore: true,
 			catalogHref: "/experiences",
 		});
-		assert.deepEqual(withCursor.pager, {
+		assert.deepEqual(mid.pager, {
 			ariaLabel: "Pagination",
 			first: { href: "/experiences", label: "First page" },
-			next: undefined,
+			next: { href: "/experiences?page=3", label: "Next page" },
 		});
 
-		const withNext = buildCatalogoTour([], [], "it", {
-			nextCursor: "x y",
+		const withNextOnly = buildCatalogoTour([], [], "it", {
+			page: 1,
+			hasMore: true,
 			catalogHref: "/it/experiences",
 		});
-		assert.deepEqual(withNext.pager, {
+		assert.deepEqual(withNextOnly.pager, {
 			ariaLabel: "Paginazione",
 			first: undefined,
 			next: {
-				href: "/it/experiences?cursor=x%20y",
+				href: "/it/experiences?page=2",
 				label: "Pagina successiva",
 			},
 		});
