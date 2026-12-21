@@ -4,7 +4,11 @@ import {
 	type BlockComponent,
 	type BlockComponents,
 } from "emdash/ui";
-import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-env";
+import type {
+	BlogContentBlock,
+	LibriComposedBodyBlock,
+	PageContentBlock,
+} from "../../../emdash-env";
 import {
 	EDITORIAL_HERO_TYPE,
 	type EditorialKitType,
@@ -21,12 +25,12 @@ import EditorialDuo from "./blocks/editorial-duo.astro";
 /** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
 export type EditorialKitBlock = LibriComposedBodyBlock;
 
-/** Pages content = kit + pages-only `editorial_hero` (ADR-0010). */
-export type EditorialPageBlock = PageContentBlock;
+/** Pages and Blog content = kit + `editorial_hero` (ADR-0010). */
+export type EditorialPageBlock = PageContentBlock | BlogContentBlock;
 
-type PageBlockComponent = BlockComponent<PageContentBlock> &
+type PageBlockComponent = BlockComponent<EditorialPageBlock> &
 	((props: {
-		value: PageContentBlock;
+		value: EditorialPageBlock;
 		index: number;
 		blockKey: string;
 		pageTitle?: string;
@@ -68,13 +72,13 @@ const kitComponents = defineBlockComponents<EditorialKitBlock>(kitRegistry);
 
 // Page = pages-only hero + kit. Cast: Page* / Libri* block shapes are parallel
 // aliases from emdash-env; components are shared across both fields.
-const pageComponents = defineBlockComponents<PageContentBlock>({
+const pageComponents = defineBlockComponents<EditorialPageBlock>({
 	[EDITORIAL_HERO_TYPE]: EditorialHero,
 	...kitRegistry,
-} as BlockComponents<PageContentBlock>);
+} as BlockComponents<EditorialPageBlock>);
 
 type PageEntry = {
-	block: PageContentBlock;
+	block: EditorialPageBlock;
 	index: number;
 	Component: PageBlockComponent | undefined;
 };

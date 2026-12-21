@@ -1,4 +1,8 @@
-import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-env";
+import type {
+	BlogContentBlock,
+	LibriComposedBodyBlock,
+	PageContentBlock,
+} from "../../../emdash-env";
 
 /**
  * Site-side editorial kit membership (ADR-0010).
@@ -27,7 +31,7 @@ export const EDITORIAL_KIT_TYPES = [
 	"editorial_duo",
 ] as const;
 
-/** Pages-only — not on `libri.composed_body`. */
+/** Pages and Blog — not on `libri.composed_body`. */
 export const EDITORIAL_PAGES_ONLY_TYPES = [EDITORIAL_HERO_TYPE] as const;
 
 export const EDITORIAL_PAGE_TYPES = [
@@ -46,4 +50,5 @@ type Assert<T extends true> = T;
 export type EditorialMembershipSeedSync = [
 	Assert<Eq<EditorialKitType, LibriComposedBodyBlock["_type"]>>,
 	Assert<Eq<EditorialPageType, PageContentBlock["_type"]>>,
+	Assert<Eq<EditorialPageType, BlogContentBlock["_type"]>>,
 ];

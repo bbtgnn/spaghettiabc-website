@@ -9,7 +9,7 @@ Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue trad
 _Avoid_: confondere con la lingua parlata di un’Esperienza
 
 **Public route map**:
-The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
+The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/blog`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
@@ -129,8 +129,16 @@ Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghetti
 _Avoid_: Testimonianza, testimonial, review widget Google; paste di link di condivisione Maps (#4, scartato); seed/demo quotes CMS; hotlink `authorPhotoUri` sul pubblico
 
 **Blog**:
-Collezione CMS di articoli di Flavia. Ogni Articolo ha titolo e un body a blocchi editoriali (lo stesso kit delle Pagine, hero incluso). Per ora vive solo in admin: nessuna pagina pubblica, catalogo o voce di menu.
+Collezione CMS di articoli di Flavia. Ogni Articolo ha titolo e un body a blocchi editoriali (lo stesso kit delle Pagine, hero incluso). In pubblico: Catalogo Blog a `/blog` e Articolo a `/blog/{slug}`; la voce di menu sta nella navbar.
 _Avoid_: Pagine (composer delle landing); Newsletter; diario; journal; post come nome di dominio
+
+**Catalogo Blog**:
+La pagina `/blog` che elenca gli Articoli pubblicati e rimanda a ciascun Articolo.
+_Avoid_: archive; listing page come nome di dominio
+
+**Articolo**:
+La pagina dettaglio di una voce Blog, composta con i blocchi editoriali.
+_Avoid_: post; pagina CMS `pages`
 
 **Newsletter**:
 Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.

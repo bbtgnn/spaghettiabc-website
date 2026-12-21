@@ -1,0 +1,85 @@
+---
+/**
+ * Catalogo Blog presentation: intro plus a list of Articolo links.
+ * The route loads entries and SEO only.
+ */
+import { localePath, resolveLocale } from "../../platform/i18n/utils";
+import {
+	buildCatalogoBlog,
+	type CatalogoBlogEntry,
+} from "./catalogo-blog";
+
+type Props = {
+	entries: CatalogoBlogEntry[];
+	locale?: string;
+};
+
+const { entries, locale: localeProp } = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const catalog = buildCatalogoBlog(entries, locale, (path) =>
+	localePath(locale, path),
+);
+---
+
+<section class="shell blog-catalog">
+	<header class="blog-catalog__intro">
+		<h1 class="type-hero">{catalog.intro.title}</h1>
+		<p class="type-lead blog-catalog__lede">{catalog.intro.lede}</p>
+	</header>
+
+	{
+		catalog.items.length === 0 ? (
+			<p class="type-body blog-catalog__empty">{catalog.empty.message}</p>
+		) : (
+			<ul class="blog-catalog__list">
+				{catalog.items.map((item) => (
+					<li>
+						<a class="blog-catalog__link" href={item.href}>
+							{item.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</section>
+
+<style>
+	.blog-catalog {
+		padding-block: 2.5rem 4rem;
+	}
+
+	.blog-catalog__intro {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.blog-catalog__lede {
+		max-width: var(--measure);
+	}
+
+	.blog-catalog__empty {
+		margin-top: 3rem;
+	}
+
+	.blog-catalog__list {
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.blog-catalog__link {
+		font-family: var(--font-display, inherit);
+		font-size: var(--text-2xl, 1.75rem);
+		color: var(--title);
+		text-decoration: none;
+		text-wrap: balance;
+	}
+
+	.blog-catalog__link:hover,
+	.blog-catalog__link:focus-visible {
+		color: var(--accent);
+	}
+</style>

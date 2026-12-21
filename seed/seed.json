@@ -776,10 +776,12 @@
 			"labelSingular": "Articolo",
 			"icon": "article",
 			"sortOrder": 45,
-			"routable": false,
+			"routable": true,
+			"urlPattern": "/blog/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
+				"preview",
 				"search",
 				"seo"
 			],
@@ -960,6 +962,11 @@
 					"type": "custom",
 					"label": "Training",
 					"url": "/training"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
 				}
 			]
 		},
@@ -989,6 +996,11 @@
 					"type": "custom",
 					"label": "Formazione",
 					"url": "/it/training"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/it/blog"
 				}
 			]
 		},

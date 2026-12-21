@@ -1,0 +1,21 @@
+---
+import { getEmDashCollection } from "emdash";
+import Base from "../../layouts/base.astro";
+import CatalogoBlog from "../../surfaces/blog/catalogo-blog.astro";
+import { resolveLocale, t } from "../../platform/i18n/utils";
+
+const locale = resolveLocale(Astro.currentLocale);
+const { entries, cacheHint } = await getEmDashCollection("blog", {
+	orderBy: { published_at: "desc" },
+	limit: 40,
+	locale,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const pageTitle = t(locale, "blogCatalogTitle");
+const pageDescription = t(locale, "blogCatalogLede");
+---
+
+<Base title={pageTitle} description={pageDescription}>
+	<CatalogoBlog entries={entries ?? []} locale={locale} />
+</Base>
