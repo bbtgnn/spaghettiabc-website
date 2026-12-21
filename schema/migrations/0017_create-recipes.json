@@ -1,0 +1,81 @@
+{
+	"id": "0017_create-recipes",
+	"description": "createCollection recipes",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "recipes",
+				"label": "Ricette",
+				"labelSingular": "Ricetta",
+				"urlPattern": "/recipes/{slug}",
+				"supports": [
+					"drafts",
+					"preview",
+					"revisions",
+					"scheduling",
+					"search",
+					"seo"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "prep_time",
+					"label": "Prep time",
+					"type": "string"
+				},
+				{
+					"slug": "rest_time",
+					"label": "Rest time",
+					"type": "string"
+				},
+				{
+					"slug": "servings",
+					"label": "Servings",
+					"type": "string"
+				},
+				{
+					"slug": "form_heading_ingredients",
+					"label": "Ingredients",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "ingredients",
+					"label": "Ingredients",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "form_heading_method",
+					"label": "Method",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "method",
+					"label": "Method",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	]
+}
