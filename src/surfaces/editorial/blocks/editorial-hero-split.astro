@@ -1,5 +1,7 @@
 ---
 import type { PageContentEditorialHeroBlock } from "../../../../emdash-env";
+import BackLinkControl from "../../../platform/back-link/back-link.astro";
+import type { BackLink } from "../../../platform/back-link/back-link";
 import EditorialMedia from "../editorial-media.astro";
 
 type Props = {
@@ -10,6 +12,7 @@ type Props = {
 	image?: PageContentEditorialHeroBlock["image"];
 	imageCaption?: string;
 	imageFirst: boolean;
+	backlink?: BackLink;
 };
 
 const {
@@ -20,6 +23,7 @@ const {
 	image,
 	imageCaption,
 	imageFirst,
+	backlink,
 } = Astro.props;
 const hasImage = Boolean(image?.id);
 ---
@@ -32,6 +36,16 @@ const hasImage = Boolean(image?.id);
 		]}
 	>
 		<div class="editorial-hero-split__copy">
+			{
+				backlink && (
+					<nav
+						class="editorial-hero-split__back"
+						aria-label={backlink.ariaLabel ?? backlink.label}
+					>
+						<BackLinkControl href={backlink.href} label={backlink.label} />
+					</nav>
+				)
+			}
 			{
 				pageTitle && (
 					<h1 class="editorial-hero-split__title" {...titleEdit}>
@@ -76,6 +90,12 @@ const hasImage = Boolean(image?.id);
 			color-mix(in oklab, var(--surface) 90%, var(--accent)) 48%,
 			transparent
 		);
+	}
+
+	.editorial-hero-split__back {
+		margin: 0;
+		align-self: stretch;
+		width: 100%;
 	}
 
 	.editorial-hero-split__copy {

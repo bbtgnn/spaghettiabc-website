@@ -437,7 +437,9 @@ html[data-shell="site"] {
 	}
 
 	.text-link {
-		display: inline-block;
+		/* inline-flex: svg is display:block, so an icon+label link would stack. */
+		display: inline-flex;
+		align-items: center;
 		width: fit-content;
 		max-width: 100%;
 		background-image: linear-gradient(currentColor, currentColor);

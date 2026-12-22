@@ -1,6 +1,8 @@
 ---
 import { Image } from "emdash/ui";
 import type { PageContentEditorialHeroBlock } from "../../../../emdash-env";
+import BackLinkOnMedia from "../../../platform/back-link/back-link-on-media.astro";
+import type { BackLink } from "../../../platform/back-link/back-link";
 
 type Props = {
 	anchorId?: string;
@@ -9,9 +11,10 @@ type Props = {
 	subtitle?: string;
 	image?: PageContentEditorialHeroBlock["image"];
 	imageCaption?: string;
+	backlink?: BackLink;
 };
 
-const { anchorId, pageTitle, titleEdit, subtitle, image, imageCaption } =
+const { anchorId, pageTitle, titleEdit, subtitle, image, imageCaption, backlink } =
 	Astro.props;
 const hasImage = Boolean(image?.id);
 ---
@@ -31,6 +34,7 @@ const hasImage = Boolean(image?.id);
 			)
 		}
 		<div class="editorial-hero-bleed__scrim" aria-hidden="true" />
+		{backlink && <BackLinkOnMedia backlink={backlink} />}
 		<div class="editorial-hero-bleed__copy">
 			{
 				pageTitle && (

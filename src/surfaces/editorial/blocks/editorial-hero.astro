@@ -1,15 +1,17 @@
 ---
 import { type BlockComponentProps } from "emdash/ui";
 import type { PageContentEditorialHeroBlock } from "../../../../emdash-env";
+import type { BackLink } from "../../../platform/back-link/back-link";
 import EditorialHeroBleed from "./editorial-hero-bleed.astro";
 import EditorialHeroSplit from "./editorial-hero-split.astro";
 
 type Props = BlockComponentProps<PageContentEditorialHeroBlock> & {
 	pageTitle?: string;
 	pageTitleEdit?: Record<string, unknown>;
+	backlink?: BackLink;
 };
 
-const { value, pageTitle, pageTitleEdit } = Astro.props;
+const { value, pageTitle, pageTitleEdit, backlink } = Astro.props;
 const isSplit = value.layout === "split";
 const anchorId = value.anchor_id?.trim() || undefined;
 const subtitle = value.subtitle?.trim() || undefined;
@@ -29,6 +31,7 @@ const titleEdit = pageTitleEdit ?? {};
 			image={image}
 			imageCaption={imageCaption}
 			imageFirst={imageFirst}
+			backlink={backlink}
 		/>
 	) : (
 		<EditorialHeroBleed
@@ -38,6 +41,7 @@ const titleEdit = pageTitleEdit ?? {};
 			subtitle={subtitle}
 			image={image}
 			imageCaption={imageCaption}
+			backlink={backlink}
 		/>
 	)
 }

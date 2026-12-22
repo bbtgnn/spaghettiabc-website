@@ -4,8 +4,8 @@
  * The route loads the entry and SEO only.
  */
 import { Image } from "emdash/ui";
-import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import BackLink from "../../platform/back-link/back-link.astro";
 import EditorialBlocks from "../editorial/editorial-blocks.astro";
 import { localePath, resolveLocale, t } from "../../platform/i18n/utils";
 import {
@@ -41,10 +41,7 @@ const scheda = buildSchedaEdizione(
 
 		<div class="scheda-edizione__copy">
 			<nav class="scheda-edizione__back" aria-label={scheda.back.ariaLabel}>
-				<a class="text-link scheda-edizione__back-link" href={scheda.back.href}>
-					<ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
-					{scheda.back.label}
-				</a>
+				<BackLink href={scheda.back.href} label={scheda.back.label} />
 			</nav>
 
 			<h1 class="scheda-edizione__title" {...scheda.title.edit}>
@@ -114,12 +111,6 @@ const scheda = buildSchedaEdizione(
 
 	.scheda-edizione__back {
 		margin: 0;
-	}
-
-	.scheda-edizione__back-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
 	}
 
 	.scheda-edizione__hero {

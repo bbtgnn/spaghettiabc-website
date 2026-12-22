@@ -5,6 +5,7 @@
  * Sezione Libro via parseEdizioneTitle.
  */
 import type { Libri } from "../../../emdash-env";
+import type { BackLink } from "../../platform/back-link/back-link.ts";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
 /** CMS titles encode work + Edizione as "Work – Edition". */
@@ -56,9 +57,7 @@ export type SchedaEdizioneBody = {
 	edit: Record<string, unknown>;
 };
 
-export type SchedaEdizioneBack = {
-	href: string;
-	label: string;
+export type SchedaEdizioneBack = BackLink & {
 	ariaLabel: string;
 };
 

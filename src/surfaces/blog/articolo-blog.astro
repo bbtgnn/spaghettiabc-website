@@ -1,9 +1,8 @@
 ---
 /**
- * Articolo presentation: back link to Catalogo Blog, then the editorial composer.
- * The route loads the entry and SEO only.
+ * Articolo presentation: the editorial composer owns the catalog return
+ * when the caller passes a backlink. The route loads the entry and SEO only.
  */
-import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import EditorialBlocks from "../editorial/editorial-blocks.astro";
 import type { EditorialPageBlock } from "../editorial/editorial-blocks.astro";
 import { localePath, resolveLocale, t } from "../../platform/i18n/utils";
@@ -26,35 +25,20 @@ type Props = {
 
 const { article, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const backHref = localePath(locale, blogCatalogPath());
-const backLabel = t(locale, "blogBackCatalog");
+const backlink = {
+	href: localePath(locale, blogCatalogPath()),
+	label: t(locale, "blogBackCatalog"),
+};
 ---
 
 <article class="articolo-blog">
-	<nav class="shell articolo-blog__back" aria-label={backLabel}>
-		<a class="text-link articolo-blog__back-link" href={backHref}>
-			<ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
-			{backLabel}
-		</a>
-	</nav>
 	<div class="editorial-page">
 		<EditorialBlocks
 			mode="page"
 			value={article.data.content}
 			pageTitle={article.data.title}
 			pageTitleEdit={article.edit.title}
+			backlink={backlink}
 		/>
 	</div>
 </article>
-
-<style>
-	.articolo-blog__back {
-		padding-block: 1.5rem 0;
-	}
-
-	.articolo-blog__back-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-</style>
