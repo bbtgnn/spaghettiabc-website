@@ -299,6 +299,7 @@ export interface SiteGlobal {
   contact_email?: string;
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
+  tour_cta_button_label?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

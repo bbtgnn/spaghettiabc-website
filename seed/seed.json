@@ -864,6 +864,11 @@
 					"slug": "tour_cta_title",
 					"label": "Titolo",
 					"type": "string"
+				},
+				{
+					"slug": "tour_cta_button_label",
+					"label": "Pulsante",
+					"type": "string"
 				}
 			]
 		}
@@ -4661,7 +4666,8 @@
 							"answer": "Free cancellation and 100% refund up to 48 hours before the tour."
 						}
 					],
-					"tour_cta_title": "Looking for a tailored experience?"
+					"tour_cta_title": "Looking for a tailored experience?",
+					"tour_cta_button_label": "Contact me"
 				}
 			},
 			{
@@ -4694,7 +4700,8 @@
 							"answer": "Cancellazione gratuita e rimborso al 100% fino a 48 ore prima del tour."
 						}
 					],
-					"tour_cta_title": "Esperienza su misura?"
+					"tour_cta_title": "Esperienza su misura?",
+					"tour_cta_button_label": "Contattami"
 				}
 			}
 		]

@@ -1,6 +1,6 @@
 {
 	"id": "0017_add-site-globals-tour-cta",
-	"description": "addField site_globals.form_heading_tour_cta; addField site_globals.tour_cta_title",
+	"description": "addField site_globals.form_heading_tour_cta; addField site_globals.tour_cta_title; addField site_globals.tour_cta_button_label",
 	"destructive": false,
 	"ops": [
 		{
@@ -21,6 +21,15 @@
 			"field": {
 				"slug": "tour_cta_title",
 				"label": "Titolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "tour_cta_button_label",
+				"label": "Pulsante",
 				"type": "string"
 			}
 		}
