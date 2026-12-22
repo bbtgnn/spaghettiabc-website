@@ -8,7 +8,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 - **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
-  - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour (CTA Contattami from Impostazioni sito)
+  - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour (CTA title and button label from Impostazioni sito); `tour-card-shell.astro` owns spacing and text sizing, `tour-card.astro` (experience) and `tour-cta-card.astro` (contact) fill its slots
   - `tour/catalogo/` — `catalogo-tour.ts` + `catalogo-tour.astro`
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)

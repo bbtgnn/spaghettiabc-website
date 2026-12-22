@@ -1,0 +1,179 @@
+---
+/**
+ * The Tour teaser card. TourCard (experience) and TourCtaCard (contact) only
+ * fill its slots, so cards that sit in the same row cannot drift apart: change
+ * spacing or text sizing here, never in a wrapper.
+ *
+ * Slots:
+ * - `image` — fills the image frame; omit it and the frame is not rendered
+ * - `after-title` — stacked under the title. The whole card is already a link,
+ *   so nothing interactive goes in here.
+ */
+export type TourCardVariant = "featured" | "grid" | "rail";
+
+interface Props {
+	href: string;
+	title: string;
+	titleAttrs?: Record<string, unknown>;
+	variant: TourCardVariant;
+	centered?: boolean;
+	class?: string;
+}
+
+const {
+	href,
+	title,
+	titleAttrs,
+	variant,
+	centered = false,
+	class: className,
+} = Astro.props;
+---
+
+<article
+	class:list={[
+		"tour-card",
+		`tour-card--${variant}`,
+		centered && "tour-card--centered",
+		className,
+	]}
+>
+	<a class="tour-card__link" href={href}>
+		{
+			Astro.slots.has("image") && (
+				<div class="tour-card__media">
+					<div class="tour-card__frame">
+						<slot name="image" />
+					</div>
+				</div>
+			)
+		}
+		<div class="tour-card__body">
+			<h3 class="type-h3 tour-card__title" {...titleAttrs}>{title}</h3>
+			<slot name="after-title" />
+		</div>
+	</a>
+</article>
+
+<style>
+	/*
+	 * Content-sized base; variants set sizing tokens; featured alone stretches
+	 * and fixes media height for the highlight pair.
+	 */
+	.tour-card {
+		--tour-card-media-pad: 0.65rem;
+		--tour-card-media-radius: 0.55rem;
+		min-width: 0;
+		height: auto;
+		align-self: flex-start;
+	}
+
+	.tour-card--featured {
+		--tour-card-title-size: var(--text-xl);
+		--tour-card-title-lh: 1.05;
+		--tour-card-excerpt-size: 0.9375rem;
+		--tour-card-excerpt-lh: 1.5;
+		--tour-card-excerpt-lines: 2;
+		--tour-card-body-pad: 1.15rem 1.25rem 1.25rem;
+		--tour-card-body-gap: 0.75rem;
+		--tour-card-media-ratio: auto;
+		height: 100%;
+		align-self: stretch;
+	}
+
+	.tour-card--grid {
+		--tour-card-title-size: var(--text-lg);
+		--tour-card-title-lh: 1.2;
+		--tour-card-excerpt-size: 0.9375rem;
+		--tour-card-excerpt-lh: 1.5;
+		--tour-card-body-pad: 1.15rem 1.25rem 1.25rem;
+		--tour-card-body-gap: 0.75rem;
+		--tour-card-media-ratio: 4 / 3;
+	}
+
+	.tour-card--rail {
+		--tour-card-title-size: var(--text-base);
+		--tour-card-title-lh: 1.25;
+		--tour-card-excerpt-size: 0.875rem;
+		--tour-card-excerpt-lh: 1.55;
+		--tour-card-excerpt-lines: 3;
+		--tour-card-body-pad: 0.85rem;
+		--tour-card-body-gap: calc(var(--tour-card-body-pad) / 2);
+		--tour-card-media-ratio: 1 / 1;
+	}
+
+	/* `.tour-card .…` beats the shared `:focus-visible`, which squares corners. */
+	.tour-card .tour-card__link {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		text-decoration: none;
+		color: inherit;
+		background: #fff;
+		border: 1px solid transparent;
+		border-radius: 0.75rem;
+		overflow: hidden;
+		transition: border-color 280ms ease;
+	}
+
+	.tour-card .tour-card__link:hover,
+	.tour-card .tour-card__link:focus-visible {
+		border-color: var(--accent);
+		outline: none;
+	}
+
+	.tour-card__media {
+		position: relative;
+		flex: 0 0 auto;
+		padding: var(--tour-card-media-pad) var(--tour-card-media-pad) 0;
+		background: transparent;
+		min-height: 0;
+	}
+
+	/* Tight clip frame: pad sits outside; scale/cover crop happen inside. */
+	.tour-card__frame {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--tour-card-media-radius);
+		aspect-ratio: var(--tour-card-media-ratio);
+		min-height: 0;
+		height: auto;
+	}
+
+	.tour-card__body {
+		display: flex;
+		flex-direction: column;
+		flex: 0 0 auto;
+		gap: var(--tour-card-body-gap);
+		padding: var(--tour-card-body-pad);
+	}
+
+	.tour-card--centered .tour-card__body {
+		align-items: center;
+		text-align: center;
+	}
+
+	/* `.tour-card .…` beats the shared `.type-h3`. */
+	.tour-card .tour-card__title {
+		margin: 0;
+		font-size: var(--tour-card-title-size);
+		line-height: var(--tour-card-title-lh);
+	}
+
+	/* Featured: fixed photo height (equal across the pair); stretch. */
+	.tour-card--featured .tour-card__frame {
+		height: var(--tour-highlight-media-h, 14rem);
+		width: 100%;
+	}
+
+	.tour-card--featured .tour-card__link {
+		height: auto;
+		max-height: none;
+		min-height: 100%;
+	}
+
+	.tour-card--featured .tour-card__body {
+		flex: 1 1 auto;
+	}
+</style>

@@ -1,27 +1,31 @@
 ---
 /**
- * Tailored-experience CTA from Impostazioni sito.
- * Fixed illustration (ragazza-pomodori); title CMS-editable; Contact me → /contact.
+ * Contact card: TourCardShell filled with the tailored-experience CTA from
+ * Impostazioni sito. Fixed illustration (ragazza-pomodori); title and button label CMS-editable; whole card → /contact.
  */
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 // Root-absolute so Astro's assets plugin resolves against the project root
 // (relative `../../../…` arrives unresolved and is read from cwd → ENOENT).
-import ragazzaPomodori from "/src/assets/illustrations/source/ragazza-pomodori.svg";
+// WebP from `npm run assets:illustrations-webp` (master in illustrations/source/).
+import ragazzaPomodori from "/src/assets/illustrations/ragazza-pomodori.webp";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { contactPath } from "../../../platform/public-routes";
+import TourCardShell from "./tour-card-shell.astro";
 
 interface Props {
 	title: string;
-	/** Match secondary TourCard title metrics in rail vs catalog grid. */
+	buttonLabel?: string;
 	variant?: "rail" | "grid";
 	locale?: string;
 	edit?: {
 		tour_cta_title?: Record<string, unknown>;
+		tour_cta_button_label?: Record<string, unknown>;
 	};
 }
 
 const {
 	title,
+	buttonLabel,
 	variant = "rail",
 	locale: localeProp,
 	edit,
@@ -29,117 +33,95 @@ const {
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const contactHref = localePath(locale, contactPath());
-const illustrationSrc =
-	typeof ragazzaPomodori === "string"
-		? ragazzaPomodori
-		: ragazzaPomodori.src;
+const resolvedButtonLabel = buttonLabel?.trim() || t(locale, "tourContactMe");
 ---
 
-<article class:list={["tour-cta-card", `tour-cta-card--${variant}`]}>
-	<div class="tour-cta-card__inner">
-		<div class="tour-cta-card__media">
-			<img
-				src={illustrationSrc}
-				alt=""
-				width="252"
-				height="294"
-				loading="lazy"
-				decoding="async"
-				class="tour-cta-card__illustration"
-			/>
-		</div>
-		<h3 class="type-h3 tour-cta-card__title" {...edit?.tour_cta_title}>
-			{title}
-		</h3>
-		<a class="btn btn-primary btn--arrow tour-cta-card__btn" href={contactHref}>
-			<span class="btn__label">{t(locale, "tourContactMe")}</span>
-			<ArrowRight class="btn__icon" size={16} stroke-width={1.75} aria-hidden="true" />
-		</a>
+<TourCardShell
+	href={contactHref}
+	title={title}
+	titleAttrs={edit?.tour_cta_title}
+	variant={variant}
+	centered
+>
+	<div slot="image" class="tour-cta-card__art">
+		<img
+			src={ragazzaPomodori.src}
+			alt=""
+			width={ragazzaPomodori.width}
+			height={ragazzaPomodori.height}
+			loading="lazy"
+			decoding="async"
+			class="tour-cta-card__illustration"
+		/>
 	</div>
-</article>
+	{/* Rail wrap adds a little vertical air; grid wrap stays flush. Pill keeps shared .btn padding. */}
+	<div
+		slot="after-title"
+		class:list={[
+			"tour-cta-card__btn-wrap",
+			variant === "rail" && "tour-cta-card__btn-wrap--rail",
+		]}
+	>
+		{/* A span, not a link: the shell already links the whole card. */}
+		<span
+			class:list={[
+				"btn",
+				"btn-primary",
+				"btn--arrow",
+				variant === "rail" && "btn--sm",
+				"tour-cta-card__btn",
+			]}
+		>
+			<span class="btn__label" {...edit?.tour_cta_button_label}>{resolvedButtonLabel}</span>
+			<ArrowRight class="btn__icon" size={16} stroke-width={1.75} aria-hidden="true" />
+		</span>
+	</div>
+</TourCardShell>
 
 <style>
-	.tour-cta-card {
-		/* Match TourCard secondary footprint (radius + title tokens). */
-		--tour-cta-radius: 0.75rem;
-		--tour-cta-media-pad: 0.65rem;
-		--tour-cta-media-radius: 0.55rem;
-		--tour-cta-title-size: var(--text-base);
-		--tour-cta-title-lh: 1.25;
-		--tour-cta-body-pad: 0.85rem;
-		container-type: inline-size;
-		/* cqi must resolve on this element (same as tour-card__media inset). */
-		/* 2px = inner border (TourCard link uses the same inset). */
-		--tour-cta-frame-w: calc(100cqi - 2 * var(--tour-cta-media-pad) - 2px);
-		/* Rail: 1/1 frame height. Grid overrides below. */
-		--tour-cta-photo-h: var(--tour-cta-frame-w);
+	/* Fills the shared media frame, so the illustration ends on the same
+	   baseline as the photos in the sibling cards. */
+	.tour-cta-card__art {
+		/* Extra space above the illustration. Raise it and the drawing shrinks
+		   from the top; its baseline stays put. */
+		--tour-cta-illustration-space-top: 0.75rem;
+		position: relative;
 		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		height: auto;
-		align-self: flex-start;
-		color: inherit;
+		justify-content: center;
+		height: 100%;
+		padding-top: var(--tour-cta-illustration-space-top);
 	}
 
-	.tour-cta-card--grid {
-		width: 100%;
-		--tour-cta-title-size: var(--text-lg);
-		--tour-cta-title-lh: 1.2;
-		--tour-cta-body-pad: 1.15rem 1.25rem 1.25rem;
-		/* Same height as TourCard grid frame: (W − 2×pad) × 3/4. */
-		--tour-cta-photo-h: calc(var(--tour-cta-frame-w) * 3 / 4);
-	}
-
-	.tour-cta-card__inner {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0;
-		height: auto;
-		/* Same inset top/bottom (was media-pad top vs body-pad under the button). */
-		padding: var(--tour-cta-body-pad) var(--tour-cta-media-pad);
-		border-radius: var(--tour-cta-radius);
-		border: 1px solid transparent;
-		background: #fff;
-		transition: border-color 280ms ease;
-	}
-
-	.tour-cta-card:hover .tour-cta-card__inner,
-	.tour-cta-card:focus-within .tour-cta-card__inner {
-		border-color: var(--accent);
-	}
-
-	.tour-cta-card__media {
-		flex: 0 0 auto;
-		line-height: 0;
-		border-radius: var(--tour-cta-media-radius);
-		overflow: hidden;
-		background: transparent;
+	/* Not `border-bottom`: that would lift the illustration off the baseline.
+	   Not an inset shadow: the illustration would cover it. */
+	.tour-cta-card__art::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 0;
+		height: 1px;
+		background: var(--line);
 	}
 
 	.tour-cta-card__illustration {
-		display: block;
-		/* Height matches sibling TourCard frame; width from intrinsic ratio. */
 		width: auto;
-		height: var(--tour-cta-photo-h);
 		max-width: none;
-		max-height: none;
-		aspect-ratio: auto;
-		object-fit: contain;
-		object-position: center;
+		height: 100%;
 	}
 
-	.tour-cta-card .tour-cta-card__title {
-		margin: 0;
-		padding: var(--tour-cta-body-pad);
-		padding-block-end: 0;
-		font-size: var(--tour-cta-title-size);
-		line-height: var(--tour-cta-title-lh);
-		text-align: center;
-		text-wrap: balance;
+	.tour-cta-card__btn-wrap {
+		display: flex;
+		justify-content: center;
 	}
 
-	.tour-cta-card__btn {
-		margin: 0.65rem 0 0;
+	/* Half the rail body gap, so the wrap is tighter than the title–slot gap. */
+	.tour-cta-card__btn-wrap--rail {
+		padding-block: calc(var(--tour-card-body-gap) / 2);
+	}
+
+	/* The card is the hit area, so the button responds to it, not only to
+	   a pointer directly over the pill. */
+	:global(.tour-card__link:hover) .tour-cta-card__btn::before,
+	:global(.tour-card__link:focus-visible) .tour-cta-card__btn::before {
+		transform: scaleY(1);
 	}
 </style>

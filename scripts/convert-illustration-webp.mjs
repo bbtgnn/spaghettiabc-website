@@ -3,7 +3,7 @@
  * Rasterize illustration SVGs → WebP for `astro:assets`.
  *
  * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
- * Outputs (imported by hero / SectionOrnament / libro): src/assets/illustrations/*.webp
+ * Outputs (imported by hero / SectionOrnament / libro / tour CTA): src/assets/illustrations/*.webp
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
  * run this conversion. Re-run after Chiara drops new masters.
@@ -11,7 +11,7 @@
  * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
- *   density jobs — SVG × ORNAMENT_DENSITY × optional per-name scale (ornaments + libro vine)
+ *   density jobs — SVG × ORNAMENT_DENSITY × optional per-name scale (ornaments + libro vine + tour CTA)
  *
  * Usage: npm run assets:illustrations-webp
  * Env:   HERO_WEBP_QUALITY (default 82), HERO_WEBP_EFFORT (default 6)
@@ -47,13 +47,14 @@ const heroJobs = [
 	{ name: "hero-mobile", width: 1000 },
 ];
 
-/** Section ornaments + libro vine (same density pipeline; not all are SectionOrnament names). */
+/** Section ornaments + libro vine + tour CTA (same density pipeline; not all are SectionOrnament names). */
 const densityNames = [
 	"mandarini",
 	"nodi",
 	"pesci",
 	"pomodori-foglie",
 	"pomodori-vite",
+	"ragazza-pomodori",
 ];
 
 function fmtBytes(n) {

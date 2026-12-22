@@ -2,7 +2,7 @@
 /**
  * Tour teaser layout: first-two featured row + rest (rail or catalog grid).
  * Sezione Tour and Catalogo Tour compose this; empty-state copy stays with callers.
- * Card variants live on TourCard — this file only places them.
+ * Card variants live on TourCardShell — this file only places them.
  * Impostazioni sito CTA card appends last among secondary cards.
  */
 import TourCard from "./tour-card.astro";
@@ -116,6 +116,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 						<TourCtaCard
 							variant="rail"
 							title={ctaCard.title}
+							buttonLabel={ctaCard.buttonLabel}
 							edit={ctaCard.edit}
 							locale={locale}
 						/>
@@ -146,6 +147,7 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 				<TourCtaCard
 					variant="grid"
 					title={ctaCard.title}
+					buttonLabel={ctaCard.buttonLabel}
 					edit={ctaCard.edit}
 					locale={locale}
 				/>
