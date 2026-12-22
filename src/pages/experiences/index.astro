@@ -48,9 +48,6 @@ const pageDescription = t(locale, "tourCatalogLede");
 	title={pageTitle}
 	description={pageDescription}
 	chromeFrame={chromeFrame}
-	content={home
-		? { collection: "homepage", id: home.data.id, slug: home.id }
-		: undefined}
 >
 	<CatalogoTour
 		tours={tourEntries}
