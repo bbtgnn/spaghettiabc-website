@@ -819,6 +819,25 @@
 					}
 				},
 				{
+					"slug": "form_heading_tour_catalog",
+					"label": "Catalogo Tour ed Esperienze",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "tour_catalog_title",
+					"label": "Titolo",
+					"type": "string"
+				},
+				{
+					"slug": "tour_catalog_subtitle",
+					"label": "Sottotitolo",
+					"type": "string"
+				},
+				{
 					"slug": "form_heading_legal",
 					"label": "Informazioni legali",
 					"type": "boolean",
@@ -4666,6 +4685,8 @@
 							"answer": "Free cancellation and 100% refund up to 48 hours before the tour."
 						}
 					],
+					"tour_catalog_title": "Tours & experiences",
+					"tour_catalog_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters.",
 					"tour_cta_title": "Looking for a tailored experience?",
 					"tour_cta_button_label": "Contact me"
 				}
@@ -4700,6 +4721,8 @@
 							"answer": "Cancellazione gratuita e rimborso al 100% fino a 48 ore prima del tour."
 						}
 					],
+					"tour_catalog_title": "Tour ed esperienze",
+					"tour_catalog_subtitle": "Tour guidati ed esperienze su misura in Puglia — sapori, storie e incontri.",
 					"tour_cta_title": "Esperienza su misura?",
 					"tour_cta_button_label": "Contattami"
 				}

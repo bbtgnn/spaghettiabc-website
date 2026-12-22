@@ -23,6 +23,12 @@ export type CatalogoTourIntro = {
 	lede: string;
 };
 
+/** CMS title/subtitle from Impostazioni sito; empty values fall back to ui.ts. */
+export type CatalogoTourCmsIntro = {
+	title?: string | null;
+	subtitle?: string | null;
+};
+
 export type CatalogoTourEmpty = {
 	message: string;
 	createLabel: string;
@@ -74,6 +80,14 @@ function orderCatalogoTours<T extends CatalogoTourEntry>(
 	});
 }
 
+function resolveIntroCopy(
+	value: string | null | undefined,
+	fallback: string,
+): string {
+	const trimmed = value?.trim();
+	return trimmed ? trimmed : fallback;
+}
+
 function buildPager(
 	locale: Locale,
 	pager: CatalogoTourPagerInput | undefined,
@@ -105,12 +119,19 @@ export function buildCatalogoTour<T extends CatalogoTourEntry>(
 	featuredIds: readonly string[],
 	locale: Locale,
 	pager?: CatalogoTourPagerInput,
+	cmsIntro?: CatalogoTourCmsIntro | null,
 ): CatalogoTourModel<T> {
 	return {
 		tours: orderCatalogoTours(tours, featuredIds, locale),
 		intro: {
-			title: uiTerm(locale, "tourCatalogTitle"),
-			lede: uiTerm(locale, "tourCatalogLede"),
+			title: resolveIntroCopy(
+				cmsIntro?.title,
+				uiTerm(locale, "tourCatalogTitle"),
+			),
+			lede: resolveIntroCopy(
+				cmsIntro?.subtitle,
+				uiTerm(locale, "tourCatalogLede"),
+			),
 		},
 		empty: {
 			message: uiTerm(locale, "tourCatalogEmpty"),

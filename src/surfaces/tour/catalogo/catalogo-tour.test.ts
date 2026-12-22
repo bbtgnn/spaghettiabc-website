@@ -58,6 +58,34 @@ describe("buildCatalogoTour", () => {
 		assert.equal(it.empty.createLabel, "Creane uno");
 	});
 
+	it("uses Impostazioni sito catalog copy when present", () => {
+		const model = buildCatalogoTour([], [], "en", undefined, {
+			title: "Walks in Puglia",
+			subtitle: "Custom catalog lede.",
+		});
+		assert.equal(model.intro.title, "Walks in Puglia");
+		assert.equal(model.intro.lede, "Custom catalog lede.");
+	});
+
+	it("falls back to ui.ts when catalog title or subtitle is empty", () => {
+		const en = buildCatalogoTour([], [], "en", undefined, {
+			title: "   ",
+			subtitle: "",
+		});
+		assert.equal(en.intro.title, "Tours & experiences");
+		assert.equal(
+			en.intro.lede,
+			"Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters.",
+		);
+
+		const it = buildCatalogoTour([], [], "it", undefined, {
+			title: null,
+			subtitle: "Solo il sottotitolo CMS",
+		});
+		assert.equal(it.intro.title, "Tour ed esperienze");
+		assert.equal(it.intro.lede, "Solo il sottotitolo CMS");
+	});
+
 	it("builds pager only when cursor or nextCursor is present", () => {
 		assert.equal(buildCatalogoTour([], [], "en").pager, null);
 		assert.equal(
