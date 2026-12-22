@@ -31,7 +31,49 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.match(script("deploy:staging"), /cf deploy --prebuilt --mode staging/);
 		assert.match(script("deploy:production"), /cf deploy --prebuilt --mode production/);
 		assert.equal(scripts.deploy, undefined, "unscoped deploy must not remain a Wrangler path");
-		assert.equal(scripts["cf:ensure"], undefined, "bootstrap ensure belongs on the next PR");
+	});
+
+	it("deploy scripts run cf:ensure --check before build/deploy (seam 4)", () => {
+		const staging = script("deploy:staging");
+		const production = script("deploy:production");
+		assert.match(staging, /npm run cf:ensure -- staging --check/);
+		assert.match(production, /npm run cf:ensure -- production --check/);
+		const stagingEnsureAt = staging.indexOf("npm run cf:ensure -- staging --check");
+		const stagingBuildAt = staging.indexOf("npm run build:staging");
+		const stagingDeployAt = staging.indexOf("cf deploy");
+		assert.ok(stagingEnsureAt >= 0 && stagingBuildAt > stagingEnsureAt);
+		assert.ok(stagingDeployAt > stagingBuildAt);
+		const productionEnsureAt = production.indexOf("npm run cf:ensure -- production --check");
+		const productionBuildAt = production.indexOf("npm run build:production");
+		const productionDeployAt = production.indexOf("cf deploy");
+		assert.ok(productionEnsureAt >= 0 && productionBuildAt > productionEnsureAt);
+		assert.ok(productionDeployAt > productionBuildAt);
+	});
+
+	it("Deploy workflow runs staging ensure --check after npm ci and before migrate (seam 4)", () => {
+		assert.match(deployYml, /npm run cf:ensure -- staging --check/);
+		const ciAt = deployYml.indexOf("npm ci");
+		const ensureAt = deployYml.indexOf("npm run cf:ensure -- staging --check");
+		const migrateStatusAt = deployYml.search(/emdash migrate --status/);
+		assert.ok(ciAt >= 0 && ensureAt > ciAt, "ensure --check must follow npm ci");
+		assert.ok(
+			migrateStatusAt > ensureAt,
+			"ensure --check must run before migrate status",
+		);
+		const ensureStep = deployYml.slice(ensureAt - 200, ensureAt + 80);
+		assert.match(
+			ensureStep,
+			/CLOUDFLARE_API_TOKEN:\s*\$\{\{\s*secrets\.CLOUDFLARE_API_TOKEN\s*\}\}/,
+		);
+		assert.match(
+			ensureStep,
+			/CLOUDFLARE_ACCOUNT_ID:\s*\$\{\{\s*vars\.CLOUDFLARE_ACCOUNT_ID\s*\}\}/,
+		);
+		const ensureLines = deployYml.split("\n").filter((line) => /\bcf:ensure\b/.test(line));
+		assert.ok(ensureLines.length >= 1);
+		for (const line of ensureLines) {
+			assert.match(line, /--check/, `ensure without --check: ${line}`);
+		}
 	});
 
 	it("points migrate commands at cloudflare.config.ts with an explicit mode", () => {
@@ -78,7 +120,6 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.match(deployYml, /npm run build:staging|astro build --mode staging/);
 		assert.match(deployYml, /cf deploy --prebuilt --mode staging/);
 		assert.doesNotMatch(deployYml, /\bwrangler\b/);
-		assert.doesNotMatch(deployYml, /cf:ensure/);
 	});
 
 	it("Deploy migrate steps use --cloudflare-config and --cloudflare-mode staging", () => {

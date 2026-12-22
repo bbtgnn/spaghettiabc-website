@@ -1,12 +1,12 @@
 # Wipe staging D1
 
-Destructive reset of the staging content database while **keeping the same D1 UUID** (so `EMDASH_TARGET_FINGERPRINT` and CI migrate stay valid). Does **not** empty the R2 media bucket; orphan blobs are harmless until the next import or upload.
+Destructive reset of the staging content database while **keeping the same D1 UUID** (so `EMDASH_TARGET_FINGERPRINT`, `cloudflare/ids.ts`, and CI migrate stay valid). Does **not** empty the R2 media bucket; orphan blobs are harmless until the next import or upload.
 
-Prefer this over deleting / recreating the D1 database. After a wipe: hit the Worker so EmDash core migrations recreate tables, finish admin setup with **Sito vuoto**, then restore content via `emdash site import` if needed ([DEPLOY.md](../../DEPLOY.md#content-pull-staging--local) — reverse direction: local → staging).
+Prefer this over deleting / recreating the D1 database (jurisdiction is create-time only — ADR-0018). After a wipe: hit the Worker so EmDash core migrations recreate tables, finish admin setup with **Sito vuoto**, then restore content via `emdash site import` if needed ([DEPLOY.md](../../DEPLOY.md#content-pull-staging--local) — reverse direction: local → staging).
 
 Export first if anything on staging must survive: `npx emdash site export --url "$STAGING_URL" --output staging-backup.emdash`.
 
-`cf d1` commands take the D1 **UUID** (GitHub var `D1_DATABASE_ID`), not the binding name `DB` or the database display name. Always pass `--mode staging`. Set `STAGING_URL` to the staging Worker origin (no trailing slash).
+`cf d1` commands take the D1 **UUID** (GitHub var `D1_DATABASE_ID` / staging `d1` in `cloudflare/ids.ts`), not the binding name `DB` or the database display name. Always pass `--mode staging`. Set `STAGING_URL` to the staging Worker origin (no trailing slash).
 
 ## Commands (repo root)
 

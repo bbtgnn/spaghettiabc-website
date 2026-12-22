@@ -13,7 +13,7 @@ Upstream detail: [Release a stuck migration lock](https://docs.emdashcms.com/dep
 
 1. Confirm **no** Deploy job, local `emdash migrate`, or other migrate against this D1 is still running.
 2. Need a build that wrote `.emdash/migrations.json` (`npm run build:staging` if missing).
-3. Need `CLOUDFLARE_API_TOKEN` with **D1 Edit** (interactive Cloudflare login alone is not enough). Account id and D1 UUID match GitHub vars `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID`.
+3. Need `CLOUDFLARE_API_TOKEN` with **D1 Edit** (interactive Cloudflare login alone is not enough). Account id and D1 UUID match GitHub vars `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID` (same staging `d1` as `cloudflare/ids.ts`).
 
 ## Commands (repo root)
 

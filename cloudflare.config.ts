@@ -1,27 +1,31 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
+import { requireStorageIds } from "./cloudflare/ids.ts";
+import {
+	JURISDICTION,
+	resourceNames,
+	type CfEnv,
+	type Jurisdiction,
+} from "./cloudflare/names.ts";
 
 const compatibilityDate = "2026-11-25";
 
-// Staging still pins the live old-account resources. Production IDs are absent
-// until bootstrap; throw rather than omit IDs (omitting auto-provisions on deploy).
-const STAGING = {
-	worker: "spaghettiabc-staging",
-	d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-	d1Name: "spaghettiabc-staging",
-	kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
-	r2: "spaghettiabc-staging-media",
-} as const;
-
 function siteWorker(options: {
-	worker: string;
-	d1: string;
-	d1Name: string;
-	kv: string;
-	r2: string;
+	env: CfEnv;
+	/**
+	 * EU R2 binding only for spaghettiabc end-state buckets.
+	 * Omit while staging still pins the old-account (non-EU) bucket.
+	 */
+	r2Jurisdiction?: Jurisdiction;
 }) {
+	const names = resourceNames(options.env);
+	const ids = requireStorageIds(options.env);
+	const media = options.r2Jurisdiction
+		? bindings.r2({ name: ids.r2, jurisdiction: options.r2Jurisdiction })
+		: bindings.r2({ name: ids.r2 });
+
 	return {
 		worker: {
-			name: options.worker,
+			name: names.worker,
 			compatibilityDate,
 			compatibilityFlags: ["nodejs_compat"],
 			entrypoint: "./src/worker.ts",
@@ -29,12 +33,12 @@ function siteWorker(options: {
 			previewUrls: true,
 			triggers: [triggers.scheduled({ schedule: "* * * * *" })],
 			env: {
-				DB: bindings.d1({ id: options.d1, name: options.d1Name }),
-				MEDIA: bindings.r2({ name: options.r2 }),
-				SESSION: bindings.kv({ id: options.kv }),
+				DB: bindings.d1({ id: ids.d1, name: names.d1 }),
+				MEDIA: media,
+				SESSION: bindings.kv({ id: ids.kv }),
 				IMAGES: bindings.images(),
 				EMDASH_ROOMS: bindings.durableObject({
-					worker: options.worker,
+					worker: names.worker,
 					exportName: "EmDashRoom",
 				}),
 			},
@@ -47,7 +51,7 @@ function siteWorker(options: {
 
 export default defineConfig(({ mode }) => {
 	if (mode === "staging") {
-		return siteWorker(STAGING);
+		return siteWorker({ env: "staging" });
 	}
 
 	if (mode !== "production") {
@@ -56,7 +60,7 @@ export default defineConfig(({ mode }) => {
 		);
 	}
 
-	throw new Error(
-		"production Cloudflare config requires D1 id and KV id; IDs are not provisioned yet",
-	);
+	// requireStorageIds throws while production D1/KV are unset (OD-1 A).
+	// Once provisioned, bind with #119 names and EU R2 jurisdiction.
+	return siteWorker({ env: "production", r2Jurisdiction: JURISDICTION });
 });

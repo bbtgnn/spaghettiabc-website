@@ -50,3 +50,6 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - 0013 — reserved for [#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87) contact-form ADR (`0013-contact-form-email.md` on that WIP; not in this branch yet)
 - [0014 — Experience rename phase 1 — language first, catalog under `/experiences`](0014-experience-rename-phase-one-urls.md) (`accepted`, [#99](https://github.com/bbtgnn/spaghettiabc-website/issues/99))
 - [0015 — Progressive-enhancement media lightbox](0015-media-lightbox-progressive-enhancement.md) (`accepted`, [#83](https://github.com/bbtgnn/spaghettiabc-website/issues/83))
+- [0016 — Hosting on the spaghettiabc Cloudflare account](0016-hosting-spaghettiabc-account.md) (`accepted`, [#119](https://github.com/spaghettiabc/website/issues/119))
+- [0017 — `cf` toolchain: bootstrap creates, deploy verifies](0017-cf-toolchain-bootstrap-vs-deploy.md) (`accepted`, [#119](https://github.com/spaghettiabc/website/issues/119))
+- [0018 — EU jurisdiction for D1, R2, and KV](0018-eu-jurisdiction-d1-r2-kv.md) (`accepted`, [#119](https://github.com/spaghettiabc/website/issues/119))

@@ -1,0 +1,313 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+	createFakeEnsureClient,
+	createFetchEnsureClient,
+	TAGGING_RESOURCE_TYPE,
+	taggingApiResourceType,
+} from "./client.ts";
+import {
+	decideCheck,
+	decideCreate,
+	decideEncryptionKey,
+	resolveAccountId,
+	stillManualMessages,
+} from "./decide.ts";
+import { runEnsure } from "./run.ts";
+import { patchIdsFileContent } from "./write-ids.ts";
+
+describe("cf:ensure decide (seam 2)", () => {
+	it("create: missing → create; EU present → already_present", () => {
+		assert.deepEqual(decideCreate("d1", "spaghettiabc-staging", null), {
+			kind: "create",
+		});
+		assert.deepEqual(
+			decideCreate("d1", "spaghettiabc-staging", {
+				id: "db-1",
+				name: "spaghettiabc-staging",
+				jurisdiction: "eu",
+			}),
+			{ kind: "already_present", id: "db-1" },
+		);
+	});
+
+	it("create: present non-EU → hard error (no delete/recreate)", () => {
+		const decision = decideCreate("kv", "spaghettiabc-staging-session", {
+			id: "kv-1",
+			name: "spaghettiabc-staging-session",
+			jurisdiction: null,
+		});
+		assert.equal(decision.kind, "error");
+		if (decision.kind === "error") {
+			assert.equal(decision.code, "wrong_jurisdiction");
+			assert.match(decision.message, /Never delete\/recreate/i);
+		}
+	});
+
+	it("check: missing / wrong jurisdiction / id mismatch fail with ensure hint", () => {
+		const missing = decideCheck(
+			"d1",
+			"spaghettiabc",
+			null,
+			"expected-id",
+			"production",
+		);
+		assert.equal(missing.kind, "error");
+		if (missing.kind === "error") {
+			assert.equal(missing.code, "missing");
+			assert.match(missing.message, /npm run cf:ensure -- production/);
+		}
+
+		const wrongJ = decideCheck(
+			"r2",
+			"spaghettiabc-media",
+			{ id: "spaghettiabc-media", name: "spaghettiabc-media", jurisdiction: "us" },
+			"spaghettiabc-media",
+			"production",
+		);
+		assert.equal(wrongJ.kind, "error");
+		if (wrongJ.kind === "error") {
+			assert.equal(wrongJ.code, "wrong_jurisdiction");
+		}
+
+		const mismatch = decideCheck(
+			"d1",
+			"spaghettiabc-staging",
+			{
+				id: "live-id",
+				name: "spaghettiabc-staging",
+				jurisdiction: "eu",
+			},
+			"committed-id",
+			"staging",
+		);
+		assert.equal(mismatch.kind, "error");
+		if (mismatch.kind === "error") {
+			assert.equal(mismatch.code, "id_mismatch");
+			assert.match(mismatch.message, /npm run cf:ensure -- staging/);
+		}
+	});
+
+	it("check: ok when present, EU, and ID matches", () => {
+		assert.deepEqual(
+			decideCheck(
+				"kv",
+				"spaghettiabc-staging-session",
+				{
+					id: "d30d896b9e2b4b22bfd270bd524d1ca2",
+					name: "spaghettiabc-staging-session",
+					jurisdiction: "eu",
+				},
+				"d30d896b9e2b4b22bfd270bd524d1ca2",
+				"staging",
+			),
+			{ kind: "ok" },
+		);
+	});
+
+	it("check: production without committed D1/KV fails closed", () => {
+		const decision = decideCheck(
+			"d1",
+			"spaghettiabc",
+			{ id: "some-uuid", name: "spaghettiabc", jurisdiction: "eu" },
+			undefined,
+			"production",
+		);
+		assert.equal(decision.kind, "error");
+		if (decision.kind === "error") {
+			assert.equal(decision.code, "missing_committed_id");
+		}
+	});
+
+	it("encryption-key decision tree covers present/missing/unknown", () => {
+		assert.deepEqual(decideEncryptionKey("present"), {
+			action: "leave_alone",
+			reason: "already_present",
+		});
+		assert.deepEqual(decideEncryptionKey("missing"), {
+			action: "generate_and_set",
+			reason: "missing",
+		});
+		assert.deepEqual(decideEncryptionKey("unknown"), {
+			action: "print_manual",
+			reason: "cannot_probe_without_live_calls",
+		});
+		assert.ok(stillManualMessages("staging").length >= 2);
+	});
+
+	it("resolveAccountId requires CLOUDFLARE_ACCOUNT_ID at runtime", () => {
+		assert.throws(() => resolveAccountId({}), /CLOUDFLARE_ACCOUNT_ID/);
+		assert.equal(
+			resolveAccountId({ CLOUDFLARE_ACCOUNT_ID: "acct-test" }),
+			"acct-test",
+		);
+	});
+});
+
+describe("cf:ensure run with fake client (seam 2)", () => {
+	it("create is idempotent: second path reports already present and exits 0", async () => {
+		const client = createFakeEnsureClient({
+			resources: {
+				d1: {
+					id: "db-eu",
+					name: "spaghettiabc-staging",
+					jurisdiction: "eu",
+				},
+				kv: {
+					id: "kv-eu",
+					name: "spaghettiabc-staging-session",
+					jurisdiction: "eu",
+				},
+				r2: {
+					id: "spaghettiabc-staging-media",
+					name: "spaghettiabc-staging-media",
+					jurisdiction: "eu",
+				},
+			},
+		});
+		const written: unknown[] = [];
+		const result = await runEnsure("staging", "create", {
+			client,
+			writeIds: async (env, ids) => {
+				written.push({ env, ids });
+			},
+			committedIds: {
+				d1: "db-eu",
+				kv: "kv-eu",
+				r2: "spaghettiabc-staging-media",
+			},
+		});
+		assert.equal(result.ok, true);
+		assert.equal(result.exitCode, 0);
+		assert.equal(client.created.length, 0);
+		assert.match(result.messages.join("\n"), /already present/i);
+		assert.equal(written.length, 1);
+	});
+
+	it("create provisions missing EU resources and tags them", async () => {
+		const client = createFakeEnsureClient({ resources: {} });
+		const result = await runEnsure("production", "create", {
+			client,
+			writeIds: async () => {},
+			committedIds: {},
+		});
+		assert.equal(result.ok, true);
+		assert.deepEqual(client.created.sort(), ["d1", "kv", "r2"]);
+		assert.ok(client.tagged.length >= 3);
+		assert.deepEqual(
+			client.tagged.map((t) => t.type).sort(),
+			["d1_database", "kv_namespace", "r2_bucket"],
+		);
+		assert.equal(result.ids?.r2, "spaghettiabc-media");
+		assert.ok(result.ids?.d1);
+		assert.ok(result.ids?.kv);
+	});
+
+	it("Resource Tagging uses API resource_type values, not kind shortcuts", async () => {
+		assert.deepEqual(TAGGING_RESOURCE_TYPE, {
+			d1: "d1_database",
+			r2: "r2_bucket",
+			kv: "kv_namespace",
+		});
+		assert.equal(taggingApiResourceType("d1"), "d1_database");
+		assert.equal(taggingApiResourceType("r2"), "r2_bucket");
+		assert.equal(taggingApiResourceType("kv"), "kv_namespace");
+
+		const bodies: unknown[] = [];
+		const client = createFetchEnsureClient({
+			accountId: "acct",
+			apiToken: "tok",
+			fetch: async (_url, init) => {
+				bodies.push(JSON.parse(String(init?.body)));
+				return new Response(JSON.stringify({ success: true, result: null }), {
+					status: 200,
+					headers: { "Content-Type": "application/json" },
+				});
+			},
+		});
+		await client.putTags("d1", "db-id", { app: "spaghettiabc" });
+		await client.putTags("r2", "bucket-name", { app: "spaghettiabc" });
+		await client.putTags("kv", "kv-id", { app: "spaghettiabc" });
+		assert.deepEqual(
+			bodies.map((b) => (b as { resource_type: string }).resource_type),
+			["d1_database", "r2_bucket", "kv_namespace"],
+		);
+	});
+
+	it("create hard-fails on non-EU without creating anything else after", async () => {
+		const client = createFakeEnsureClient({
+			resources: {
+				d1: {
+					id: "db-us",
+					name: "spaghettiabc",
+					jurisdiction: "us",
+				},
+			},
+		});
+		const result = await runEnsure("production", "create", {
+			client,
+			committedIds: {},
+		});
+		assert.equal(result.ok, false);
+		assert.equal(result.exitCode, 1);
+		assert.match(result.messages.join("\n"), /jurisdiction/i);
+		assert.equal(client.created.length, 0);
+	});
+
+	it("check fails when remote ID mismatches committed file", async () => {
+		const client = createFakeEnsureClient({
+			resources: {
+				d1: {
+					id: "live-other",
+					name: "spaghettiabc-staging",
+					jurisdiction: "eu",
+				},
+				kv: {
+					id: "d30d896b9e2b4b22bfd270bd524d1ca2",
+					name: "spaghettiabc-staging-session",
+					jurisdiction: "eu",
+				},
+				r2: {
+					id: "spaghettiabc-staging-media",
+					name: "spaghettiabc-staging-media",
+					jurisdiction: "eu",
+				},
+			},
+		});
+		const result = await runEnsure("staging", "check", {
+			client,
+			committedIds: {
+				d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
+				kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
+				r2: "spaghettiabc-staging-media",
+			},
+		});
+		assert.equal(result.ok, false);
+		assert.match(result.messages.join("\n"), /cf:ensure -- staging/);
+	});
+});
+
+describe("cf:ensure ids writer", () => {
+	it("patches only the requested env block", () => {
+		const source = `export const resources = {
+	staging: {
+		d1: "old-staging-d1",
+		kv: "old-staging-kv",
+		r2: "spaghettiabc-staging-media",
+	},
+	production: {
+		r2: "spaghettiabc-media",
+	},
+} as const;
+`;
+		const next = patchIdsFileContent(source, "production", {
+			d1: "new-prod-d1",
+			kv: "new-prod-kv",
+			r2: "spaghettiabc-media",
+		});
+		assert.match(next, /new-prod-d1/);
+		assert.match(next, /new-prod-kv/);
+		assert.match(next, /old-staging-d1/);
+		assert.doesNotMatch(next, /production: \{\s*r2:/);
+	});
+});

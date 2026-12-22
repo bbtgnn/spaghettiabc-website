@@ -1,124 +1,93 @@
-# Deploy staging (Cloudflare Workers + GitHub Actions)
+# Deploy (Cloudflare Workers + GitHub Actions)
 
-End-to-end setup from a **new Cloudflare account** to a working **repo deploy** on `main`. This site is EmDash on Astro: Worker + D1 (`DB`) + R2 (`MEDIA`) + SESSION KV.
+EmDash on Astro: Worker + D1 (`DB`) + R2 (`MEDIA`) + SESSION KV, with `staging` and `production` modes in [`cloudflare.config.ts`](cloudflare.config.ts). Hosting account, bootstrap-vs-deploy, and EU data location: [ADR-0016](docs/adr/0016-hosting-spaghettiabc-account.md), [ADR-0017](docs/adr/0017-cf-toolchain-bootstrap-vs-deploy.md), [ADR-0018](docs/adr/0018-eu-jurisdiction-d1-r2-kv.md).
 
-Current staging Worker: `spaghettiabc-staging`  
-Public URL shape: `https://spaghettiabc-staging.<subdomain>.workers.dev`
+| | Staging | Production |
+|--|---------|------------|
+| Worker / D1 / R2 / KV names | `cloudflare/names.ts` | same module |
+| Committed IDs | `cloudflare/ids.ts` | same file (absent until bootstrap) |
+| URL | `https://spaghettiabc-staging.<subdomain>.workers.dev` | `workers.dev` first; custom domain later |
+| Deploy | push to `main` / `deploy:staging` | manual (`deploy:production`) until go-live |
+
+Bindings stay `DB`, `MEDIA`, `SESSION`, `IMAGES`, `EMDASH_ROOMS` in both modes.
 
 ---
 
 ## What you need
 
-- A Cloudflare account ([dash.cloudflare.com](https://dash.cloudflare.com))
-- This repo cloned; Node from [`mise.toml`](mise.toml) (CI installs the same pin via `jdx/mise-action`), npm
-- `gh` CLI logged into GitHub (for secrets/vars), or use the GitHub UI
-- Repo already contains: `cloudflare.config.ts`, `src/worker.ts`, `.github/workflows/deploy.yml`
+- spaghettiabc Cloudflare account ([dash.cloudflare.com](https://dash.cloudflare.com)); R2 enabled; billing as needed
+- This repo; Node from [`mise.toml`](mise.toml) (CI uses the same pin via `jdx/mise-action`); npm
+- `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` for remote ensure / migrate / deploy (`cf auth login` is fine for interactive create; OAuth alone is not enough for `emdash migrate`)
+- `gh` CLI (or GitHub UI) for secrets/vars
 
 ---
 
-## Part A — Cloudflare account (one-time)
+## Bootstrap vs deploy
 
-### 1. Create / open the account
+| Path | Command | Creates resources? |
+|------|---------|-------------------|
+| Bootstrap (operator, once per env) | `npm run cf:ensure -- <staging\|production>` | Yes — missing D1/R2/KV with `eu`; writes IDs; tags |
+| Verify (deploy + CI) | `npm run cf:ensure -- <env> --check` | **No** — fails if missing, ID mismatch, or non-EU |
 
-1. Sign up or log in at [dash.cloudflare.com](https://dash.cloudflare.com).
-2. Free Workers is enough to start. Paid ($5/mo) helps later (more CPU, 30-day D1 Time Travel).
+`cf deploy` does **not** auto-provision storage. Create with ensure, commit the IDs it wrote, then deploy. Implementation: `cloudflare/ensure/`, `npm run cf:ensure`.
 
-### 2. Enable R2
+---
 
-R2 is **not** on by default. Without this, deploy fails with “Please enable R2” / bucket not found.
+## Part A — Bootstrap an environment (one-time)
 
-1. Open [R2](https://dash.cloudflare.com/?to=/:account/r2).
-2. Accept / enable R2 for the account.
+### 1. Account ready
 
-### 3. Install deps and log the `cf` CLI in
+1. Sign in to the **spaghettiabc** account; enable R2; pick the `workers.dev` subdomain.
+2. Install deps; set `CLOUDFLARE_ACCOUNT_ID` and a token with Workers / D1 / R2 / KV edit (and Account Settings read).
 
 ```bash
-cd spaghettiabc-website
-git checkout main && git pull
 npm ci
-npx cf auth login
+export CLOUDFLARE_ACCOUNT_ID='…'
+export CLOUDFLARE_API_TOKEN='…'
 ```
 
-Confirm the account:
-
-```bash
-npx cf auth whoami
-```
-
-Note the **Account ID** (32-char hex). You will put it in GitHub as `CLOUDFLARE_ACCOUNT_ID`.
-
-### 4. Encryption key
+### 2. Encryption key (local + password manager)
 
 ```bash
 cp .env.example .env
 npx emdash secrets generate
-# put the value in .env as EMDASH_ENCRYPTION_KEY=...
+# put the value in .env as EMDASH_ENCRYPTION_KEY=…
 ```
 
-Store the same key in a password manager. You must upload it to the Worker next.
+Each environment gets its **own** key. Generate and store it before ensure; `cf:ensure` only prints manual guidance for the Worker secret today (it does not set `EMDASH_ENCRYPTION_KEY`). Put the secret with `cf workers secrets update` after the first deploy (§5). Never overwrite an existing Worker secret. Keep the value in a password manager — Worker secrets cannot be read back.
 
-### 5. Create the R2 bucket (before or when deploy asks)
+### 3. Ensure (create)
 
 ```bash
-npx cf r2 buckets create --name spaghettiabc-staging-media
+npm run cf:ensure -- staging            # or production
+# commit cloudflare/ids.ts when the env block is written
+npm run cf:ensure -- staging --check    # should exit 0
 ```
 
-Name must match `cloudflare.config.ts` staging `MEDIA` bucket.
+Create mode: look up by name → create missing with `eu` → hard-error if present but not EU → write that env’s IDs → apply tags → print what is still manual (GitHub vars, wizard URL). A second create run reports already present and exits 0.
 
-### 6. First deploy
+Resource names and tags: `cloudflare/names.ts`. Do not invent IDs by hand.
+
+### 4. First deploy
 
 ```bash
-npm run deploy:staging
+npm run deploy:staging      # ensure --check → build → cf deploy --prebuilt --mode staging
+# production (manual until go-live):
+npm run deploy:production
 ```
 
-Deploys verify bindings; they never create or auto-provision storage. Pin these resources first:
+**Workers Cache:** production builds enable `cacheCloudflare()` in `astro.config.mjs`. Public pages opt in via `Astro.cache.set`; TTL in `base.astro`. `src/worker.ts` exports `EmDashWorker` so scheduled publishes purge by tag. Editor toolbar is `toolbar: "client"` so the edit pill still appears on cached HTML.
 
-| Resource | Binding | Typical name |
-|----------|---------|--------------|
-| D1 | `DB` | `spaghettiabc-staging` |
-| R2 | `MEDIA` | `spaghettiabc-staging-media` |
-| KV | `SESSION` | `spaghettiabc-staging-session` |
-| Images | `IMAGES` | (platform) |
-| Durable Object | `EMDASH_ROOMS` | `EmDashRoom` |
-
-**Workers Cache (route cache):** production builds enable `cacheCloudflare()` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Cloudflare config). Public pages opt in via existing `Astro.cache.set` hints; TTL is set once in `base.astro`. `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
-
-**If SESSION KV already exists** (“namespace with this title already exists”):
-
-```bash
-npx cf kv namespaces list
-```
-
-Put the existing id into `cloudflare.config.ts` staging `SESSION`:
-
-```ts
-SESSION: bindings.kv({ id: "<kv-namespace-id>" })
-```
-
-**Pin the D1 id** after first create (also listed by `npx cf d1 list`):
-
-```ts
-DB: bindings.d1({ id: "<d1-uuid>", name: "spaghettiabc-staging" })
-```
-
-Commit those ids once they are stable so CI and teammates use the same resources.
-
-Production mode throws until production D1/KV IDs exist. Do not omit IDs: that path auto-provisions on `cf deploy`.
-
-Successful deploy prints a URL like:
-
-`https://spaghettiabc-staging.<subdomain>.workers.dev`
-
-### 7. Put the encryption key on the Worker
+### 5. Put the encryption key on the Worker
 
 ```bash
 npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret_text
-# paste the same value as in .env (do not put the secret on the command line)
+# paste the same value as in .env / password manager (do not put the secret on the command line)
 ```
 
-### 8. Finish EmDash setup (you first)
+### 6. Finish EmDash setup (you first)
 
-1. Open `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin`
+1. Open `https://<worker>.<subdomain>.workers.dev/_emdash/admin`
 2. Complete the wizard. **You** must finish it first (first completer = admin).
 3. For client content entry, choose **Sito vuoto** (empty site — schema from seed, no demo content).
 4. Register a passkey on that hostname.
@@ -128,17 +97,17 @@ Schema comes from the seed bundled at build time (`seed/seed.json`). Locally, `n
 
 ---
 
-## Part B — GitHub Actions deploy (repo CI)
+## Part B — GitHub Actions deploy (staging CI)
 
 Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 
 On `push` to `main` and `workflow_dispatch`:
 
-`npm ci` → `build:staging` → `emdash migrate` → `schema:check` → `schema:apply --phase pre` → `cf deploy --prebuilt --mode staging` → (Time Travel bookmark if destructive) → `schema:apply --phase post` → `schema:verify` → `emdash migrate --check`
+`npm ci` → **`cf:ensure -- staging --check`** → `build:staging` → `emdash migrate` → `schema:check` → `schema:apply --phase pre` → `cf deploy --prebuilt --mode staging` → (Time Travel bookmark if destructive) → `schema:apply --phase post` → `schema:verify` → `emdash migrate --check`
 
 Collections/fields are deployed by the schema loop, see [Schema changes](#schema-changes). Pull requests run [`schema.yml`](.github/workflows/schema.yml) (check, tests, rehearsal, staging dry-run plan, typecheck).
 
-### 1. Create a Cloudflare API token
+### 1. Cloudflare API token
 
 1. [API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token**.
 2. Start from **Edit Cloudflare Workers**, or a custom token.
@@ -151,9 +120,8 @@ Collections/fields are deployed by the schema loop, see [Schema changes](#schema
 - Account → **Workers KV Storage**: Edit  
 - Account → **Account Settings**: Read  
 
-**Account resources:** Include → your account (e.g. “Bbt.gnn@gmail.com's Account” / Intero account).
-
-**Zone resources:** If the UI says “Scegli una risorsa zona”, set **Include → All zones** (even with no custom domain). Staging uses `workers.dev`.
+**Account resources:** Include → the spaghettiabc account.  
+**Zone resources:** If the UI asks, **Include → All zones** (staging uses `workers.dev`).
 
 Copy the token **once**. Do not commit it or paste it into chat logs.
 
@@ -164,16 +132,14 @@ gh secret set CLOUDFLARE_API_TOKEN --repo <owner>/<repo>
 # paste token when prompted
 ```
 
-Or: Repo → Settings → Secrets and variables → Actions → **New repository secret** → name `CLOUDFLARE_API_TOKEN`.
-
 ### 3. GitHub variables
 
 | Variable | Where it comes from |
 |----------|---------------------|
-| `CLOUDFLARE_ACCOUNT_ID` | `npx cf auth whoami` |
-| `D1_DATABASE_ID` | `npx cf d1 list` → UUID for `spaghettiabc-staging` |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard / ensure auth |
+| `D1_DATABASE_ID` | `cloudflare/ids.ts` staging `d1` (same UUID ensure wrote) |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
-| `STAGING_URL` | Public origin of the staging Worker, no trailing slash (schema loop, see below) |
+| `STAGING_URL` | Public origin of the staging Worker, no trailing slash |
 
 ```bash
 gh variable set CLOUDFLARE_ACCOUNT_ID --body '<account-id>' --repo <owner>/<repo>
@@ -181,8 +147,6 @@ gh variable set D1_DATABASE_ID --body '<d1-uuid>' --repo <owner>/<repo>
 ```
 
 ### 4. Migration fingerprint
-
-Interactive Cloudflare login is **not** enough for `emdash migrate` against remote D1. Use the API token:
 
 ```bash
 export CLOUDFLARE_API_TOKEN='…same token as the GitHub secret…'
@@ -209,11 +173,7 @@ gh workflow run Deploy --repo <owner>/<repo>
 gh run watch --repo <owner>/<repo>
 ```
 
-Or Actions → **Deploy** → **Run workflow**.
-
-All steps should be green: build, inspect migrate, apply migrate, schema check/pre, deploy, schema post/verify, check migrate.
-
-After that, every push to `main` deploys the same way.
+After that, every push to `main` deploys staging the same way. Production stays manual until go-live (ADR-0016).
 
 ---
 
@@ -223,9 +183,11 @@ After that, every push to `main` deploys the same way.
 |------|------------------|
 | Local dev | `npm run dev` (Node + SQLite `./data.db` + `uploads/`; need `.env`) |
 | Workers smoke | `npm run check:workerd` (staging-mode `astro build` + `astro preview` under `workerd`; empty local D1 is fine) |
-| Manual deploy | `npm run deploy:staging` (after `cf auth login`) |
-| CI deploy | push to `main` or workflow_dispatch |
-| Admin (staging) | `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin` |
+| Bootstrap / re-check | `npm run cf:ensure -- <env>` / `… --check` |
+| Manual staging deploy | `npm run deploy:staging` |
+| Manual production deploy | `npm run deploy:production` (until go-live automation) |
+| CI staging deploy | push to `main` or workflow_dispatch |
+| Admin (staging) | `$STAGING_URL/_emdash/admin` |
 | Pull content to local | `emdash site export` from staging → `site import` into an **empty** local content area |
 | Wipe staging D1 | [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md) (same DB id; then Sito vuoto) |
 | Stuck migrate lock | [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) (`--take-over-lock`) |
@@ -233,8 +195,8 @@ After that, every push to `main` deploys the same way.
 ### Content pull (staging → local)
 
 ```bash
-npx emdash login --url https://spaghettiabc-staging.<subdomain>.workers.dev
-npx emdash site export --url https://spaghettiabc-staging.<subdomain>.workers.dev --output staging.emdash
+npx emdash login --url "$STAGING_URL"
+npx emdash site export --url "$STAGING_URL" --output staging.emdash
 # Local must be empty of content (fresh setup), then:
 npx emdash site import staging.emdash --url http://localhost:4321 --analyze
 npx emdash site import staging.emdash --url http://localhost:4321 --plan sha256:<digest> --confirm
@@ -318,26 +280,26 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 | Error | Fix |
 |-------|-----|
-| Please enable R2 / bucket not found | Enable R2 in dashboard; `cf r2 buckets create --name spaghettiabc-staging-media` |
-| KV namespace title already exists | `cf kv namespaces list` → set `SESSION` `id` in `cloudflare.config.ts` |
+| ensure `--check` failed / missing or non-EU resource | `npm run cf:ensure -- <env>`; commit IDs; re-run check |
+| Please enable R2 / bucket not found | Enable R2 in the account; re-run ensure create |
 | Zone resource required on API token | Include → **All zones** |
-| `CLOUDFLARE_API_TOKEN is required for D1 migrations` | Export token in shell; OAuth login alone is not enough |
+| `CLOUDFLARE_API_TOKEN is required for D1 migrations` | Export token in shell; interactive login alone is not enough |
 | CI migrate fingerprint mismatch | Re-run `--status`, update `EMDASH_TARGET_FINGERPRINT` |
 | Migration lock has been held since… | No other migrate running → [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) |
 | Site package import: target not empty / cannot receive import | Wipe or empty content; if only seed relations remain, see [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md#site-import-after-wipe) |
 | Install scripts warning (esbuild/workerd/fsevents) | Repo `package.json` → `allowScripts` (shared); re-approve pins after upgrades |
+| Accidental production build without IDs | Expected fail-closed; run `npm run cf:ensure -- production` when authorized, commit IDs |
 
 ---
 
 ## Checklist
 
-- [ ] Cloudflare account open  
-- [ ] R2 enabled  
-- [ ] `cf auth login` + `whoami`  
-- [ ] `.env` with `EMDASH_ENCRYPTION_KEY`  
-- [ ] R2 bucket `spaghettiabc-staging-media`  
-- [ ] `npm run deploy:staging` succeeds; D1 + SESSION ids pinned in `cloudflare.config.ts`  
-- [ ] `cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging`  
+- [ ] spaghettiabc Cloudflare account open; R2 enabled  
+- [ ] `CLOUDFLARE_ACCOUNT_ID` + API token in the shell  
+- [ ] `.env` with `EMDASH_ENCRYPTION_KEY` (password manager too)  
+- [ ] `npm run cf:ensure -- staging` (and production when authorized); IDs committed  
+- [ ] `npm run cf:ensure -- staging --check` green  
+- [ ] `npm run deploy:staging` succeeds; encryption key on the Worker  
 - [ ] Admin setup completed (empty site for client UAT)  
 - [ ] GitHub secret `CLOUDFLARE_API_TOKEN` (includes **D1 Edit**)  
 - [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`  

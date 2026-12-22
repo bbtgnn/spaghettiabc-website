@@ -8,6 +8,7 @@
 		".astro/types.d.ts",
 		"emdash-env.d.ts",
 		"cloudflare.config.ts",
+		"cloudflare/**/*.ts",
 		".cloudflare/types"
 	]
 }

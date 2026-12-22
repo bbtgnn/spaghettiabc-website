@@ -2,13 +2,11 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
+import { resources } from "./cloudflare/ids.ts";
+import { JURISDICTION, resourceNames } from "./cloudflare/names.ts";
 
 const configUrl = pathToFileURL(new URL("./cloudflare.config.ts", import.meta.url).pathname);
 const configSource = readFileSync(new URL("./cloudflare.config.ts", import.meta.url), "utf8");
-
-const STAGING_D1 = "9e31e1ba-bccd-4222-8fc8-ab40e327eb61";
-const STAGING_KV = "d30d896b9e2b4b22bfd270bd524d1ca2";
-const STAGING_R2 = "spaghettiabc-staging-media";
 
 type ConfigFn = (ctx: { mode?: string; isPreview?: boolean }) => unknown;
 
@@ -30,15 +28,24 @@ function binding(env: Record<string, unknown>, name: string) {
 	return value as Record<string, unknown>;
 }
 
-describe("cloudflare.config.ts shape (seam 2)", () => {
-	it("pins staging IDs and does not omit production IDs", () => {
-		assert.match(configSource, new RegExp(STAGING_D1));
-		assert.match(configSource, new RegExp(STAGING_KV));
-		assert.match(configSource, new RegExp(STAGING_R2));
-		assert.match(configSource, /IDs are not provisioned yet/);
+describe("cloudflare.config.ts imports IDs (seam 3)", () => {
+	it("imports cloudflare/ids and names instead of inlining resource pins", () => {
+		assert.match(configSource, /from\s+["']\.\/cloudflare\/ids\.ts["']/);
+		assert.match(configSource, /from\s+["']\.\/cloudflare\/names\.ts["']/);
+		assert.match(configSource, /requireStorageIds/);
+		assert.match(configSource, /resourceNames/);
+		assert.doesNotMatch(
+			configSource,
+			/9e31e1ba-bccd-4222-8fc8-ab40e327eb61/,
+			"staging D1 id must come from cloudflare/ids.ts, not a literal",
+		);
 	});
 
-	it("staging binds pinned IDs, cron, Durable Object, and nodejs_compat", async () => {
+	it("staging binds from committed staging IDs without R2 jurisdiction", async () => {
+		const names = resourceNames("staging");
+		const ids = resources.staging;
+		assert.ok(ids.d1 && ids.kv && ids.r2);
+
 		const resolved = (await evaluate("staging")) as {
 			worker?: {
 				name?: string;
@@ -54,7 +61,7 @@ describe("cloudflare.config.ts shape (seam 2)", () => {
 		};
 		const worker = resolved.worker;
 		assert.ok(worker);
-		assert.equal(worker.name, "spaghettiabc-staging");
+		assert.equal(worker.name, names.worker);
 		assert.equal(worker.compatibilityDate, "2026-11-25");
 		assert.ok(worker.compatibilityFlags?.includes("nodejs_compat"));
 		assert.equal(worker.workersDev, true);
@@ -71,10 +78,11 @@ describe("cloudflare.config.ts shape (seam 2)", () => {
 		binding(env, "IMAGES");
 		const rooms = binding(env, "EMDASH_ROOMS");
 
-		assert.equal(db.id, STAGING_D1);
-		assert.equal(db.name, "spaghettiabc-staging");
-		assert.equal(media.name, STAGING_R2);
-		assert.equal(session.id, STAGING_KV);
+		assert.equal(db.id, ids.d1);
+		assert.equal(db.name, names.d1);
+		assert.equal(media.name, ids.r2);
+		assert.equal(media.jurisdiction, undefined);
+		assert.equal(session.id, ids.kv);
 		assert.equal(rooms.exportName ?? rooms.className, "EmDashRoom");
 
 		const roomExport = worker.exports?.EmDashRoom as Record<string, unknown> | undefined;
@@ -83,6 +91,9 @@ describe("cloudflare.config.ts shape (seam 2)", () => {
 	});
 
 	it("production throws at evaluation while D1 and KV ids are missing", async () => {
+		assert.equal(resources.production.d1, undefined);
+		assert.equal(resources.production.kv, undefined);
+
 		await assert.rejects(
 			async () => {
 				await evaluate("production");
@@ -90,10 +101,16 @@ describe("cloudflare.config.ts shape (seam 2)", () => {
 			(error: unknown) => {
 				assert.ok(error instanceof Error);
 				assert.match(error.message, /D1|KV|id/i);
-				assert.match(error.message, /not provisioned yet/i);
+				assert.match(error.message, /cf:ensure/);
 				return true;
 			},
 		);
+	});
+
+	it("production path would bind EU R2 jurisdiction once storage IDs exist", () => {
+		assert.match(configSource, /r2Jurisdiction:\s*JURISDICTION/);
+		assert.equal(JURISDICTION, "eu");
+		assert.match(configSource, /jurisdiction:\s*options\.r2Jurisdiction/);
 	});
 
 	it("Vite's default production mode fails closed on missing IDs", async () => {
