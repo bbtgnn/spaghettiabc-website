@@ -2,20 +2,63 @@
 import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/base.astro";
 import CatalogoBlog from "../../surfaces/blog/catalogo-blog.astro";
-import { resolveLocale, t } from "../../platform/i18n/utils";
+import {
+	buildCatalogoBlog,
+	parseCatalogoBlogPage,
+} from "../../surfaces/blog/catalogo-blog";
+import { localePath, resolveLocale } from "../../platform/i18n/utils";
+import { blogCatalogPath } from "../../platform/public-routes";
+import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
+const requestedPageRaw = Astro.url.searchParams.get("page");
+const impostazioniPromise = loadImpostazioniSito(locale);
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+	loadSiteGlobals: async () => {
+		const result = await impostazioniPromise;
+		return {
+			data: result.entry?.data ?? null,
+			cacheHint: result.cacheHint,
+		};
+	},
+});
 const { entries, cacheHint } = await getEmDashCollection("blog", {
 	orderBy: { published_at: "desc" },
-	limit: 40,
 	locale,
 });
+const [{ entry: siteGlobals }, chromeFrame] = await Promise.all([
+	impostazioniPromise,
+	chromeFramePromise,
+]);
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const pageTitle = t(locale, "blogCatalogTitle");
-const pageDescription = t(locale, "blogCatalogLede");
+const cmsIntro = {
+	title: siteGlobals?.data.blog_catalog_title,
+	subtitle: siteGlobals?.data.blog_catalog_subtitle,
+};
+const catalog = buildCatalogoBlog(
+	entries ?? [],
+	locale,
+	(path) => localePath(locale, path),
+	{
+		page: parseCatalogoBlogPage(requestedPageRaw),
+		catalogHref: localePath(locale, blogCatalogPath()),
+	},
+	cmsIntro,
+);
 ---
 
-<Base title={pageTitle} description={pageDescription}>
-	<CatalogoBlog entries={entries ?? []} locale={locale} />
+<Base
+	title={catalog.intro.title}
+	description={catalog.intro.lede}
+	chromeFrame={chromeFrame}
+>
+	<CatalogoBlog
+		entries={entries ?? []}
+		locale={locale}
+		page={catalog.page}
+		cmsIntro={cmsIntro}
+	/>
 </Base>

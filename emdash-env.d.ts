@@ -409,6 +409,9 @@ export interface SiteGlobal {
   form_heading_tour_catalog?: boolean;
   tour_catalog_title?: string;
   tour_catalog_subtitle?: string;
+  form_heading_blog_catalog?: boolean;
+  blog_catalog_title?: string;
+  blog_catalog_subtitle?: string;
   form_heading_legal?: boolean;
   business_name?: string;
   business_address?: string;
