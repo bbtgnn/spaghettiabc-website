@@ -10,15 +10,16 @@
 				"label": "Blog",
 				"labelSingular": "Articolo",
 				"icon": "article",
+				"urlPattern": "/blog/{slug}",
 				"titleField": "title",
 				"sortOrder": 45,
 				"supports": [
 					"drafts",
+					"preview",
 					"revisions",
 					"search",
 					"seo"
-				],
-				"routable": false
+				]
 			},
 			"fields": [
 				{

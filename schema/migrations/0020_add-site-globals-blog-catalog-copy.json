@@ -1,5 +1,5 @@
 {
-	"id": "0021_add-site-globals-blog-catalog-copy",
+	"id": "0020_add-site-globals-blog-catalog-copy",
 	"description": "addField site_globals.form_heading_blog_catalog; addField site_globals.blog_catalog_title; addField site_globals.blog_catalog_subtitle; reorderFields site_globals",
 	"destructive": false,
 	"ops": [
