@@ -199,9 +199,11 @@ const tourHref = (id: string) => localePath(locale, tourEntryPath(id));
 		min-height: 100%;
 	}
 
-	/* Secondary rail: each card sizes to its own content (no stretch). */
+	/* Secondary rail: each card sizes to its own content (no stretch).
+	   Center the group when it fits; `safe` keeps overflow scrolling from the start. */
 	.tour-rail--secondary .tour-rail__track {
 		align-items: flex-start;
+		justify-content: safe center;
 	}
 
 	.tour-rail--secondary .tour-rail__track > * {
