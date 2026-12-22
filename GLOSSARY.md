@@ -65,8 +65,8 @@ Dati di presentazione assemblati da Esperienza + Impostazioni sito + locale (`bu
 _Avoid_: Modello Scheda Tour (nome superato); props bag della page; PDP view-model generico; confondere con lo schema CMS dell’Esperienza
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, dettagli business del footer, e simili). Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio.
-_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, dettagli business del footer, titolo e testo del pulsante della card teaser «Esperienza su misura» / Contattami → Contatti, e simili). L’illustrazione CTA è un asset fisso in codice (`ragazza-pomodori`), non un campo CMS. Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer e la card CTA per Sezione Tour / Catalogo; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio.
+_Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome; campi CTA sotto Homepage; illustrazione CTA editabile in admin
 
 **Prenotazione**:
 Prenotazione su Calendly dalla colonna Prenotazione della Scheda Esperienza, solo per `kind` tour, dietro Consent Gate. Vale l’URL Calendly dell’Esperienza, altrimenti quello predefinito in Impostazioni sito; senza URL risolvibile non c’è embed. Il pagamento passa da Stripe dentro Calendly. Le Esperienze `kind` other non hanno Prenotazione né Calendly (`calendly_url` ignorato).
@@ -138,7 +138,7 @@ _Avoid_: pagina newsletter, form contatti
 
 ## Schema migration loop
 
-Toolchain vocabulary for evolving `seed/seed.json` into immutable migrations and applying them on staging/production. Not Flavia’s site domain.
+Toolchain vocabulary for evolving `seed/seed.json` into migrations and applying them on staging/production. Not Flavia’s site domain.
 
 **Canonical schema**:
 Normalised, comparable shape of collections and fields (defaults filled, volatile keys stripped, stable order) used for hashing and diffs.
@@ -153,7 +153,7 @@ Live schema hash matches an interrupted mid-migration op-prefix (between ops of 
 _Avoid_: DRIFT; “behind” / pending when the apply was cut mid-migration
 
 **Migration**:
-Immutable generated JSON (and optional sibling backfill module) that takes the schema from one hash-chain position to the next. Once committed, it is never edited.
+Generated JSON (and optional sibling backfill module) that takes the schema from one hash-chain position to the next. Once it is on `main` (and applied on staging), it is never edited. A migration that exists only on a PR branch may be rewritten.
 _Avoid_: schema patch; admin save; changelog entry
 
 **DRIFT**:

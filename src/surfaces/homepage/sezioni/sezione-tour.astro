@@ -6,6 +6,7 @@ import {
 	EMPTY_TOUR_GOOGLE_SOCIAL_PROOF,
 	getTourGoogleSocialProof,
 } from "../../../integrations/google-reviews/tour-google-social-proof";
+import type { TourCtaCard } from "../../../platform/impostazioni-sito/tour-cta";
 import type { TourTeaserEntry } from "../../tour/teaser/tour-teaser-layout.astro";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 	subtitle?: string | null;
 	/** Kept for Modello compatibility; intro is centered without a CTA. */
 	ctaLabel?: string | null;
+	ctaCard?: TourCtaCard | null;
 	tours: TourTeaserEntry[];
 	locale?: string;
 	edit?: {
@@ -25,6 +27,7 @@ interface Props {
 const {
 	title,
 	subtitle,
+	ctaCard = null,
 	tours,
 	locale: localeProp,
 	edit,
@@ -65,7 +68,13 @@ const googleSocialProof =
 			</p>
 		) : (
 			<>
-				<TourTeaserLayout tours={tours} rest="rail" reveal locale={locale} />
+				<TourTeaserLayout
+					tours={tours}
+					rest="rail"
+					reveal
+					ctaCard={ctaCard}
+					locale={locale}
+				/>
 
 				<div data-reveal>
 					<CompactReviewRail

@@ -246,7 +246,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 ## Schema changes
 
-`seed/seed.json` collections + fields **and** `blockTypes` are the single source of truth. Migrations in `schema/migrations/` are generated from it, immutable once committed, and replayed on staging by CI (block-type ops run in **pre**, before any `blocks` field / `allowedTypes`). Taxonomies, menus, settings and content are out of scope (seed content is local fixtures only).
+`seed/seed.json` collections + fields **and** `blockTypes` are the single source of truth. Migrations in `schema/migrations/` are generated from it and replayed on staging by CI (block-type ops run in **pre**, before any `blocks` field / `allowedTypes`). Migrations already on `main` (and applied on staging) are immutable; migrations that exist only on a PR branch may be rewritten. Taxonomies, menus, settings and content are out of scope (seed content is local fixtures only).
 
 ### The loop
 
@@ -288,7 +288,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 | Code | Meaning | Agent action |
 |------|---------|--------------|
 | 0 | ok | none |
-| 1 | check failed / seed differs from migrations | `npm run schema:generate`; never edit a committed migration |
+| 1 | check failed / seed differs from migrations | `npm run schema:generate`; never edit a migration that is already on `main` |
 | 2 | usage error | fix arguments |
 | 3 | generator STOP (JSON `{stop, details, hint}` on stdout) | table above |
 | 4 | live DRIFT (staging schema matches no migration state; also the first deploy while staging is still pre-i18n, see [First deploy](#first-deploy-baseline)) | `schema:drift --url "$STAGING_URL"`, revert the admin edit or `schema:pull` against it, commit a migration for it; do not re-run deploy blindly |

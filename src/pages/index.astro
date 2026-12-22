@@ -62,7 +62,7 @@ const pageDescription = homepage?.seo.description ?? siteTagline;
 			<>
 				<SezioneHero {...homepage.hero} />
 				<SectionOrnament name="pomodori-foglie" />
-				<SezioneTour {...homepage.tour} />
+				<SezioneTour {...homepage.tour} ctaCard={chromeFrame.tourCta} />
 				<SectionOrnament name="nodi" />
 				<SezioneLibro {...homepage.libro} />
 				<SectionOrnament name="pesci" />

@@ -1,0 +1,127 @@
+---
+/**
+ * Contact card: TourCardShell filled with the tailored-experience CTA from
+ * Impostazioni sito. Fixed illustration (ragazza-pomodori); title and button label CMS-editable; whole card → /contact.
+ */
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+// Root-absolute so Astro's assets plugin resolves against the project root
+// (relative `../../../…` arrives unresolved and is read from cwd → ENOENT).
+// WebP from `npm run assets:illustrations-webp` (master in illustrations/source/).
+import ragazzaPomodori from "/src/assets/illustrations/ragazza-pomodori.webp";
+import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
+import { contactPath } from "../../../platform/public-routes";
+import TourCardShell from "./tour-card-shell.astro";
+
+interface Props {
+	title: string;
+	buttonLabel?: string;
+	variant?: "rail" | "grid";
+	locale?: string;
+	edit?: {
+		tour_cta_title?: Record<string, unknown>;
+		tour_cta_button_label?: Record<string, unknown>;
+	};
+}
+
+const {
+	title,
+	buttonLabel,
+	variant = "rail",
+	locale: localeProp,
+	edit,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const contactHref = localePath(locale, contactPath());
+const resolvedButtonLabel = buttonLabel?.trim() || t(locale, "tourContactMe");
+---
+
+<TourCardShell
+	href={contactHref}
+	title={title}
+	titleAttrs={edit?.tour_cta_title}
+	variant={variant}
+	centered
+>
+	<div slot="image" class="tour-cta-card__art">
+		<img
+			src={ragazzaPomodori.src}
+			alt=""
+			width={ragazzaPomodori.width}
+			height={ragazzaPomodori.height}
+			loading="lazy"
+			decoding="async"
+			class="tour-cta-card__illustration"
+		/>
+	</div>
+	{/* Rail wrap adds a little vertical air; grid wrap stays flush. Pill keeps shared .btn padding. */}
+	<div
+		slot="after-title"
+		class:list={[
+			"tour-cta-card__btn-wrap",
+			variant === "rail" && "tour-cta-card__btn-wrap--rail",
+		]}
+	>
+		{/* A span, not a link: the shell already links the whole card. */}
+		<span
+			class:list={[
+				"btn",
+				"btn-primary",
+				"btn--arrow",
+				variant === "rail" && "btn--sm",
+				"tour-cta-card__btn",
+			]}
+		>
+			<span class="btn__label" {...edit?.tour_cta_button_label}>{resolvedButtonLabel}</span>
+			<ArrowRight class="btn__icon" size={16} stroke-width={1.75} aria-hidden="true" />
+		</span>
+	</div>
+</TourCardShell>
+
+<style>
+	/* Fills the shared media frame, so the illustration ends on the same
+	   baseline as the photos in the sibling cards. */
+	.tour-cta-card__art {
+		/* Extra space above the illustration. Raise it and the drawing shrinks
+		   from the top; its baseline stays put. */
+		--tour-cta-illustration-space-top: 0.75rem;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		height: 100%;
+		padding-top: var(--tour-cta-illustration-space-top);
+	}
+
+	/* Not `border-bottom`: that would lift the illustration off the baseline.
+	   Not an inset shadow: the illustration would cover it. */
+	.tour-cta-card__art::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 0;
+		height: 1px;
+		background: var(--line);
+	}
+
+	.tour-cta-card__illustration {
+		width: auto;
+		max-width: none;
+		height: 100%;
+	}
+
+	.tour-cta-card__btn-wrap {
+		display: flex;
+		justify-content: center;
+	}
+
+	/* Half the rail body gap, so the wrap is tighter than the title–slot gap. */
+	.tour-cta-card__btn-wrap--rail {
+		padding-block: calc(var(--tour-card-body-gap) / 2);
+	}
+
+	/* The card is the hit area, so the button responds to it, not only to
+	   a pointer directly over the pill. */
+	:global(.tour-card__link:hover) .tour-cta-card__btn::before,
+	:global(.tour-card__link:focus-visible) .tour-cta-card__btn::before {
+		transform: scaleY(1);
+	}
+</style>
