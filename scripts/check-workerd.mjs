@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Smoke-check the Cloudflare build under workerd: `astro build` then `astro preview`,
- * fetch `/`, stop. Any HTTP response means the Worker booted; seeded D1 is not required
- * (and not set up here — see ADR 0009).
+ * Smoke-check the Cloudflare build under workerd: staging-mode `astro build` then
+ * `astro preview`, fetch `/`, stop. Any HTTP response means the Worker booted;
+ * seeded D1 is not required (and not set up here — see ADR 0009).
  */
 import { spawn } from "node:child_process";
 import net from "node:net";
@@ -62,13 +62,13 @@ if (!(await isPortFree(port))) {
 	process.exit(1);
 }
 
-console.log("Building for Cloudflare (workerd)…");
-await run("npm", ["run", "build"]);
+console.log("Building for Cloudflare (workerd, staging mode)…");
+await run("npm", ["run", "build:staging"]);
 
 console.log(`Starting astro preview on http://${host}:${port}…`);
 const preview = spawn(
-	"npx",
-	["astro", "preview", "--host", host, "--port", String(port)],
+	"npm",
+	["run", "preview:staging", "--", "--host", host, "--port", String(port)],
 	{
 		cwd: root,
 		stdio: ["ignore", "pipe", "pipe"],

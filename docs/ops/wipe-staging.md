@@ -2,15 +2,17 @@
 
 Destructive reset of the staging content database while **keeping the same D1 UUID** (so `EMDASH_TARGET_FINGERPRINT` and CI migrate stay valid). Does **not** empty the R2 media bucket; orphan blobs are harmless until the next import or upload.
 
-Prefer this over `wrangler d1 delete` / recreate. After a wipe: hit the Worker so EmDash core migrations recreate tables, finish admin setup with **Sito vuoto**, then restore content via `emdash site import` if needed ([DEPLOY.md](../../DEPLOY.md#content-pull-staging--local) — reverse direction: local → staging).
+Prefer this over deleting / recreating the D1 database. After a wipe: hit the Worker so EmDash core migrations recreate tables, finish admin setup with **Sito vuoto**, then restore content via `emdash site import` if needed ([DEPLOY.md](../../DEPLOY.md#content-pull-staging--local) — reverse direction: local → staging).
 
 Export first if anything on staging must survive: `npx emdash site export --url "$STAGING_URL" --output staging-backup.emdash`.
+
+`cf d1` commands take the D1 **UUID** (GitHub var `D1_DATABASE_ID`), not the binding name `DB` or the database display name. Always pass `--mode staging`. Set `STAGING_URL` to the staging Worker origin (no trailing slash).
 
 ## Commands (repo root)
 
 ```bash
 # 1) Dump remote schema objects
-npx wrangler d1 execute spaghettiabc-staging --remote --json --command \
+npx cf d1 query "$D1_DATABASE_ID" --mode staging --sql \
   "SELECT type, name FROM sqlite_master WHERE name NOT GLOB 'sqlite_%' ORDER BY CASE type WHEN 'trigger' THEN 1 WHEN 'index' THEN 2 WHEN 'view' THEN 3 WHEN 'table' THEN 4 ELSE 5 END, name" \
   > /tmp/staging-objects.json
 
@@ -39,14 +41,14 @@ fs.writeFileSync("/tmp/wipe-staging.sql", stmts.join("\n") + "\n");
 console.log("wrote", stmts.length, "statements");
 NODE
 
-# 3) Wipe
-npx wrangler d1 execute spaghettiabc-staging --remote --file=/tmp/wipe-staging.sql
+# 3) Wipe (SQL file as a single --sql batch)
+npx cf d1 query "$D1_DATABASE_ID" --mode staging --sql "$(cat /tmp/wipe-staging.sql)"
 
 # 4) Bootstrap core tables (first request applies EmDash core migrations)
-curl -sI https://spaghettiabc-staging.bbt-gnn.workers.dev/ | head -5
+curl -sI "$STAGING_URL/" | head -5
 
 # 5) Admin setup → Sito vuoto (first completer = admin)
-open https://spaghettiabc-staging.bbt-gnn.workers.dev/_emdash/admin
+open "$STAGING_URL/_emdash/admin"
 ```
 
 If CI Deploy then fails on migrate with a held lock, see [stuck-migration-lock.md](stuck-migration-lock.md).
@@ -56,7 +58,7 @@ If CI Deploy then fails on migrate with a held lock, see [stuck-migration-lock.m
 `emdash site import` requires an **empty content area**. Setup scaffold (collections, menus, widgets from the seed) is fine and is removed by the import plan. EmDash still treats **relation definitions** as non-empty content. Our seed creates `homepage_featured_tours` and `homepage_featured_books`, so Transfer may say the site cannot receive an import until those rows are gone:
 
 ```bash
-npx wrangler d1 execute spaghettiabc-staging --remote --command "DELETE FROM _emdash_relations"
+npx cf d1 query "$D1_DATABASE_ID" --mode staging --sql "DELETE FROM _emdash_relations"
 ```
 
 Then re-check **Settings → Transfer** (or re-run `--analyze`). The package recreates the relations on import.

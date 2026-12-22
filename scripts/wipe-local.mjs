@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Wipe local Node/SQLite state (`data.db` + WAL) and `uploads/`.
- * Also clears legacy Wrangler Miniflare D1/R2 under `.wrangler` if present.
+ * Also clears local `cf` / Vite plugin state under `.cloudflare/state`, and
+ * leftover Wrangler Miniflare D1/R2 under `.wrangler` if present.
  * Standalone wipe. `npm run dev` already runs wipe + seed via `predev`.
  *
  * Local only — never touches remote D1/R2. Works on macOS, Linux, and Windows.
@@ -24,6 +25,7 @@ const TARGETS = [
 	"data.db-shm",
 	"data.db-wal",
 	"uploads",
+	".cloudflare/state",
 	".wrangler/state/v3/d1",
 	".wrangler/state/v3/r2",
 ];
@@ -66,7 +68,9 @@ for (const relative of TARGETS) {
 if (removed === 0) {
 	console.log("Nothing to wipe (already clean).");
 } else {
-	console.log("Local SQLite + uploads (and legacy Wrangler state, if present) wiped.");
+	console.log(
+		"Local SQLite + uploads (and local Cloudflare / leftover Wrangler state, if present) wiped.",
+	);
 }
 
 console.log(`

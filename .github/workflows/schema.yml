@@ -52,4 +52,7 @@ jobs:
           npm run -s schema:apply -- --url "$STAGING_URL" --dry-run --json
 
       - name: Typecheck
+        env:
+          # Retarget visible: typecheck script also embeds staging; keep workflow explicit.
+          CLOUDFLARE_CONFIG_MODE: staging
         run: npm run -s typecheck

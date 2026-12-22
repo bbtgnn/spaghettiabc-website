@@ -64,7 +64,7 @@ Write `seed/seed.json` with collections, fields, taxonomies, menus, widgets, and
 ### 6. Run and verify
 
 ```bash
-pnpm dev                # Start the Astro dev server
+npm run dev             # Start the Astro dev server
 ```
 
 The runtime runs pending migrations on the first request and, before setup is completed, applies the seed's schema and structure once. Sample content needs an explicit step; see [Applying Seeds](references/schema-and-seed.md#applying-seeds). The Astro integration generates `emdash-env.d.ts` when the server starts. The admin UI is at `http://localhost:4321/_emdash/admin`.
