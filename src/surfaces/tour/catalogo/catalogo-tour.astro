@@ -8,7 +8,10 @@ import type { TourTeaserEntry } from "../teaser/tour-teaser-layout.astro";
 import type { TourCtaCard } from "../../../platform/impostazioni-sito/tour-cta";
 import { localePath, resolveLocale } from "../../../platform/i18n/utils";
 import { toursCatalogPath } from "../../../platform/public-routes";
-import { buildCatalogoTour } from "./catalogo-tour";
+import {
+	buildCatalogoTour,
+	type CatalogoTourCmsIntro,
+} from "./catalogo-tour";
 
 type Props = {
 	tours: TourTeaserEntry[];
@@ -18,6 +21,7 @@ type Props = {
 	cursor?: string;
 	nextCursor?: string | null;
 	locale?: string;
+	cmsIntro?: CatalogoTourCmsIntro | null;
 };
 
 const {
@@ -27,14 +31,21 @@ const {
 	cursor,
 	nextCursor,
 	locale: localeProp,
+	cmsIntro,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const catalog = buildCatalogoTour(tours, featuredIds, locale, {
-	cursor,
-	nextCursor,
-	catalogHref: localePath(locale, toursCatalogPath()),
-});
+const catalog = buildCatalogoTour(
+	tours,
+	featuredIds,
+	locale,
+	{
+		cursor,
+		nextCursor,
+		catalogHref: localePath(locale, toursCatalogPath()),
+	},
+	cmsIntro,
+);
 ---
 
 <section class="shell tours-catalog">

@@ -2,17 +2,26 @@
 import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/base.astro";
 import CatalogoTour from "../../surfaces/tour/catalogo/catalogo-tour.astro";
+import { buildCatalogoTour } from "../../surfaces/tour/catalogo/catalogo-tour";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
 	resolveLocale,
-	t,
 } from "../../platform/i18n/utils";
+import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load";
 import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
+const impostazioniPromise = loadImpostazioniSito(locale);
 const chromeFramePromise = loadSiteChromeFrame(locale, {
 	localizePath: localePath,
+	loadSiteGlobals: async () => {
+		const result = await impostazioniPromise;
+		return {
+			data: result.entry?.data ?? null,
+			cacheHint: result.cacheHint,
+		};
+	},
 });
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 const { entry: home, cacheHint: homeCacheHint } =
@@ -30,23 +39,33 @@ const {
 	cursor,
 	locale,
 });
-const chromeFrame = await chromeFramePromise;
+const [{ entry: siteGlobals, cacheHint: siteCacheHint }, chromeFrame] =
+	await Promise.all([impostazioniPromise, chromeFramePromise]);
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 	Astro.cache.set(homeCacheHint);
+	Astro.cache.set(siteCacheHint);
 }
 
 const featuredIds = (home?.references?.featured_tours?.entries ?? []).map(
 	(tour) => tour.id,
 );
-
-const pageTitle = t(locale, "tourCatalogTitle");
-const pageDescription = t(locale, "tourCatalogLede");
+const cmsIntro = {
+	title: siteGlobals?.data.tour_catalog_title,
+	subtitle: siteGlobals?.data.tour_catalog_subtitle,
+};
+const catalog = buildCatalogoTour(
+	tourEntries,
+	featuredIds,
+	locale,
+	undefined,
+	cmsIntro,
+);
 ---
 
 <Base
-	title={pageTitle}
-	description={pageDescription}
+	title={catalog.intro.title}
+	description={catalog.intro.lede}
 	chromeFrame={chromeFrame}
 >
 	<CatalogoTour
@@ -56,5 +75,6 @@ const pageDescription = t(locale, "tourCatalogLede");
 		cursor={cursor}
 		nextCursor={nextCursor}
 		locale={locale}
+		cmsIntro={cmsIntro}
 	/>
 </Base>
