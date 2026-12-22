@@ -10,11 +10,10 @@ type Props = {
 	titleEdit: Record<string, unknown>;
 	subtitle?: string;
 	image?: PageContentEditorialHeroBlock["image"];
-	imageCaption?: string;
 	backlink?: BackLink;
 };
 
-const { anchorId, pageTitle, titleEdit, subtitle, image, imageCaption, backlink } =
+const { anchorId, pageTitle, titleEdit, subtitle, image, backlink } =
 	Astro.props;
 const hasImage = Boolean(image?.id);
 ---
@@ -50,13 +49,11 @@ const hasImage = Boolean(image?.id);
 			}
 		</div>
 	</div>
-	{imageCaption && <p class="editorial-media__caption">{imageCaption}</p>}
 </section>
 
 <style>
 	.editorial-hero-bleed {
 		display: grid;
-		gap: var(--space-2);
 		width: 100%;
 		margin-inline: auto;
 	}

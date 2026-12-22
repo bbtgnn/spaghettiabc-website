@@ -15,7 +15,6 @@ const { value, pageTitle, pageTitleEdit, backlink } = Astro.props;
 const isSplit = value.layout === "split";
 const anchorId = value.anchor_id?.trim() || undefined;
 const subtitle = value.subtitle?.trim() || undefined;
-const imageCaption = value.image_caption?.trim() || undefined;
 const imageFirst = value.image_first === true;
 const image = value.image?.id ? value.image : undefined;
 const titleEdit = pageTitleEdit ?? {};
@@ -29,7 +28,6 @@ const titleEdit = pageTitleEdit ?? {};
 			titleEdit={titleEdit}
 			subtitle={subtitle}
 			image={image}
-			imageCaption={imageCaption}
 			imageFirst={imageFirst}
 			backlink={backlink}
 		/>
@@ -40,7 +38,6 @@ const titleEdit = pageTitleEdit ?? {};
 			titleEdit={titleEdit}
 			subtitle={subtitle}
 			image={image}
-			imageCaption={imageCaption}
 			backlink={backlink}
 		/>
 	)
