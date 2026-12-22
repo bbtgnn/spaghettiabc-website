@@ -28,6 +28,11 @@ export default defineConfig({
 	// Prod-only: pages already Astro.cache.set() content + chrome hints; TTL
 	// lives in base.astro. Node local / astro dev never use Workers Cache.
 	...(isProd ? { cache: { provider: cacheCloudflare() } } : {}),
+	// Astro sync hardcodes Vite mode "production"; typecheck sets this so the
+	// Cloudflare config evaluates staging (production IDs are absent until bootstrap).
+	...(process.env.CLOUDFLARE_CONFIG_MODE
+		? { vite: { mode: process.env.CLOUDFLARE_CONFIG_MODE } }
+		: {}),
 	i18n: {
 		defaultLocale: "en",
 		locales: ["en", "it"],

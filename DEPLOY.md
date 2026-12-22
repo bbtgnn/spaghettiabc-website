@@ -12,7 +12,7 @@ Public URL shape: `https://spaghettiabc-staging.<subdomain>.workers.dev`
 - A Cloudflare account ([dash.cloudflare.com](https://dash.cloudflare.com))
 - This repo cloned; Node from [`mise.toml`](mise.toml) (CI installs the same pin via `jdx/mise-action`), npm
 - `gh` CLI logged into GitHub (for secrets/vars), or use the GitHub UI
-- Repo already contains: `wrangler.jsonc`, `src/worker.ts`, `.github/workflows/deploy.yml`
+- Repo already contains: `cloudflare.config.ts`, `src/worker.ts`, `.github/workflows/deploy.yml`
 
 ---
 
@@ -30,19 +30,19 @@ R2 is **not** on by default. Without this, deploy fails with “Please enable R2
 1. Open [R2](https://dash.cloudflare.com/?to=/:account/r2).
 2. Accept / enable R2 for the account.
 
-### 3. Install deps and log Wrangler in
+### 3. Install deps and log the `cf` CLI in
 
 ```bash
 cd spaghettiabc-website
 git checkout main && git pull
 npm ci
-npx wrangler login
+npx cf auth login
 ```
 
 Confirm the account:
 
 ```bash
-npx wrangler whoami
+npx cf auth whoami
 ```
 
 Note the **Account ID** (32-char hex). You will put it in GitHub as `CLOUDFLARE_ACCOUNT_ID`.
@@ -60,18 +60,18 @@ Store the same key in a password manager. You must upload it to the Worker next.
 ### 5. Create the R2 bucket (before or when deploy asks)
 
 ```bash
-npx wrangler r2 bucket create spaghettiabc-staging-media
+npx cf r2 buckets create --name spaghettiabc-staging-media
 ```
 
-Name must match `wrangler.jsonc` → `r2_buckets[0].bucket_name`.
+Name must match `cloudflare.config.ts` staging `MEDIA` bucket.
 
 ### 6. First deploy
 
 ```bash
-npm run deploy
+npm run deploy:staging
 ```
 
-Wrangler / the Astro adapter will create or bind:
+Deploys verify bindings; they never create or auto-provision storage. Pin these resources first:
 
 | Resource | Binding | Typical name |
 |----------|---------|--------------|
@@ -81,35 +81,29 @@ Wrangler / the Astro adapter will create or bind:
 | Images | `IMAGES` | (platform) |
 | Durable Object | `EMDASH_ROOMS` | `EmDashRoom` |
 
-**Workers Cache (route cache):** production builds enable `cacheCloudflare()` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Wrangler config). Public pages opt in via existing `Astro.cache.set` hints; TTL is set once in `base.astro`. `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
+**Workers Cache (route cache):** production builds enable `cacheCloudflare()` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Cloudflare config). Public pages opt in via existing `Astro.cache.set` hints; TTL is set once in `base.astro`. `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
 
 **If SESSION KV already exists** (“namespace with this title already exists”):
 
 ```bash
-npx wrangler kv namespace list
+npx cf kv namespaces list
 ```
 
-Put the existing id into `wrangler.jsonc`:
+Put the existing id into `cloudflare.config.ts` staging `SESSION`:
 
-```jsonc
-"kv_namespaces": [
-  { "binding": "SESSION", "id": "<kv-namespace-id>" }
-]
+```ts
+SESSION: bindings.kv({ id: "<kv-namespace-id>" })
 ```
 
-**Pin the D1 id** after first create (also listed by `npx wrangler d1 list`):
+**Pin the D1 id** after first create (also listed by `npx cf d1 list`):
 
-```jsonc
-"d1_databases": [
-  {
-    "binding": "DB",
-    "database_name": "spaghettiabc-staging",
-    "database_id": "<d1-uuid>"
-  }
-]
+```ts
+DB: bindings.d1({ id: "<d1-uuid>", name: "spaghettiabc-staging" })
 ```
 
 Commit those ids once they are stable so CI and teammates use the same resources.
+
+Production mode throws until production D1/KV IDs exist. Do not omit IDs: that path auto-provisions on `cf deploy`.
 
 Successful deploy prints a URL like:
 
@@ -118,8 +112,8 @@ Successful deploy prints a URL like:
 ### 7. Put the encryption key on the Worker
 
 ```bash
-npx wrangler secret put EMDASH_ENCRYPTION_KEY
-# paste the same value as in .env
+npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret_text
+# paste the same value as in .env (do not put the secret on the command line)
 ```
 
 ### 8. Finish EmDash setup (you first)
@@ -140,7 +134,7 @@ Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 
 On `push` to `main` and `workflow_dispatch`:
 
-`npm ci` → `build` → `emdash migrate` → `schema:check` → `schema:apply --phase pre` → `wrangler deploy` → (Time Travel bookmark if destructive) → `schema:apply --phase post` → `schema:verify` → `emdash migrate --check`
+`npm ci` → `build:staging` → `emdash migrate` → `schema:check` → `schema:apply --phase pre` → `cf deploy --prebuilt --mode staging` → (Time Travel bookmark if destructive) → `schema:apply --phase post` → `schema:verify` → `emdash migrate --check`
 
 Collections/fields are deployed by the schema loop, see [Schema changes](#schema-changes). Pull requests run [`schema.yml`](.github/workflows/schema.yml) (check, tests, rehearsal, staging dry-run plan, typecheck).
 
@@ -176,8 +170,8 @@ Or: Repo → Settings → Secrets and variables → Actions → **New repository
 
 | Variable | Where it comes from |
 |----------|---------------------|
-| `CLOUDFLARE_ACCOUNT_ID` | `npx wrangler whoami` |
-| `D1_DATABASE_ID` | `npx wrangler d1 list` → UUID for `spaghettiabc-staging` |
+| `CLOUDFLARE_ACCOUNT_ID` | `npx cf auth whoami` |
+| `D1_DATABASE_ID` | `npx cf d1 list` → UUID for `spaghettiabc-staging` |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
 | `STAGING_URL` | Public origin of the staging Worker, no trailing slash (schema loop, see below) |
 
@@ -188,12 +182,14 @@ gh variable set D1_DATABASE_ID --body '<d1-uuid>' --repo <owner>/<repo>
 
 ### 4. Migration fingerprint
 
-Wrangler OAuth login is **not** enough for `emdash migrate` against remote D1. Use the API token:
+Interactive Cloudflare login is **not** enough for `emdash migrate` against remote D1. Use the API token:
 
 ```bash
 export CLOUDFLARE_API_TOKEN='…same token as the GitHub secret…'
-npm run build
+npm run build:staging
 npx emdash migrate --status --json \
+  --cloudflare-config cloudflare.config.ts \
+  --cloudflare-mode staging \
   --account-id "$CLOUDFLARE_ACCOUNT_ID" \
   --d1 "$D1_DATABASE_ID"
 ```
@@ -226,8 +222,8 @@ After that, every push to `main` deploys the same way.
 | Task | Command / place |
 |------|------------------|
 | Local dev | `npm run dev` (Node + SQLite `./data.db` + `uploads/`; need `.env`) |
-| Workers smoke | `npm run check:workerd` (`astro build` + `astro preview` under `workerd`; empty local D1 is fine) |
-| Manual deploy | `npm run deploy` (after `wrangler login`) |
+| Workers smoke | `npm run check:workerd` (staging-mode `astro build` + `astro preview` under `workerd`; empty local D1 is fine) |
+| Manual deploy | `npm run deploy:staging` (after `cf auth login`) |
 | CI deploy | push to `main` or workflow_dispatch |
 | Admin (staging) | `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin` |
 | Pull content to local | `emdash site export` from staging → `site import` into an **empty** local content area |
@@ -272,7 +268,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 ### Phases and policies
 
 - **pre**: everything except removals (add/update fields and collections, reorder), then backfills. **post**: `removeField` / `deleteCollection`, after the code deploy so old code never reads a missing column.
-- **Destructive** (removals) needs `--allow-destructive`; the migration is then marked `"destructive": true`. Before the post phase CI records a D1 Time Travel bookmark and prints the restore command in the job summary (`npx wrangler d1 time-travel restore DB --bookmark=<id>`; it rolls back all D1 writes since, editor edits included).
+- **Destructive** (removals) needs `--allow-destructive`; the migration is then marked `"destructive": true`. Before the post phase CI records a D1 Time Travel bookmark and prints the restore command in the job summary (`npx cf d1 time-travel restore <D1_DATABASE_ID> --bookmark=<id> --mode staging`; it rolls back all D1 writes since, editor edits included).
 - **Drafts are stage-only**: a backfill writes into a pending editor draft, never publishes it. Destructive post ops on a collection are blocked (exit 5) while any entry there has a pending draft without the backfilled value; publish or discard those drafts, then re-run the deploy.
 - **i18n**: backfills of non-translatable fields write the default locale only. `translatable` true to false, `required`, `unique` and field `type` (outside string/text/slug) can never change in place.
 - A removed field or collection slug is never reused.
@@ -322,8 +318,8 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 | Error | Fix |
 |-------|-----|
-| Please enable R2 / bucket not found | Enable R2 in dashboard; `wrangler r2 bucket create spaghettiabc-staging-media` |
-| KV namespace title already exists | `wrangler kv namespace list` → set `SESSION` `id` in `wrangler.jsonc` |
+| Please enable R2 / bucket not found | Enable R2 in dashboard; `cf r2 buckets create --name spaghettiabc-staging-media` |
+| KV namespace title already exists | `cf kv namespaces list` → set `SESSION` `id` in `cloudflare.config.ts` |
 | Zone resource required on API token | Include → **All zones** |
 | `CLOUDFLARE_API_TOKEN is required for D1 migrations` | Export token in shell; OAuth login alone is not enough |
 | CI migrate fingerprint mismatch | Re-run `--status`, update `EMDASH_TARGET_FINGERPRINT` |
@@ -337,11 +333,11 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 - [ ] Cloudflare account open  
 - [ ] R2 enabled  
-- [ ] `wrangler login` + `whoami`  
+- [ ] `cf auth login` + `whoami`  
 - [ ] `.env` with `EMDASH_ENCRYPTION_KEY`  
 - [ ] R2 bucket `spaghettiabc-staging-media`  
-- [ ] `npm run deploy` succeeds; D1 + SESSION ids pinned in `wrangler.jsonc`  
-- [ ] `wrangler secret put EMDASH_ENCRYPTION_KEY`  
+- [ ] `npm run deploy:staging` succeeds; D1 + SESSION ids pinned in `cloudflare.config.ts`  
+- [ ] `cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging`  
 - [ ] Admin setup completed (empty site for client UAT)  
 - [ ] GitHub secret `CLOUDFLARE_API_TOKEN` (includes **D1 Edit**)  
 - [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`  

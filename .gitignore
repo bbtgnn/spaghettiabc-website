@@ -3,6 +3,7 @@ dist
 .astro
 .emdash/
 .wrangler/
+.cloudflare/
 .wrangler-seed-uploads/
 uploads
 data.db

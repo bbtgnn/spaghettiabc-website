@@ -12,24 +12,28 @@ Upstream detail: [Release a stuck migration lock](https://docs.emdashcms.com/dep
 ## Before taking over
 
 1. Confirm **no** Deploy job, local `emdash migrate`, or other migrate against this D1 is still running.
-2. Need a build that wrote `.emdash/migrations.json` (`npm run build` if missing).
-3. Need `CLOUDFLARE_API_TOKEN` with **D1 Edit** (Wrangler OAuth alone is not enough). Account id and D1 UUID match GitHub vars `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID`.
+2. Need a build that wrote `.emdash/migrations.json` (`npm run build:staging` if missing).
+3. Need `CLOUDFLARE_API_TOKEN` with **D1 Edit** (interactive Cloudflare login alone is not enough). Account id and D1 UUID match GitHub vars `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID`.
 
 ## Commands (repo root)
 
 ```bash
 export CLOUDFLARE_API_TOKEN='…'   # same token as the GitHub secret
-ACCOUNT_ID=90640536d0d7b5592dc9bd8fe44f778f   # or: gh variable get CLOUDFLARE_ACCOUNT_ID
-D1_ID=9e31e1ba-bccd-4222-8fc8-ab40e327eb61     # or: gh variable get D1_DATABASE_ID
+ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(gh variable get CLOUDFLARE_ACCOUNT_ID)}"
+D1_ID="${D1_DATABASE_ID:-$(gh variable get D1_DATABASE_ID)}"
 
 # Inspect lock id + fingerprint
 npx emdash migrate --status --json \
+  --cloudflare-config cloudflare.config.ts \
+  --cloudflare-mode staging \
   --account-id "$ACCOUNT_ID" \
   --d1 "$D1_ID"
 
 # If applied migrations are still changing, wait — a Worker may still be migrating.
 # Otherwise take over the lock id from status (never free the lock in between on auto mode):
 npx emdash migrate \
+  --cloudflare-config cloudflare.config.ts \
+  --cloudflare-mode staging \
   --account-id "$ACCOUNT_ID" \
   --d1 "$D1_ID" \
   --take-over-lock <lock-id-from-status> \
