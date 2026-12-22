@@ -54,7 +54,7 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.match(deployYml, /npm run cf:ensure -- staging --check/);
 		const ciAt = deployYml.indexOf("npm ci");
 		const ensureAt = deployYml.indexOf("npm run cf:ensure -- staging --check");
-		const migrateStatusAt = deployYml.search(/emdash migrate --status/);
+		const migrateStatusAt = deployYml.search(/npm run migrate:status/);
 		assert.ok(ciAt >= 0 && ensureAt > ciAt, "ensure --check must follow npm ci");
 		assert.ok(
 			migrateStatusAt > ensureAt,
@@ -122,12 +122,18 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.doesNotMatch(deployYml, /\bwrangler\b/);
 	});
 
-	it("Deploy migrate steps use --cloudflare-config and --cloudflare-mode staging", () => {
-		const migrateBlocks = deployYml.match(/emdash migrate[\s\S]*?(?=\n\n|\n\s+- name:|$)/g) ?? [];
+	it("Deploy migrate steps call npm migrate scripts and pass --d1", () => {
+		assert.match(deployYml, /npm run migrate:status -- --json/);
+		assert.match(deployYml, /npm run migrate --/);
+		assert.match(deployYml, /npm run migrate:check --/);
+		assert.doesNotMatch(deployYml, /--cloudflare-config/);
+		assert.doesNotMatch(deployYml, /--cloudflare-mode/);
+		const migrateBlocks =
+			deployYml.match(/npm run migrate(?::status|:check)?[\s\S]*?(?=\n\n|\n\s+- name:|$)/g) ?? [];
 		assert.ok(migrateBlocks.length >= 3, "expected status/apply/check migrate steps");
 		for (const block of migrateBlocks) {
-			assert.match(block, /--cloudflare-config\s+cloudflare\.config\.ts/);
-			assert.match(block, /--cloudflare-mode\s+staging/);
+			assert.match(block, /--account-id\s+"\$\{\{\s*vars\.CLOUDFLARE_ACCOUNT_ID\s*\}\}"/);
+			assert.match(block, /--d1\s+"\$\{\{\s*vars\.D1_DATABASE_ID\s*\}\}"/);
 		}
 	});
 

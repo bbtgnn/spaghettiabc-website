@@ -151,9 +151,7 @@ gh variable set D1_DATABASE_ID --body '<d1-uuid>' --repo <owner>/<repo>
 ```bash
 export CLOUDFLARE_API_TOKEN='…same token as the GitHub secret…'
 npm run build:staging
-npx emdash migrate --status --json \
-  --cloudflare-config cloudflare.config.ts \
-  --cloudflare-mode staging \
+npm run migrate:status -- --json \
   --account-id "$CLOUDFLARE_ACCOUNT_ID" \
   --d1 "$D1_DATABASE_ID"
 ```

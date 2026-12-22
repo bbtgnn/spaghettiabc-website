@@ -23,17 +23,13 @@ ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(gh variable get CLOUDFLARE_ACCOUNT_ID)}"
 D1_ID="${D1_DATABASE_ID:-$(gh variable get D1_DATABASE_ID)}"
 
 # Inspect lock id + fingerprint
-npx emdash migrate --status --json \
-  --cloudflare-config cloudflare.config.ts \
-  --cloudflare-mode staging \
+npm run migrate:status -- --json \
   --account-id "$ACCOUNT_ID" \
   --d1 "$D1_ID"
 
 # If applied migrations are still changing, wait — a Worker may still be migrating.
 # Otherwise take over the lock id from status (never free the lock in between on auto mode):
-npx emdash migrate \
-  --cloudflare-config cloudflare.config.ts \
-  --cloudflare-mode staging \
+npm run migrate -- \
   --account-id "$ACCOUNT_ID" \
   --d1 "$D1_ID" \
   --take-over-lock <lock-id-from-status> \
