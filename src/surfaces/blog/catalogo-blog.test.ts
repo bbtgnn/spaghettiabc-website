@@ -211,10 +211,10 @@ describe("buildCatalogoBlog", () => {
 		});
 		assert.equal(page1.items.length, 10);
 		assert.equal(page1.items[0]?.id, "article-1");
-		assert.equal(page1.pager?.prev, undefined);
+		assert.equal(page1.pager?.start, undefined);
 		assert.equal(page1.pager?.next?.href, "/blog?page=2");
 		assert.deepEqual(
-			page1.pager?.pages.map((entry) => entry.href),
+			page1.pager?.pages?.map((entry) => entry.href),
 			["/blog", "/blog?page=2", "/blog?page=3"],
 		);
 
@@ -237,9 +237,9 @@ describe("buildCatalogoBlog", () => {
 				"article-20",
 			],
 		);
-		assert.equal(page2.pager?.prev?.href, "/it/blog");
+		assert.equal(page2.pager?.start?.href, "/it/blog");
 		assert.equal(page2.pager?.next?.href, "/it/blog?page=3");
-		assert.equal(page2.pager?.prev?.label, "Pagina precedente");
+		assert.equal(page2.pager?.start?.label, "Pagina precedente");
 	});
 
 	it("hides pagination when there are ten or fewer articles", () => {

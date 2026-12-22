@@ -101,7 +101,7 @@ describe("buildCatalogoTour", () => {
 		});
 		assert.deepEqual(withCursor.pager, {
 			ariaLabel: "Pagination",
-			first: { href: "/experiences", label: "First page" },
+			start: { href: "/experiences", label: "First page" },
 			next: undefined,
 		});
 
@@ -111,7 +111,7 @@ describe("buildCatalogoTour", () => {
 		});
 		assert.deepEqual(withNext.pager, {
 			ariaLabel: "Paginazione",
-			first: undefined,
+			start: undefined,
 			next: {
 				href: "/it/experiences?cursor=x%20y",
 				label: "Pagina successiva",

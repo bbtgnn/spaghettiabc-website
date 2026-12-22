@@ -2,6 +2,7 @@
  * Modello Catalogo Tour: featured-rank order then rest, plus intro / empty / pager
  * copy for presentation. The route loads entries and SEO; CatalogoTour renders.
  */
+import type { CatalogPager } from "../../../platform/catalog-pager/catalog-pager.ts";
 import { uiTerm, type Locale } from "../../../platform/i18n/ui.ts";
 
 /** Tour shape the ordering rule reads; richer entries pass through unchanged. */
@@ -35,23 +36,12 @@ export type CatalogoTourEmpty = {
 	createHref: string;
 };
 
-export type CatalogoTourPagerLink = {
-	href: string;
-	label: string;
-};
-
-export type CatalogoTourPager = {
-	ariaLabel: string;
-	first?: CatalogoTourPagerLink;
-	next?: CatalogoTourPagerLink;
-};
-
 export type CatalogoTourModel<T extends CatalogoTourEntry = CatalogoTourEntry> =
 	{
 		tours: T[];
 		intro: CatalogoTourIntro;
 		empty: CatalogoTourEmpty;
-		pager: CatalogoTourPager | null;
+		pager: CatalogPager | null;
 	};
 
 const CREATE_TOUR_HREF = "/_emdash/admin/content/tours/new";
@@ -91,14 +81,14 @@ function resolveIntroCopy(
 function buildPager(
 	locale: Locale,
 	pager: CatalogoTourPagerInput | undefined,
-): CatalogoTourPager | null {
+): CatalogPager | null {
 	if (!pager) return null;
 	const { cursor, nextCursor, catalogHref } = pager;
 	if (!cursor && !nextCursor) return null;
 
 	return {
-		ariaLabel: uiTerm(locale, "tourPagination"),
-		first: cursor
+		ariaLabel: uiTerm(locale, "pagination"),
+		start: cursor
 			? { href: catalogHref, label: uiTerm(locale, "tourFirstPage") }
 			: undefined,
 		next: nextCursor

@@ -1,0 +1,136 @@
+---
+/**
+ * Catalog pager nav: reserved arrow slots, optional numbered pages.
+ * Missing prev/next stay in the row as invisible placeholders so the
+ * numbers do not shift. Call sites own outer spacing.
+ */
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import type { CatalogPager } from "./catalog-pager";
+
+type Props = {
+	pager: CatalogPager;
+};
+
+const { pager } = Astro.props;
+const pages = pager.pages ?? [];
+---
+
+<nav class="catalog-pager" aria-label={pager.ariaLabel}>
+	{
+		pager.start ? (
+			<a
+				class="catalog-pager__arrow"
+				href={pager.start.href}
+				aria-label={pager.start.label}
+			>
+				<ArrowLeft size={18} stroke-width={1.75} aria-hidden="true" />
+			</a>
+		) : (
+			<span
+				class="catalog-pager__arrow catalog-pager__arrow--idle"
+				aria-hidden="true"
+			>
+				<ArrowLeft size={18} stroke-width={1.75} aria-hidden="true" />
+			</span>
+		)
+	}
+	{
+		pages.length > 0 && (
+			<ol class="catalog-pager__pages">
+				{pages.map((entry) => (
+					<li>
+						{entry.current ? (
+							<span class="catalog-pager__page" aria-current="page">
+								{entry.label}
+							</span>
+						) : (
+							<a class="catalog-pager__page" href={entry.href}>
+								{entry.label}
+							</a>
+						)}
+					</li>
+				))}
+			</ol>
+		)
+	}
+	{
+		pager.next ? (
+			<a
+				class="catalog-pager__arrow"
+				href={pager.next.href}
+				aria-label={pager.next.label}
+			>
+				<ArrowRight size={18} stroke-width={1.75} aria-hidden="true" />
+			</a>
+		) : (
+			<span
+				class="catalog-pager__arrow catalog-pager__arrow--idle"
+				aria-hidden="true"
+			>
+				<ArrowRight size={18} stroke-width={1.75} aria-hidden="true" />
+			</span>
+		)
+	}
+</nav>
+
+<style>
+	.catalog-pager {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.2rem;
+		width: 100%;
+	}
+
+	.catalog-pager__arrow,
+	.catalog-pager__page {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.25rem;
+		color: var(--ink);
+		font-family: var(--font-ui, inherit);
+		font-size: 0.9375rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.catalog-pager__arrow--idle {
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.catalog-pager__page[aria-current="page"] {
+		background: #fff;
+		color: var(--accent);
+	}
+
+	a.catalog-pager__page:hover,
+	a.catalog-pager__arrow:hover,
+	a.catalog-pager__page:focus-visible,
+	a.catalog-pager__arrow:focus-visible {
+		background: #fff;
+	}
+
+	/* Beat the shared :focus-visible rule, which squares corners to 1px. */
+	.catalog-pager :is(a.catalog-pager__page, a.catalog-pager__arrow):focus-visible {
+		border-radius: 0.25rem;
+	}
+
+	.catalog-pager__pages {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

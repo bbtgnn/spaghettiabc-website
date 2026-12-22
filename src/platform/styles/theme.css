@@ -525,6 +525,7 @@ html[data-shell="site"] {
 	/* Section divider — ornament with hairlines to each side (replaces section rules). */
 	.section-ornament {
 		--section-ornament-px: clamp(0.0132rem, 0.0489vw, 0.0245rem);
+		--section-ornament-scale: 1;
 		display: flex;
 		align-items: center;
 		gap: 2rem;
@@ -533,6 +534,17 @@ html[data-shell="site"] {
 		margin-inline: auto;
 		padding-inline: var(--gutter);
 		pointer-events: none;
+	}
+
+	/* Size props only shrink the drawing above the site mobile breakpoint. */
+	@media (min-width: 768px) {
+		.section-ornament--md {
+			--section-ornament-scale: 0.75;
+		}
+
+		.section-ornament--sm {
+			--section-ornament-scale: 0.5;
+		}
 	}
 
 	.sezione-hero + .section-ornament {
@@ -552,13 +564,15 @@ html[data-shell="site"] {
 		display: block;
 		flex: 0 0 auto;
 		width: calc(
-			var(--section-ornament-design-width) * var(--section-ornament-px)
+			var(--section-ornament-design-width) * var(--section-ornament-px) *
+				var(--section-ornament-scale)
 		);
 		height: auto;
 		max-width: min(
 			100%,
 			calc(
-				var(--section-ornament-design-width) * var(--section-ornament-px)
+				var(--section-ornament-design-width) * var(--section-ornament-px) *
+					var(--section-ornament-scale)
 			)
 		);
 	}

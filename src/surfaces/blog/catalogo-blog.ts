@@ -10,6 +10,7 @@
  * Invalid or out-of-range pages clamp in place: generated `/it/blog` re-exports
  * this route as a child component, and `Astro.redirect` from that child crashes.
  */
+import type { CatalogPager } from "../../platform/catalog-pager/catalog-pager.ts";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 import { blogCatalogPath, blogEntryPath } from "../../platform/public-routes.ts";
 import { EDITORIAL_HERO_TYPE } from "../editorial/editorial-kit-membership.ts";
@@ -67,26 +68,13 @@ export type CatalogoBlogEmpty = {
 	message: string;
 };
 
-export type CatalogoBlogPagerLink = {
-	href: string;
-	label: string;
-	current?: boolean;
-};
-
-export type CatalogoBlogPager = {
-	ariaLabel: string;
-	prev?: CatalogoBlogPagerLink;
-	next?: CatalogoBlogPagerLink;
-	pages: CatalogoBlogPagerLink[];
-};
-
 export type CatalogoBlogModel = {
 	intro: CatalogoBlogIntro;
 	items: CatalogoBlogItem[];
 	empty: CatalogoBlogEmpty;
 	page: number;
 	pageCount: number;
-	pager: CatalogoBlogPager | null;
+	pager: CatalogPager | null;
 };
 
 export type CatalogoBlogPagerInput = {
@@ -179,11 +167,11 @@ function buildPager(
 	page: number,
 	pageCount: number,
 	catalogHref: string,
-): CatalogoBlogPager | null {
+): CatalogPager | null {
 	if (pageCount <= 1) return null;
 	return {
-		ariaLabel: uiTerm(locale, "blogPagination"),
-		prev:
+		ariaLabel: uiTerm(locale, "pagination"),
+		start:
 			page > 1
 				? {
 						href: catalogoBlogPageHref(catalogHref, page - 1),

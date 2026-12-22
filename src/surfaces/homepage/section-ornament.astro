@@ -3,6 +3,8 @@
  * Decorative section divider. Pass the ornament id — WebP from
  * `npm run assets:illustrations-webp` (masters in illustrations/source/).
  * Size follows SVG export proportions (shared density in the convert script).
+ * `size` scales that drawing above 768px: `lg` is the homepage default,
+ * `md` is smaller, `sm` is half. Below that, every size keeps the mobile drawing.
  */
 import mandarini from "/src/assets/illustrations/mandarini.webp";
 import nodi from "/src/assets/illustrations/nodi.webp";
@@ -20,18 +22,20 @@ const ornaments = {
 const ORNAMENT_DENSITY = 3;
 
 type OrnamentName = keyof typeof ornaments;
+type OrnamentSize = "sm" | "md" | "lg";
 
 interface Props {
 	name: OrnamentName;
+	size?: OrnamentSize;
 }
 
-const { name } = Astro.props;
+const { name, size = "lg" } = Astro.props;
 const asset = ornaments[name];
 const designWidth = asset.width / ORNAMENT_DENSITY;
 ---
 
 <div
-	class="section-ornament"
+	class:list={["section-ornament", `section-ornament--${size}`]}
 	style={`--section-ornament-design-width: ${designWidth}`}
 	aria-hidden="true"
 >
