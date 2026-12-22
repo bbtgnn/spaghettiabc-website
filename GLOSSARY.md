@@ -9,7 +9,7 @@ Lingua del sito (inglese o italiano) in cui si legge una pagina, con le sue trad
 _Avoid_: confondere con la lingua parlata di un’Esperienza
 
 **Public route map**:
-The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
+The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under `/it/`, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `trainingPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/blog`/`/training`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
@@ -65,7 +65,7 @@ Dati di presentazione assemblati da Esperienza + Impostazioni sito + locale (`bu
 _Avoid_: Modello Scheda Tour (nome superato); props bag della page; PDP view-model generico; confondere con lo schema CMS dell’Esperienza
 
 **Impostazioni sito**:
-Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, titolo e sottotitolo del Catalogo Tour ed Esperienze, dettagli business del footer, titolo e testo del pulsante della card teaser «Esperienza su misura» / Contattami → Contatti, e simili). L’illustrazione CTA è un asset fisso in codice (`ragazza-pomodori`), non un campo CMS. Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer e la card CTA per Sezione Tour / Catalogo; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio; il catalogo usa titolo e sottotitolo CMS, con fallback alla copy di `ui.ts` se il campo è vuoto. Titolo e sottotitolo della Sezione Tour in homepage restano su `homepage`.
+Entry unica di impostazioni globali dei contenuti (FAQ condivisa, URL Calendly predefinito per i tour, titolo e sottotitolo dei Cataloghi Tour ed Esperienze e Blog, dettagli business del footer, titolo e testo del pulsante della card teaser «Esperienza su misura» / Contattami → Contatti, e simili). L’illustrazione CTA è un asset fisso in codice (`ragazza-pomodori`), non un campo CMS. Non è una pagina pubblica. Si carica una sola volta via `loadImpostazioniSito` (`src/platform/impostazioni-sito/`, slug fisso `site_globals`/`site`, fallback contenuto richiesto → EN → IT); Site Chrome ne proietta il business per il footer e la card CTA per Sezione Tour / Catalogo; la Scheda Esperienza usa la FAQ condivisa e, per `kind` tour, il Calendly predefinito quando l’entry non ha URL proprio; i cataloghi usano titolo e sottotitolo CMS, con fallback alla copy di `ui.ts` se il campo è vuoto. Titolo e sottotitolo della Sezione Tour in homepage restano su `homepage`.
 _Avoid_: le impostazioni generali di EmDash (titolo, tagline); config; secondo fetch `site_globals` accanto al frame chrome; campi CTA sotto Homepage; illustrazione CTA editabile in admin
 
 **Prenotazione**:
@@ -127,6 +127,18 @@ _Avoid_: rating globale, score widget; campi `google_*` sulla homepage
 **Recensione Google**:
 Citazione da Google (stelle, testo, autore) sincronizzata dal plugin `@spaghettiabc/google-reviews` (Business Profile; in locale anche mock sync), con selezione «in evidenza» e testo display editabile in admin; mostrata nello strip della Sezione Tour ed Esperienze. In pubblico niente avatar (nome autore only; media first-party possibile più avanti — #75); l’URI foto Google non va in pagina. Non vive in una content collection né come repeater sulla homepage.
 _Avoid_: Testimonianza, testimonial, review widget Google; paste di link di condivisione Maps (#4, scartato); seed/demo quotes CMS; hotlink `authorPhotoUri` sul pubblico
+
+**Blog**:
+Collezione CMS di articoli di Flavia. Ogni Articolo ha titolo e un body a blocchi editoriali (lo stesso kit delle Pagine, hero incluso). In pubblico: Catalogo Blog a `/blog` e Articolo a `/blog/{slug}`; la voce di menu sta nella navbar.
+_Avoid_: Pagine (composer delle landing); Newsletter; diario; journal; post come nome di dominio
+
+**Catalogo Blog**:
+La pagina `/blog` che elenca gli Articoli pubblicati e rimanda a ciascun Articolo.
+_Avoid_: archive; listing page come nome di dominio
+
+**Articolo**:
+La pagina dettaglio di una voce Blog, composta con i blocchi editoriali.
+_Avoid_: post; pagina CMS `pages`
 
 **Newsletter**:
 Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	blogCatalogPath,
+	blogEntryPath,
 	bookEntryPath,
 	contactPath,
 	CONTACT_PAGE_SLUG,
@@ -28,6 +30,9 @@ describe("call-site path helpers", () => {
 		assert.equal(tourEntryPath("polignano"), "experiences/polignano");
 		assert.equal(tourEntryPath("/it/polignano"), "experiences/polignano");
 		assert.equal(bookEntryPath("puglia"), "books/puglia");
+		assert.equal(blogCatalogPath(), "blog");
+		assert.equal(blogEntryPath("olive-oil-morning"), "blog/olive-oil-morning");
+		assert.equal(blogEntryPath("/it/olive-oil-morning"), "blog/olive-oil-morning");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));
 		assert.equal(contactPath(), CONTACT_PAGE_SLUG);

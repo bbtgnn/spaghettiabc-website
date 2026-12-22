@@ -1,7 +1,7 @@
 /**
  * Impostazioni sito load: fixed site_globals/site entry with content fallback.
  * Site Chrome projects footer business + tour CTA; Scheda uses FAQ + Calendly;
- * Catalogo Tour reads title and subtitle.
+ * catalog pages read title and subtitle.
  */
 import type { EntryResult } from "emdash";
 import type { SiteGlobal } from "../../../emdash-env";

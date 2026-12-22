@@ -1,0 +1,52 @@
+{
+	"id": "0019_add-blog-collection",
+	"description": "createCollection blog",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "blog",
+				"label": "Blog",
+				"labelSingular": "Articolo",
+				"icon": "article",
+				"urlPattern": "/blog/{slug}",
+				"titleField": "title",
+				"sortOrder": 45,
+				"supports": [
+					"drafts",
+					"preview",
+					"revisions",
+					"search",
+					"seo"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"editorial_hero",
+							"editorial_prose",
+							"editorial_split",
+							"editorial_image",
+							"editorial_gallery",
+							"editorial_quote",
+							"editorial_duo"
+						],
+						"maxItems": 40
+					}
+				}
+			]
+		}
+	]
+}

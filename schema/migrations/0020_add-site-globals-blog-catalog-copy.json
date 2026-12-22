@@ -1,0 +1,60 @@
+{
+	"id": "0020_add-site-globals-blog-catalog-copy",
+	"description": "addField site_globals.form_heading_blog_catalog; addField site_globals.blog_catalog_title; addField site_globals.blog_catalog_subtitle; reorderFields site_globals",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "form_heading_blog_catalog",
+				"label": "Catalogo Blog",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "blog_catalog_title",
+				"label": "Titolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "blog_catalog_subtitle",
+				"label": "Sottotitolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "site_globals",
+			"slugs": [
+				"form_heading_tour_settings",
+				"calendly_url",
+				"faq",
+				"form_heading_tour_catalog",
+				"tour_catalog_title",
+				"tour_catalog_subtitle",
+				"form_heading_blog_catalog",
+				"blog_catalog_title",
+				"blog_catalog_subtitle",
+				"form_heading_legal",
+				"business_name",
+				"business_address",
+				"vat_number",
+				"contact_email",
+				"form_heading_tour_cta",
+				"tour_cta_title",
+				"tour_cta_button_label"
+			]
+		}
+	]
+}

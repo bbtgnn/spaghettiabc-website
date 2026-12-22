@@ -1,0 +1,219 @@
+---
+/**
+ * Catalogo Blog presentation: intro plus a list of Articolo links.
+ * The route loads entries and SEO only.
+ */
+import { Image } from "emdash/ui";
+import CatalogPager from "../../platform/catalog-pager/catalog-pager.astro";
+import { localePath, resolveLocale } from "../../platform/i18n/utils";
+import { blogCatalogPath } from "../../platform/public-routes";
+import SectionOrnament from "../homepage/section-ornament.astro";
+import {
+	buildCatalogoBlog,
+	type CatalogoBlogCmsIntro,
+	type CatalogoBlogEntry,
+} from "./catalogo-blog";
+
+type Props = {
+	entries: CatalogoBlogEntry[];
+	locale?: string;
+	page?: number;
+	cmsIntro?: CatalogoBlogCmsIntro | null;
+};
+
+const { entries, locale: localeProp, page = 1, cmsIntro } = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const catalog = buildCatalogoBlog(
+	entries,
+	locale,
+	(path) => localePath(locale, path),
+	{
+		page,
+		catalogHref: localePath(locale, blogCatalogPath()),
+	},
+	cmsIntro,
+);
+---
+
+<section class="shell blog-catalog">
+	<div class="blog-catalog__masthead">
+		<header class="blog-catalog__intro">
+			<h1 class="type-hero">{catalog.intro.title}</h1>
+			<p class="type-lead blog-catalog__lede">{catalog.intro.lede}</p>
+		</header>
+
+		<SectionOrnament name="pomodori-foglie" size="md" />
+	</div>
+
+	{
+		catalog.items.length === 0 ? (
+			<p class="type-body blog-catalog__empty">{catalog.empty.message}</p>
+		) : (
+			<ul class="blog-catalog__list">
+				{catalog.items.map((item, index) => (
+					<li>
+						<a class="blog-catalog__link" href={item.href}>
+							{item.image && (
+								<span class="blog-catalog__media">
+									<Image
+										image={item.image}
+										alt={item.image.alt?.trim() || item.title}
+										width={320}
+										height={320}
+										loading={index < 2 ? "eager" : "lazy"}
+										class="blog-catalog__photo"
+									/>
+								</span>
+							)}
+							<span class="blog-catalog__copy">
+								<span class="blog-catalog__title">{item.title}</span>
+								{item.published && (
+									<time
+										class="blog-catalog__date"
+										datetime={item.published.datetime}
+									>
+										{item.published.label}
+									</time>
+								)}
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	{
+		catalog.pager && (
+			<div class="blog-catalog__pager">
+				<CatalogPager pager={catalog.pager} />
+			</div>
+		)
+	}
+</section>
+
+<style>
+	.blog-catalog {
+		padding-block: var(--space-7) 4rem;
+	}
+
+	.blog-catalog__masthead {
+		width: 100%;
+	}
+
+	.blog-catalog__intro {
+		display: grid;
+		gap: 1.25rem;
+		width: 100%;
+		text-align: center;
+	}
+
+	.blog-catalog__lede {
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+
+	/* Homepage ornaments pad to the shell; this catalog already sits in one. */
+	.blog-catalog :global(.section-ornament) {
+		max-width: none;
+		margin-top: 4rem;
+		padding-inline: 0;
+	}
+
+	.blog-catalog__empty {
+		margin: 4rem auto 0;
+		max-width: var(--measure);
+	}
+
+	.blog-catalog__list {
+		margin: 4rem auto 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1.25rem;
+		width: 100%;
+		max-width: var(--measure);
+	}
+
+	.blog-catalog__link {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.85rem 1rem;
+		align-items: center;
+		padding: 0.5rem;
+		border-radius: 1.25rem;
+		color: var(--title);
+		text-decoration: none;
+		transition: background-color 200ms ease;
+	}
+
+	.blog-catalog__link:hover,
+	.blog-catalog__link:focus-visible {
+		background: #fff;
+	}
+
+	/* Beat the shared :focus-visible rule, which squares corners to 1px. */
+	.blog-catalog .blog-catalog__link:focus-visible {
+		border-radius: 1.25rem;
+	}
+
+	.blog-catalog__link:has(.blog-catalog__media) {
+		grid-template-columns: 5.25rem minmax(0, 1fr);
+	}
+
+	@media (min-width: 768px) {
+		.blog-catalog__list {
+			gap: 1.15rem;
+		}
+
+		.blog-catalog__link:has(.blog-catalog__media) {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			gap: 1rem 1.5rem;
+		}
+	}
+
+	.blog-catalog__media {
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 1 / 1;
+		border-radius: 0.75rem;
+		background: var(--surface);
+	}
+
+	.blog-catalog__photo {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.blog-catalog__copy {
+		display: grid;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+
+	.blog-catalog__title {
+		font-family: var(--font-display, inherit);
+		font-size: var(--text-xl, 1.5rem);
+		line-height: 1.15;
+		text-wrap: balance;
+	}
+
+	.blog-catalog__date {
+		font-family: var(--font-ui, inherit);
+		font-size: var(--text-sm, 0.9375rem);
+		color: var(--muted);
+	}
+
+	.blog-catalog__link:hover .blog-catalog__title,
+	.blog-catalog__link:focus-visible .blog-catalog__title {
+		color: var(--accent);
+	}
+
+	.blog-catalog__pager {
+		width: 100%;
+		margin: 2.5rem 0 0;
+	}
+</style>

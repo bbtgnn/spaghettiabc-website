@@ -4,7 +4,6 @@
  * Mobile: hero → book → body (flex order). ≥768: centered | copycol (≤65ch) | book (≤400px).
  */
 import { Image } from "emdash/ui";
-import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import MapPin from "@lucide/astro/icons/map-pin";
 import Clock from "@lucide/astro/icons/clock";
 import Users from "@lucide/astro/icons/users";
@@ -13,8 +12,9 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
 import PrenotazioneEmbed from "./prenotazione/prenotazione-embed.astro";
 import RichiestaSlot from "./richiesta/richiesta-slot.astro";
-import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
-import { toursCatalogPath } from "../../../platform/public-routes";
+import BackLinkOnMedia from "../../../platform/back-link/back-link-on-media.astro";
+import type { BackLink } from "../../../platform/back-link/back-link";
+import { resolveLocale, t } from "../../../platform/i18n/utils";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "./prenotazione/calendly-embed/consent";
 import type {
 	SchedaTourHero,
@@ -31,7 +31,9 @@ const SPEC_ICONS: Record<SchedaTourSpecKey, typeof MapPin> = {
 	price: Tag,
 };
 
-type Props = SchedaTourHero;
+type Props = SchedaTourHero & {
+	backlink?: BackLink;
+};
 
 const {
 	title,
@@ -43,10 +45,10 @@ const {
 	calendlyUrl,
 	locale: localeProp,
 	edit,
+	backlink,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const toursHref = localePath(locale, toursCatalogPath());
 const isTourKind = kind === "tour";
 const hasPrenota = isTourKind && Boolean(calendlyUrl);
 const { asideKey } = kindCopy(kind);
@@ -87,12 +89,7 @@ const extraImages = galleryImages.slice(1);
 				}
 				<div class="sth-prenota__scrim" aria-hidden="true"></div>
 
-				<nav class="sth-prenota__back" aria-label={t(locale, "schedaBreadcrumb")}>
-					<a class="btn btn-surface btn--arrow btn--sm" href={toursHref}>
-						<ArrowLeft class="btn__icon" size={14} stroke-width={1.75} aria-hidden="true" />
-						<span class="btn__label">{t(locale, "schedaBackCatalog")}</span>
-					</a>
-				</nav>
+				{backlink && <BackLinkOnMedia backlink={backlink} />}
 
 				<div class="sth-prenota__copy">
 					<h1 class="sth-prenota__title" {...edit.title}>{title}</h1>
@@ -407,15 +404,6 @@ const extraImages = galleryImages.slice(1);
 	.sth-prenota__body :global(.scheda-tour__faq) {
 		margin-top: 0;
 		max-width: none;
-	}
-
-	.sth-prenota__back {
-		position: absolute;
-		top: 1rem;
-		left: 1rem;
-		z-index: 3;
-		display: flex;
-		flex-wrap: wrap;
 	}
 
 	.sth-prenota__title {

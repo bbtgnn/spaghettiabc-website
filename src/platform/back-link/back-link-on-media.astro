@@ -1,0 +1,32 @@
+---
+/**
+ * Surface-pill back control for a full-image hero stage.
+ * The stage must be `position: relative`; this sits above the scrim.
+ */
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import type { BackLink } from "./back-link";
+
+type Props = {
+	backlink: BackLink;
+};
+
+const { backlink } = Astro.props;
+---
+
+<nav class="back-link-on-media" aria-label={backlink.ariaLabel ?? backlink.label}>
+	<a class="btn btn-surface btn--arrow btn--sm" href={backlink.href}>
+		<ArrowLeft class="btn__icon" size={14} stroke-width={1.75} aria-hidden="true" />
+		<span class="btn__label">{backlink.label}</span>
+	</a>
+</nav>
+
+<style>
+	.back-link-on-media {
+		position: absolute;
+		top: 1rem;
+		left: 1rem;
+		z-index: 3;
+		display: flex;
+		flex-wrap: wrap;
+	}
+</style>

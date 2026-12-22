@@ -1,0 +1,54 @@
+---
+import { decodeSlug, getSeoMeta } from "emdash";
+import Base from "../../layouts/base.astro";
+import ArticoloBlog from "../../surfaces/blog/articolo-blog.astro";
+import {
+	getEmDashEntryWithFallback,
+	localePath,
+	resolveLocale,
+} from "../../platform/i18n/utils";
+import { blogEntryPath } from "../../platform/public-routes";
+import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
+
+const locale = resolveLocale(Astro.currentLocale);
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const chromeFramePromise = loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+const { entry: article, cacheHint } = await getEmDashEntryWithFallback(
+	"blog",
+	slug,
+	{ locale },
+);
+
+if (!article) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const chromeFrame = await chromeFramePromise;
+const path = localePath(locale, blogEntryPath(slug));
+const seo = getSeoMeta(article, {
+	siteTitle: chromeFrame.identity.siteTitle,
+	siteUrl: Astro.url.origin,
+	path,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	chromeFrame={chromeFrame}
+	content={{ collection: "blog", id: article.data.id, slug: article.id }}
+>
+	<ArticoloBlog article={article} locale={locale} />
+</Base>

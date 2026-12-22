@@ -1,0 +1,23 @@
+---
+/**
+ * Text-link back control: arrow and label on one row.
+ * Call sites own the surrounding nav and spacing.
+ */
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import type { BackLink } from "./back-link";
+
+type Props = Pick<BackLink, "href" | "label">;
+
+const { href, label } = Astro.props;
+---
+
+<a class="text-link back-link" href={href}>
+	<ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
+	{label}
+</a>
+
+<style>
+	.back-link {
+		gap: 0.4rem;
+	}
+</style>

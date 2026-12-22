@@ -7,7 +7,8 @@ import { PortableText } from "emdash/ui";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import MediaRoot from "../../../platform/media/media-root.astro";
 import SchedaTourHeroPrenotaSplit from "./scheda-tour-hero-prenota-split.astro";
-import { resolveLocale, t } from "../../../platform/i18n/utils";
+import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
+import { toursCatalogPath } from "../../../platform/public-routes";
 import {
 	buildSchedaTour,
 	type SchedaTourGlobalsSource,
@@ -25,10 +26,15 @@ const { tour, globals, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const scheda = buildSchedaTour(tour, globals, locale);
 const { bodyHeadingKey } = kindCopy(scheda.hero.kind);
+const backlink = {
+	href: localePath(locale, toursCatalogPath()),
+	label: t(locale, "schedaBackCatalog"),
+	ariaLabel: t(locale, "schedaBreadcrumb"),
+};
 ---
 
 <article class="shell scheda-tour" data-scheda-tour>
-	<SchedaTourHeroPrenotaSplit {...scheda.hero}>
+	<SchedaTourHeroPrenotaSplit {...scheda.hero} backlink={backlink}>
 		{
 			scheda.content && (
 				<section

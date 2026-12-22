@@ -60,6 +60,12 @@ const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 		// No books hub: empty slug yields "" (language switcher falls through).
 		path: (slug) => (slug ? `books/${slug}` : ""),
 	},
+	blog: {
+		urlPattern: "/blog/{slug}",
+		reservedSegment: "blog",
+		localePages: ["blog/index.astro", "blog/[slug].astro"],
+		path: (slug) => (slug ? `blog/${slug}` : "blog"),
+	},
 	pages: {
 		urlPattern: "/{slug}",
 		localePages: ["[slug].astro"],
@@ -109,6 +115,16 @@ export function tourEntryPath(slug: string | null | undefined): string {
 /** Scheda Edizione path for an entry id or slug. */
 export function bookEntryPath(slug: string | null | undefined): string {
 	return contentPublicPath("libri", slug);
+}
+
+/** Blog index path (no leading slash; pass through `localePath`). */
+export function blogCatalogPath(): string {
+	return contentPublicPath("blog", "");
+}
+
+/** Articolo path for an entry id or slug. */
+export function blogEntryPath(slug: string | null | undefined): string {
+	return contentPublicPath("blog", slug);
 }
 
 /** Formazione landing path (`pages` entry at {@link TRAINING_PAGE_SLUG}). */

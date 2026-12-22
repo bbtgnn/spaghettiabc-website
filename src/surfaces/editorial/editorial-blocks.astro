@@ -4,12 +4,18 @@ import {
 	type BlockComponent,
 	type BlockComponents,
 } from "emdash/ui";
-import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-env";
+import type {
+	BlogContentBlock,
+	LibriComposedBodyBlock,
+	PageContentBlock,
+} from "../../../emdash-env";
 import {
 	EDITORIAL_HERO_TYPE,
 	type EditorialKitType,
 } from "./editorial-kit-membership";
 import MediaRoot from "../../platform/media/media-root.astro";
+import BackLinkControl from "../../platform/back-link/back-link.astro";
+import type { BackLink } from "../../platform/back-link/back-link";
 import EditorialHero from "./blocks/editorial-hero.astro";
 import EditorialProse from "./blocks/editorial-prose.astro";
 import EditorialSplit from "./blocks/editorial-split.astro";
@@ -21,16 +27,17 @@ import EditorialDuo from "./blocks/editorial-duo.astro";
 /** Shared editorial kit used by `pages.content` and `libri.composed_body`. */
 export type EditorialKitBlock = LibriComposedBodyBlock;
 
-/** Pages content = kit + pages-only `editorial_hero` (ADR-0010). */
-export type EditorialPageBlock = PageContentBlock;
+/** Pages and Blog content = kit + `editorial_hero` (ADR-0010). */
+export type EditorialPageBlock = PageContentBlock | BlogContentBlock;
 
-type PageBlockComponent = BlockComponent<PageContentBlock> &
+type PageBlockComponent = BlockComponent<EditorialPageBlock> &
 	((props: {
-		value: PageContentBlock;
+		value: EditorialPageBlock;
 		index: number;
 		blockKey: string;
 		pageTitle?: string;
 		pageTitleEdit?: Record<string, unknown>;
+		backlink?: BackLink;
 	}) => unknown);
 
 type KitBlockComponent = BlockComponent<EditorialKitBlock> &
@@ -47,6 +54,7 @@ type Props =
 			value?: readonly EditorialPageBlock[] | null;
 			pageTitle?: string;
 			pageTitleEdit?: Record<string, unknown>;
+			backlink?: BackLink;
 	  }
 	| {
 			/** Embedded body composition: kit blocks only, always shelled; no title policy. */
@@ -68,13 +76,13 @@ const kitComponents = defineBlockComponents<EditorialKitBlock>(kitRegistry);
 
 // Page = pages-only hero + kit. Cast: Page* / Libri* block shapes are parallel
 // aliases from emdash-env; components are shared across both fields.
-const pageComponents = defineBlockComponents<PageContentBlock>({
+const pageComponents = defineBlockComponents<EditorialPageBlock>({
 	[EDITORIAL_HERO_TYPE]: EditorialHero,
 	...kitRegistry,
-} as BlockComponents<PageContentBlock>);
+} as BlockComponents<EditorialPageBlock>);
 
 type PageEntry = {
-	block: PageContentBlock;
+	block: EditorialPageBlock;
 	index: number;
 	Component: PageBlockComponent | undefined;
 };
@@ -119,6 +127,7 @@ const isPage = props.mode === "page";
 
 let pageTitle: string | undefined;
 let pageTitleEdit: Record<string, unknown> | undefined;
+let pageBacklink: BackLink | undefined;
 let showTitleFallback = false;
 let pageSegments: PageSegment[] = [];
 let bodyEntries: KitEntry[] = [];
@@ -126,6 +135,7 @@ let bodyEntries: KitEntry[] = [];
 if (props.mode === "page") {
 	pageTitle = props.pageTitle;
 	pageTitleEdit = props.pageTitleEdit;
+	pageBacklink = props.backlink;
 
 	const entries = toEntries(props.value, (block) =>
 		// Map lookup widens to a union of specific components; cast back to the
@@ -148,7 +158,9 @@ if (props.mode === "page") {
 
 	const hasLeadingHero =
 		entries.length > 0 && entries[0]!.block._type === EDITORIAL_HERO_TYPE;
-	showTitleFallback = Boolean(pageTitle) && !hasLeadingHero;
+	// No leading hero: keep the catalog return with the title fallback.
+	showTitleFallback =
+		!hasLeadingHero && (Boolean(pageTitle) || Boolean(pageBacklink));
 } else {
 	bodyEntries = toEntries(
 		props.value,
@@ -168,9 +180,22 @@ const titleEdit = pageTitleEdit ?? {};
 	{
 		showTitleFallback && (
 			<header class="editorial-blocks__title-fallback shell">
-				<h1 class="editorial-blocks__title" {...titleEdit}>
-					{pageTitle}
-				</h1>
+				{pageBacklink && (
+					<nav
+						class="editorial-blocks__back"
+						aria-label={pageBacklink.ariaLabel ?? pageBacklink.label}
+					>
+						<BackLinkControl
+							href={pageBacklink.href}
+							label={pageBacklink.label}
+						/>
+					</nav>
+				)}
+				{pageTitle && (
+					<h1 class="editorial-blocks__title" {...titleEdit}>
+						{pageTitle}
+					</h1>
+				)}
 			</header>
 		)
 	}
@@ -213,6 +238,7 @@ const titleEdit = pageTitleEdit ?? {};
 								blockKey={block._key}
 								pageTitle={pageTitle}
 								pageTitleEdit={pageTitleEdit}
+								backlink={index === 0 ? pageBacklink : undefined}
 							/>
 						);
 					}
@@ -249,7 +275,15 @@ const titleEdit = pageTitleEdit ?? {};
 	}
 
 	.editorial-blocks__title-fallback {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-4);
 		padding-block: 0 var(--space-2);
+	}
+
+	.editorial-blocks__back {
+		margin: 0;
 	}
 
 	.editorial-blocks__title {

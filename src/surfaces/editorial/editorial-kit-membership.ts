@@ -1,4 +1,8 @@
-import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-env";
+import type {
+	BlogContentBlock,
+	LibriComposedBodyBlock,
+	PageContentBlock,
+} from "../../../emdash-env";
 
 /**
  * Site-side editorial kit membership (ADR-0010).
@@ -7,7 +11,7 @@ import type { LibriComposedBodyBlock, PageContentBlock } from "../../../emdash-e
  * single place the render maps follow for shared vs pages-only membership. Keep
  * seed aligned by hand:
  * - `libri.composed_body` → EDITORIAL_KIT_TYPES
- * - `pages.content` → EDITORIAL_PAGE_TYPES (pages-only + kit)
+ * - `pages.content` and `blog.content` → EDITORIAL_PAGE_TYPES (pages-only + kit)
  *
  * Hero bleed/split adapters are layout of `editorial_hero`, not kit members.
  *
@@ -27,7 +31,7 @@ export const EDITORIAL_KIT_TYPES = [
 	"editorial_duo",
 ] as const;
 
-/** Pages-only — not on `libri.composed_body`. */
+/** Pages and Blog — not on `libri.composed_body`. */
 export const EDITORIAL_PAGES_ONLY_TYPES = [EDITORIAL_HERO_TYPE] as const;
 
 export const EDITORIAL_PAGE_TYPES = [
@@ -46,4 +50,5 @@ type Assert<T extends true> = T;
 export type EditorialMembershipSeedSync = [
 	Assert<Eq<EditorialKitType, LibriComposedBodyBlock["_type"]>>,
 	Assert<Eq<EditorialPageType, PageContentBlock["_type"]>>,
+	Assert<Eq<EditorialPageType, BlogContentBlock["_type"]>>,
 ];
