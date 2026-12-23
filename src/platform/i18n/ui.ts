@@ -112,6 +112,8 @@ export const ui = {
 		contactSendAnother: "Send another message",
 		contactStatusUnverified:
 			"We could not confirm the spam check. Please complete it and send again.",
+		contactStatusUnconfirmed:
+			"We could not confirm that your message was sent. If you don’t hear back, please send it again.",
 		contactTurnstileConsentTitle: "Spam check",
 		contactTurnstileConsentBody:
 			"To send your message, load Cloudflare Turnstile, which checks that you are human. This loads a third-party script from Cloudflare.",
@@ -237,6 +239,8 @@ export const ui = {
 		contactSendAnother: "Invia un altro messaggio",
 		contactStatusUnverified:
 			"Non siamo riusciti a confermare il controllo antispam. Completalo e invia di nuovo.",
+		contactStatusUnconfirmed:
+			"Non siamo riusciti a confermare l’invio del messaggio. Se non ricevi risposta, invialo di nuovo.",
 		contactTurnstileConsentTitle: "Controllo antispam",
 		contactTurnstileConsentBody:
 			"Per inviare il messaggio, carica Cloudflare Turnstile, che verifica che tu sia una persona. Viene caricato uno script di terze parti da Cloudflare.",

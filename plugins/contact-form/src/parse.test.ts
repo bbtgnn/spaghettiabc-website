@@ -4,8 +4,8 @@ import {
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_FIELD_MAX,
 	CONTACT_HONEYPOT_FIELD,
-	parseContactForm,
-} from "./parse.ts";
+} from "./form.ts";
+import { parseContactForm } from "./parse.ts";
 
 function form(entries: Record<string, string>): FormData {
 	const fd = new FormData();

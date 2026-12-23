@@ -4,13 +4,14 @@
  * a server island so the grant cookie never reaches the cacheable page. Needing a
  * script here costs nothing: Turnstile itself cannot run without JavaScript.
  */
+import { TURNSTILE_ACTION } from "@spaghettiabc/contact-form/form";
 import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
 import {
 	CONSENT_COOKIE,
 	hasConsentGrant,
 } from "../../platform/consent-gate/index.ts";
-import { TURNSTILE_CONSENT_PURPOSE } from "../../platform/contact-form/index.ts";
 import { t } from "../../platform/i18n/utils";
+import { TURNSTILE_CONSENT_PURPOSE } from "./index.ts";
 
 interface Props {
 	locale: string;
@@ -51,6 +52,7 @@ const {
 	<div
 		class="cf-turnstile"
 		data-sitekey={siteKey}
+		data-action={TURNSTILE_ACTION}
 		data-theme="light"
 		data-size="flexible"
 		data-language={locale}

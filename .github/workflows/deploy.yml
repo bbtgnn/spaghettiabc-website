@@ -30,7 +30,7 @@ jobs:
 
       - name: Build
         env:
-          # Verified sending identity for cloudflareEmail (same as Worker secret CONTACT_SENDING_IDENTITY).
+          # Verified sending identity for cloudflareEmail (public address, needed at build time).
           CONTACT_SENDING_IDENTITY: ${{ vars.CONTACT_SENDING_IDENTITY }}
         run: npm run build:staging
 

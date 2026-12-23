@@ -2,9 +2,34 @@
  * Modulo contatti copy and settings from Impostazioni sito. Pages load the entry
  * once and pass it in, so the form never fetches `site_globals` on its own.
  */
+import {
+	resolveContactInbox,
+	type ContactSubmitStatus,
+	type ContactTopic,
+} from "@spaghettiabc/contact-form/form";
 import type { SiteGlobal } from "../../../emdash-env";
-import { resolveContactInbox } from "../../platform/impostazioni-sito/contact-email.ts";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
+
+/** Consent Gate purpose for the Turnstile spam check. */
+export const TURNSTILE_CONSENT_PURPOSE = "turnstile" as const;
+
+/** Where the Turnstile consent POST returns, so the loaded check is on screen. */
+export const CONTACT_SPAM_CHECK_ANCHOR = "contact-spam-check";
+
+export const CONTACT_TOPIC_UI_KEYS = {
+	press: "contactTopicPress",
+	formazione: "contactTopicFormazione",
+	partnership: "contactTopicPartnership",
+	other: "contactTopicOther",
+} as const satisfies Record<ContactTopic, string>;
+
+export const CONTACT_STATUS_UI_KEYS = {
+	sent: "contactStatusSent",
+	error: "contactStatusError",
+	invalid: "contactStatusInvalid",
+	unverified: "contactStatusUnverified",
+	unconfirmed: "contactStatusUnconfirmed",
+} as const satisfies Record<ContactSubmitStatus, string>;
 
 type EditAttributes = Record<string, unknown>;
 

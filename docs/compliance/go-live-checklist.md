@@ -47,11 +47,11 @@ Research §1 still describes pre-gate Calendly — **stale** after `#77`. Prefer
 | D-6 | Staging behind Cloudflare Access, or treat as fully in-scope (D7) | **Open** | Staging loads real Calendly |
 | D-7 | Cookie inventory on **production** hostname (incl. CF products) | **Open** | Localhost/Calendly capture in research §13.1 only |
 | D-8 | Art. 32 notes in `DEPLOY.md` (2FA/passkeys, access list, backup path) | **Partial** | Passkeys/backups mentioned; no compliance access list |
-| D-9 | No personal data in Worker logs | **Verify** | Log IDs, never emails/names |
+| D-9 | No personal data in Worker logs | **Verify** | Log IDs, never emails/names; EmDash itself logs mail recipients, so Workers Logs stays off (ADR-0013) |
 | D-10 | Cloudflare DPA executed; zone security products noted for cookie policy | **Open** | Dashboard + vendor folder |
 | D-11 | Draft RoPA one-pager + DSAR / breach runbooks from research inventory | **Open** | Ops docs; Flavia/counsel own final |
 | D-12 | Future editorial iframe / YouTube / HTML → Consent Gate | **Guardrail** | No embed block type yet; do not add without the gate |
-| D-18 | Modulo contatti + system mail: `EMAIL` binding, `CONTACT_SENDING_IDENTITY` (secret + build var), Turnstile keys; real `contact_email` and `legal_email`; final `contact_privacy_notice` | **Open** | ADR-0013; `cloudflareEmail` on Workers; form fails closed on seed `contact_email` placeholder |
+| D-18 | Modulo contatti + system mail: `EMAIL` binding, `CONTACT_SENDING_IDENTITY` build var, Turnstile keys in the contact-form plugin settings; real `contact_email` and `legal_email`; final `contact_privacy_notice` | **Open** | ADR-0013; `cloudflareEmail` on Workers; form fails closed on seed `contact_email` placeholder |
 
 ### Shortly after launch / when ready
 

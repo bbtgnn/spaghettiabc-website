@@ -3,6 +3,7 @@ import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
+import { contactFormPlugin } from "@spaghettiabc/contact-form";
 import { formHeadingsPlugin } from "@spaghettiabc/form-headings";
 import { googleReviewsPlugin } from "@spaghettiabc/google-reviews";
 import { layoutConsigliatoPlugin } from "@spaghettiabc/layout-consigliato";
@@ -23,7 +24,7 @@ try {
 	process.loadEnvFile(".env.local");
 } catch {}
 
-/** Verified Cloudflare Email Sending identity (public address). Same value as Worker secret CONTACT_SENDING_IDENTITY. */
+/** Verified Cloudflare Email Sending identity (public address), set at build time. */
 const contactSendingIdentity = process.env.CONTACT_SENDING_IDENTITY?.trim() || "";
 
 
@@ -68,6 +69,7 @@ export default defineConfig({
 			// Shared edge cache: client toolbar so editors still get the edit pill.
 			toolbar: "client",
 			plugins: [
+				contactFormPlugin({ turnstileTestKeys: !isProd }),
 				formHeadingsPlugin(),
 				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),

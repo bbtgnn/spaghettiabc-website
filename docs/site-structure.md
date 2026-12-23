@@ -5,7 +5,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 ## Map
 
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo, Modulo contatti). Prefixed locale folders are generated when those locales are active. Routes stay thin: fetch, SEO, compose surfaces only.
-- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), back link (`back-link/`), catalog pager (`catalog-pager/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`), Modulo contatti delivery (`contact-form/` + `POST /api/contact`).
+- **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), back link (`back-link/`), catalog pager (`catalog-pager/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
   - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour (CTA title and button label from Impostazioni sito); `tour-card-shell.astro` owns spacing and text sizing, `tour-card.astro` (experience) and `tour-cta-card.astro` (contact) fill its slots
@@ -14,11 +14,11 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)
   - `editorial/` — `editorial-blocks.astro`, kit membership, `blocks/`
   - `blog/` — `catalogo-blog.ts` + catalogo/articolo markup
-  - `contact/` — Modulo contatti page + form (`contact-page.astro`, `contact-form.astro`)
+  - `contact/` — Modulo contatti page + form (`contact-page.astro`, `contact-form.astro`); submission is `plugins/contact-form`, and both import `@spaghettiabc/contact-form/form` ([ADR-0013](adr/0013-contact-form-email.md))
 - **Integrations:** `src/integrations/google-reviews/` — `tour-google-social-proof.ts` + `compact-review-rail.astro` (plugin stays in `plugins/google-reviews/`).
 - **Consent Gate:** `src/platform/consent-gate/` + `src/pages/api/consent/`. Third-party embeds wrap the slotted embed behind it; cookie and return-path are not reimplemented per provider ([ADR-0011](adr/0011-consent-gate.md)). Scheda Prenotazione mounts Calendly via `src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro` (`server:defer` island + gate fallback) so grant state is not baked into a cacheable tour document. Modulo contatti does the same for Turnstile (purpose `turnstile`) in `src/surfaces/contact/spam-check.astro`: only the check and submit button are the island.
 - **Shell:** `src/layouts/base.astro` (document shell), Site Chrome at `src/platform/site-chrome/`, theme at `src/platform/styles/theme.css`. Identity + primary nav + footer menu + footer business resolve once in `load-frame.ts`; Impostazioni sito load through `platform/impostazioni-sito/load.ts` so chrome, Scheda Tour, and the catalog pages share one fallback policy (pages that need `siteTitle` for SEO preload the frame and pass it to `Base`; Scheda and the catalogs inject that same promise into the frame). Footer Cookie settings posts `intent=withdraw` to Consent Gate; legal links use Public route map `legalPagePath` (ADR-0012). `Base` sets `data-shell="site"` on `<html>` so theme rules do not restyle EmDash admin when a prod build wrongly attaches the sheet there.
-- **CMS schema and demo content:** `seed/seed.json`. Admin plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
+- **CMS schema and demo content:** `seed/seed.json`. Local EmDash plugins are in `plugins/`; admin nav settings are in `astro.config.mjs`.
 
 ## Locales
 

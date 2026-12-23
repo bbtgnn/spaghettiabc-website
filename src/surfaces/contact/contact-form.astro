@@ -2,27 +2,32 @@
 import CircleAlert from "@lucide/astro/icons/circle-exclamation-point";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
+import { getPluginSetting } from "emdash";
 import { PortableText } from "emdash/ui";
 import {
-	CONSENT_ENDPOINT,
-	safeConsentReturnPath,
-} from "../../platform/consent-gate/index.ts";
-import {
-	CONTACT_API_PATH,
 	CONTACT_EMAIL_PATTERN,
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_FIELD_MAX,
 	CONTACT_FORM_ANCHOR,
 	CONTACT_HONEYPOT_FIELD,
-	CONTACT_SPAM_CHECK_ANCHOR,
-	contactTopicSelectOptions,
-	loadContactWorkerEnv,
+	CONTACT_PLUGIN_ID,
+	CONTACT_SUBMIT_PATH,
+	CONTACT_TOPICS,
+	TURNSTILE_SITE_KEY_SETTING,
 	parseContactSubmitStatus,
-	turnstileConfig,
-} from "../../platform/contact-form/index.ts";
+} from "@spaghettiabc/contact-form/form";
+import {
+	CONSENT_ENDPOINT,
+	safeConsentReturnPath,
+} from "../../platform/consent-gate/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
-import type { ContactFormSettings } from "./index.ts";
+import {
+	CONTACT_SPAM_CHECK_ANCHOR,
+	CONTACT_STATUS_UI_KEYS,
+	CONTACT_TOPIC_UI_KEYS,
+	type ContactFormSettings,
+} from "./index.ts";
 import SpamCheck from "./spam-check.astro";
 
 interface Props {
@@ -52,19 +57,16 @@ const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
 const { privacyNotice, privacyNoticeEdit, inbox } = settings;
 
-const statusUiKeys = {
-	sent: "contactStatusSent",
-	error: "contactStatusError",
-	invalid: "contactStatusInvalid",
-	unverified: "contactStatusUnverified",
-} as const;
-const statusUiKey = status && statusUiKeys[status];
-const offerInbox = status === "error" || status === "unverified";
+const statusUiKey = status && CONTACT_STATUS_UI_KEYS[status];
+const offerInbox =
+	status === "error" || status === "unverified" || status === "unconfirmed";
 
-const turnstile = turnstileConfig(await loadContactWorkerEnv());
-const spamCheck = turnstile && {
+const turnstileSiteKey = (
+	await getPluginSetting<string>(CONTACT_PLUGIN_ID, TURNSTILE_SITE_KEY_SETTING)
+)?.trim();
+const spamCheck = turnstileSiteKey && {
 	locale,
-	siteKey: turnstile.siteKey,
+	siteKey: turnstileSiteKey,
 	returnPath: safeConsentReturnPath(
 		`${returnPath}#${CONTACT_SPAM_CHECK_ANCHOR}`,
 	),
@@ -76,8 +78,6 @@ const spamCheck = turnstile && {
 			}
 		: { href: privacyHref, label: t(locale, "footerPrivacy") },
 };
-
-const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 ---
 
 <section
@@ -94,7 +94,9 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 					"contact-form__banner",
 					status === "sent" && "contact-form__banner--sent",
 					status === "error" && "contact-form__banner--error",
-					(status === "invalid" || status === "unverified") &&
+					(status === "invalid" ||
+						status === "unverified" ||
+						status === "unconfirmed") &&
 						"contact-form__banner--invalid",
 				]}
 				role="status"
@@ -132,7 +134,7 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 				</a>
 			</p>
 		) : (
-				<form class="contact-form" method="post" action={CONTACT_API_PATH}>
+				<form class="contact-form" method="post" action={CONTACT_SUBMIT_PATH}>
 					<input type="hidden" name="locale" value={locale} />
 					<input type="hidden" name="return" value={returnPath} />
 					{
@@ -189,8 +191,11 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 									id="contact-topic"
 									name="topic"
 								>
-									{topicOptions.map(({ value, labelKey }) => (
-										<option value={value}>{t(locale, labelKey)}</option>
+									<option value="">{t(locale, "contactTopicEmpty")}</option>
+									{CONTACT_TOPICS.map((topic) => (
+										<option value={topic}>
+											{t(locale, CONTACT_TOPIC_UI_KEYS[topic])}
+										</option>
 									))}
 								</select>
 							</div>

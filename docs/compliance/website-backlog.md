@@ -65,7 +65,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Modulo contatti
 
-17b. **Enquiry form + EmDash system email via Email Sending + Turnstile** ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87), ADR-0013). Code path shipped: `/contact`, `POST /api/contact`, `cloudflareEmail` on Workers (`EMAIL` binding), honeypot, SESSION KV rate limit, Turnstile behind Consent Gate purpose `turnstile`. **Still open before relying on staging/prod:** onboard sending domain; set `CONTACT_SENDING_IDENTITY` (Worker secret + CI build var), `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`; replace seed `contact_email` placeholder; counsel-ready Art. 13 notice in `contact_privacy_notice` (seed has draft basis/retention for inventory G / go-live F-2).
+17b. **Enquiry form + EmDash system email via Email Sending + Turnstile** ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87), ADR-0013). Code path shipped: `/contact`, `plugins/contact-form`, `cloudflareEmail` on Workers (`EMAIL` binding), honeypot, rate limit (salted IP hash in D1), Turnstile behind Consent Gate purpose `turnstile`. **Still open before relying on staging/prod:** onboard sending domain; set the `CONTACT_SENDING_IDENTITY` build var; enter the Turnstile keys in the plugin settings; replace seed `contact_email` placeholder; counsel-ready Art. 13 notice in `contact_privacy_notice` (seed has draft basis/retention for inventory G / go-live F-2).
 
 ## Shortly after launch
 

@@ -33,8 +33,7 @@ function siteWorker(options: {
 				MEDIA: bindings.r2({ name: options.r2 }),
 				SESSION: bindings.kv({ id: options.kv }),
 				IMAGES: bindings.images(),
-				// CONTACT_SENDING_IDENTITY, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY: Worker secrets (see DEPLOY.md).
-				// EMAIL: EmDash cloudflareEmail + Modulo contatti (same binding).
+				// EMAIL: EmDash's cloudflareEmail provider, for system mail and Modulo contatti.
 				EMAIL: bindings.sendEmail(),
 				EMDASH_ROOMS: bindings.durableObject({
 					worker: options.worker,

@@ -121,20 +121,21 @@ npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret
 `cloudflare.config.ts` declares `sendEmail` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
 
 1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
-2. Create a Turnstile widget (Managed) for the site's hostnames in the Cloudflare dashboard, then set the verified sending identity and both Turnstile keys:
+2. Set the verified sending identity as the **build-time** env var `CONTACT_SENDING_IDENTITY` (public address, not a secret), so `cloudflareEmail({ from })` is registered in the Worker bundle — in CI, a GitHub Actions variable. Without it the build has no email provider: Settings → Email stays unconfigured and every enquiry fails.
+3. Create a Turnstile widget (Managed) in the Cloudflare dashboard, listing every hostname the site is served on (submissions from any other are refused).
 
-```sh
-npx cf workers secrets update CONTACT_SENDING_IDENTITY --mode staging --type secret_text
-npx cf workers secrets update TURNSTILE_SITE_KEY --mode staging --type secret_text
-npx cf workers secrets update TURNSTILE_SECRET_KEY --mode staging --type secret_text
-```
+Then, on each environment, after the first deploy and the admin setup (Part A step 8, below):
 
-3. Set the **same** sending identity as a **build-time** env var for CI/`astro build` (public address, not a secret) so `cloudflareEmail({ from })` is registered in the Worker bundle — e.g. GitHub Actions variable `CONTACT_SENDING_IDENTITY`. Without it, the CMS email plugin is omitted from the build and Settings → Email stays unconfigured.
-4. The site key is public, but it is stored as a secret so a deploy cannot drop it. It switches Turnstile on: without it the form has no spam check, and with it but no secret key every submission fails.
-5. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox in admin; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
-6. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+4. **Plugins → contact-form → Settings:** enter the Turnstile secret key and site key. The secret is stored encrypted, so it needs `EMDASH_ENCRYPTION_KEY` on the Worker (above). The site key switches Turnstile on: until it is set the form works without it, and with it but no secret every submission fails on purpose.
+5. **Settings → Cache → Refresh all pages**, now and after every change to these keys: saving plugin settings does not purge cached pages, which stay fresh for 5 minutes and are then served stale while revalidating for up to a day.
+6. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
+7. **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
 
-Local Node: CMS mail uses EmDash’s console provider; contact transport prints the would-be enquiry on the local console (no Cloudflare send). Turnstile is off locally; to try it, put both keys in `.env.local`, using Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). Workers must not log enquiry PII.
+If `CONTACT_SENDING_IDENTITY`, `TURNSTILE_SITE_KEY`, or `TURNSTILE_SECRET_KEY` were ever set as Worker secrets, they are unused and can be deleted by hand.
+
+**Enquiry not delivered?** Look for `[plugin:contact-form] enquiry not delivered: <cause>` in the Worker's logs, e.g. `send failed E_SENDER_DOMAIN_NOT_AVAILABLE`, `no email provider`, `inbox placeholder`, or `turnstile hostname-mismatch`. For a failed send, EmDash's `[email:deliver]` line has the provider's full error. `provider timeout, delivery unconfirmed` means the mail may still have arrived. `cloudflare.config.ts` does not enable Workers Logs, so past lines are not kept: open the Worker → **Logs** → **Live** and submit again. Rate-limited, invalid, and ordinary refused-token submissions are not logged.
+
+Local Node: EmDash’s console provider prints CMS mail and enquiries (no Cloudflare send). Every `npm run dev` restores the placeholder `contact_email`, so set another address in the admin before trying a submission. It also stores Cloudflare's always-pass Turnstile [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), so the consent step shows; this needs `EMDASH_ENCRYPTION_KEY`, and submitting needs internet access. Workers must not log enquiry PII.
 
 ### 8. Finish EmDash setup (you first)
 
@@ -194,7 +195,7 @@ Or: Repo → Settings → Secrets and variables → Actions → **New repository
 | `D1_DATABASE_ID` | `npx cf d1 list` → UUID for `spaghettiabc-staging` |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
 | `STAGING_URL` | Public origin of the staging Worker, no trailing slash (schema loop, see below) |
-| `CONTACT_SENDING_IDENTITY` | Verified Cloudflare Email Sending identity (public); same value as the Worker secret — registers `cloudflareEmail` at build |
+| `CONTACT_SENDING_IDENTITY` | Verified Cloudflare Email Sending identity (public) — registers `cloudflareEmail` at build |
 
 ```bash
 gh variable set CLOUDFLARE_ACCOUNT_ID --body '<account-id>' --repo <owner>/<repo>
