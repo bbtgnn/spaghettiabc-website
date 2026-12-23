@@ -5,8 +5,8 @@ How to send Modulo contatti enquiries and EmDash system mail, and how to move th
 ## Where things are (public DNS, 2026-12-23)
 
 - **Registration and DNS:** Register.it (`ns1.register.it`, `ns2.register.it`). DNSSEC is off. Registration expires 2027-03-09.
-- **Mail:** Google (`smtp.google.com`), with DKIM published.
-- **Current website:** `185.2.4.38`, apparently hosted at Register.it.
+- **Mail:** new mail goes to Google (`smtp.google.com`), with DKIM published. `flavia@` forwards to Flavia's Gmail account. Register.it still has an old `flavia@` mailbox; Flavia confirmed on 2026-12-23 that nothing in it is needed.
+- **Current website:** `185.2.4.38`, hosted at Register.it.
 - **New site:** the staging Worker on `workers.dev`.
 
 An enquiry is an email the site sends to an inbox, so two addresses are needed:
@@ -23,7 +23,7 @@ An enquiry is an email the site sends to an inbox, so two addresses are needed:
 | Credential | Google app password, stored encrypted by EmDash | None |
 | Recipients | Anyone, within Google's sending limits | Workers Free: only addresses verified in Cloudflare. Workers Paid: anyone, 3,000 a month included |
 
-A is the quick way to receive real enquiries now. B is the setup the code is built for, and fits once the DNS has moved. Any other domain already on Cloudflare also works as the sender for B, because it does not have to match the site's address.
+A is the quick way to receive real enquiries now. B is the setup the code is built for, and fits once the DNS has moved, which should wait for launch (see the warning in B). Any other domain already on Cloudflare also works as the sender for B, because it does not have to match the site's address.
 
 ## A. Send through Google (no DNS change)
 
@@ -36,11 +36,15 @@ SMTP sending gives up after 25 seconds (EmDash 1.8.0), and the visitor then sees
 
 ## B. Move the DNS to Cloudflare, then send from there
 
-Only the DNS moves: registration stays at Register.it, mail stays on Google, and visitors keep seeing the current website. Allow about an hour of work, then usually a few hours of waiting (Cloudflare says up to 24 hours for activation; some resolvers keep the old nameservers longer).
+> **Do not switch nameservers while the current website is still needed.** Register.it says that moving a domain to external DNS [deactivates and deletes](https://www.register.it/assistenza/cambiare-dns/) its services for that domain, including hosting and mailboxes. It does not say how soon. Do this at launch, when the new site replaces the old one, or get written confirmation from Register.it that the hosting stays.
+>
+> First back up the website (files and database). The old mailbox needs no backup.
+
+Registration stays at Register.it and mail stays on Google. Allow about an hour of work, then usually a few hours of waiting (Cloudflare says up to 24 hours for activation; some resolvers keep the old nameservers longer).
 
 ### 1. Copy every record from Register.it
 
-Screenshot or copy the whole DNS panel. This list came from guessing common names from outside, so it can be **incomplete**; the panel is the authority.
+In the control panel, open the domain, then **Dominio & DNS → Configurazione DNS**. Copy both **Modifica zone DNS** and **Gestione avanzata**, which has the TXT records. This list came from guessing common names from outside, so it can be **incomplete**; the panel is the authority.
 
 | Name | Type | Value |
 |---|---|---|
@@ -86,15 +90,15 @@ dig +short CNAME www.spaghettiabc.com @$NS
 2. Replace both Register.it nameservers with Cloudflare's two.
 3. Wait for Cloudflare to report the domain as **Active**.
 
-**Cancel nothing at Register.it:** the registration, and apparently the current website, are there.
+**Keep the registration at Register.it.**
 
 ### 5. Check
 
 - The current website opens with and without `www`.
-- Flavia receives a mail from outside and can send one back.
-- In Gmail, **Show original** on a mail from Flavia says DKIM: PASS.
+- A mail sent from outside to `flavia@` reaches Flavia's Gmail, and Flavia can reply.
+- If Flavia sends as `flavia@`: in Gmail, **Show original** on one of those mails says DKIM: PASS.
 
-If something fails, compare the records with your copy first and fix them in Cloudflare. Putting the Register.it nameservers back is the last resort, because it takes as long as the switch.
+If something fails, compare the records with your copy first and fix them in Cloudflare. Putting the Register.it nameservers back is the last resort: it takes as long as the switch, and may not bring back deleted hosting.
 
 ### 6. Turn on Cloudflare Email Sending
 
