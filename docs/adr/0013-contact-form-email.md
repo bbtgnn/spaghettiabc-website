@@ -1,10 +1,10 @@
 # Contact enquiries via Modulo contatti and Cloudflare Email Sending
 
-Visitors need a general enquiry path (press, partnership, formazione, other) distinct from Newsletter signup and Calendly Prenotazione ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)). We ship it as a bilingual public page with a server-posted form and email-only delivery — no submission store and no auto-reply in v1.
+Visitors need a general enquiry path (press, partnership, formazione, other) distinct from Newsletter signup and Calendly Prenotazione ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)). We ship it as a public page with a server-posted form and email-only delivery — no submission store and no auto-reply in v1. The site is English-only for now ([ADR 0016](0016-temporary-en-only-site.md)).
 
 **Decision:**
 
-- **Public surface:** Modulo contatti at `/contact` (EN) and `/it/contact` (IT), via a `pages` entry slug `contact`, named slug `CONTACT_PAGE_SLUG`, `contactPath()`, dedicated `contact.astro`, and a `src/surfaces/contact` module; page intro comes from the `pages` entry.
+- **Public surface:** Modulo contatti at `/contact`, via a `pages` entry slug `contact`, named slug `CONTACT_PAGE_SLUG`, `contactPath()`, dedicated `contact.astro`, and a `src/surfaces/contact` module; page intro comes from the `pages` entry.
 - **Delivery:** `POST /api/contact` on Workers uses the Cloudflare **Email Sending** `send_email` binding (`EMAIL`, shared with EmDash `cloudflareEmail` for system mail); success redirects with **303** to `/contact?status=…`. `contact_email` on Impostazioni sito is the form destination; footer identity uses the separate `legal_email` (Email / PEC). `CONTACT_SENDING_IDENTITY` is the verified sending identity Cloudflare may send as (Worker secret + build-time env for the CMS email plugin).
 - **Fields:** name, email, message; optional topic `press` | `formazione` | `partnership` | `other`. Privacy short notice editable in seed, with link to the privacy policy ([ADR-0012](0012-legal-pages.md)). Scheda Richiesta reuses the same form and `POST /api/contact`, attributes the enquiry with hidden experience slug/title, and omits topic — the Esperienza name is the subject.
 - **Spam:** honeypot + SESSION-KV rate limit + **Cloudflare Turnstile** behind the shared Consent Gate purpose `turnstile` ([ADR-0011](0011-consent-gate.md)). Turnstile site/secret keys from Worker env; when the secret is unset (local), verification is skipped. Mailto remains the no-JS escape hatch from the gate.
