@@ -34,7 +34,7 @@ Brand tokens live in `theme.css`: pomodoro `--accent` / `--title` on warm paper 
 
 ## Newsletter
 
-The form validates on the client and sends nothing. Add a consent checkbox together with a real provider.
+Sezione Newsletter is title, subtitle, and three follow cards. Each card has a CMS label and subtitle; Instagram and Newsletter also have CMS URLs (`newsletter_instagram_*`, `newsletter_substack_*`). The Blog href is `blogCatalogPath`. Illustrations live in `src/assets/illustrations/source/` (`icon-instagram`, `icon-newsletter`, `icon-blog`) and convert with `npm run assets:illustrations-webp`. A plain outbound Substack link needs no Consent Gate.
 
 ## Seed
 

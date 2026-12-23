@@ -1,0 +1,91 @@
+{
+	"id": "0021_add-homepage-newsletter-follow-cards",
+	"description": "addField homepage.newsletter_instagram_label; addField homepage.newsletter_instagram_url; addField homepage.newsletter_substack_label; addField homepage.newsletter_substack_url; addField homepage.newsletter_blog_label; reorderFields homepage",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_instagram_label",
+				"label": "Card Instagram",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_instagram_url",
+				"label": "URL Instagram",
+				"type": "url",
+				"translatable": false
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_substack_label",
+				"label": "Card Newsletter",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_substack_url",
+				"label": "URL Newsletter",
+				"type": "url",
+				"translatable": false
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_blog_label",
+				"label": "Card Blog",
+				"type": "string"
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "homepage",
+			"slugs": [
+				"form_heading_hero",
+				"hero_title",
+				"hero_subtitle",
+				"form_heading_tour",
+				"tour_title",
+				"tour_subtitle",
+				"featured_tours",
+				"tour_cta_label",
+				"form_heading_book",
+				"book_title",
+				"book_subtitle",
+				"featured_books",
+				"book_cta_label",
+				"form_heading_training",
+				"training_title",
+				"training_subtitle",
+				"training_cta_label",
+				"form_heading_dicono",
+				"dicono_title",
+				"dicono_subtitle",
+				"partner_logos",
+				"form_heading_newsletter",
+				"newsletter_title",
+				"newsletter_subtitle",
+				"newsletter_instagram_label",
+				"newsletter_instagram_url",
+				"newsletter_substack_label",
+				"newsletter_substack_url",
+				"newsletter_blog_label",
+				"newsletter_button_label",
+				"newsletter_email_placeholder"
+			]
+		}
+	]
+}

@@ -541,13 +541,45 @@
 					"type": "string"
 				},
 				{
-					"slug": "newsletter_button_label",
-					"label": "Testo pulsante",
+					"slug": "newsletter_instagram_label",
+					"label": "Card Instagram",
 					"type": "string"
 				},
 				{
-					"slug": "newsletter_email_placeholder",
-					"label": "Placeholder email",
+					"slug": "newsletter_instagram_subtitle",
+					"label": "Sottotitolo Instagram",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_instagram_url",
+					"label": "URL Instagram",
+					"type": "url",
+					"translatable": false
+				},
+				{
+					"slug": "newsletter_substack_label",
+					"label": "Card Newsletter",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_substack_subtitle",
+					"label": "Sottotitolo Newsletter",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_substack_url",
+					"label": "URL Newsletter",
+					"type": "url",
+					"translatable": false
+				},
+				{
+					"slug": "newsletter_blog_label",
+					"label": "Card Blog",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_blog_subtitle",
+					"label": "Sottotitolo Blog",
 					"type": "string"
 				}
 			]
@@ -2211,10 +2243,16 @@
 							}
 						}
 					],
-					"newsletter_title": "Newsletter",
-					"newsletter_subtitle": "Seasonal recipes, events, and news — straight from Flavia’s kitchen",
-					"newsletter_button_label": "Subscribe",
-					"newsletter_email_placeholder": "Your email",
+					"newsletter_title": "The story continues",
+					"newsletter_subtitle": "Follow my journey through food, culture and everyday life in Puglia",
+					"newsletter_instagram_label": "Instagram",
+					"newsletter_instagram_subtitle": "Kitchens, markets, and daily life",
+					"newsletter_instagram_url": "https://www.instagram.com/spaghettiabc/",
+					"newsletter_substack_label": "Newsletter",
+					"newsletter_substack_subtitle": "Seasonal recipes in your inbox",
+					"newsletter_substack_url": "https://spaghettiabc.substack.com/",
+					"newsletter_blog_label": "Blog",
+					"newsletter_blog_subtitle": "Stories from Puglia",
 					"featured_books": [
 						"$ref:international",
 						"$ref:special"

@@ -141,12 +141,12 @@ La pagina dettaglio di una voce Blog, composta con i blocchi editoriali.
 _Avoid_: post; pagina CMS `pages`
 
 **Newsletter**:
-Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.
+Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è la card Newsletter della Sezione Newsletter, con URL Substack editabile in admin; non è una landing dedicata né un form di iscrizione sul sito.
 _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
 
 **Sezione Newsletter**:
-Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione (per ora solo interfaccia, senza invio reale).
-_Avoid_: pagina newsletter, form contatti
+Blocco della homepage con titolo, sottotitolo e tre card (Instagram, Newsletter, Blog). Ogni card ha etichetta e sottotitolo CMS; gli URL Instagram/Newsletter sono campi CMS; la card Blog punta al Catalogo Blog.
+_Avoid_: pagina newsletter, form contatti, form iscrizione
 
 ## Schema migration loop
 

@@ -30,8 +30,14 @@ export type HomepageSource = {
 		| "partner_logos"
 		| "newsletter_title"
 		| "newsletter_subtitle"
-		| "newsletter_email_placeholder"
-		| "newsletter_button_label"
+		| "newsletter_instagram_label"
+		| "newsletter_instagram_subtitle"
+		| "newsletter_instagram_url"
+		| "newsletter_substack_label"
+		| "newsletter_substack_subtitle"
+		| "newsletter_substack_url"
+		| "newsletter_blog_label"
+		| "newsletter_blog_subtitle"
 	>;
 	edit: {
 		hero_title?: Record<string, unknown>;
@@ -50,8 +56,12 @@ export type HomepageSource = {
 		partner_logos?: Record<string, unknown>;
 		newsletter_title?: Record<string, unknown>;
 		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_email_placeholder?: Record<string, unknown>;
-		newsletter_button_label?: Record<string, unknown>;
+		newsletter_instagram_label?: Record<string, unknown>;
+		newsletter_instagram_subtitle?: Record<string, unknown>;
+		newsletter_substack_label?: Record<string, unknown>;
+		newsletter_substack_subtitle?: Record<string, unknown>;
+		newsletter_blog_label?: Record<string, unknown>;
+		newsletter_blog_subtitle?: Record<string, unknown>;
 	};
 };
 
@@ -121,14 +131,24 @@ export type HomepageDicono = {
 export type HomepageNewsletter = {
 	title?: string;
 	subtitle?: string;
-	emailPlaceholder?: string;
-	buttonLabel?: string;
+	instagramLabel?: string;
+	instagramSubtitle?: string;
+	instagramUrl?: string;
+	substackLabel?: string;
+	substackSubtitle?: string;
+	substackUrl?: string;
+	blogLabel?: string;
+	blogSubtitle?: string;
 	locale: Locale;
 	edit: {
 		newsletter_title?: Record<string, unknown>;
 		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_email_placeholder?: Record<string, unknown>;
-		newsletter_button_label?: Record<string, unknown>;
+		newsletter_instagram_label?: Record<string, unknown>;
+		newsletter_instagram_subtitle?: Record<string, unknown>;
+		newsletter_substack_label?: Record<string, unknown>;
+		newsletter_substack_subtitle?: Record<string, unknown>;
+		newsletter_blog_label?: Record<string, unknown>;
+		newsletter_blog_subtitle?: Record<string, unknown>;
 	};
 };
 
@@ -217,15 +237,24 @@ export function buildHomepage<TTour, TBook>(
 		newsletter: {
 			title: home.data.newsletter_title,
 			subtitle: home.data.newsletter_subtitle,
-			emailPlaceholder: home.data.newsletter_email_placeholder,
-			buttonLabel: home.data.newsletter_button_label,
+			instagramLabel: home.data.newsletter_instagram_label,
+			instagramSubtitle: home.data.newsletter_instagram_subtitle,
+			instagramUrl: home.data.newsletter_instagram_url,
+			substackLabel: home.data.newsletter_substack_label,
+			substackSubtitle: home.data.newsletter_substack_subtitle,
+			substackUrl: home.data.newsletter_substack_url,
+			blogLabel: home.data.newsletter_blog_label,
+			blogSubtitle: home.data.newsletter_blog_subtitle,
 			locale,
 			edit: {
 				newsletter_title: home.edit.newsletter_title,
 				newsletter_subtitle: home.edit.newsletter_subtitle,
-				newsletter_email_placeholder:
-					home.edit.newsletter_email_placeholder,
-				newsletter_button_label: home.edit.newsletter_button_label,
+				newsletter_instagram_label: home.edit.newsletter_instagram_label,
+				newsletter_instagram_subtitle: home.edit.newsletter_instagram_subtitle,
+				newsletter_substack_label: home.edit.newsletter_substack_label,
+				newsletter_substack_subtitle: home.edit.newsletter_substack_subtitle,
+				newsletter_blog_label: home.edit.newsletter_blog_label,
+				newsletter_blog_subtitle: home.edit.newsletter_blog_subtitle,
 			},
 		},
 	};

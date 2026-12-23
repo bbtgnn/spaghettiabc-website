@@ -31,8 +31,14 @@ export interface Homepage {
   form_heading_newsletter?: boolean;
   newsletter_title?: string;
   newsletter_subtitle?: string;
-  newsletter_button_label?: string;
-  newsletter_email_placeholder?: string;
+  newsletter_instagram_label?: string;
+  newsletter_instagram_subtitle?: string;
+  newsletter_instagram_url?: string;
+  newsletter_substack_label?: string;
+  newsletter_substack_subtitle?: string;
+  newsletter_substack_url?: string;
+  newsletter_blog_label?: string;
+  newsletter_blog_subtitle?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

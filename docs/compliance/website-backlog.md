@@ -11,7 +11,7 @@ This is not legal advice. Policy text and the legal judgement calls marked below
 - Calendly stays embedded behind a consent step, with a plain Calendly link as fallback (research Q12, option A).
 - No analytics, ads, or chat widgets on the site.
 - No DPO.
-- Newsletter provider will be Substack. The homepage form stays inert until it is wired with consent.
+- Newsletter provider will be Substack. The homepage card links out to the Substack URL; there is no on-site signup form.
 - Tour payment is **Stripe inside the Calendly embed** (not SumUp, not a separate external payment link). Privacy/cookie notices and Terms of booking must name Stripe as part of the booking path; the consent gate already covers Stripe because it loads with Calendly.
 - Book pages link out to Amazon through `buy_url`.
 
@@ -61,7 +61,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 
 ### Newsletter
 
-17. **Keep the form inert until Substack is wired.** When it is: an unticked consent checkbox, a link to the privacy policy, and Substack's double opt-in. A Substack embed is a third-party iframe and goes behind the consent gate; a plain link out to the Substack page needs no gate.
+17. **Homepage Newsletter card is a plain link out to Substack** (CMS URL). That needs no Consent Gate. A later Substack embed would be a third-party iframe and would go behind the gate.
 
 ## Shortly after launch
 
@@ -75,7 +75,7 @@ Each of these touches public URLs, schema shape, or hosting, so it needs a propo
 - ADR-0012 landed (D4–D5 legal page paths + `LEGAL_PAGE_SLUGS` / `legalPagePath`).
 - ADR-0011 landed (D1–D2 Consent Gate); ADR-0005 rewritten for post-consent Calendly; ADR-0008 (review storage and photos).
 - New ADRs still needed: D6 (EU jurisdiction).
-- `docs/site-structure.md`: rewrite the Newsletter section once Substack ships.
+- `docs/site-structure.md`: Newsletter section describes the outbound Substack card.
 - `DEPLOY.md`: jurisdiction, staging access, admin accounts, backups.
 
 ## Done means

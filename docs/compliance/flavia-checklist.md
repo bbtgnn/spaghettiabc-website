@@ -9,7 +9,7 @@ Flavia, come titolare di Spaghetti ABC sei responsabile per legge di come il sit
 - Il calendario delle prenotazioni resta nelle pagine dei tour, ma i visitatori devono prima cliccare per caricarlo. Chi non vuole i cookie di Calendly trova un semplice link per prenotare direttamente sul sito di Calendly.
 - Il sito non avrà strumenti di statistica, pubblicità o chat.
 - Non nominerai un Responsabile della protezione dei dati (RPD o DPO). Per un'attività di queste dimensioni è facoltativo.
-- La newsletter userà Substack. Il modulo di iscrizione resta disattivato finché non viene collegato correttamente.
+- La newsletter userà Substack. In homepage la card Newsletter porta al link Substack che imposti in admin; sul sito non c’è un modulo di iscrizione.
 - Il pagamento del tour passa da **Stripe dentro l'embed di Calendly** (non SumUp, non un link esterno separato).
 - Il sito può essere visitato anche da minori, ma i clienti sono adulti (18+) e non ci sono contenuti sensibili.
 

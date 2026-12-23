@@ -1,0 +1,72 @@
+{
+	"id": "0023_add-homepage-newsletter-card-subtitles",
+	"description": "addField homepage.newsletter_instagram_subtitle; addField homepage.newsletter_substack_subtitle; addField homepage.newsletter_blog_subtitle; reorderFields homepage",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_instagram_subtitle",
+				"label": "Sottotitolo Instagram",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_substack_subtitle",
+				"label": "Sottotitolo Newsletter",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "homepage",
+			"field": {
+				"slug": "newsletter_blog_subtitle",
+				"label": "Sottotitolo Blog",
+				"type": "string"
+			}
+		},
+		{
+			"op": "reorderFields",
+			"collection": "homepage",
+			"slugs": [
+				"form_heading_hero",
+				"hero_title",
+				"hero_subtitle",
+				"form_heading_tour",
+				"tour_title",
+				"tour_subtitle",
+				"featured_tours",
+				"tour_cta_label",
+				"form_heading_book",
+				"book_title",
+				"book_subtitle",
+				"featured_books",
+				"book_cta_label",
+				"form_heading_training",
+				"training_title",
+				"training_subtitle",
+				"training_cta_label",
+				"form_heading_dicono",
+				"dicono_title",
+				"dicono_subtitle",
+				"partner_logos",
+				"form_heading_newsletter",
+				"newsletter_title",
+				"newsletter_subtitle",
+				"newsletter_instagram_label",
+				"newsletter_instagram_subtitle",
+				"newsletter_instagram_url",
+				"newsletter_substack_label",
+				"newsletter_substack_subtitle",
+				"newsletter_substack_url",
+				"newsletter_blog_label",
+				"newsletter_blog_subtitle"
+			]
+		}
+	]
+}

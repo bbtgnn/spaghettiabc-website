@@ -1,0 +1,17 @@
+{
+	"id": "0022_remove-homepage-newsletter-form-fields",
+	"description": "removeField homepage.newsletter_button_label; removeField homepage.newsletter_email_placeholder",
+	"destructive": true,
+	"ops": [
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "newsletter_button_label"
+		},
+		{
+			"op": "removeField",
+			"collection": "homepage",
+			"field": "newsletter_email_placeholder"
+		}
+	]
+}

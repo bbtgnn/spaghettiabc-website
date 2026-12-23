@@ -42,9 +42,15 @@ describe("buildHomepage", () => {
 					training_title: "Training",
 					dicono_title: "They say",
 					partner_logos: logos,
-					newsletter_title: "Newsletter",
-					newsletter_email_placeholder: "you@example.com",
-					newsletter_button_label: "Join",
+					newsletter_title: "The story continues",
+					newsletter_instagram_label: "Instagram",
+					newsletter_instagram_subtitle: "Kitchens, markets, and daily life",
+					newsletter_instagram_url: "https://www.instagram.com/spaghettiabc/",
+					newsletter_substack_label: "Newsletter",
+					newsletter_substack_subtitle: "Seasonal recipes in your inbox",
+					newsletter_substack_url: "https://spaghettiabc.substack.com/",
+					newsletter_blog_label: "Blog",
+					newsletter_blog_subtitle: "Stories from Puglia",
 				},
 				{
 					hero_title: { "data-edit": "hero_title" },
@@ -79,7 +85,17 @@ describe("buildHomepage", () => {
 		assert.deepEqual(model.dicono.edit.partner_logos, {
 			"data-edit": "partner_logos",
 		});
-		assert.equal(model.newsletter.emailPlaceholder, "you@example.com");
+		assert.equal(model.newsletter.instagramLabel, "Instagram");
+		assert.equal(
+			model.newsletter.instagramSubtitle,
+			"Kitchens, markets, and daily life",
+		);
+		assert.equal(
+			model.newsletter.substackUrl,
+			"https://spaghettiabc.substack.com/",
+		);
+		assert.equal(model.newsletter.blogLabel, "Blog");
+		assert.equal(model.newsletter.blogSubtitle, "Stories from Puglia");
 		assert.equal(model.newsletter.locale, "en");
 	});
 
