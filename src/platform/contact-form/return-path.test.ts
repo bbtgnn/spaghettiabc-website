@@ -52,5 +52,9 @@ describe("contactRedirectUrl", () => {
 			contactRedirectUrl("//evil.test", "en", "sent"),
 			"/contact?status=sent",
 		);
+		assert.equal(
+			contactRedirectUrl("/.//evil.test", "en", "sent"),
+			"/contact?status=sent",
+		);
 	});
 });

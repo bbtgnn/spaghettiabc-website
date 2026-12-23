@@ -99,6 +99,19 @@ describe("safeConsentReturnPath", () => {
 		assert.equal(safeConsentReturnPath("/ok\nLocation: https://evil.test"), "/");
 	});
 
+	it("rejects paths that become protocol-relative once normalized", () => {
+		for (const raw of [
+			"/.//evil.test",
+			"/..//evil.test",
+			"/%2e//evil.test",
+			"/x/..//evil.test",
+			"/\t/evil.test",
+			"//[",
+		]) {
+			assert.equal(safeConsentReturnPath(raw), "/", JSON.stringify(raw));
+		}
+	});
+
 	it("uses custom fallback when raw is empty", () => {
 		assert.equal(safeConsentReturnPath(null, "/experiences"), "/experiences");
 		assert.equal(safeConsentReturnPath("  ", "/experiences"), "/experiences");

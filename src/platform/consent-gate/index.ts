@@ -70,9 +70,13 @@ export function grantConsentPurpose(
 	return encodeConsentGrants(grants);
 }
 
+const RETURN_PATH_ORIGIN = "https://return.invalid";
+
 /**
  * Same-origin relative return path for the consent POST.
- * Rejects protocol-relative and absolute URLs (open-redirect).
+ * Checks the parsed URL, not the raw string: browsers drop tabs and resolve dot
+ * segments, so `/\t/evil.test` and `/.//evil.test` only turn protocol-relative
+ * after normalization.
  */
 export function safeConsentReturnPath(
 	raw: string | null | undefined,
@@ -81,10 +85,12 @@ export function safeConsentReturnPath(
 	if (raw == null) return fallback;
 	const trimmed = raw.trim();
 	if (!trimmed.startsWith("/")) return fallback;
-	if (trimmed.startsWith("//")) return fallback;
-	if (trimmed.includes("://") || trimmed.includes("\\")) return fallback;
-	if (/[\r\n\0]/.test(trimmed)) return fallback;
-	return trimmed;
+	if (/[\u0000-\u001f\\]/.test(trimmed)) return fallback;
+	if (!URL.canParse(trimmed, RETURN_PATH_ORIGIN)) return fallback;
+	const url = new URL(trimmed, RETURN_PATH_ORIGIN);
+	if (url.origin !== RETURN_PATH_ORIGIN) return fallback;
+	if (url.pathname.startsWith("//")) return fallback;
+	return `${url.pathname}${url.search}${url.hash}`;
 }
 
 export type ConsentCookieOptions = {
