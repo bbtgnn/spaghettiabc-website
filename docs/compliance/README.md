@@ -4,7 +4,7 @@ Privacy, cookie and consumer-law work for launch. **Not legal advice.**
 
 [`drafts/`](drafts/) holds the provisional texts for the legal pages, and [short texts](drafts/site-copy.md) for the site and Calendly. Sources and legal reasoning: [`../research/gdpr-privacy-cookie-compliance.md`](../research/gdpr-privacy-cookie-compliance.md).
 
-**Not in this repo, which is public:** the launch checklist, the questions for the lawyer, and the internal privacy documents. They live in the shared drive; ask Giovanni for access. [#82](https://github.com/spaghettiabc/website/issues/82) stays open until launch.
+**Not in this repo, which is public:** the launch checklist, the questions for the lawyer, and the internal privacy documents. They live in the shared drive; ask Giovanni for access.
 
 ## Rules for code
 
