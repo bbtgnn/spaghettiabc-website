@@ -9,6 +9,7 @@ import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
 import { readConsentGrant } from "../../platform/consent-gate/index.ts";
 import { t } from "../../platform/i18n/utils";
 import { TURNSTILE_CONSENT_PURPOSE } from "./index.ts";
+import SubmitButton from "./submit-button.astro";
 
 interface Props {
 	locale: string;
@@ -64,9 +65,7 @@ const {
 		src="https://challenges.cloudflare.com/turnstile/v0/api.js"
 		async></script>
 </ConsentGate>
-<button class="btn btn-primary" type="submit" disabled={!consented}>
-	<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
-</button>
+<SubmitButton locale={locale} disabled={!consented} />
 
 <style>
 	/* Reserve the widget's height: growing on load would scroll it under the header. */

@@ -1,0 +1,47 @@
+---
+import { t } from "../../platform/i18n/utils";
+
+interface Props {
+	locale: string;
+	disabled?: boolean;
+}
+
+const { locale, disabled = false } = Astro.props;
+---
+
+{/* autocomplete="off": Firefox would otherwise keep the button disabled after a reload. */}
+<button
+	class="btn btn-primary contact-submit"
+	type="submit"
+	disabled={disabled}
+	autocomplete="off"
+	data-contact-submit
+>
+	<span class="btn__label contact-submit__idle">
+		{t(locale, "contactSubmitLabel")}
+	</span>
+	<span class="contact-submit__sending">
+		<span class="spinner" aria-hidden="true"></span>
+		<span class="btn__label">{t(locale, "contactSendingLabel")}</span>
+	</span>
+</button>
+
+<style>
+	.contact-submit__sending {
+		--spinner-size: 1em;
+		--spinner-track: color-mix(in oklab, currentColor 30%, transparent);
+		--spinner-head: currentColor;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+	}
+
+	.contact-submit[aria-busy="true"] .contact-submit__idle {
+		display: none;
+	}
+
+	.contact-submit[aria-busy="true"] .contact-submit__sending {
+		display: flex;
+	}
+</style>

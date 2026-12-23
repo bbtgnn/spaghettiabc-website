@@ -129,7 +129,7 @@ Then, on each environment, after the first deploy and the admin setup (Part A st
 4. **Plugins → contact-form → Settings:** enter Flavia’s enquiry inbox, the Turnstile secret key, and the site key. Without the inbox every enquiry fails. The secret is stored encrypted, so it needs `EMDASH_ENCRYPTION_KEY` on the Worker (above). The site key switches Turnstile on: until it is set the form works without it, and with it but no secret every submission fails on purpose.
 5. **Settings → Cache → Refresh all pages**, now and after every change to these settings: saving plugin settings does not purge cached pages, which stay fresh for 5 minutes and are then served stale while revalidating for up to a day.
 6. Check **Impostazioni sito → Email / PEC** (`legal_email`), the public address in the footer.
-7. **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+7. **Settings → Email** should show Cloudflare Email Sending; use **Send test email**. After choosing another provider there, SMTP included, re-run the **Deploy** workflow: EmDash switches only the Worker instance that saved it, so the others keep the old choice (or `no email provider`) until they restart, even when the test email arrives.
 
 If `CONTACT_SENDING_IDENTITY`, `TURNSTILE_SITE_KEY`, or `TURNSTILE_SECRET_KEY` were ever set as Worker secrets, they are unused and can be deleted by hand.
 

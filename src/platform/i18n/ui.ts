@@ -105,6 +105,7 @@ export const ui = {
 		contactMessageLabel: "Message",
 		contactMessagePlaceholder: "Write your message…",
 		contactSubmitLabel: "Send message",
+		contactSendingLabel: "Sending…",
 		contactHoneypotLabel: "Leave this field blank",
 		contactStatusSent: "Thanks — your message was sent.",
 		contactStatusError:
@@ -233,6 +234,7 @@ export const ui = {
 		contactMessageLabel: "Messaggio",
 		contactMessagePlaceholder: "Scrivi il tuo messaggio…",
 		contactSubmitLabel: "Invia messaggio",
+		contactSendingLabel: "Invio in corso…",
 		contactHoneypotLabel: "Lascia vuoto questo campo",
 		contactStatusSent: "Grazie — il messaggio è stato inviato.",
 		contactStatusError:

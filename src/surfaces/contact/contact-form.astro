@@ -29,6 +29,7 @@ import {
 	type ContactStatusTone,
 } from "./index.ts";
 import SpamCheck from "./spam-check.astro";
+import SubmitButton from "./submit-button.astro";
 
 interface Props {
 	locale: string;
@@ -249,9 +250,7 @@ const spamCheck = turnstileSiteKey && {
 								</SpamCheck>
 							</div>
 						) : (
-							<button class="btn btn-primary" type="submit">
-								<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
-							</button>
+							<SubmitButton locale={locale} />
 						)
 					}
 				</form>
@@ -271,11 +270,13 @@ const spamCheck = turnstileSiteKey && {
 
 <script>
 	import { initContactDraft } from "./draft.ts";
+	import { initSendingState } from "./sending.ts";
 
 	for (const section of document.querySelectorAll<HTMLElement>(
 		"[data-contact-form]",
 	)) {
 		initContactDraft(section);
+		initSendingState(section);
 	}
 </script>
 
