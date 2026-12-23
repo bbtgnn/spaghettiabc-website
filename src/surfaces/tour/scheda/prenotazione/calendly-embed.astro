@@ -59,12 +59,12 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 ---
 
 <!--
-  Progressive enhancement host (#24) behind Consent Gate (backlog §6–§7 / D1–D2):
+  Progressive enhancement host (#24) behind Consent Gate (ADR-0011):
   Loaded as a server island from prenotazione-embed.astro so the Scheda shell
   can be route-cached without baking grant state into the shared HTML.
   - No consent: shared placeholder + POST form + plain Calendly link.
   - With consent: SSR iframe; calendly-embed.ts may swap to initInlineWidget.
-  - No-JS: parent nests this component with consented={false} as fallback (D2).
+  - No-JS: parent nests this component with consented={false} as fallback.
 -->
 <ConsentGate
 	consented={consented}

@@ -4,7 +4,7 @@
 **Scope:** public marketing site (Tour / Libro / Formazione), EN default + `/it/**`, Astro + EmDash, Cloudflare Workers + D1 + R2 in staging/prod  
 **Dates:** Round 1 — 2026-12-01; **Round 2 — 2026-12-01** (verified inventory + primary-source deepening)  
 **Audience:** Giovanni (tech), Flavia (controller / content), counsel if engaged  
-**Action lists:** [`docs/compliance/website-backlog.md`](../compliance/website-backlog.md) (pages, code, infrastructure) and [`docs/compliance/flavia-checklist.md`](../compliance/flavia-checklist.md) (checks, documents, questions). Those supersede §12–§13 as the working plan.  
+**Action list:** the launch checklist in the shared drive ([`docs/compliance/README.md`](../compliance/README.md)). It supersedes §12–§13 as the working plan.  
 
 ---
 
