@@ -7,7 +7,6 @@ import {
 	localePath,
 	resolveLocale,
 } from "../../platform/i18n/utils";
-import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load";
 import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -17,16 +16,8 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const impostazioniPromise = loadImpostazioniSito(locale);
 const chromeFramePromise = loadSiteChromeFrame(locale, {
 	localizePath: localePath,
-	loadSiteGlobals: async () => {
-		const result = await impostazioniPromise;
-		return {
-			data: result.entry?.data ?? null,
-			cacheHint: result.cacheHint,
-		};
-	},
 });
 const { entry: tour, cacheHint } = await getEmDashEntryWithFallback(
 	"tours",
@@ -38,10 +29,7 @@ if (!tour) {
 	return Astro.rewrite("/404");
 }
 
-const [{ entry: siteGlobals }, chromeFrame] = await Promise.all([
-	impostazioniPromise,
-	chromeFramePromise,
-]);
+const chromeFrame = await chromeFramePromise;
 
 if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
@@ -63,5 +51,5 @@ const seo = getSeoMeta(tour, {
 	chromeFrame={chromeFrame}
 	content={{ collection: "tours", id: tour.data.id, slug }}
 >
-	<SchedaTour tour={tour} globals={siteGlobals} />
+	<SchedaTour tour={tour} globals={chromeFrame.impostazioniSito} />
 </Base>

@@ -7,28 +7,16 @@ import {
 } from "../surfaces/contact/index.ts";
 import { localePath, resolveLocale } from "../platform/i18n/utils";
 import { contactPath } from "../platform/public-routes";
-import { loadImpostazioniSito } from "../platform/impostazioni-sito/load";
 import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
 
 const locale = resolveLocale(Astro.currentLocale);
-const impostazioniPromise = loadImpostazioniSito(locale);
-const chromeFramePromise = loadSiteChromeFrame(locale, {
+const chromeFrame = await loadSiteChromeFrame(locale, {
 	localizePath: localePath,
-	loadSiteGlobals: async () => {
-		const result = await impostazioniPromise;
-		return {
-			data: result.entry?.data ?? null,
-			cacheHint: result.cacheHint,
-		};
-	},
 });
-const [{ entry: siteGlobals }, chromeFrame] = await Promise.all([
-	impostazioniPromise,
-	chromeFramePromise,
-]);
+const { impostazioniSito } = chromeFrame;
 
 const path = localePath(locale, contactPath());
-const intro = buildContactIntro(siteGlobals, locale);
+const intro = buildContactIntro(impostazioniSito, locale);
 ---
 
 <Base
@@ -41,6 +29,6 @@ const intro = buildContactIntro(siteGlobals, locale);
 		locale={locale}
 		returnPath={path}
 		intro={intro}
-		formSettings={buildContactFormSettings(siteGlobals)}
+		formSettings={buildContactFormSettings(impostazioniSito)}
 	/>
 </Base>

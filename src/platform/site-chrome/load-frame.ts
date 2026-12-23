@@ -8,9 +8,11 @@ import type { Locale } from "../i18n/ui.ts";
 import {
 	resolveTourCtaCard,
 	type TourCtaCard,
-	type TourCtaSource,
 } from "../impostazioni-sito/tour-cta.ts";
-import { loadImpostazioniSito } from "../impostazioni-sito/load.ts";
+import {
+	loadImpostazioniSito,
+	type ImpostazioniSitoResult,
+} from "../impostazioni-sito/load.ts";
 import {
 	resolveStarterSiteIdentity,
 	type SiteIdentity,
@@ -37,6 +39,8 @@ export type SiteChromeFrame = {
 	business: SiteChromeBusiness;
 	/** Tailored-experience CTA from Impostazioni sito; omit when title empty. */
 	tourCta?: TourCtaCard;
+	/** The loaded entry, so pages that need more of it do not fetch it again. */
+	impostazioniSito: ImpostazioniSitoResult["entry"];
 	cacheHints: CacheHint[];
 };
 
@@ -59,14 +63,9 @@ export type SiteGlobalsBusinessSource = {
 	legal_email?: string | null;
 };
 
-export type SiteGlobalsFrameSource = SiteGlobalsBusinessSource &
-	TourCtaSource["data"];
-
-export type LoadSiteGlobals = (locale: Locale) => Promise<{
-	data?: SiteGlobalsFrameSource | null;
-	edit?: TourCtaSource["edit"];
-	cacheHint: CacheHint;
-}>;
+export type LoadImpostazioniSito = (
+	locale: Locale,
+) => Promise<Pick<ImpostazioniSitoResult, "entry" | "cacheHint">>;
 
 export type LocalizePath = (locale: Locale, path?: string) => string;
 
@@ -76,7 +75,7 @@ export type LoadSiteChromeFrameOptions = {
 	loadSettings?: LoadSettings;
 	loadMenu?: LoadPrimaryMenu;
 	loadFooterMenu?: LoadFooterMenu;
-	loadSiteGlobals?: LoadSiteGlobals;
+	loadImpostazioniSito?: LoadImpostazioniSito;
 };
 
 async function defaultLoadSettings(): Promise<{
@@ -103,19 +102,6 @@ const defaultLoadMenu: LoadPrimaryMenu = (locale) =>
 
 const defaultLoadFooterMenu: LoadFooterMenu = (locale) =>
 	loadMenuBySlug("footer", locale);
-
-async function defaultLoadSiteGlobals(locale: Locale): Promise<{
-	data?: SiteGlobalsFrameSource | null;
-	edit?: TourCtaSource["edit"];
-	cacheHint: CacheHint;
-}> {
-	const result = await loadImpostazioniSito(locale);
-	return {
-		data: result.entry?.data ?? null,
-		edit: result.entry?.edit,
-		cacheHint: result.cacheHint,
-	};
-}
 
 function trimOrNull(value: string | null | undefined): string | null {
 	if (typeof value !== "string") return null;
@@ -160,15 +146,15 @@ export async function loadSiteChromeFrame(
 	const loadSettings = options.loadSettings ?? defaultLoadSettings;
 	const loadMenu = options.loadMenu ?? defaultLoadMenu;
 	const loadFooterMenu = options.loadFooterMenu ?? defaultLoadFooterMenu;
-	const loadSiteGlobals = options.loadSiteGlobals ?? defaultLoadSiteGlobals;
+	const loadImpostazioni = options.loadImpostazioniSito ?? loadImpostazioniSito;
 	const { localizePath } = options;
 
-	const [settingsResult, menuResult, footerMenuResult, globalsResult] =
+	const [settingsResult, menuResult, footerMenuResult, impostazioniResult] =
 		await Promise.all([
 			loadSettings(),
 			loadMenu(locale),
 			loadFooterMenu(locale),
-			loadSiteGlobals(locale),
+			loadImpostazioni(locale),
 		]);
 
 	const identity = resolveStarterSiteIdentity(settingsResult.data ?? undefined);
@@ -179,23 +165,20 @@ export async function loadSiteChromeFrame(
 		localizeNavItem(item, locale, localizePath),
 	);
 
-	const tourCta = resolveTourCtaCard(
-		globalsResult.data
-			? { data: globalsResult.data, edit: globalsResult.edit }
-			: null,
-	);
+	const { entry: impostazioniSito } = impostazioniResult;
 
 	return {
 		identity,
 		navItems,
 		footerItems,
-		business: resolveSiteChromeBusiness(globalsResult.data),
-		tourCta,
+		business: resolveSiteChromeBusiness(impostazioniSito?.data),
+		tourCta: resolveTourCtaCard(impostazioniSito),
+		impostazioniSito,
 		cacheHints: [
 			settingsResult.cacheHint,
 			menuResult.cacheHint,
 			footerMenuResult.cacheHint,
-			globalsResult.cacheHint,
+			impostazioniResult.cacheHint,
 		],
 	};
 }
