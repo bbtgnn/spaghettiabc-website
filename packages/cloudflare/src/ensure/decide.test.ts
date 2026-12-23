@@ -6,6 +6,7 @@ import { siteRoot } from "../site-root.ts";
 import {
 	createFakeEnsureClient,
 	createFetchEnsureClient,
+	isTaggingResourceNotFound,
 	TAGGING_RESOURCE_TYPE,
 	taggingApiResourceType,
 } from "./client.ts";
@@ -217,11 +218,13 @@ describe("cf:ensure run with fake client (seam 2)", () => {
 		assert.equal(taggingApiResourceType("kv"), "kv_namespace");
 
 		const bodies: unknown[] = [];
+		const headers: Array<Record<string, string>> = [];
 		const client = createFetchEnsureClient({
 			accountId: "acct",
 			apiToken: "tok",
 			fetch: async (_url, init) => {
 				bodies.push(JSON.parse(String(init?.body)));
+				headers.push({ ...(init?.headers as Record<string, string>) });
 				return new Response(JSON.stringify({ success: true, result: null }), {
 					status: 200,
 					headers: { "Content-Type": "application/json" },
@@ -235,6 +238,73 @@ describe("cf:ensure run with fake client (seam 2)", () => {
 			bodies.map((b) => (b as { resource_type: string }).resource_type),
 			["d1_database", "r2_bucket", "kv_namespace"],
 		);
+		assert.equal(headers[0]?.["cf-r2-jurisdiction"], undefined);
+		assert.equal(headers[1]?.["cf-r2-jurisdiction"], "eu");
+		assert.equal(headers[2]?.["cf-r2-jurisdiction"], undefined);
+		assert.equal(
+			isTaggingResourceNotFound(
+				new Error(
+					"Cloudflare API /accounts/acct/tags: Resource not found (r2_bucket spaghettiabc-staging-media)",
+				),
+			),
+			true,
+		);
+	});
+
+	it("create writes IDs even when EU R2 tagging returns Resource not found", async () => {
+		const client = createFakeEnsureClient({
+			resources: {
+				d1: {
+					id: "db-eu",
+					name: "spaghettiabc-staging",
+					jurisdiction: "eu",
+				},
+				kv: {
+					id: "kv-eu",
+					name: "spaghettiabc-staging-session",
+					jurisdiction: "eu",
+				},
+				r2: {
+					id: "spaghettiabc-staging-media",
+					name: "spaghettiabc-staging-media",
+					jurisdiction: "eu",
+				},
+			},
+			failTags: (kind) =>
+				kind === "r2"
+					? new Error(
+							"Cloudflare API /accounts/acct/tags: Resource not found (r2_bucket spaghettiabc-staging-media)",
+						)
+					: undefined,
+		});
+		const written: unknown[] = [];
+		const result = await runEnsure("staging", "create", {
+			client,
+			writeIds: async (env, ids) => {
+				written.push({ env, ids });
+			},
+			committedIds: {
+				d1: "old-d1",
+				kv: "old-kv",
+				r2: "spaghettiabc-staging-media",
+			},
+		});
+		assert.equal(result.ok, true);
+		assert.equal(result.exitCode, 0);
+		assert.equal(written.length, 1);
+		assert.deepEqual(written[0], {
+			env: "staging",
+			ids: {
+				d1: "db-eu",
+				kv: "kv-eu",
+				r2: "spaghettiabc-staging-media",
+			},
+		});
+		assert.deepEqual(
+			client.tagged.map((t) => t.type).sort(),
+			["d1_database", "kv_namespace"],
+		);
+		assert.match(result.messages.join("\n"), /r2 tags skipped/i);
 	});
 
 	it("create hard-fails on non-EU without creating anything else after", async () => {
@@ -255,6 +325,44 @@ describe("cf:ensure run with fake client (seam 2)", () => {
 		assert.equal(result.exitCode, 1);
 		assert.match(result.messages.join("\n"), /jurisdiction/i);
 		assert.equal(client.created.length, 0);
+	});
+
+	it("check logs ok lines when remote resources match committed IDs", async () => {
+		const client = createFakeEnsureClient({
+			resources: {
+				d1: {
+					id: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
+					name: "spaghettiabc-staging",
+					jurisdiction: "eu",
+				},
+				kv: {
+					id: "873d0e1d00284e1db3df4c0d9114e3ad",
+					name: "spaghettiabc-staging-session",
+					jurisdiction: "eu",
+				},
+				r2: {
+					id: "spaghettiabc-staging-media",
+					name: "spaghettiabc-staging-media",
+					jurisdiction: "eu",
+				},
+			},
+		});
+		const logged: string[] = [];
+		const result = await runEnsure("staging", "check", {
+			client,
+			committedIds: {
+				d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
+				kv: "873d0e1d00284e1db3df4c0d9114e3ad",
+				r2: "spaghettiabc-staging-media",
+			},
+			log: (line) => logged.push(line),
+		});
+		assert.equal(result.ok, true);
+		assert.deepEqual(logged, [
+			'd1 "spaghettiabc-staging" ok',
+			'kv "spaghettiabc-staging-session" ok',
+			'r2 "spaghettiabc-staging-media" ok',
+		]);
 	});
 
 	it("check fails when remote ID mismatches committed file", async () => {

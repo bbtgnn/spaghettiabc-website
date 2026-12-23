@@ -33,7 +33,11 @@ export type EnsureApiClient = {
 	createKv(name: string, jurisdiction: string): Promise<{ id: string }>;
 	findR2(name: string): Promise<RemoteResource>;
 	createR2(name: string, jurisdiction: string): Promise<{ id: string }>;
-	/** Apply tags; resource_id for R2 is the bucket name. */
+	/**
+	 * Apply tags; resource_id for R2 is the bucket name.
+	 * Tagging HeadBucket currently looks in the default jurisdiction, so EU
+	 * buckets can 404 even when this request sends cf-r2-jurisdiction.
+	 */
 	putTags(
 		kind: ResourceKind,
 		resourceId: string,
@@ -77,7 +81,7 @@ async function cfFetch<T>(
 	return body.result;
 }
 
-/** Live fetch adapter for D1/KV/R2 + Resource Tagging (R2 needs cf-r2-jurisdiction). */
+/** Live fetch adapter for D1/KV/R2 + Resource Tagging. */
 export function createFetchEnsureClient(options: LiveClientOptions): EnsureApiClient {
 	const fetchImpl = options.fetch ?? fetch;
 	const apiBase = options.apiBase ?? "https://api.cloudflare.com/client/v4";
@@ -181,20 +185,35 @@ export function createFetchEnsureClient(options: LiveClientOptions): EnsureApiCl
 		},
 
 		async putTags(kind, resourceId, tags) {
-			await cfFetch(fetchImpl, apiBase, apiToken, `/accounts/${accountId}/tags`, {
-				method: "PUT",
-				body: JSON.stringify({
-					resource_type: taggingApiResourceType(kind),
-					resource_id: resourceId,
-					tags,
-				}),
-			});
+			try {
+				await cfFetch(fetchImpl, apiBase, apiToken, `/accounts/${accountId}/tags`, {
+					method: "PUT",
+					headers:
+						kind === "r2" ? { "cf-r2-jurisdiction": JURISDICTION } : undefined,
+					body: JSON.stringify({
+						resource_type: taggingApiResourceType(kind),
+						resource_id: resourceId,
+						tags,
+					}),
+				});
+			} catch (error) {
+				const detail = error instanceof Error ? error.message : String(error);
+				throw new Error(
+					`${detail} (${taggingApiResourceType(kind)} ${resourceId})`,
+				);
+			}
 		},
 
 		async getEncryptionKeyState() {
 			return "unknown";
 		},
 	};
+}
+
+/** Tagging reports a missing default-jurisdiction R2 bucket as Resource not found. */
+export function isTaggingResourceNotFound(error: unknown): boolean {
+	const message = error instanceof Error ? error.message : String(error);
+	return /Resource not found/i.test(message);
 }
 
 export type ResourceLookup = Record<ResourceKind, RemoteResource>;
@@ -204,6 +223,7 @@ export function createFakeEnsureClient(options: {
 	resources: Partial<Record<ResourceKind, RemoteResource>>;
 	onCreate?: (kind: ResourceKind, name: string) => { id: string };
 	tags?: Array<{ type: string; id: string; tags: Record<string, string> }>;
+	failTags?: (kind: ResourceKind) => Error | undefined;
 }): EnsureApiClient & {
 	created: ResourceKind[];
 	tagged: Array<{ type: string; id: string; tags: Record<string, string> }>;
@@ -239,6 +259,8 @@ export function createFakeEnsureClient(options: {
 			store.r2 && store.r2.name === name ? store.r2 : null,
 		createR2: async (name) => create("r2", name),
 		putTags: async (kind, resourceId, tags) => {
+			const failure = options.failTags?.(kind);
+			if (failure) throw failure;
 			tagged.push({
 				type: taggingApiResourceType(kind),
 				id: resourceId,

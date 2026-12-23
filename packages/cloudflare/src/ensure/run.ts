@@ -5,7 +5,10 @@
 import { resolveIds, resourceNames, resourceTags } from "../resources.ts";
 import { JURISDICTION } from "../site.ts";
 import type { CfEnv, EnvResourceIds } from "../types.ts";
-import type { EnsureApiClient } from "./client.ts";
+import {
+	isTaggingResourceNotFound,
+	type EnsureApiClient,
+} from "./client.ts";
 import {
 	decideCheck,
 	decideCreate,
@@ -84,6 +87,7 @@ export async function runEnsure(
 			}
 			messages.push(`${kind} "${name}" ok`);
 		}
+		for (const line of messages) log(line);
 		return { ok: true, exitCode: 0, messages };
 	}
 
@@ -115,18 +119,30 @@ export async function runEnsure(
 			if (kind === "kv") nextIds.kv = created.id;
 			if (kind === "r2") nextIds.r2 = created.id;
 		}
-
-		const id =
-			kind === "d1" ? nextIds.d1 : kind === "kv" ? nextIds.kv : nextIds.r2;
-		if (id) {
-			await deps.client.putTags(kind, id, tags);
-			messages.push(`${kind} tags applied`);
-		}
 	}
 
 	if (deps.writeIds) {
 		await deps.writeIds(env, nextIds);
 		messages.push(`wrote ${env} block to cloudflare.ids.ts`);
+	}
+
+	for (const { kind } of kinds) {
+		const id =
+			kind === "d1" ? nextIds.d1 : kind === "kv" ? nextIds.kv : nextIds.r2;
+		if (!id) continue;
+		try {
+			await deps.client.putTags(kind, id, tags);
+			messages.push(`${kind} tags applied`);
+		} catch (error) {
+			// Tagging HeadBucket still looks in the default R2 jurisdiction.
+			if (kind === "r2" && isTaggingResourceNotFound(error)) {
+				messages.push(
+					`r2 tags skipped: Resource Tagging cannot see EU bucket "${names.r2}" (Resource not found). IDs are written; tag the bucket in the dashboard if you need the labels.`,
+				);
+				continue;
+			}
+			throw error;
+		}
 	}
 
 	const workerName = names.worker;

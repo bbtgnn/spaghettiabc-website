@@ -38,7 +38,7 @@ Bindings stay `DB`, `MEDIA`, `SESSION`, `IMAGES`, `EMDASH_ROOMS` in both modes.
 ### 1. Account ready
 
 1. Sign in to the **spaghettiabc** account; enable R2; pick the `workers.dev` subdomain.
-2. Install deps; set `CLOUDFLARE_ACCOUNT_ID` and a token with Workers / D1 / R2 / KV edit (and Account Settings read).
+2. Install deps; set `CLOUDFLARE_ACCOUNT_ID` and a token with Workers / D1 / R2 / KV edit, Account Settings read, and Account Tag Write.
 
 ```bash
 npm ci
@@ -65,6 +65,8 @@ npm run cf:ensure -- staging --check    # should exit 0
 ```
 
 Create mode: look up by name → create missing with `eu` → hard-error if present but not EU → write that env’s IDs → apply tags → print what is still manual (GitHub vars, wizard URL). A second create run reports already present and exits 0.
+
+Resource Tagging checks R2 with HeadBucket in the default jurisdiction, so an EU bucket can return Resource not found even though `cf:ensure` already found it. D1 and KV tags still fail closed. If R2 tagging misses that way, ensure writes IDs, prints that R2 tags were skipped, and exits 0.
 
 Resource names and tags: `cloudflare.names.ts`. Do not invent IDs by hand.
 
@@ -119,6 +121,7 @@ Collections/fields are deployed by the schema loop, see [Schema changes](#schema
 - Account → **Workers R2 Storage**: Edit  
 - Account → **Workers KV Storage**: Edit  
 - Account → **Account Settings**: Read  
+- Account → **Tag Write**: Edit  ← required for `cf:ensure` create (tags D1/KV; EU R2 tags are best-effort)  
 
 **Account resources:** Include → the spaghettiabc account.  
 **Zone resources:** If the UI asks, **Include → All zones** (staging uses `workers.dev`).
