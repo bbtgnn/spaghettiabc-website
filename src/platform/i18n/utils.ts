@@ -20,7 +20,8 @@ import {
 	ui,
 } from "./ui";
 
-const LOCALE_PREFIX = new RegExp(`^/(${locales.join("|")})(?=/|$)`, "i");
+// Strip historical /en and /it prefixes even while only EN is active (ADR 0016).
+const LOCALE_PREFIX = /^\/(en|it)(?=\/|$)/i;
 
 /** Decision content fallback order when a locale row is missing. */
 export const CONTENT_FALLBACK_LOCALES: readonly Locale[] = ["en", "it"];

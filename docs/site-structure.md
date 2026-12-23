@@ -4,7 +4,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Map
 
-- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo). `src/pages/it/**` is generated. Routes stay thin: fetch, SEO, compose surfaces only.
+- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo). Prefixed locale folders are generated when those locales are active. Routes stay thin: fetch, SEO, compose surfaces only.
 - **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), back link (`back-link/`), catalog pager (`catalog-pager/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
@@ -21,10 +21,12 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Locales
 
+The site is English-only for now ([ADR 0016](adr/0016-temporary-en-only-site.md)). Field `translatable` flags stay so Italian can return without a schema rewrite.
+
 - Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `trainingPath`, `legalPagePath`, …).
-- Pages pass `content` to `Base`, so the language switcher can find the paired entry.
+- Pages pass `content` to `Base`, so the language switcher can find the paired entry when more than one locale is active.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage` or Impostazioni sito (`site_globals`). The tagline is also the footer brand blurb.
-- The `primary` and `footer` menus each exist once per locale; add a new item to both locales of the same menu. Footer Legal links are hardcoded from `LEGAL_PAGE_SLUGS` (not menu items).
+- The `primary` and `footer` menus each exist once per active locale. Footer Legal links are hardcoded from `LEGAL_PAGE_SLUGS` (not menu items).
 
 ## Design
 

@@ -42,28 +42,31 @@ const langFlagSrc: Record<Locale, string> = {
 	it: "/flags/it.svg",
 };
 
-const langLinks = await Promise.all(
-	locales.map(async (code) => ({
-		code,
-		href: await localeSwitchHref({
-			currentLocale: locale,
-			targetLocale: code,
-			currentPath,
-			content,
-			lookupTranslations: async (collection, id) => {
-				const { translations, error } = await getTranslations(
-					collection,
-					id,
-				);
-				return { translations, error };
-			},
-			toLocaleHref: localePath,
-		}),
-		label: t(locale, code === "en" ? "langEn" : "langIt"),
-		flagSrc: langFlagSrc[code],
-		current: code === locale,
-	})),
-);
+const showLangSwitcher = locales.length > 1;
+const langLinks = showLangSwitcher
+	? await Promise.all(
+			locales.map(async (code) => ({
+				code,
+				href: await localeSwitchHref({
+					currentLocale: locale,
+					targetLocale: code,
+					currentPath,
+					content,
+					lookupTranslations: async (collection, id) => {
+						const { translations, error } = await getTranslations(
+							collection,
+							id,
+						);
+						return { translations, error };
+					},
+					toLocaleHref: localePath,
+				}),
+				label: t(locale, code === "en" ? "langEn" : "langIt"),
+				flagSrc: langFlagSrc[code],
+				current: code === locale,
+			})),
+		)
+	: [];
 
 ---
 
@@ -94,9 +97,13 @@ const langLinks = await Promise.all(
 				}
 			</nav>
 
-			<nav class="site-lang" aria-label={t(locale, "langSwitcher")}>
-				<LangSwitcher links={langLinks} />
-			</nav>
+			{
+				showLangSwitcher && (
+					<nav class="site-lang" aria-label={t(locale, "langSwitcher")}>
+						<LangSwitcher links={langLinks} />
+					</nav>
+				)
+			}
 
 			<button
 				type="button"
@@ -171,9 +178,13 @@ const langLinks = await Promise.all(
 			}
 		</ul>
 
-		<nav class="mobile-menu__lang" aria-label={t(locale, "langSwitcher")}>
-			<LangSwitcher links={langLinks} mobileMenuLink />
-		</nav>
+		{
+			showLangSwitcher && (
+				<nav class="mobile-menu__lang" aria-label={t(locale, "langSwitcher")}>
+					<LangSwitcher links={langLinks} mobileMenuLink />
+				</nav>
+			)
+		}
 	</div>
 </div>
 

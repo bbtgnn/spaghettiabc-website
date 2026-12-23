@@ -1,6 +1,6 @@
 # Bilingual site on EmDash locales
 
-The site serves English-speaking visitors first and Italian ones second, with every page and entry available in both ([#41](https://github.com/bbtgnn/spaghettiabc-website/issues/41)).
+The intended site serves English-speaking visitors first and Italian ones second, with every page and entry available in both ([#41](https://github.com/bbtgnn/spaghettiabc-website/issues/41)). Public and admin locales are temporarily English-only per [ADR 0016](0016-temporary-en-only-site.md); this ADR is the model to restore.
 
 **Decision:**
 
