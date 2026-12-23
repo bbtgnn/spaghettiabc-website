@@ -4,6 +4,24 @@ Flavia, come titolare di Spaghetti ABC sei responsabile per legge di come il sit
 
 **Stato:** definita il 1° dicembre 2026. Niente di quanto scritto qui è una consulenza legale. Un avvocato o un consulente privacy deve rivedere i documenti finali, e il tuo commercialista deve confermare tutto ciò che riguarda fatture e conservazione delle scritture contabili.
 
+## Risposte ricevute (dicembre 2026)
+
+Le risposte di Flavia sostituiscono le domande corrispondenti qui sotto.
+
+- **Dati dell'attività (1, 2):** nome, indirizzo, partita IVA ed email sono quelli del vecchio sito.
+- **Abilitazione (4):** Flavia ha l'abilitazione da accompagnatrice turistica.
+- **Richieste e incidenti (5):** se ne occupa Flavia.
+- **Allergie (6):** né A né B. Si chiedono solo le preferenze alimentari, e il sito dice che i tour non sono adatti a chi ha allergie, intolleranze o celiachia.
+- **Conservazione (7):** prenotazioni cancellate entro il 31 dicembre di ogni anno, fatture conservate per 10 anni.
+- **Cancellazioni (8):** rimborso del 50% fino a 15 giorni prima, poi nessun rimborso. Se annulla Flavia, rimborso completo o nuova data. Il tour si fa anche sotto il numero minimo.
+- **Recensioni (11):** Flavia sceglie quelle che descrivono meglio l'esperienza, con il link a Google.
+- **Amazon (12):** nessuna affiliazione.
+- **Newsletter (13):** già attiva su Substack, solo con iscrizione volontaria.
+
+**Mancano ancora:** forma giuridica, codice fiscale, REA e PEC; le risposte alle domande 3, 9 e 10.
+
+I testi provvisori sono in [`drafts/`](drafts/). Le cose da sistemare prima di pubblicarli sono in [`go-live-checklist.md`](go-live-checklist.md).
+
 ## Già deciso
 
 - Il calendario delle prenotazioni resta nelle pagine dei tour, ma i visitatori devono prima cliccare per caricarlo. Chi non vuole i cookie di Calendly trova un semplice link per prenotare direttamente sul sito di Calendly.
