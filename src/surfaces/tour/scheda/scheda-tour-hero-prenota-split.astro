@@ -1,6 +1,6 @@
 ---
 /**
- * Scheda Tour layout: tall hero, then body | booking column (specs + Calendly).
+ * Scheda Tour layout: tall hero, then body | action column (specs + Prenotazione or Richiesta).
  * Mobile: hero → book → body (flex order). ≥768: centered | copycol (≤65ch) | book (≤400px).
  */
 import { Image } from "emdash/ui";
@@ -11,6 +11,7 @@ import Languages from "@lucide/astro/icons/languages";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import Tag from "@lucide/astro/icons/tag";
 import PrenotazioneEmbed from "./prenotazione/prenotazione-embed.astro";
+import RichiestaSlot from "./richiesta/richiesta-slot.astro";
 import BackLinkOnMedia from "../../../platform/back-link/back-link-on-media.astro";
 import type { BackLink } from "../../../platform/back-link/back-link";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
@@ -40,15 +41,13 @@ const {
 	excerpt,
 	galleryImages,
 	specs,
-	calendlyUrl,
+	action,
 	locale: localeProp,
 	edit,
 	backlink,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const isTourKind = kind === "tour";
-const hasPrenota = isTourKind && Boolean(calendlyUrl);
 const { asideKey } = kindCopy(kind);
 const asideLabel = t(locale, asideKey);
 const leadImage = galleryImages[0];
@@ -132,11 +131,15 @@ const extraImages = galleryImages.slice(1);
 			</div>
 
 			<aside
-				id={hasPrenota ? PRENOTAZIONE_BOOKING_ANCHOR : undefined}
+				id={
+					action.type === "prenotazione"
+						? PRENOTAZIONE_BOOKING_ANCHOR
+						: undefined
+				}
 				class="sth-prenota__book"
 				aria-label={asideLabel}
-				aria-live={isTourKind && !hasPrenota ? "polite" : undefined}
-				{...(hasPrenota ? edit.calendly_url : {})}
+				aria-live={action.type === "unavailable" ? "polite" : undefined}
+				{...(action.type === "prenotazione" ? action.edit : {})}
 			>
 				{
 					specs.length > 0 && (
@@ -166,16 +169,18 @@ const extraImages = galleryImages.slice(1);
 					)
 				}
 				{
-					isTourKind ? (
-						hasPrenota ? (
-							<PrenotazioneEmbed url={calendlyUrl} locale={locale} />
-						) : (
-							<p class="mono sth-prenota__empty">
-								{t(locale, "schedaBookingUnavailable")}
-							</p>
-						)
+					action.type === "prenotazione" ? (
+						<PrenotazioneEmbed url={action.url} locale={locale} />
+					) : action.type === "richiesta" ? (
+						<RichiestaSlot
+							experienceSlug={action.experienceSlug}
+							settings={action.settings}
+							locale={locale}
+						/>
 					) : (
-						<slot name="richiesta" />
+						<p class="mono sth-prenota__empty">
+							{t(locale, "schedaBookingUnavailable")}
+						</p>
 					)
 				}
 			</aside>

@@ -9,7 +9,7 @@ import { localePath, resolveLocale, t } from "../../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../../platform/public-routes";
 
 type Props = {
-	experienceSlug: string;
+	experienceSlug: string | null;
 	settings: ContactFormSettings;
 	locale?: string;
 };

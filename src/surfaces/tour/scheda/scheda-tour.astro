@@ -7,8 +7,6 @@ import { PortableText } from "emdash/ui";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import MediaRoot from "../../../platform/media/media-root.astro";
 import SchedaTourHeroPrenotaSplit from "./scheda-tour-hero-prenota-split.astro";
-import RichiestaSlot from "./richiesta/richiesta-slot.astro";
-import { buildContactFormSettings } from "../../contact/index.ts";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
 import { toursCatalogPath } from "../../../platform/public-routes";
 import {
@@ -37,16 +35,6 @@ const backlink = {
 
 <article class="shell scheda-tour" data-scheda-tour>
 	<SchedaTourHeroPrenotaSplit {...scheda.hero} backlink={backlink}>
-		{
-			scheda.hero.kind === "other" && (
-				<RichiestaSlot
-					slot="richiesta"
-					experienceSlug={scheda.hero.slug}
-					settings={buildContactFormSettings(globals)}
-					locale={locale}
-				/>
-			)
-		}
 		{
 			scheda.content && (
 				<section
