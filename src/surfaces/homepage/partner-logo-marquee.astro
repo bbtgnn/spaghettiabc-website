@@ -1,5 +1,5 @@
 ---
-import { Image } from "emdash/ui";
+import PartnerLogoItem from "./partner-logo-item.astro";
 
 type PartnerLogo = {
 	logo?: {
@@ -11,6 +11,7 @@ type PartnerLogo = {
 		[key: string]: unknown;
 	} | null;
 	name?: string | null;
+	url?: string | null;
 };
 
 interface Props {
@@ -35,18 +36,12 @@ const { logos, duration = 36 } = Astro.props;
 				<div class="logo-marquee__track">
 					<ul class="logo-marquee__list" data-logo-marquee-primary>
 						{logos.map((item) => (
-							<li class="logo-marquee__item">
-								{item.logo && <Image image={item.logo} />}
-								{item.name && <span class="visually-hidden">{item.name}</span>}
-							</li>
+							<PartnerLogoItem item={item} />
 						))}
 					</ul>
 					<ul class="logo-marquee__list logo-marquee__list--clone" aria-hidden="true">
 						{logos.map((item) => (
-							<li class="logo-marquee__item">
-								{item.logo && <Image image={item.logo} />}
-								{item.name && <span class="visually-hidden">{item.name}</span>}
-							</li>
+							<PartnerLogoItem item={item} inert />
 						))}
 					</ul>
 				</div>
@@ -57,6 +52,7 @@ const { logos, duration = 36 } = Astro.props;
 
 <style>
 	.logo-marquee {
+		--logo-marquee-gap: 4.5rem;
 		margin-top: 2.5rem;
 	}
 
@@ -74,7 +70,7 @@ const { logos, duration = 36 } = Astro.props;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 3rem;
+		gap: var(--logo-marquee-gap);
 		width: 100%;
 		margin: 0;
 		padding: 0.85rem 0;
@@ -85,30 +81,43 @@ const { logos, duration = 36 } = Astro.props;
 		display: none;
 	}
 
-	.logo-marquee__item {
+	.logo-marquee :global(.logo-marquee__item) {
 		flex: 0 0 auto;
 		display: grid;
 		place-items: center;
 	}
 
-	.logo-marquee__item :global(img) {
+	.logo-marquee :global(.logo-marquee__link) {
+		display: grid;
+		place-items: center;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.logo-marquee :global(img) {
 		display: block;
-		height: 3.75rem;
+		height: 3.25rem;
 		width: auto;
-		max-width: 12.5rem;
+		max-width: 16rem;
 		object-fit: contain;
 		filter: grayscale(1);
 		opacity: 0.5;
 	}
 
+	.logo-marquee :global(.logo-marquee__link:hover img),
+	.logo-marquee :global(.logo-marquee__link:focus-visible img) {
+		filter: none;
+		opacity: 1;
+	}
+
 	@media (min-width: 900px) {
-		.logo-marquee__item :global(img) {
-			height: 4.5rem;
-			max-width: 14rem;
+		.logo-marquee {
+			--logo-marquee-gap: 5.5rem;
 		}
 
-		.logo-marquee__list {
-			gap: 3.75rem;
+		.logo-marquee :global(img) {
+			height: 3.75rem;
+			max-width: 17.5rem;
 		}
 	}
 
@@ -142,7 +151,7 @@ const { logos, duration = 36 } = Astro.props;
 	.logo-marquee.is-marquee .logo-marquee__list {
 		width: max-content;
 		justify-content: flex-start;
-		padding-right: 3.75rem;
+		padding-right: var(--logo-marquee-gap);
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__list--clone {

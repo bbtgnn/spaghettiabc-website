@@ -27,7 +27,7 @@ export interface Homepage {
   form_heading_dicono?: boolean;
   dicono_title?: string;
   dicono_subtitle?: string;
-  partner_logos?: { "logo": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "name"?: string | null }[];
+  partner_logos?: { "logo": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "name"?: string | null; "url"?: string | null }[];
   form_heading_newsletter?: boolean;
   newsletter_title?: string;
   newsletter_subtitle?: string;
@@ -422,11 +422,7 @@ export interface SiteGlobal {
   business_name?: string;
   business_address?: string;
   vat_number?: string;
-  legal_email?: string;
-  form_heading_contact?: boolean;
-  contact_title?: string;
-  contact_subtitle?: string;
-  contact_privacy_notice?: PortableTextBlock[];
+  contact_email?: string;
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
   tour_cta_button_label?: string;

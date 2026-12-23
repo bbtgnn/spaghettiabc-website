@@ -516,6 +516,11 @@
 								"slug": "name",
 								"label": "Nome",
 								"type": "string"
+							},
+							{
+								"slug": "url",
+								"label": "Link",
+								"type": "url"
 							}
 						]
 					},
@@ -2207,62 +2212,57 @@
 					"dicono_subtitle": "Partners and reviews from those who shared table, markets, and stories with Flavia",
 					"partner_logos": [
 						{
-							"name": "Ciccolella",
+							"name": "BBC Travel",
+							"url": "https://www.bbc.com/travel/article/20261112-friselle-the-ingenious-italian-bread-that-can-last-for-a-year",
 							"logo": {
 								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_ciccolella.webp",
-									"alt": "Ciccolella logo",
-									"filename": "logo_ciccolella.webp"
+									"file": "media/collaborazioni-logos/logo_bbc.webp",
+									"alt": "BBC Travel logo",
+									"filename": "logo_bbc.webp"
 								}
 							}
 						},
 						{
-							"name": "Evolio Expo",
+							"name": "Channel 9 Australia",
+							"url": "https://www.instagram.com/reel/DAxmfo0OszN/?knvt=ODAwdDVnb2RkNTBy",
 							"logo": {
 								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_evolio_expo.webp",
-									"alt": "Evolio Expo logo",
-									"filename": "logo_evolio_expo.webp"
+									"file": "media/collaborazioni-logos/logo_channel_9_australia.webp",
+									"alt": "Channel 9 Australia logo",
+									"filename": "logo_channel_9_australia.webp"
 								}
 							}
 						},
 						{
-							"name": "FIOI",
+							"name": "Italian Ministry of Foreign Affairs and International Cooperation",
+							"url": "https://www.instagram.com/reel/Cz6Al7ssswL/?cnvx=dmtnc3Q0amdjbW5v",
 							"logo": {
 								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_fioi.webp",
-									"alt": "FIOI logo",
-									"filename": "logo_fioi.webp"
-								}
-							}
-						},
-						{
-							"name": "Gambero Rosso",
-							"logo": {
-								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_gambero_rosso.webp",
-									"alt": "Gambero Rosso logo",
-									"filename": "logo_gambero_rosso.webp"
-								}
-							}
-						},
-						{
-							"name": "Slow Food",
-							"logo": {
-								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_slow_food.webp",
-									"alt": "Slow Food logo",
-									"filename": "logo_slow_food.webp"
+									"file": "media/collaborazioni-logos/logo_maeci.webp",
+									"alt": "Italian Ministry of Foreign Affairs and International Cooperation logo",
+									"filename": "logo_maeci.webp"
 								}
 							}
 						},
 						{
 							"name": "TEDx",
+							"url": "https://www.youtube.com/watch?v=pKIYYgkAGfU",
 							"logo": {
 								"$media": {
-									"url": "https://raw.githubusercontent.com/bbtgnn/spaghettiabc-website/main/seed/media/collaborazioni-logos/logo_tedx.webp",
+									"file": "media/collaborazioni-logos/logo_tedx.webp",
 									"alt": "TEDx logo",
 									"filename": "logo_tedx.webp"
+								}
+							}
+						},
+						{
+							"name": "Untold Italy",
+							"url": "https://spaghettiabc.com/podcast/",
+							"logo": {
+								"$media": {
+									"file": "media/collaborazioni-logos/logo_untold_italy.webp",
+									"alt": "Untold Italy logo",
+									"filename": "logo_untold_italy.webp"
 								}
 							}
 						}

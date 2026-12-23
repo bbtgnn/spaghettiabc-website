@@ -1,0 +1,57 @@
+---
+import { sanitizeHref } from "emdash";
+import { Image } from "emdash/ui";
+
+type PartnerLogo = {
+	logo?: {
+		id: string;
+		src?: string;
+		alt?: string;
+		width?: number;
+		height?: number;
+		[key: string]: unknown;
+	} | null;
+	name?: string | null;
+	url?: string | null;
+};
+
+interface Props {
+	item: PartnerLogo;
+	/** Clone track is aria-hidden; keep its links out of tab order. */
+	inert?: boolean;
+}
+
+const { item, inert = false } = Astro.props;
+
+function logoHref(url?: string | null) {
+	const trimmed = url?.trim();
+	if (!trimmed) return null;
+	const href = sanitizeHref(trimmed);
+	return href === "#" ? null : href;
+}
+
+const href = logoHref(item.url);
+const external = href ? /^https?:/i.test(href) : false;
+---
+
+<li class="logo-marquee__item">
+	{
+		href ? (
+			<a
+				class="logo-marquee__link"
+				href={href}
+				tabindex={inert ? -1 : undefined}
+				target={external ? "_blank" : undefined}
+				rel={external ? "noopener noreferrer" : undefined}
+			>
+				{item.logo && <Image image={item.logo} />}
+				{item.name && <span class="visually-hidden">{item.name}</span>}
+			</a>
+		) : (
+			<>
+				{item.logo && <Image image={item.logo} />}
+				{item.name && <span class="visually-hidden">{item.name}</span>}
+			</>
+		)
+	}
+</li>
