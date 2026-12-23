@@ -25,13 +25,13 @@ describe("resolveSiteChromeBusiness", () => {
 				business_name: "  Spaghetti ABC  ",
 				business_address: "\n",
 				vat_number: "IT123",
-				contact_email: null,
+				legal_email: null,
 			}),
 			{
 				businessName: "Spaghetti ABC",
 				businessAddress: null,
 				vatNumber: "IT123",
-				contactEmail: null,
+				legalEmail: null,
 			},
 		);
 	});
@@ -149,7 +149,7 @@ describe("loadSiteChromeFrame", () => {
 			businessName: "Flavia Giordano",
 			businessAddress: null,
 			vatNumber: "IT00000000000",
-			contactEmail: null,
+			legalEmail: null,
 		});
 		assert.equal(frame.tourCta?.title, "Tailored experience?");
 		assert.equal(frame.tourCta?.buttonLabel, "Contact me");
@@ -219,7 +219,7 @@ describe("loadSiteChromeFrame", () => {
 			businessName: null,
 			businessAddress: null,
 			vatNumber: null,
-			contactEmail: null,
+			legalEmail: null,
 		});
 	});
 });

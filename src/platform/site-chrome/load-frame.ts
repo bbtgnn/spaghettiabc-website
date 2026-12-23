@@ -27,7 +27,7 @@ export type SiteChromeBusiness = {
 	businessName: string | null;
 	businessAddress: string | null;
 	vatNumber: string | null;
-	contactEmail: string | null;
+	legalEmail: string | null;
 };
 
 export type SiteChromeFrame = {
@@ -56,7 +56,7 @@ export type SiteGlobalsBusinessSource = {
 	business_name?: string | null;
 	business_address?: string | null;
 	vat_number?: string | null;
-	contact_email?: string | null;
+	legal_email?: string | null;
 };
 
 export type SiteGlobalsFrameSource = SiteGlobalsBusinessSource &
@@ -131,7 +131,7 @@ export function resolveSiteChromeBusiness(
 		businessName: trimOrNull(source?.business_name),
 		businessAddress: trimOrNull(source?.business_address),
 		vatNumber: trimOrNull(source?.vat_number),
-		contactEmail: trimOrNull(source?.contact_email),
+		legalEmail: trimOrNull(source?.legal_email),
 	};
 }
 

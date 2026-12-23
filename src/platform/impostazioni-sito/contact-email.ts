@@ -1,7 +1,7 @@
 /**
  * Impostazioni sito `contact_email`: fail-closed inbox + mailto for Modulo contatti.
  * Seed placeholder fails closed for delivery / Consent Gate mailto until Flavia sets a real address.
- * Footer may still display the seed string; that policy is intentional and separate.
+ * Footer legal identity uses `legal_email` instead.
  */
 
 import type { Locale } from "../i18n/ui.ts";

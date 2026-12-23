@@ -47,6 +47,24 @@ describe("parseContactForm", () => {
 		if (!result.ok) return;
 		assert.equal(result.fields.experienceSlug, "olive-oil-day");
 		assert.equal(result.fields.experienceTitle, "Olive oil day");
+		assert.equal(result.fields.topic, null);
+	});
+
+	it("ignores topic when experience attribution is present", () => {
+		const result = parseContactForm(
+			form({
+				name: "Ada",
+				email: "ada@example.org",
+				message: "Book me in.",
+				topic: "press",
+				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
+				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Olive oil day",
+			}),
+		);
+		assert.equal(result.ok, true);
+		if (!result.ok) return;
+		assert.equal(result.fields.topic, null);
+		assert.equal(result.fields.experienceTitle, "Olive oil day");
 	});
 
 	it("drops experience fields with newlines", () => {

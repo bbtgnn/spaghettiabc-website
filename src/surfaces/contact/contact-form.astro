@@ -1,4 +1,7 @@
 ---
+import CircleAlert from "@lucide/astro/icons/circle-exclamation-point";
+import CircleCheck from "@lucide/astro/icons/circle-check";
+import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
 import { PortableText } from "emdash/ui";
 import type { PageContentEditorialProseBlock } from "../../../emdash-env";
 import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
@@ -41,6 +44,9 @@ const {
 	experienceTitle = null,
 } = Astro.props;
 
+/** Scheda Richiesta: the Esperienza name is the enquiry subject, so topic stays off. */
+const isExperienceEnquiry = Boolean(experienceSlug || experienceTitle);
+
 const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
 
@@ -64,7 +70,7 @@ const statusUiKey =
 				? "contactStatusInvalid"
 				: null;
 
-const topicOptions = contactTopicSelectOptions();
+const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 
 const fallbackHref = mailtoHref ?? privacyHref;
 ---
@@ -80,10 +86,23 @@ const fallbackHref = mailtoHref ?? privacyHref;
 				class:list={[
 					"contact-form__banner",
 					status === "sent" && "contact-form__banner--sent",
+					status === "error" && "contact-form__banner--error",
+					status === "invalid" && "contact-form__banner--invalid",
 				]}
 				role="status"
 			>
-				{t(locale, statusUiKey)}
+				<span class="contact-form__banner-icon" aria-hidden="true">
+					{
+						status === "sent" ? (
+							<CircleCheck size={16} stroke-width={1.75} />
+						) : status === "invalid" ? (
+							<TriangleAlert size={16} stroke-width={1.75} />
+						) : (
+							<CircleAlert size={16} stroke-width={1.75} />
+						)
+					}
+				</span>
+				<span class="contact-form__banner-text">{t(locale, statusUiKey)}</span>
 			</p>
 		)
 	}
@@ -161,18 +180,24 @@ const fallbackHref = mailtoHref ?? privacyHref;
 			/>
 		</div>
 
-		<div class="contact-form__field">
-			<label class="field-label" for="contact-topic">
-				{t(locale, "contactTopicLabel")}
-			</label>
-			<select class="field contact-form__select" id="contact-topic" name="topic">
-				{
-					topicOptions.map(({ value, labelKey }) => (
-						<option value={value}>{t(locale, labelKey)}</option>
-					))
-				}
-			</select>
-		</div>
+		{
+			!isExperienceEnquiry && (
+				<div class="contact-form__field">
+					<label class="field-label" for="contact-topic">
+						{t(locale, "contactTopicLabel")}
+					</label>
+					<select
+						class="field contact-form__select"
+						id="contact-topic"
+						name="topic"
+					>
+						{topicOptions.map(({ value, labelKey }) => (
+							<option value={value}>{t(locale, labelKey)}</option>
+						))}
+					</select>
+				</div>
+			)
+		}
 
 		<div class="contact-form__field">
 			<label class="field-label" for="contact-message">
@@ -257,19 +282,23 @@ const fallbackHref = mailtoHref ?? privacyHref;
 	.contact-form {
 		--contact-input-height: 2.75rem;
 		--contact-input-radius: calc(var(--contact-input-height) / 4);
+		/* Form sits on white; field fill is page canvas mixed with that white. */
+		--contact-field-bg: color-mix(in oklab, var(--canvas) 30%, #fff);
+		/* Quieter than --line so the fill still carries the field on white. */
+		--contact-field-border: color-mix(in oklab, var(--ink) 5%, transparent);
 		display: grid;
 		gap: var(--space-4);
 	}
 
 	.contact-form__field {
 		display: grid;
-		gap: 0.5rem;
+		gap: var(--space-1);
 	}
 
 	.contact-form :global(.field) {
-		background: #fff;
+		background: var(--contact-field-bg);
 		padding: 0.75rem 1rem;
-		border: 1px solid var(--line-strong);
+		border: 1px solid var(--contact-field-border);
 		box-sizing: border-box;
 	}
 
@@ -286,14 +315,14 @@ const fallbackHref = mailtoHref ?? privacyHref;
 
 	.contact-form :global(.field:focus),
 	.contact-form :global(.field:focus-visible) {
-		border-color: var(--accent);
 		outline: none;
+		border-color: var(--accent);
 	}
 
 	.contact-form__select {
 		cursor: pointer;
 		appearance: none;
-		background-color: #fff;
+		background-color: var(--contact-field-bg);
 		background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
 			linear-gradient(135deg, var(--muted) 50%, transparent 50%);
 		background-position:
@@ -349,14 +378,51 @@ const fallbackHref = mailtoHref ?? privacyHref;
 	}
 
 	.contact-form__banner {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
 		margin: 0;
 		padding: 0.75rem 1rem;
 		border: 1px solid var(--line-strong);
+		border-radius: 0.375rem;
 		font-size: var(--text-sm);
+		line-height: 1.4;
 		color: var(--ink);
 	}
 
+	.contact-form__banner-icon {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		height: 1lh;
+	}
+
+	.contact-form__banner-icon :global(svg) {
+		display: block;
+	}
+
+	.contact-form__banner-text {
+		min-width: 0;
+	}
+
 	.contact-form__banner--sent {
-		border-color: color-mix(in oklab, var(--accent) 45%, var(--line-strong));
+		/* Tailwind green-100 / green-600 */
+		background: #dcfce7;
+		border-color: #16a34a;
+		color: #16a34a;
+	}
+
+	.contact-form__banner--error {
+		/* Tailwind red-100 / red-600 */
+		background: #fee2e2;
+		border-color: #dc2626;
+		color: #dc2626;
+	}
+
+	.contact-form__banner--invalid {
+		/* Tailwind amber-100 / amber-700: 600 on 100 fails small-text contrast */
+		background: #fef3c7;
+		border-color: #b45309;
+		color: #b45309;
 	}
 </style>

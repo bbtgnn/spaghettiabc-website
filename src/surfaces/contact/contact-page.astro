@@ -37,12 +37,14 @@ const {
 					</div>
 				)
 			}
-			<ContactForm
-				locale={locale}
-				returnPath={returnPath}
-				privacyProse={privacyProse}
-				labelledBy="contact-heading"
-			/>
+			<div class="contact-page__form">
+				<ContactForm
+					locale={locale}
+					returnPath={returnPath}
+					privacyProse={privacyProse}
+					labelledBy="contact-heading"
+				/>
+			</div>
 		</div>
 	</header>
 </article>
@@ -64,6 +66,9 @@ const {
 		display: grid;
 		gap: var(--space-3);
 		align-content: start;
+		width: 100%;
+		max-width: var(--measure);
+		margin-inline: auto;
 	}
 
 	.contact-page__title {
@@ -74,7 +79,6 @@ const {
 
 	.contact-page__lede {
 		margin: 0;
-		max-width: none;
 		text-align: left;
 		color: var(--ink);
 	}
@@ -88,10 +92,17 @@ const {
 		margin-bottom: 0;
 	}
 
-	.contact-page__copy :global(.contact-form-section) {
-		max-width: none;
+	.contact-page__form {
+		margin-block-start: var(--space-1);
+		padding: var(--space-4);
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: #fff;
+	}
+
+	.contact-page__form :global(.contact-form-section) {
 		margin-inline: 0;
-		padding-block: var(--space-4) 0;
+		padding-block: 0;
 	}
 
 	@media (min-width: 900px) {

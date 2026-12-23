@@ -927,8 +927,23 @@
 					"translatable": false
 				},
 				{
-					"slug": "contact_email",
+					"slug": "legal_email",
 					"label": "Email / PEC",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "form_heading_contact",
+					"label": "Modulo contatti",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "contact_email",
+					"label": "Email",
 					"type": "string",
 					"translatable": false
 				},
@@ -6029,6 +6044,7 @@
 					"business_name": "Flavia Giordano",
 					"business_address": "Bari (BA), Italy",
 					"vat_number": "IT00000000000",
+					"legal_email": "hello@example.com",
 					"contact_email": "hello@example.com",
 					"faq": [
 						{

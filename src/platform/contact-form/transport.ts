@@ -27,6 +27,12 @@ function topicLabel(topic: ContactTopic | null): string {
 	return CONTACT_TOPIC_LABELS[topic].mail;
 }
 
+function enquirySubjectLabel(fields: ContactFormFields): string {
+	const experience = fields.experienceTitle ?? fields.experienceSlug;
+	if (experience) return experience;
+	return topicLabel(fields.topic);
+}
+
 export function buildContactMailPayload(
 	fields: ContactFormFields,
 	to: string,
@@ -46,17 +52,24 @@ export function buildContactMailPayload(
 	return {
 		to,
 		replyTo: fields.email,
-		subject: `[Spaghetti ABC] Contact — ${topicLabel(fields.topic)}`,
+		subject: `[Spaghetti ABC] Contact — ${enquirySubjectLabel(fields)}`,
 		text: `${meta ? `${meta}\n` : ""}Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`,
 	};
 }
 
-/** Local / Node dev: succeed without logging or persisting PII. */
+/** Local / Node dev: print the would-be mail; do not send or persist. */
 class LocalContactMailSink implements ContactMailTransport {
 	static deliveries = 0;
 
-	async send(_payload: ContactMailPayload): Promise<ContactMailSendResult> {
+	async send(payload: ContactMailPayload): Promise<ContactMailSendResult> {
 		LocalContactMailSink.deliveries += 1;
+		console.info(
+			"[contact-form] local sink (no Cloudflare send)\nTo: %s\nReply-To: %s\nSubject: %s\n\n%s",
+			payload.to,
+			payload.replyTo,
+			payload.subject,
+			payload.text,
+		);
 		return { ok: true };
 	}
 }

@@ -416,6 +416,8 @@ export interface SiteGlobal {
   business_name?: string;
   business_address?: string;
   vat_number?: string;
+  legal_email?: string;
+  form_heading_contact?: boolean;
   contact_email?: string;
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;

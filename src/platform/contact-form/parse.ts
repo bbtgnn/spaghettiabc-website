@@ -137,7 +137,8 @@ export function parseContactForm(form: FormData): ParseContactFormResult {
 	}
 
 	let topic: ContactTopic | null = null;
-	if (topicRaw) {
+	// Experience attribution is the subject; a posted topic is not part of Richiesta.
+	if (!experienceSlug && !experienceTitle && topicRaw) {
 		if (!isContactTopic(topicRaw)) return { ok: false };
 		topic = topicRaw;
 	}

@@ -86,7 +86,7 @@ const hasBusiness =
 	business.businessName ||
 	business.businessAddress ||
 	business.vatNumber ||
-	business.contactEmail;
+	business.legalEmail;
 
 const businessParts: {
 	key: string;
@@ -105,11 +105,11 @@ if (business.vatNumber) {
 		text: `${t(locale, "footerVatLabel")}: ${business.vatNumber}`,
 	});
 }
-if (business.contactEmail) {
+if (business.legalEmail) {
 	businessParts.push({
 		key: "email",
-		text: business.contactEmail,
-		href: `mailto:${business.contactEmail}`,
+		text: business.legalEmail,
+		href: `mailto:${business.legalEmail}`,
 	});
 }
 ---
