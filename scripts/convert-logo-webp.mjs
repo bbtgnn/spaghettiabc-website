@@ -8,8 +8,8 @@
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
  * run this conversion. Re-run after Chiara drops new masters.
  *
- * Height 480px: marquee logos render at 3.75rem (60px) CSS, so ~8× covers 3× screens
- * and stays in the same range as the previous seed logos (~450–1400px tall).
+ * Height 480px: marquee logos render at 3.75rem (60px) CSS, so ~8× leaves
+ * ample room above 3× screens.
  *
  * Usage: npm run assets:logos-webp
  * Env:   LOGO_WEBP_QUALITY (default 82), LOGO_WEBP_EFFORT (default 6)
