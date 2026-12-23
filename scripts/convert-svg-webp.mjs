@@ -15,7 +15,7 @@
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
  *   follow cards — 128×128 masters shown ~4.5rem CSS → 384
  *   density jobs — SVG × ORNAMENT_DENSITY × optional per-name scale (ornaments + libro vine + tour CTA)
- *   partner logos — at most 3.75rem (60px) tall → 480 high, 8×
+ *   partner logos — at most 3.75rem (60px) tall → 240 high, 4×
  *
  * Usage: npm run assets:webp
  * Env:   WEBP_QUALITY (default 82), WEBP_EFFORT (default 6)
@@ -69,7 +69,7 @@ const densityNames = [
 	"ragazza-pomodori",
 ];
 
-const LOGO_HEIGHT = 480;
+const LOGO_HEIGHT = 240;
 
 /** @type {{ name: string; output: string }[]} */
 const logoJobs = [
