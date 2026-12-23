@@ -377,8 +377,12 @@ html[data-shell="site"] {
 	}
 
 	.btn:disabled {
-		opacity: 0.45;
 		pointer-events: none;
+	}
+
+	/* A busy button is working, not unavailable. */
+	.btn:disabled:not([aria-busy="true"]) {
+		opacity: 0.45;
 	}
 
 	.btn--arrow {
@@ -408,6 +412,24 @@ html[data-shell="site"] {
 		width: 1em;
 		height: 1em;
 		flex-shrink: 0;
+	}
+
+	/* Size and colours are variables so the ring also works on filled buttons. */
+	.spinner {
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: var(--spinner-size, 1.375rem);
+		height: var(--spinner-size, 1.375rem);
+		border: 1.5px solid
+			var(--spinner-track, color-mix(in oklab, var(--ink) 14%, transparent));
+		border-top-color: var(--spinner-head, var(--accent));
+		border-radius: 50%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.spinner {
+			animation: spinner-turn 0.75s linear infinite;
+		}
 	}
 
 	.link {
@@ -675,5 +697,11 @@ html[data-shell="site"] {
 			animation-iteration-count: 1 !important;
 			transition-duration: 0.01ms !important;
 		}
+	}
+}
+
+@keyframes spinner-turn {
+	to {
+		transform: rotate(360deg);
 	}
 }
