@@ -11,7 +11,7 @@ type PublicCollectionRoute = {
 	urlPattern: string;
 	/** Root segment that must not be served as a `pages` catch-all slug. */
 	reservedSegment?: string;
-	/** Root `src/pages/` files to mirror under `it/`. */
+	/** Root `src/pages/` files to mirror under each prefixed locale folder. */
 	localePages?: readonly string[];
 	path: (slug: string) => string;
 };
@@ -150,7 +150,13 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
 	),
 ]);
 
-/** Relative to `src/pages/` — default-locale pages mirrored under `it/`. */
+/**
+ * Prefixed locale folders under `src/pages/`. Empty while the site is EN-only
+ * (ADR 0016); restore `"it"` with Astro `i18n.locales`.
+ */
+export const PREFIXED_PAGE_LOCALES: readonly string[] = [];
+
+/** Relative to `src/pages/` — default-locale pages mirrored under prefixed locales. */
 export const LOCALE_PAGE_ALLOWLIST: readonly string[] = [
 	...FIXED_LOCALE_PAGES,
 	...Object.values(PUBLIC_COLLECTIONS).flatMap((route) =>

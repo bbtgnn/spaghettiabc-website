@@ -14,6 +14,7 @@ import {
 	toursCatalogPath,
 	trainingPath,
 	TRAINING_PAGE_SLUG,
+	PREFIXED_PAGE_LOCALES,
 } from "./public-routes.ts";
 
 describe("entrySlug", () => {
@@ -50,5 +51,11 @@ describe("call-site path helpers", () => {
 	it("keeps libri empty-slug fallthrough (no books hub)", () => {
 		assert.equal(bookEntryPath(""), "");
 		assert.equal(contentPublicPath("libri", null), "");
+	});
+});
+
+describe("prefixed locale pages", () => {
+	it("generates no prefixed folders while the site is EN-only", () => {
+		assert.deepEqual([...PREFIXED_PAGE_LOCALES], []);
 	});
 });

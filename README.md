@@ -1,6 +1,6 @@
 # Spaghetti ABC
 
-The website of Flavia Giordano: her food Tours in Puglia, her Libro, and her Formazione offer for companies. English by default, Italian under `/it/`. Built on [EmDash](https://docs.emdashcms.com/) and Astro; Flavia edits everything in the EmDash admin.
+The website of Flavia Giordano: her food Tours in Puglia, her Libro, and her Formazione offer for companies. English for now; Italian is the second locale in the bilingual model. Built on [EmDash](https://docs.emdashcms.com/) and Astro; Flavia edits everything in the EmDash admin.
 
 ## Quickstart
 

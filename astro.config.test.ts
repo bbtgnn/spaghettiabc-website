@@ -17,4 +17,9 @@ describe("local astro dev runtime", () => {
 	it("leaves prefixDefaultLocale unset", () => {
 		assert.doesNotMatch(astroConfig, /prefixDefaultLocale\s*:/);
 	});
+
+	it("runs English-only until Italian is restored", () => {
+		assert.match(astroConfig, /locales:\s*\["en"\]/);
+		assert.doesNotMatch(astroConfig, /locales:\s*\["en",\s*"it"\]/);
+	});
 });

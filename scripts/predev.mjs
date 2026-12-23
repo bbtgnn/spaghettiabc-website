@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Locale sync, illustration WebPs, wipe + seed before `astro dev`.
+ * Locale-page sync, illustration WebPs, wipe + seed before `astro dev`.
  * Invoked via the npm `predev` lifecycle.
  * Cross-platform (macOS, Linux, Windows) — uses Node + `shell: true` for npm.cmd.
  */

@@ -1,8 +1,8 @@
 /** UI chrome strings (not CMS copy). Decision #9 / issue #41. */
 
-export const locales = ["en", "it"] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+/** Active chrome locales. Italian dictionary rows stay for a later bilingual restore (ADR 0016). */
+export const locales = ["en"] as const;
+export const defaultLocale = "en" as const;
 
 export const ui = {
 	en: {
@@ -195,8 +195,9 @@ export const ui = {
 		mediaLightboxNext: "Immagine successiva",
 		mediaLightboxPosition: "{n} di {m}",
 	},
-} as const satisfies Record<Locale, Record<string, string>>;
+} as const;
 
+export type Locale = keyof typeof ui;
 export type UiKey = keyof typeof ui.en;
 
 export function uiTerm(locale: Locale, key: UiKey): string {

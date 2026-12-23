@@ -7,8 +7,9 @@
  *
  * Collection queries return `hasMore` rather than a total, so numbered `?page=`
  * links slice the locale’s published set here instead of walking offset pages.
- * Invalid or out-of-range pages clamp in place: generated `/it/blog` re-exports
- * this route as a child component, and `Astro.redirect` from that child crashes.
+ * Invalid or out-of-range pages clamp in place: generated prefixed locale
+ * re-exports render this route as a child component, and `Astro.redirect`
+ * from that child crashes.
  */
 import type { CatalogPager } from "../../platform/catalog-pager/catalog-pager.ts";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
