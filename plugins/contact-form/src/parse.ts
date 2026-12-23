@@ -3,9 +3,8 @@
  */
 import {
 	CONTACT_EMAIL_PATTERN,
-	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_FIELD_MAX,
-	CONTACT_HONEYPOT_FIELD,
+	CONTACT_FIELDS,
 	CONTACT_TOPICS,
 	type ContactTopic,
 } from "./form.ts";
@@ -54,7 +53,7 @@ function experienceSlugField(raw: unknown): string | null {
 }
 
 export function parseContactForm(form: PostedForm): ParseContactFormResult {
-	const honeypot = trimField(form.get(CONTACT_HONEYPOT_FIELD));
+	const honeypot = trimField(form.get(CONTACT_FIELDS.honeypot));
 	if (honeypot.length > 0) {
 		return {
 			ok: true,
@@ -69,13 +68,16 @@ export function parseContactForm(form: PostedForm): ParseContactFormResult {
 		};
 	}
 
-	const name = trimField(form.get("name"));
-	const email = trimField(form.get("email"));
+	const name = trimField(form.get(CONTACT_FIELDS.name));
+	const email = trimField(form.get(CONTACT_FIELDS.email));
 	// Forms submit line breaks as CRLF, but `maxlength` counts each as one character.
-	const message = trimField(form.get("message")).replaceAll("\r\n", "\n");
-	const topicRaw = trimField(form.get("topic"));
+	const message = trimField(form.get(CONTACT_FIELDS.message)).replaceAll(
+		"\r\n",
+		"\n",
+	);
+	const topicRaw = trimField(form.get(CONTACT_FIELDS.topic));
 	const experienceSlug = experienceSlugField(
-		form.get(CONTACT_EXPERIENCE_SLUG_FIELD),
+		form.get(CONTACT_FIELDS.experienceSlug),
 	);
 
 	if (!name || name.length > CONTACT_FIELD_MAX.name) return { ok: false };

@@ -7,6 +7,7 @@ import {
 } from "emdash";
 import { pluginResponse } from "emdash/plugin";
 import {
+	CONTACT_FIELDS,
 	CONTACT_PLUGIN_ID,
 	TURNSTILE_SITE_KEY_SETTING,
 	type ContactSubmitStatus,
@@ -125,7 +126,12 @@ export function createPlugin(options: ContactFormPluginOptions = {}) {
 					}
 					return pluginResponse({
 						status: 303,
-						headers: { location: contactRedirectPath(form.get("return"), status) },
+						headers: {
+							location: contactRedirectPath(
+								form.get(CONTACT_FIELDS.returnPath),
+								status,
+							),
+						},
 						body: null,
 					});
 				},

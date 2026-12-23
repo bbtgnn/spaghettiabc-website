@@ -35,15 +35,24 @@ export const CONTACT_TOPICS = [
 ] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
-/**
- * Hidden field — bots that fill it get a silent success redirect. The name must
- * mean nothing to browser autofill (`website`, `company`, … get filled for real
- * visitors, whose message would then vanish).
- */
-export const CONTACT_HONEYPOT_FIELD = "leave_blank";
-
-/** Optional Scheda Richiesta attribution (hidden). */
-export const CONTACT_EXPERIENCE_SLUG_FIELD = "experience_slug";
+/** Posted name of every field this form writes. */
+export const CONTACT_FIELDS = {
+	name: "name",
+	email: "email",
+	topic: "topic",
+	message: "message",
+	/** Optional Scheda Richiesta attribution (hidden). */
+	experienceSlug: "experience_slug",
+	locale: "locale",
+	/** Page to go back to with the outcome. */
+	returnPath: "return",
+	/**
+	 * Hidden field — bots that fill it get a silent success redirect. The name must
+	 * mean nothing to browser autofill (`website`, `company`, … get filled for real
+	 * visitors, whose message would then vanish).
+	 */
+	honeypot: "leave_blank",
+} as const;
 
 /** Shared with the form's `maxlength`, so the browser stops what the server rejects. */
 export const CONTACT_FIELD_MAX = {
@@ -58,7 +67,6 @@ export const CONTACT_FIELD_MAX = {
  */
 export const CONTACT_EMAIL_PATTERN = "[^\\s@]+@[^\\s@]+\\.[^\\s@]+";
 
-/** The site key alone switches Turnstile on, for the page and the submission alike. */
 export const TURNSTILE_SITE_KEY_SETTING = "turnstileSiteKey";
 /** Names this form's widget, so a token solved for another form is refused. */
 export const TURNSTILE_ACTION = "contact";
@@ -77,4 +85,9 @@ export function resolveContactInbox(raw: unknown): ContactInboxResult {
 		return { ok: false, reason: "placeholder" };
 	}
 	return { ok: true, to };
+}
+
+/** The site key alone switches Turnstile on, for the page and the submission alike; null is off. */
+export function resolveTurnstileSiteKey(raw: unknown): string | null {
+	return (typeof raw === "string" && raw.trim()) || null;
 }

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parseContactSubmitStatus, resolveContactInbox } from "./form.ts";
+import {
+	parseContactSubmitStatus,
+	resolveContactInbox,
+	resolveTurnstileSiteKey,
+} from "./form.ts";
 
 describe("parseContactSubmitStatus", () => {
 	it("accepts only known status tokens", () => {
@@ -27,5 +31,14 @@ describe("resolveContactInbox", () => {
 			ok: false,
 			reason: "placeholder",
 		});
+	});
+});
+
+describe("resolveTurnstileSiteKey", () => {
+	it("is on only for a non-blank key", () => {
+		assert.equal(resolveTurnstileSiteKey(" 0x4AAA "), "0x4AAA");
+		for (const raw of [null, undefined, "", "  "]) {
+			assert.equal(resolveTurnstileSiteKey(raw), null);
+		}
 	});
 });

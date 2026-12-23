@@ -6,15 +6,15 @@ import { getPluginSetting } from "emdash";
 import { PortableText } from "emdash/ui";
 import {
 	CONTACT_EMAIL_PATTERN,
-	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_FIELD_MAX,
+	CONTACT_FIELDS,
 	CONTACT_FORM_ANCHOR,
-	CONTACT_HONEYPOT_FIELD,
 	CONTACT_PLUGIN_ID,
 	CONTACT_SUBMIT_PATH,
 	CONTACT_TOPICS,
 	TURNSTILE_SITE_KEY_SETTING,
 	parseContactSubmitStatus,
+	resolveTurnstileSiteKey,
 } from "@spaghettiabc/contact-form/form";
 import { CONSENT_ENDPOINT } from "../../platform/consent-gate/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
@@ -58,9 +58,9 @@ const statusUiKey = status && CONTACT_STATUS_UI_KEYS[status];
 const offerInbox =
 	status === "error" || status === "unverified" || status === "unconfirmed";
 
-const turnstileSiteKey = (
-	await getPluginSetting<string>(CONTACT_PLUGIN_ID, TURNSTILE_SITE_KEY_SETTING)
-)?.trim();
+const turnstileSiteKey = resolveTurnstileSiteKey(
+	await getPluginSetting(CONTACT_PLUGIN_ID, TURNSTILE_SITE_KEY_SETTING),
+);
 const spamCheck = turnstileSiteKey && {
 	locale,
 	siteKey: turnstileSiteKey,
@@ -130,13 +130,13 @@ const spamCheck = turnstileSiteKey && {
 			</p>
 		) : (
 				<form class="contact-form" method="post" action={CONTACT_SUBMIT_PATH}>
-					<input type="hidden" name="locale" value={locale} />
-					<input type="hidden" name="return" value={returnPath} />
+					<input type="hidden" name={CONTACT_FIELDS.locale} value={locale} />
+					<input type="hidden" name={CONTACT_FIELDS.returnPath} value={returnPath} />
 					{
 						experienceSlug && (
 							<input
 								type="hidden"
-								name={CONTACT_EXPERIENCE_SLUG_FIELD}
+								name={CONTACT_FIELDS.experienceSlug}
 								value={experienceSlug}
 							/>
 						)
@@ -149,7 +149,7 @@ const spamCheck = turnstileSiteKey && {
 							class="field"
 							type="text"
 							id="contact-name"
-							name="name"
+							name={CONTACT_FIELDS.name}
 							required
 							maxlength={CONTACT_FIELD_MAX.name}
 							autocomplete="name"
@@ -165,7 +165,7 @@ const spamCheck = turnstileSiteKey && {
 							class="field"
 							type="email"
 							id="contact-email"
-							name="email"
+							name={CONTACT_FIELDS.email}
 							required
 							maxlength={CONTACT_FIELD_MAX.email}
 							pattern={CONTACT_EMAIL_PATTERN}
@@ -184,7 +184,7 @@ const spamCheck = turnstileSiteKey && {
 								<select
 									class="field contact-form__select"
 									id="contact-topic"
-									name="topic"
+									name={CONTACT_FIELDS.topic}
 								>
 									<option value="">{t(locale, "contactTopicEmpty")}</option>
 									{CONTACT_TOPICS.map((topic) => (
@@ -204,7 +204,7 @@ const spamCheck = turnstileSiteKey && {
 						<textarea
 							class="field contact-form__textarea"
 							id="contact-message"
-							name="message"
+							name={CONTACT_FIELDS.message}
 							required
 							maxlength={CONTACT_FIELD_MAX.message}
 							rows={6}
@@ -220,7 +220,7 @@ const spamCheck = turnstileSiteKey && {
 							class="field"
 							type="text"
 							id="contact-leave-blank"
-							name={CONTACT_HONEYPOT_FIELD}
+							name={CONTACT_FIELDS.honeypot}
 							tabindex="-1"
 							autocomplete="off"
 						/>

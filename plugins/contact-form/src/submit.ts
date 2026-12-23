@@ -4,8 +4,10 @@
  */
 import type { ContentAccess, PluginContext } from "emdash";
 import {
+	CONTACT_FIELDS,
 	TURNSTILE_SITE_KEY_SETTING,
 	resolveContactInbox,
+	resolveTurnstileSiteKey,
 	type ContactSubmitStatus,
 } from "./form.ts";
 import {
@@ -80,8 +82,8 @@ async function checkTurnstile(
 	form: PostedForm,
 	notDelivered: (cause: string) => void,
 ): Promise<ContactSubmitStatus | null> {
-	const siteKey = await ctx.settings.get<string>(TURNSTILE_SITE_KEY_SETTING);
-	if (!siteKey?.trim()) return null;
+	const siteKey = await ctx.settings.get(TURNSTILE_SITE_KEY_SETTING);
+	if (!resolveTurnstileSiteKey(siteKey)) return null;
 
 	// Reading throws when the stored secret can no longer be decrypted.
 	const secret = await ctx.settings
@@ -126,7 +128,7 @@ export async function submitEnquiry(
 	const refusal = await checkTurnstile(ctx, form, notDelivered);
 	if (refusal) return refusal;
 
-	const locale = String(form.get("locale") ?? "");
+	const locale = String(form.get(CONTACT_FIELDS.locale) ?? "");
 	const site = await findPublished(ctx.content, "site_globals", "site", locale);
 	const inbox = resolveContactInbox(site?.data.contact_email);
 	if (!inbox.ok) {

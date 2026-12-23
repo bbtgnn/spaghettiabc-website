@@ -2,11 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { EmailMessage } from "emdash";
 import { fakeRateLimit } from "./rate-limit.fake.ts";
-import {
-	CONTACT_EXPERIENCE_SLUG_FIELD,
-	CONTACT_HONEYPOT_FIELD,
-	TURNSTILE_ACTION,
-} from "./form.ts";
+import { TURNSTILE_ACTION } from "./form.ts";
 import { submitEnquiry, type EnquiryContext } from "./submit.ts";
 import { TURNSTILE_RESPONSE_FIELD } from "./turnstile.ts";
 
@@ -120,7 +116,7 @@ describe("submitEnquiry", () => {
 		const { ctx, sent } = setup();
 		const status = await submitEnquiry(
 			ctx,
-			form({ [CONTACT_HONEYPOT_FIELD]: "http://spam.test" }),
+			form({ leave_blank: "http://spam.test" }),
 		);
 		assert.equal(status, "sent");
 		assert.equal(sent.length, 0);
@@ -178,7 +174,7 @@ describe("submitEnquiry", () => {
 			const status = await submitEnquiry(
 				ctx,
 				form({
-					[CONTACT_EXPERIENCE_SLUG_FIELD]: slug,
+					experience_slug: slug,
 					experience_title: "Forged",
 					locale,
 				}),

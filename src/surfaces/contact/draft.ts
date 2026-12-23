@@ -3,8 +3,15 @@
  * consent step before the spam check.
  * It stays in this tab's sessionStorage: a server-side copy would store personal data.
  */
+import { CONTACT_FIELDS } from "@spaghettiabc/contact-form/form";
+
 const STORAGE_KEY = "contact-draft";
-const DRAFT_FIELDS = ["name", "email", "topic", "message"] as const;
+const DRAFT_FIELDS = [
+	CONTACT_FIELDS.name,
+	CONTACT_FIELDS.email,
+	CONTACT_FIELDS.topic,
+	CONTACT_FIELDS.message,
+];
 
 function draftControls(form: HTMLFormElement) {
 	return DRAFT_FIELDS.flatMap((name) => {

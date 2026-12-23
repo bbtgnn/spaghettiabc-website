@@ -1,10 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	CONTACT_EXPERIENCE_SLUG_FIELD,
-	CONTACT_FIELD_MAX,
-	CONTACT_HONEYPOT_FIELD,
-} from "./form.ts";
+import { CONTACT_FIELD_MAX } from "./form.ts";
 import { parseContactForm } from "./parse.ts";
 
 function form(entries: Record<string, string>): FormData {
@@ -38,7 +34,7 @@ describe("parseContactForm", () => {
 				name: "Ada",
 				email: "ada@example.org",
 				message: "Book me in.",
-				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
+				experience_slug: "olive-oil-day",
 			}),
 		);
 		assert.equal(result.ok, true);
@@ -54,7 +50,7 @@ describe("parseContactForm", () => {
 				email: "ada@example.org",
 				message: "Book me in.",
 				topic: "press",
-				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
+				experience_slug: "olive-oil-day",
 			}),
 		);
 		assert.equal(result.ok, true);
@@ -68,7 +64,7 @@ describe("parseContactForm", () => {
 				name: "Ada",
 				email: "ada@example.org",
 				message: "Hi",
-				[CONTACT_EXPERIENCE_SLUG_FIELD]: "bad\nslug",
+				experience_slug: "bad\nslug",
 			}),
 		);
 		assert.equal(result.ok, true);
@@ -126,7 +122,7 @@ describe("parseContactForm", () => {
 	it("flags honeypot without validating other fields", () => {
 		const result = parseContactForm(
 			form({
-				[CONTACT_HONEYPOT_FIELD]: "https://evil.test",
+				leave_blank: "https://evil.test",
 				name: "",
 				email: "bad",
 				message: "",
