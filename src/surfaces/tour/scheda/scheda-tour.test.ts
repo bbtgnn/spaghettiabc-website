@@ -124,7 +124,6 @@ describe("buildSchedaTour", () => {
 				data: {
 					calendly_url: "https://calendly.com/global",
 					contact_privacy_notice: privacyNotice,
-					contact_email: "flavia@example.test",
 				},
 				edit: { contact_privacy_notice: { "data-edit": "notice" } },
 			},
@@ -137,7 +136,6 @@ describe("buildSchedaTour", () => {
 			settings: {
 				privacyNotice,
 				privacyNoticeEdit: { "data-edit": "notice" },
-				inbox: "flavia@example.test",
 			},
 		});
 	});

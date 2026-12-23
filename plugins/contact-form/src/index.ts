@@ -8,6 +8,7 @@ import {
 import { pluginResponse } from "emdash/plugin";
 import {
 	CONTACT_FIELDS,
+	CONTACT_INBOX_SETTING,
 	CONTACT_PLUGIN_ID,
 	TURNSTILE_SITE_KEY_SETTING,
 	type ContactSubmitStatus,
@@ -21,13 +22,15 @@ import packageJson from "../package.json" with { type: "json" };
 const PLUGIN_VERSION = packageJson.version;
 /** Longest accepted message, percent-encoded, plus the other fields and the token. */
 const MAX_BODY_BYTES = 128 * 1024;
+/** Reserved domain: local mail is only printed, and must reach nobody if it ever is sent. */
+const LOCAL_INBOX = "inbox@example.com";
 
 export type ContactFormPluginOptions = {
 	/**
-	 * Local dev: store Cloudflare's published always-pass keys on first boot, because
-	 * every `npm run dev` wipes the plugin settings.
+	 * Local dev: store a test inbox and Cloudflare's published always-pass keys on
+	 * first boot, because every `npm run dev` wipes the plugin settings.
 	 */
-	turnstileTestKeys?: boolean;
+	localDefaults?: boolean;
 };
 
 export function contactFormPlugin(
@@ -43,11 +46,12 @@ export function contactFormPlugin(
 }
 
 /** Never throws: EmDash disables a plugin whose activation fails. */
-async function storeTurnstileTestKeys({
+async function storeLocalDefaults({
 	settings,
 	log,
 }: Pick<PluginContext, "settings" | "log">): Promise<void> {
 	try {
+		await settings.set(CONTACT_INBOX_SETTING, LOCAL_INBOX);
 		// Secret first: a site key without it would fail every submission.
 		await settings.set(TURNSTILE_SECRET_SETTING, TURNSTILE_TEST_KEYS.secret);
 		await settings.set(TURNSTILE_SITE_KEY_SETTING, TURNSTILE_TEST_KEYS.siteKey);
@@ -68,6 +72,12 @@ export function createPlugin(options: ContactFormPluginOptions = {}) {
 		storage: { attempts: { indexes: ["windowStart", "count"] } },
 		admin: {
 			settingsSchema: {
+				[CONTACT_INBOX_SETTING]: {
+					type: "email",
+					label: "Email di destinazione",
+					description:
+						"Riceve i messaggi del modulo contatti; vuota, ogni invio fallisce. I visitatori la vedono quando un invio non riesce. Dopo ogni modifica apri Impostazioni → Cache e premi «Refresh all pages».",
+				},
 				[TURNSTILE_SITE_KEY_SETTING]: {
 					type: "string",
 					label: "Turnstile site key",
@@ -85,7 +95,7 @@ export function createPlugin(options: ContactFormPluginOptions = {}) {
 		hooks: {
 			"plugin:activate": async (_event, ctx) => {
 				await ctx.cron?.schedule("prune-attempts", { schedule: "@hourly" });
-				if (options.turnstileTestKeys) await storeTurnstileTestKeys(ctx);
+				if (options.localDefaults) await storeLocalDefaults(ctx);
 			},
 			cron: async (_event, ctx) => {
 				await pruneAttempts(attemptsOf(ctx.storage));

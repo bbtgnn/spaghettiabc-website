@@ -957,12 +957,6 @@
 					"type": "portableText"
 				},
 				{
-					"slug": "contact_email",
-					"label": "Email",
-					"type": "string",
-					"translatable": false
-				},
-				{
 					"slug": "form_heading_tour_cta",
 					"label": "Esperienza su misura",
 					"type": "boolean",
@@ -6027,7 +6021,6 @@
 							"_key": "contact-en-privacy-b0"
 						}
 					],
-					"contact_email": "hello@example.com",
 					"faq": [
 						{
 							"question": "What happens if it rains?",

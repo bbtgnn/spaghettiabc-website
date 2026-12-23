@@ -421,7 +421,6 @@ export interface SiteGlobal {
   contact_title?: string;
   contact_subtitle?: string;
   contact_privacy_notice?: PortableTextBlock[];
-  contact_email?: string;
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
   tour_cta_button_label?: string;

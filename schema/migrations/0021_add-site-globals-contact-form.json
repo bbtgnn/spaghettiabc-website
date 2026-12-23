@@ -1,16 +1,8 @@
 {
-	"id": "0021_add-site-globals-contact-inbox",
-	"description": "updateField site_globals.contact_email; addField site_globals.legal_email; addField site_globals.form_heading_contact; addField site_globals.contact_title; addField site_globals.contact_subtitle; addField site_globals.contact_privacy_notice; reorderFields site_globals",
-	"destructive": false,
+	"id": "0021_add-site-globals-contact-form",
+	"description": "addField site_globals.legal_email; addField site_globals.form_heading_contact; addField site_globals.contact_title; addField site_globals.contact_subtitle; addField site_globals.contact_privacy_notice; reorderFields site_globals; removeField site_globals.contact_email",
+	"destructive": true,
 	"ops": [
-		{
-			"op": "updateField",
-			"collection": "site_globals",
-			"field": "contact_email",
-			"set": {
-				"label": "Email"
-			}
-		},
 		{
 			"op": "addField",
 			"collection": "site_globals",
@@ -77,16 +69,21 @@
 				"business_name",
 				"business_address",
 				"vat_number",
+				"contact_email",
 				"legal_email",
 				"form_heading_contact",
 				"contact_title",
 				"contact_subtitle",
 				"contact_privacy_notice",
-				"contact_email",
 				"form_heading_tour_cta",
 				"tour_cta_title",
 				"tour_cta_button_label"
 			]
+		},
+		{
+			"op": "removeField",
+			"collection": "site_globals",
+			"field": "contact_email"
 		}
 	],
 	"backfills": [

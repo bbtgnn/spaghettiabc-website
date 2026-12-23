@@ -9,12 +9,13 @@ import {
 	CONTACT_FIELD_MAX,
 	CONTACT_FIELDS,
 	CONTACT_FORM_ANCHOR,
+	CONTACT_INBOX_SETTING,
 	CONTACT_PLUGIN_ID,
 	CONTACT_SUBMIT_PATH,
 	CONTACT_TOPICS,
 	TURNSTILE_SITE_KEY_SETTING,
+	filledSetting,
 	parseContactSubmitStatus,
-	resolveTurnstileSiteKey,
 } from "@spaghettiabc/contact-form/form";
 import { CONSENT_ENDPOINT } from "../../platform/consent-gate/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
@@ -55,7 +56,7 @@ const requestedTopic = requestedContactTopic(Astro.url);
 const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
-const { privacyNotice, privacyNoticeEdit, inbox } = settings;
+const { privacyNotice, privacyNoticeEdit } = settings;
 
 const TONE_BANNER = {
 	success: { Icon: CircleCheck, class: "contact-form__banner--sent" },
@@ -66,9 +67,13 @@ const TONE_BANNER = {
 const outcome = status && CONTACT_STATUS_PRESENTATION[status];
 const banner = outcome && { ...outcome, ...TONE_BANNER[outcome.tone] };
 
-const turnstileSiteKey = resolveTurnstileSiteKey(
-	await getPluginSetting(CONTACT_PLUGIN_ID, TURNSTILE_SITE_KEY_SETTING),
-);
+const [inbox, turnstileSiteKey] = (
+	await Promise.all(
+		[CONTACT_INBOX_SETTING, TURNSTILE_SITE_KEY_SETTING].map((key) =>
+			getPluginSetting(CONTACT_PLUGIN_ID, key),
+		),
+	)
+).map(filledSetting);
 const spamCheck = turnstileSiteKey && {
 	locale,
 	siteKey: turnstileSiteKey,

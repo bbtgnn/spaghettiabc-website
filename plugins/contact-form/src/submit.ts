@@ -5,9 +5,9 @@
 import type { ContentAccess, PluginContext } from "emdash";
 import {
 	CONTACT_FIELDS,
+	CONTACT_INBOX_SETTING,
 	TURNSTILE_SITE_KEY_SETTING,
-	resolveContactInbox,
-	resolveTurnstileSiteKey,
+	filledSetting,
 	type ContactSubmitStatus,
 } from "./form.ts";
 import {
@@ -35,19 +35,18 @@ export type EnquiryContext = {
 	hostname: string;
 };
 
-type PublishedEntry = Awaited<ReturnType<ContentAccess["list"]>>["items"][number];
+type TourEntry = Awaited<ReturnType<ContentAccess["list"]>>["items"][number];
 
-/** Published entry by slug: plugins can only look entries up by id, so walk the list. */
-async function findPublished(
+/** Published tour by slug: plugins can only look entries up by id, so walk the list. */
+async function findTour(
 	content: EnquiryContext["content"],
-	collection: string,
 	slug: string,
 	locale: string,
-): Promise<PublishedEntry | null> {
-	let fallback: PublishedEntry | null = null;
+): Promise<TourEntry | null> {
+	let fallback: TourEntry | null = null;
 	let cursor: string | undefined;
 	do {
-		const page = await content?.list(collection, {
+		const page = await content?.list("tours", {
 			where: { status: "published" },
 			limit: 100,
 			cursor,
@@ -71,7 +70,7 @@ async function loadExperience(
 	slug: string,
 	locale: string,
 ): Promise<EnquiryExperience | null> {
-	const title = (await findPublished(content, "tours", slug, locale))?.data.title;
+	const title = (await findTour(content, slug, locale))?.data.title;
 	return typeof title === "string" && title.trim()
 		? { slug, title: title.trim() }
 		: null;
@@ -82,21 +81,22 @@ async function checkTurnstile(
 	form: PostedForm,
 	notDelivered: (cause: string) => void,
 ): Promise<ContactSubmitStatus | null> {
-	const siteKey = await ctx.settings.get(TURNSTILE_SITE_KEY_SETTING);
-	if (!resolveTurnstileSiteKey(siteKey)) return null;
+	if (!filledSetting(await ctx.settings.get(TURNSTILE_SITE_KEY_SETTING))) {
+		return null;
+	}
 
 	// Reading throws when the stored secret can no longer be decrypted.
-	const secret = await ctx.settings
-		.get<string>(TURNSTILE_SECRET_SETTING)
-		.catch(() => null);
-	if (!secret?.trim() || !ctx.http) {
+	const secret = filledSetting(
+		await ctx.settings.get(TURNSTILE_SECRET_SETTING).catch(() => null),
+	);
+	if (!secret || !ctx.http) {
 		notDelivered("turnstile secret missing or unreadable");
 		return "error";
 	}
 	const token = readTurnstileToken(form);
 	if (!token) return "unverified";
 	const check = await verifyTurnstileToken(
-		{ secret: secret.trim(), token, hostname: ctx.hostname },
+		{ secret, token, hostname: ctx.hostname },
 		ctx.http.fetch,
 	);
 	if (check.ok) return null;
@@ -128,11 +128,9 @@ export async function submitEnquiry(
 	const refusal = await checkTurnstile(ctx, form, notDelivered);
 	if (refusal) return refusal;
 
-	const locale = String(form.get(CONTACT_FIELDS.locale) ?? "");
-	const site = await findPublished(ctx.content, "site_globals", "site", locale);
-	const inbox = resolveContactInbox(site?.data.contact_email);
-	if (!inbox.ok) {
-		notDelivered(`inbox ${inbox.reason}`);
+	const inbox = filledSetting(await ctx.settings.get(CONTACT_INBOX_SETTING));
+	if (!inbox) {
+		notDelivered("inbox missing");
 		return "error";
 	}
 	if (!ctx.email) {
@@ -142,10 +140,14 @@ export async function submitEnquiry(
 
 	const experienceSlug = parsed.fields.experienceSlug;
 	const experience = experienceSlug
-		? await loadExperience(ctx.content, experienceSlug, locale)
+		? await loadExperience(
+				ctx.content,
+				experienceSlug,
+				String(form.get(CONTACT_FIELDS.locale) ?? ""),
+			)
 		: null;
 	try {
-		await ctx.email.send(buildContactMail(parsed.fields, inbox.to, experience));
+		await ctx.email.send(buildContactMail(parsed.fields, inbox, experience));
 		return "sent";
 	} catch (error) {
 		if (isDeliveryTimeout(error)) {

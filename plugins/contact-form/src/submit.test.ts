@@ -6,15 +6,10 @@ import { TURNSTILE_ACTION } from "./form.ts";
 import { submitEnquiry, type EnquiryContext } from "./submit.ts";
 import { TURNSTILE_RESPONSE_FIELD } from "./turnstile.ts";
 
+const INBOX = { inbox: "inbox@example.org" };
 const KEYS = { turnstileSiteKey: "site", turnstileSecret: "secret" };
 
 type Entry = { slug: string; locale: string; data: Record<string, unknown> };
-
-const site = (contact_email: unknown): Entry => ({
-	slug: "site",
-	locale: "en",
-	data: { contact_email },
-});
 
 const tour = (slug: string, title: string, locale = "en"): Entry => ({
 	slug,
@@ -38,7 +33,6 @@ function form(overrides: Record<string, string> = {}) {
 function setup(
 	options: {
 		settings?: Record<string, string | Error>;
-		globals?: Entry[];
 		tours?: Entry[];
 		siteverify?: unknown;
 		/** `null`: no active provider. */
@@ -48,29 +42,26 @@ function setup(
 ) {
 	const sent: EmailMessage[] = [];
 	const logged: string[] = [];
-	const collections: Record<string, Entry[]> = {
-		site_globals: options.globals ?? [site("inbox@example.org")],
-		tours: options.tours ?? [],
-	};
+	const settings: Record<string, string | Error> = { ...INBOX, ...options.settings };
+	const tours = options.tours ?? [];
 	const log = (message: string) => {
 		logged.push(message);
 	};
 	const ctx = {
 		settings: {
 			get: async (key: string) => {
-				const value = options.settings?.[key] ?? null;
+				const value = settings[key] ?? null;
 				if (value instanceof Error) throw value;
 				return value;
 			},
 		},
 		content: {
 			// One entry per page, so lookups that ignore the cursor fail.
-			list: async (collection: string, { cursor }: { cursor?: string }) => {
+			list: async (_collection: string, { cursor }: { cursor?: string }) => {
 				const index = Number(cursor ?? 0);
-				const entries = collections[collection] ?? [];
-				const more = index + 1 < entries.length;
+				const more = index + 1 < tours.length;
 				return {
-					items: entries.slice(index, index + 1),
+					items: tours.slice(index, index + 1),
 					hasMore: more,
 					cursor: more ? String(index + 1) : undefined,
 				};
@@ -103,7 +94,7 @@ const solved = {
 const withToken = { [TURNSTILE_RESPONSE_FIELD]: "tok" };
 
 describe("submitEnquiry", () => {
-	it("sends to the Impostazioni sito inbox with the visitor as Reply-To", async () => {
+	it("sends to the configured inbox with the visitor as Reply-To", async () => {
 		const { ctx, sent, logged } = setup();
 		assert.equal(await submitEnquiry(ctx, form()), "sent");
 		assert.equal(sent.length, 1);
@@ -201,8 +192,7 @@ describe("submitEnquiry", () => {
 				"provider timeout, delivery unconfirmed",
 			],
 			[{ send: null }, "error", "no email provider"],
-			[{ globals: [site("hello@example.com")] }, "error", "inbox placeholder"],
-			[{ globals: [] }, "error", "inbox missing"],
+			[{ settings: { inbox: " " } }, "error", "inbox missing"],
 			[{ settings: { turnstileSiteKey: "site" } }, "error", noSecret],
 			[
 				{ settings: { ...KEYS, turnstileSecret: new Error("key gone") } },

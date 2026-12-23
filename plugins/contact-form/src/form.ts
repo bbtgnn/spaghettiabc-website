@@ -72,27 +72,15 @@ export const CONTACT_FIELD_MAX = {
  */
 export const CONTACT_EMAIL_PATTERN = "[^\\s@]+@[^\\s@]+\\.[^\\s@]+";
 
+/** Where enquiries go; the page also offers it when sending fails. */
+export const CONTACT_INBOX_SETTING = "inbox";
+/** The site key alone switches Turnstile on, for the page and the submission alike. */
 export const TURNSTILE_SITE_KEY_SETTING = "turnstileSiteKey";
-/** Names this form's widget, so a token solved for another form is refused. */
-export const TURNSTILE_ACTION = "contact";
 
-const SEED_PLACEHOLDER_CONTACT_EMAIL = "hello@example.com";
-
-export type ContactInboxResult =
-	| { ok: true; to: string }
-	| { ok: false; reason: "missing" | "placeholder" };
-
-/** Impostazioni sito `contact_email`; the seed placeholder is not a deliverable inbox. */
-export function resolveContactInbox(raw: unknown): ContactInboxResult {
-	const to = typeof raw === "string" ? raw.trim() : "";
-	if (!to) return { ok: false, reason: "missing" };
-	if (to.toLowerCase() === SEED_PLACEHOLDER_CONTACT_EMAIL) {
-		return { ok: false, reason: "placeholder" };
-	}
-	return { ok: true, to };
-}
-
-/** The site key alone switches Turnstile on, for the page and the submission alike; null is off. */
-export function resolveTurnstileSiteKey(raw: unknown): string | null {
+/** One rule for page and server: a blank plugin setting counts as not set. */
+export function filledSetting(raw: unknown): string | null {
 	return (typeof raw === "string" && raw.trim()) || null;
 }
+
+/** Names this form's widget, so a token solved for another form is refused. */
+export const TURNSTILE_ACTION = "contact";

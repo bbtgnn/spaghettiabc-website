@@ -69,7 +69,7 @@ export default defineConfig({
 			// Shared edge cache: client toolbar so editors still get the edit pill.
 			toolbar: "client",
 			plugins: [
-				contactFormPlugin({ turnstileTestKeys: !isProd }),
+				contactFormPlugin({ localDefaults: !isProd }),
 				formHeadingsPlugin(),
 				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),

@@ -126,16 +126,16 @@ npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret
 
 Then, on each environment, after the first deploy and the admin setup (Part A step 8, below):
 
-4. **Plugins → contact-form → Settings:** enter the Turnstile secret key and site key. The secret is stored encrypted, so it needs `EMDASH_ENCRYPTION_KEY` on the Worker (above). The site key switches Turnstile on: until it is set the form works without it, and with it but no secret every submission fails on purpose.
-5. **Settings → Cache → Refresh all pages**, now and after every change to these keys: saving plugin settings does not purge cached pages, which stay fresh for 5 minutes and are then served stale while revalidating for up to a day.
-6. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
+4. **Plugins → contact-form → Settings:** enter Flavia’s enquiry inbox, the Turnstile secret key, and the site key. Without the inbox every enquiry fails. The secret is stored encrypted, so it needs `EMDASH_ENCRYPTION_KEY` on the Worker (above). The site key switches Turnstile on: until it is set the form works without it, and with it but no secret every submission fails on purpose.
+5. **Settings → Cache → Refresh all pages**, now and after every change to these settings: saving plugin settings does not purge cached pages, which stay fresh for 5 minutes and are then served stale while revalidating for up to a day.
+6. Check **Impostazioni sito → Email / PEC** (`legal_email`), the public address in the footer.
 7. **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
 
 If `CONTACT_SENDING_IDENTITY`, `TURNSTILE_SITE_KEY`, or `TURNSTILE_SECRET_KEY` were ever set as Worker secrets, they are unused and can be deleted by hand.
 
-**Enquiry not delivered?** Look for `[plugin:contact-form] enquiry not delivered: <cause>` in the Worker's logs, e.g. `send failed E_SENDER_DOMAIN_NOT_AVAILABLE`, `no email provider`, `inbox placeholder`, or `turnstile hostname-mismatch`. For a failed send, EmDash's `[email:deliver]` line has the provider's full error. `provider timeout, delivery unconfirmed` means the mail may still have arrived. `cloudflare.config.ts` does not enable Workers Logs, so past lines are not kept: open the Worker → **Logs** → **Live** and submit again. Rate-limited, invalid, and ordinary refused-token submissions are not logged.
+**Enquiry not delivered?** Look for `[plugin:contact-form] enquiry not delivered: <cause>` in the Worker's logs, e.g. `send failed E_SENDER_DOMAIN_NOT_AVAILABLE`, `no email provider`, `inbox missing`, or `turnstile hostname-mismatch`. For a failed send, EmDash's `[email:deliver]` line has the provider's full error. `provider timeout, delivery unconfirmed` means the mail may still have arrived. `cloudflare.config.ts` does not enable Workers Logs, so past lines are not kept: open the Worker → **Logs** → **Live** and submit again. Rate-limited, invalid, and ordinary refused-token submissions are not logged.
 
-Local Node: EmDash’s console provider prints CMS mail and enquiries (no Cloudflare send). Every `npm run dev` restores the placeholder `contact_email`, so set another address in the admin before trying a submission. It also stores Cloudflare's always-pass Turnstile [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), so the consent step shows; this needs `EMDASH_ENCRYPTION_KEY`, and submitting needs internet access. Workers must not log enquiry PII.
+Local Node: EmDash’s console provider prints CMS mail and enquiries (no Cloudflare send). Every `npm run dev` stores a test inbox, so submissions work, and Cloudflare's always-pass Turnstile [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), so the consent step shows; the keys need `EMDASH_ENCRYPTION_KEY`, and submitting with them needs internet access. Workers must not log enquiry PII.
 
 ### 8. Finish EmDash setup (you first)
 
