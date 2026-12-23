@@ -45,7 +45,7 @@ export type FeaturedResponse = {
 
 /**
  * Public `featured` must not expose Google CDN `authorPhotoUri` — the visitor's
- * browser would fetch it and leak their IP (compliance backlog §13 / ADR-0008).
+ * browser would fetch it and leak their IP (ADR-0008).
  * Admin `list` keeps the URI for Flavia; first-party media-copy during sync is
  * tracked in #75.
  */
