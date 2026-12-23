@@ -1,0 +1,324 @@
+---
+/**
+ * Shared Ricetta card for Catalogo and related Schede. Owns card/list look so
+ * the two surfaces cannot drift. Parents own the grid and when it is one column.
+ */
+import { Image } from "emdash/ui";
+import Clock from "@lucide/astro/icons/clock";
+import Hourglass from "@lucide/astro/icons/hourglass";
+import Vegan from "@lucide/astro/icons/vegan";
+import WheatOff from "@lucide/astro/icons/wheat-off";
+import { uiTerm } from "../../platform/i18n/ui";
+import { resolveLocale } from "../../platform/i18n/utils";
+import type { RecipeCard } from "./recipe-card";
+
+type Props = {
+	recipe: RecipeCard;
+	href: string;
+	locale?: string;
+	titleTag?: "h2" | "h3";
+};
+
+const {
+	recipe,
+	href,
+	locale: localeProp,
+	titleTag = "h2",
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const TitleTag = titleTag;
+const imageFallbackLabel = uiTerm(locale, "recipesImageFallback");
+const prepLabel = uiTerm(locale, "recipesPrepLabel");
+const restLabel = uiTerm(locale, "recipesRestLabel");
+const plantBasedLabel = uiTerm(locale, "recipesPlantBased");
+const glutenFreeLabel = uiTerm(locale, "recipesGlutenFree");
+---
+
+<article class="recipe-card">
+	<a class="recipe-card__link" href={href}>
+		<div class="recipe-card__media" {...recipe.edit.featured_image}>
+			{
+				recipe.featuredImage ? (
+					<Image image={recipe.featuredImage as never} />
+				) : (
+					<div
+						class="recipe-card__media-fallback"
+						role="img"
+						aria-label={imageFallbackLabel}
+					/>
+				)
+			}
+		</div>
+		<div class="recipe-card__body">
+			<div class="recipe-card__heading">
+				<TitleTag class="type-h3 recipe-card__title" {...recipe.edit.title}>
+					{recipe.title}
+				</TitleTag>
+				{
+					recipe.plantBased || recipe.glutenFree ? (
+						<ul class="recipe-card__marks">
+							{recipe.plantBased ? (
+								<li>
+									<Vegan
+										size={16}
+										stroke-width={1.75}
+										aria-hidden="true"
+									/>
+									<span class="visually-hidden">{plantBasedLabel}</span>
+								</li>
+							) : null}
+							{recipe.glutenFree ? (
+								<li>
+									<WheatOff
+										size={16}
+										stroke-width={1.75}
+										aria-hidden="true"
+									/>
+									<span class="visually-hidden">{glutenFreeLabel}</span>
+								</li>
+							) : null}
+						</ul>
+					) : null
+				}
+			</div>
+			{
+				recipe.prepTime || recipe.restTime ? (
+					<div class="recipe-card__times">
+						{
+							recipe.prepTime ? (
+								<p class="recipe-card__time">
+									<Clock
+										class="recipe-card__time-icon"
+										size={14}
+										stroke-width={2}
+										aria-hidden="true"
+									/>
+									<span>{`${prepLabel}: ${recipe.prepTime}`}</span>
+								</p>
+							) : null
+						}
+						{
+							recipe.restTime ? (
+								<p class="recipe-card__time">
+									<Hourglass
+										class="recipe-card__time-icon"
+										size={14}
+										stroke-width={2}
+										aria-hidden="true"
+									/>
+									<span>{`${restLabel}: ${recipe.restTime}`}</span>
+								</p>
+							) : null
+						}
+					</div>
+				) : null
+			}
+		</div>
+	</a>
+</article>
+
+<style>
+	.recipe-card {
+		display: grid;
+		height: 100%;
+		background: #fff;
+		border: 1px solid transparent;
+		border-radius: 0.75rem;
+		overflow: hidden;
+		transition: border-color 280ms ease;
+	}
+
+	.recipe-card:hover,
+	.recipe-card:focus-within {
+		border-color: var(--accent);
+	}
+
+	.recipe-card__link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		min-width: 0;
+	}
+
+	.recipe-card__link:hover .recipe-card__title,
+	.recipe-card__link:focus-visible .recipe-card__title {
+		color: var(--accent);
+	}
+
+	/* Aspect on the frame so overflow clips every img the same way
+	 * (radius on the img alone fails when the photo doesn’t fill the box). */
+	.recipe-card__media {
+		overflow: hidden;
+		aspect-ratio: 3 / 2;
+		line-height: 0;
+		background: var(--surface, #f3efe6);
+	}
+
+	.recipe-card__media :global(img),
+	.recipe-card__media-fallback {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.recipe-card__media-fallback {
+		background: var(--surface-strong, #e8e2d6);
+	}
+
+	.recipe-card__body {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		gap: 0.45rem;
+		padding: 1rem;
+		min-height: 0;
+	}
+
+	.recipe-card__heading {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	/* Beat shared `.type-h3`: card titles sit in a 4-up grid, not a section heading. */
+	.recipe-card .recipe-card__title {
+		margin: 0;
+		flex: 1 1 auto;
+		min-width: 0;
+		font-size: var(--text-lg);
+		line-height: 1.2;
+	}
+
+	.recipe-card__times {
+		display: grid;
+		gap: 0.2rem;
+		margin: auto 0 0;
+		min-width: 0;
+	}
+
+	.recipe-card__time {
+		display: inline-flex;
+		align-items: flex-start;
+		gap: 0.35rem;
+		margin: 0;
+		min-width: 0;
+		color: var(--muted);
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		line-height: 1.4;
+	}
+
+	.recipe-card__time-icon {
+		flex-shrink: 0;
+		margin-top: 0.1rem;
+	}
+
+	.recipe-card__marks {
+		list-style: none;
+		margin: 0.15rem 0 0;
+		padding: 0;
+		display: flex;
+		gap: 0.4rem;
+		flex: 0 0 auto;
+		color: var(--muted);
+	}
+
+	.recipe-card__marks li {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		line-height: 0;
+	}
+
+	/* Theme sets svg { max-width: 100%; height: auto }, which shrinks marks
+	 * when the title wraps. Lock both icons to the same box. */
+	.recipe-card__marks :global(svg) {
+		width: 1rem;
+		height: 1rem;
+		max-width: none;
+		flex-shrink: 0;
+	}
+
+	/* Catalog one-column: two 16rem tracks plus the 1.25rem gap. */
+	@container recipes-catalog (width < 33.25rem) {
+		.recipe-card {
+			background: transparent;
+			border-color: transparent;
+			border-radius: 1.25rem;
+			overflow: visible;
+		}
+
+		.recipe-card:hover,
+		.recipe-card:focus-within {
+			background: #fff;
+			border-color: transparent;
+		}
+
+		.recipe-card__link {
+			display: grid;
+			grid-template-columns: 5.25rem minmax(0, 1fr);
+			gap: 0.85rem 1rem;
+			align-items: center;
+			padding: 0.5rem;
+		}
+
+		.recipe-card__media {
+			aspect-ratio: 1 / 1;
+			border-radius: 0.75rem;
+		}
+
+		.recipe-card__body {
+			padding: 0;
+			gap: 0.35rem;
+		}
+
+		.recipe-card__times {
+			margin: 0;
+		}
+	}
+
+	/* Related is one column below 768px — wider than catalog’s 1-col switch,
+	 * so this cannot share the catalog container query. */
+	@media (max-width: 767px) {
+		:global(.recipe-cards--stack-list) .recipe-card {
+			background: transparent;
+			border-color: transparent;
+			border-radius: 1.25rem;
+			overflow: visible;
+		}
+
+		:global(.recipe-cards--stack-list) .recipe-card:hover,
+		:global(.recipe-cards--stack-list) .recipe-card:focus-within {
+			background: #fff;
+			border-color: transparent;
+		}
+
+		:global(.recipe-cards--stack-list) .recipe-card__link {
+			display: grid;
+			grid-template-columns: 5.25rem minmax(0, 1fr);
+			gap: 0.85rem 1rem;
+			align-items: center;
+			padding: 0.5rem;
+		}
+
+		:global(.recipe-cards--stack-list) .recipe-card__media {
+			aspect-ratio: 1 / 1;
+			border-radius: 0.75rem;
+		}
+
+		:global(.recipe-cards--stack-list) .recipe-card__body {
+			padding: 0;
+			gap: 0.35rem;
+		}
+
+		:global(.recipe-cards--stack-list) .recipe-card__times {
+			margin: 0;
+		}
+	}
+</style>

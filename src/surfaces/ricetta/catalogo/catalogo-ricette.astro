@@ -1,0 +1,114 @@
+---
+/**
+ * Catalogo Ricette presentation: grid of Schede + intro / empty / pager.
+ * The route loads entries and SEO only.
+ */
+import CatalogPager from "../../../platform/catalog-pager/catalog-pager.astro";
+import { localePath, resolveLocale } from "../../../platform/i18n/utils";
+import {
+	recipeEntryPath,
+	recipesCatalogPath,
+} from "../../../platform/public-routes";
+import RecipeCard from "../recipe-card.astro";
+import {
+	buildCatalogoRicette,
+	type CatalogoRicettaCard,
+} from "./catalogo-ricette";
+
+type Props = {
+	recipes: CatalogoRicettaCard[];
+	page?: number;
+	totalPages?: number;
+	locale?: string;
+};
+
+const {
+	recipes,
+	page = 1,
+	totalPages = 1,
+	locale: localeProp,
+} = Astro.props;
+
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const catalog = buildCatalogoRicette(locale, {
+	page,
+	totalPages,
+	catalogHref: localePath(locale, recipesCatalogPath()),
+});
+---
+
+<section class="shell recipes-catalog">
+	<header class="recipes-catalog__intro">
+		<h1 class="type-hero">{catalog.intro.title}</h1>
+		<p class="type-lead recipes-catalog__lede">{catalog.intro.lede}</p>
+	</header>
+
+	{
+		recipes.length === 0 ? (
+			<p class="type-body recipes-catalog__empty">
+				{catalog.empty.message}{" "}
+				<a class="link" href={catalog.empty.createHref}>
+					{catalog.empty.createLabel}
+				</a>
+				.
+			</p>
+		) : (
+			<ul class="recipes-catalog__list">
+				{recipes.map((recipe) => (
+					<li>
+						<RecipeCard
+							recipe={recipe}
+							href={localePath(locale, recipeEntryPath(recipe.hrefSlug))}
+							locale={locale}
+						/>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	{
+		catalog.pager && (
+			<div class="recipes-catalog__pager">
+				<CatalogPager pager={catalog.pager} />
+			</div>
+		)
+	}
+</section>
+
+<style>
+	.recipes-catalog {
+		padding-block: 2.5rem 4rem;
+		display: grid;
+		gap: 2rem;
+		container-type: inline-size;
+		container-name: recipes-catalog;
+	}
+
+	.recipes-catalog__intro {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.recipes-catalog__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	}
+
+	.recipes-catalog__pager {
+		margin-top: 1.75rem;
+	}
+
+	/* Two 16rem tracks plus the 1.25rem gap: below that the grid is one column,
+	 * so switch to the Catalogo Blog row (thumb left, copy right). */
+	@container recipes-catalog (width < 33.25rem) {
+		.recipes-catalog__list {
+			gap: 1.25rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

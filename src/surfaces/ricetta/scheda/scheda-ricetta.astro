@@ -1,0 +1,933 @@
+---
+/**
+ * Scheda Ricetta presentation: hero (image + title/meta), two-column
+ * ingredients/method body, and related recipes.
+ * The route loads the entry, related recipes, and SEO only.
+ */
+import { Image, PortableText } from "emdash/ui";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Clock from "@lucide/astro/icons/clock";
+import Download from "@lucide/astro/icons/download";
+import Hourglass from "@lucide/astro/icons/hourglass";
+import Users from "@lucide/astro/icons/users";
+import SectionOrnament from "../../homepage/section-ornament.astro";
+import { localePath, resolveLocale } from "../../../platform/i18n/utils";
+import {
+	recipeEntryPath,
+	recipesCatalogPath,
+} from "../../../platform/public-routes";
+import { displayRecipeIngredients } from "../recipe-facts";
+import RecipeCard from "../recipe-card.astro";
+import {
+	buildSchedaRicetta,
+	splitRecipeMethod,
+	splitRecipeSets,
+} from "./scheda-ricetta";
+import type { RelatedRicettaCard } from "./related-ricette";
+
+type RecipeCategory = { label: string };
+
+type RecipeEntry = {
+	data: {
+		title?: string | null;
+		featured_image?: unknown;
+		prep_time?: string | null;
+		rest_time?: string | null;
+		servings?: string | null;
+		ingredients?: string | null;
+		method?: unknown;
+		gallery?: { image?: unknown }[] | null;
+		terms?: { recipe_category?: RecipeCategory[] };
+	};
+	edit: {
+		title?: object;
+		featured_image?: object;
+		prep_time?: object;
+		rest_time?: object;
+		servings?: object;
+		ingredients?: object;
+		method?: object;
+		gallery?: object;
+	};
+};
+
+type Props = {
+	recipe: RecipeEntry;
+	relatedRecipes?: RelatedRicettaCard[];
+	locale?: string;
+};
+
+const {
+	recipe,
+	relatedRecipes = [],
+	locale: localeProp,
+} = Astro.props;
+const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const categories = recipe.data.terms?.recipe_category ?? [];
+const scheda = buildSchedaRicetta(
+	locale,
+	localePath(locale, recipesCatalogPath()),
+	categories,
+);
+
+const ingredientsDisplay = displayRecipeIngredients(
+	locale,
+	recipe.data.ingredients,
+	recipe.data.prep_time,
+	recipe.data.rest_time,
+	recipe.data.servings,
+);
+const {
+	prepTime,
+	restTime,
+	servings,
+	lines: ingredientLines,
+} = ingredientsDisplay;
+const foodLines = ingredientLines.filter((line) => line.kind !== "tool");
+const toolLines = ingredientLines.filter((line) => line.kind === "tool");
+const recipeSets = splitRecipeSets({
+	locale,
+	ingredients: recipe.data.ingredients,
+	method: recipe.data.method,
+	featuredImage: recipe.data.featured_image,
+	gallery: recipe.data.gallery,
+});
+const { intro: methodIntro, steps: methodSteps } = recipeSets
+	? { intro: recipeSets.intro, steps: [] }
+	: splitRecipeMethod(recipe.data.method);
+const hasTimes = !recipeSets && Boolean(prepTime || restTime);
+const hasIntro = methodIntro.length > 0;
+const hasMethod = methodSteps.length > 0;
+---
+
+<article class="shell recipe-detail">
+	<nav class="recipe-detail__back" aria-label={scheda.back.ariaLabel}>
+		<a class="text-link recipe-detail__back-link" href={scheda.back.href}>
+			<ArrowLeft size={14} stroke-width={1.75} aria-hidden="true" />
+			{scheda.back.label}
+		</a>
+	</nav>
+
+	<div class="recipe-detail__grid">
+		<div class="recipe-detail__media" {...recipe.edit.featured_image}>
+			{
+				recipe.data.featured_image ? (
+					<Image image={recipe.data.featured_image as never} />
+				) : (
+					<div
+						class="recipe-detail__media-fallback"
+						role="img"
+						aria-label={scheda.imageFallbackLabel}
+					/>
+				)
+			}
+		</div>
+
+		<header class="recipe-detail__intro">
+			{
+				scheda.categories.length > 0 && (
+					<p class="label recipe-detail__cats">
+						{scheda.categories.map((c) => c.label).join(" · ")}
+					</p>
+				)
+			}
+			<h1 class="type-hero recipe-detail__title" {...recipe.edit.title}>
+				{recipe.data.title}
+			</h1>
+			{
+				hasTimes && (
+					<div class="recipe-detail__facts">
+						<div class="recipe-detail__times">
+							{
+								prepTime && (
+									<p
+										class="recipe-detail__fact"
+										{...recipe.edit.prep_time}
+									>
+										<Clock
+											class="recipe-detail__fact-icon"
+											size={16}
+											stroke-width={2}
+											aria-hidden="true"
+										/>
+										<span>{`${scheda.prepLabel}: ${prepTime}`}</span>
+									</p>
+								)
+							}
+							{
+								restTime && (
+									<p
+										class="recipe-detail__fact"
+										{...recipe.edit.rest_time}
+									>
+										<Hourglass
+											class="recipe-detail__fact-icon"
+											size={16}
+											stroke-width={2}
+											aria-hidden="true"
+										/>
+										<span>{`${scheda.restLabel}: ${restTime}`}</span>
+									</p>
+								)
+							}
+						</div>
+					</div>
+				)
+			}
+			{
+				!recipeSets && (
+					<button
+						type="button"
+						class="btn btn-primary btn--sm btn--arrow recipe-detail__pdf"
+						data-recipe-pdf
+					>
+						<span class="btn__label">{scheda.downloadPdfLabel}</span>
+						<Download class="btn__icon" size={14} stroke-width={2} aria-hidden="true" />
+					</button>
+				)
+			}
+		</header>
+
+		{
+			!recipeSets && (
+				<div class="recipe-detail__col recipe-detail__col--ingredients">
+					{
+						ingredientLines.length > 0 && (
+							<section
+								class="recipe-detail__section"
+								aria-labelledby="recipe-ingredients"
+							>
+								<h2 id="recipe-ingredients" class="type-h3 recipe-detail__heading">
+									{scheda.ingredients.heading}
+								</h2>
+								{
+									servings && (
+										<p
+											class="type-body recipe-detail__servings-line"
+											{...recipe.edit.servings}
+										>
+											<Users
+												class="recipe-detail__servings-icon"
+												size={16}
+												stroke-width={2}
+												aria-hidden="true"
+											/>
+											<span>{`${scheda.servingsForPrefix} ${servings}:`}</span>
+										</p>
+									)
+								}
+								{
+									foodLines.length > 0 && (
+										<ul
+											class="recipe-detail__ingredients type-body"
+											{...recipe.edit.ingredients}
+										>
+											{foodLines.map((line) => (
+												<li class="recipe-detail__ingredient">
+													<label class="recipe-detail__ingredient-label">
+														<input
+															type="checkbox"
+															class="recipe-detail__check"
+														/>
+														<span class="recipe-detail__ingredient-text">
+															{line.text}
+														</span>
+													</label>
+												</li>
+											))}
+										</ul>
+									)
+								}
+								{
+									toolLines.length > 0 && (
+										<>
+											{foodLines.length > 0 && (
+												<hr class="recipe-detail__tools-split" />
+											)}
+											<ul class="recipe-detail__tools type-body">
+												{toolLines.map((line) => (
+													<li class="recipe-detail__tool">{line.text}</li>
+												))}
+											</ul>
+										</>
+									)
+								}
+							</section>
+						)
+					}
+					{
+						hasIntro && (
+							<section
+								class="recipe-detail__section"
+								aria-labelledby="recipe-note"
+							>
+								<h2 id="recipe-note" class="type-h3 recipe-detail__heading">
+									{scheda.note.heading}
+								</h2>
+								<div class="recipe-detail__note type-body">
+									<PortableText value={methodIntro as never} />
+								</div>
+							</section>
+						)
+					}
+				</div>
+			)
+		}
+
+		{
+			!recipeSets && hasMethod && (
+				<section
+					class="recipe-detail__col recipe-detail__col--method recipe-detail__section"
+					aria-labelledby="recipe-method"
+				>
+					<h2 id="recipe-method" class="type-h3 recipe-detail__heading">
+						{scheda.method.heading}
+					</h2>
+					<div class="recipe-detail__method type-body" {...recipe.edit.method}>
+						<PortableText value={methodSteps as never} />
+					</div>
+				</section>
+			)
+		}
+	</div>
+
+	{
+		recipeSets && hasIntro && (
+			<section
+				class="recipe-detail__section recipe-detail__note-block"
+				aria-labelledby="recipe-note"
+			>
+				<h2 id="recipe-note" class="type-h3 recipe-detail__heading">
+					{scheda.note.heading}
+				</h2>
+				<div class="recipe-detail__note type-body">
+					<PortableText value={methodIntro as never} />
+				</div>
+			</section>
+		)
+	}
+
+	{
+		recipeSets?.sets.map((set, setIndex) => {
+			const setId = `recipe-set-${setIndex + 1}`;
+			const hasSetTimes = Boolean(set.prepTime || set.restTime);
+			return (
+				<section
+					class="recipe-detail__set"
+					aria-labelledby={`${setId}-title`}
+				>
+					<div class="recipe-detail__grid recipe-detail__grid--set">
+						<div class="recipe-detail__media">
+							{set.image ? (
+								<Image image={set.image as never} />
+							) : (
+								<div
+									class="recipe-detail__media-fallback"
+									role="img"
+									aria-label={scheda.imageFallbackLabel}
+								/>
+							)}
+						</div>
+						<header class="recipe-detail__intro">
+							<h2
+								id={`${setId}-title`}
+								class="type-hero recipe-detail__set-title"
+							>
+								{set.title}
+							</h2>
+							{hasSetTimes && (
+								<div class="recipe-detail__facts">
+									<div class="recipe-detail__times">
+										{set.prepTime && (
+											<p class="recipe-detail__fact">
+												<Clock
+													class="recipe-detail__fact-icon"
+													size={16}
+													stroke-width={2}
+													aria-hidden="true"
+												/>
+												<span>{`${scheda.prepLabel}: ${set.prepTime}`}</span>
+											</p>
+										)}
+										{set.restTime && (
+											<p class="recipe-detail__fact">
+												<Hourglass
+													class="recipe-detail__fact-icon"
+													size={16}
+													stroke-width={2}
+													aria-hidden="true"
+												/>
+												<span>{`${scheda.restLabel}: ${set.restTime}`}</span>
+											</p>
+										)}
+									</div>
+								</div>
+							)}
+							<button
+								type="button"
+								class="btn btn-primary btn--sm btn--arrow recipe-detail__pdf"
+								data-recipe-pdf
+							>
+								<span class="btn__label">{scheda.downloadPdfLabel}</span>
+								<Download class="btn__icon" size={14} stroke-width={2} aria-hidden="true" />
+							</button>
+						</header>
+						<div class="recipe-detail__col recipe-detail__col--ingredients">
+							<section
+								class="recipe-detail__section"
+								aria-labelledby={`${setId}-ingredients`}
+							>
+								<h3
+									id={`${setId}-ingredients`}
+									class="type-h3 recipe-detail__heading"
+								>
+									{scheda.ingredients.heading}
+								</h3>
+								{set.servings && (
+									<p class="type-body recipe-detail__servings-line">
+										<Users
+											class="recipe-detail__servings-icon"
+											size={16}
+											stroke-width={2}
+											aria-hidden="true"
+										/>
+										<span>{`${scheda.servingsForPrefix} ${set.servings}:`}</span>
+									</p>
+								)}
+								{set.foodLines.length > 0 && (
+									<ul class="recipe-detail__ingredients type-body">
+										{set.foodLines.map((line) => (
+											<li class="recipe-detail__ingredient">
+												<label class="recipe-detail__ingredient-label">
+													<input
+														type="checkbox"
+														class="recipe-detail__check"
+													/>
+													<span class="recipe-detail__ingredient-text">
+														{line.text}
+													</span>
+												</label>
+											</li>
+										))}
+									</ul>
+								)}
+								{set.toolLines.length > 0 && (
+									<>
+										{set.foodLines.length > 0 && (
+											<hr class="recipe-detail__tools-split" />
+										)}
+										<ul class="recipe-detail__tools type-body">
+											{set.toolLines.map((line) => (
+												<li class="recipe-detail__tool">{line.text}</li>
+											))}
+										</ul>
+									</>
+								)}
+							</section>
+						</div>
+						{set.steps.length > 0 && (
+							<section
+								class="recipe-detail__col recipe-detail__col--method recipe-detail__section"
+								aria-labelledby={`${setId}-method`}
+							>
+								<h3
+									id={`${setId}-method`}
+									class="type-h3 recipe-detail__heading"
+								>
+									{scheda.method.heading}
+								</h3>
+								<div class="recipe-detail__method type-body">
+									<PortableText value={set.steps as never} />
+								</div>
+							</section>
+						)}
+					</div>
+				</section>
+			);
+		})
+	}
+
+	{
+		relatedRecipes.length > 0 && (
+			<div class="recipe-detail__divider" aria-hidden="true">
+				<SectionOrnament name="nodi" />
+			</div>
+		)
+	}
+
+	{
+		relatedRecipes.length > 0 && (
+			<section
+				class="recipe-detail__related"
+				aria-labelledby="recipe-related"
+			>
+				<h2 id="recipe-related" class="type-h3 recipe-detail__heading">
+					{scheda.related.heading}
+				</h2>
+				<ul class="recipe-detail__related-list recipe-cards--stack-list">
+					{relatedRecipes.map((related) => (
+						<li>
+							<RecipeCard
+								recipe={related}
+								href={localePath(locale, recipeEntryPath(related.hrefSlug))}
+								locale={locale}
+								titleTag="h3"
+							/>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</article>
+
+<style>
+	.recipe-detail {
+		padding-block: 2.5rem 0.75rem;
+		display: grid;
+		gap: 2rem;
+	}
+
+	/* Recipe pages sit closer to the footer than long marketing pages. */
+	:global(body:has(.recipe-detail) .site-footer) {
+		margin-top: 3rem;
+	}
+
+	@media (min-width: 768px) {
+		:global(body:has(.recipe-detail) .site-footer) {
+			margin-top: 4.5rem;
+		}
+	}
+
+	.recipe-detail__back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	/* One grid so hero + body columns share the same tracks. */
+	.recipe-detail__grid {
+		display: grid;
+		gap: 1.5rem 2.5rem;
+		align-items: start;
+	}
+
+	.recipe-detail__media {
+		overflow: hidden;
+		border-radius: 0.75rem;
+		aspect-ratio: 4 / 3;
+		line-height: 0;
+		background: var(--surface, #f3efe6);
+	}
+
+	.recipe-detail__media :global(img),
+	.recipe-detail__media-fallback {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: inherit;
+	}
+
+	.recipe-detail__media-fallback {
+		background: var(--surface-strong, #e8e2d6);
+	}
+
+	.recipe-detail__intro {
+		display: grid;
+		gap: 0.75rem;
+		align-content: start;
+	}
+
+	.recipe-detail__cats {
+		margin: 0;
+	}
+
+	.recipe-detail__title,
+	.recipe-detail__set-title {
+		margin: 0;
+		color: var(--title);
+	}
+
+	.recipe-detail__note-block {
+		max-width: 42rem;
+	}
+
+	.recipe-detail__set {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.recipe-detail__facts {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+		column-gap: 3rem;
+		row-gap: 0.65rem;
+		margin-top: 1.75rem;
+	}
+
+	.recipe-detail__times {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.recipe-detail__title + .recipe-detail__pdf,
+	.recipe-detail__set-title + .recipe-detail__pdf {
+		margin-top: 1.75rem;
+	}
+
+	.recipe-detail__fact {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0;
+		color: var(--ink);
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	.recipe-detail__fact-icon {
+		flex-shrink: 0;
+	}
+
+	.recipe-detail__pdf {
+		justify-self: start;
+		margin-top: 1.25rem;
+		background: var(--accent);
+	}
+
+	.recipe-detail__col--ingredients {
+		display: grid;
+		gap: 2rem;
+		align-content: start;
+	}
+
+	.recipe-detail__section {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.recipe-detail__heading {
+		margin: 0;
+		color: var(--title);
+	}
+
+	.recipe-detail__servings-line {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.recipe-detail__servings-icon {
+		flex-shrink: 0;
+	}
+
+	.recipe-detail__ingredients,
+	.recipe-detail__tools {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.recipe-detail__tools {
+		padding-left: calc(1rem + 0.65rem);
+	}
+
+	.recipe-detail__tools-split {
+		border: 0;
+		border-top: 1px solid var(--line);
+		margin: 0.15rem 0;
+	}
+
+	.recipe-detail__ingredient-label {
+		display: grid;
+		grid-template-columns: 1rem 1fr;
+		gap: 0.65rem;
+		align-items: start;
+		cursor: pointer;
+	}
+
+	.recipe-detail__check {
+		appearance: none;
+		-webkit-appearance: none;
+		box-sizing: border-box;
+		width: 1rem;
+		height: 1rem;
+		margin: 0.2rem 0 0;
+		border: 1px solid var(--line-strong);
+		border-radius: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.recipe-detail__check:checked {
+		background: var(--accent);
+		border-color: var(--accent);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+		background-size: 0.75rem 0.75rem;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.recipe-detail__check:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.recipe-detail__ingredient-label:has(.recipe-detail__check:checked)
+		.recipe-detail__ingredient-text {
+		color: var(--muted);
+		text-decoration: line-through;
+	}
+
+	.recipe-detail__note {
+		display: grid;
+		gap: 0.85rem;
+		color: var(--ink);
+	}
+
+	.recipe-detail__note :global(p) {
+		margin: 0;
+	}
+
+	.recipe-detail__method {
+		display: grid;
+		gap: 0;
+	}
+
+	.recipe-detail__method :global(p) {
+		margin: 0;
+		padding-block: 1rem;
+	}
+
+	.recipe-detail__method :global(p + p) {
+		border-top: 1px solid var(--line);
+	}
+
+	/* Keep “Let’s cook!” attached to the first step — no rule under the marker. */
+	.recipe-detail__method :global(p:first-child + p) {
+		border-top: none;
+		padding-top: 0.35rem;
+	}
+
+	.recipe-detail__method :global(p:first-child) {
+		padding-top: 0;
+	}
+
+	.recipe-detail__method :global(p:last-child) {
+		padding-bottom: 0;
+	}
+
+	.recipe-detail__divider {
+		margin-block: 3.5rem;
+	}
+
+	/* Ornament already carries shell gutters on the homepage; neutralize
+	 * the second pass when nested inside `.shell.recipe-detail`. */
+	.recipe-detail__divider :global(.section-ornament) {
+		padding-inline: 0;
+		max-width: none;
+		width: 100%;
+	}
+
+	.recipe-detail__related {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.recipe-detail__related-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 768px) {
+		.recipe-detail__related-list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.recipe-detail__grid {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			column-gap: 3rem;
+			row-gap: 2.5rem;
+		}
+
+		.recipe-detail__media {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.recipe-detail__intro {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: start;
+		}
+
+		.recipe-detail__col--ingredients {
+			grid-column: 1;
+			grid-row: 2;
+		}
+
+		.recipe-detail__col--method {
+			grid-column: 2;
+			grid-row: 2;
+		}
+
+		.recipe-detail__grid--set .recipe-detail__facts {
+			margin-top: 1rem;
+		}
+	}
+
+	@page {
+		size: A4;
+		margin: 20mm 12mm;
+	}
+
+	@media print {
+		/* A4 content width sits under 768px, so the desktop 2-col query never matches. */
+		:global(html[data-shell="site"]),
+		:global(html[data-shell="site"] body),
+		:global(.recipe-detail) {
+			print-color-adjust: exact;
+			-webkit-print-color-adjust: exact;
+		}
+
+		:global(html[data-shell="site"]),
+		:global(html[data-shell="site"] body),
+		:global(.site-main),
+		.recipe-detail {
+			background: #fff !important;
+			background-color: #fff !important;
+		}
+
+		:global(html[data-shell="site"]),
+		:global(html[data-shell="site"] body),
+		:global(.site-main) {
+			min-height: 0 !important;
+			height: auto !important;
+		}
+
+		:global(html[data-shell="site"] body::after) {
+			content: none !important;
+			display: none !important;
+		}
+
+		:global(.site-chrome),
+		:global(.mobile-menu),
+		:global(.site-footer),
+		:global(#emdash-toolbar),
+		:global(#emdash-toolbar-bootstrap),
+		:global([data-emdash-toolbar]),
+		:global(.admin-bypass-shortcut),
+		:global(.media-lightbox),
+		.recipe-detail__back,
+		.recipe-detail__pdf,
+		.recipe-detail__divider,
+		.recipe-detail__related {
+			display: none !important;
+		}
+
+		.recipe-detail {
+			padding-block: 0;
+			gap: 1.5rem;
+		}
+
+		.recipe-detail__grid {
+			display: grid;
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			column-gap: 1.75rem;
+			row-gap: 1.75rem;
+			align-items: start;
+		}
+
+		.recipe-detail__media {
+			grid-column: 1;
+			grid-row: 1;
+			break-inside: avoid;
+		}
+
+		.recipe-detail__intro {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: start;
+			break-inside: avoid;
+		}
+
+		/* A4 intro column is narrower than the desktop shell, so the 3rem fact gap wraps. */
+		.recipe-detail__facts {
+			column-gap: 1.25rem;
+			margin-top: 1.25rem;
+		}
+
+		.recipe-detail__col--ingredients {
+			grid-column: 1;
+			grid-row: 2;
+		}
+
+		.recipe-detail__col--method {
+			grid-column: 2;
+			grid-row: 2;
+		}
+
+		.recipe-detail.is-printing-set > :not(.recipe-detail__set.is-print-target) {
+			display: none !important;
+		}
+
+		.recipe-detail__set {
+			break-inside: avoid;
+			padding-top: 1rem;
+		}
+
+		.recipe-detail__ingredient,
+		.recipe-detail__note :global(p),
+		.recipe-detail__method :global(p) {
+			break-inside: avoid;
+		}
+
+		.recipe-detail__check {
+			appearance: none;
+			-webkit-appearance: none;
+			print-color-adjust: exact;
+			-webkit-print-color-adjust: exact;
+		}
+	}
+</style>
+
+<script>
+	function bindRecipePdf(root: ParentNode = document) {
+		for (const button of root.querySelectorAll<HTMLButtonElement>(
+			"[data-recipe-pdf]",
+		)) {
+			if (button.dataset.bound === "1") continue;
+			button.dataset.bound = "1";
+			button.addEventListener("click", () => {
+				const article = button.closest<HTMLElement>(".recipe-detail");
+				const set = button.closest<HTMLElement>(".recipe-detail__set");
+				if (article && set) {
+					article.classList.add("is-printing-set");
+					set.classList.add("is-print-target");
+					const cleanup = () => {
+						article.classList.remove("is-printing-set");
+						set.classList.remove("is-print-target");
+						window.removeEventListener("afterprint", cleanup);
+					};
+					window.addEventListener("afterprint", cleanup);
+				}
+				window.print();
+			});
+		}
+	}
+
+	bindRecipePdf();
+	document.addEventListener("astro:page-load", () => bindRecipePdf());
+</script>
