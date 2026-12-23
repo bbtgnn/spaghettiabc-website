@@ -83,6 +83,6 @@ function runNpmScript(script) {
 }
 
 runNpmScript("sync:locale-pages");
-runNpmScript("assets:illustrations-webp");
+runNpmScript("assets:webp");
 runNpmScript("wipe:local");
 runNpmScript("seed");

@@ -1,7 +1,7 @@
 ---
 /**
  * Decorative section divider. Pass the ornament id — WebP from
- * `npm run assets:illustrations-webp` (masters in illustrations/source/).
+ * `npm run assets:webp` (masters in illustrations/source/).
  * Size follows SVG export proportions (shared density in the convert script).
  * `size` scales that drawing above 768px: `lg` is the homepage default,
  * `md` is smaller, `sm` is half. Below that, every size keeps the mobile drawing.
@@ -18,7 +18,7 @@ const ornaments = {
 	"pomodori-foglie": pomodoriFoglie,
 } as const;
 
-/** Must match convert-illustration-webp ORNAMENT_DENSITY (scale is baked into WebP width). */
+/** Must match convert-svg-webp ORNAMENT_DENSITY (scale is baked into WebP width). */
 const ORNAMENT_DENSITY = 3;
 
 type OrnamentName = keyof typeof ornaments;
