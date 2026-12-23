@@ -8,7 +8,7 @@ import {
 	type ContactTopic,
 } from "@spaghettiabc/contact-form/form";
 import type { SiteGlobal } from "../../../emdash-env";
-import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
+import { uiTerm, type Locale, type UiKey } from "../../platform/i18n/ui.ts";
 
 /** Consent Gate purpose for the Turnstile spam check. */
 export const TURNSTILE_CONSENT_PURPOSE = "turnstile" as const;
@@ -23,13 +23,30 @@ export const CONTACT_TOPIC_UI_KEYS = {
 	other: "contactTopicOther",
 } as const satisfies Record<ContactTopic, string>;
 
-export const CONTACT_STATUS_UI_KEYS = {
-	sent: "contactStatusSent",
-	error: "contactStatusError",
-	invalid: "contactStatusInvalid",
-	unverified: "contactStatusUnverified",
-	unconfirmed: "contactStatusUnconfirmed",
-} as const satisfies Record<ContactSubmitStatus, string>;
+export type ContactStatusTone = "success" | "error" | "warning";
+
+export const CONTACT_STATUS_PRESENTATION: Record<
+	ContactSubmitStatus,
+	{ message: UiKey; tone: ContactStatusTone; offerInbox: boolean }
+> = {
+	sent: { message: "contactStatusSent", tone: "success", offerInbox: false },
+	error: { message: "contactStatusError", tone: "error", offerInbox: true },
+	invalid: {
+		message: "contactStatusInvalid",
+		tone: "warning",
+		offerInbox: false,
+	},
+	unverified: {
+		message: "contactStatusUnverified",
+		tone: "warning",
+		offerInbox: true,
+	},
+	unconfirmed: {
+		message: "contactStatusUnconfirmed",
+		tone: "warning",
+		offerInbox: true,
+	},
+};
 
 type EditAttributes = Record<string, unknown>;
 

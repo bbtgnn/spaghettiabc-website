@@ -1,10 +1,24 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildContactFormSettings, buildContactIntro } from "./index.ts";
+import { CONTACT_SUBMIT_STATUSES } from "@spaghettiabc/contact-form/form";
+import {
+	CONTACT_STATUS_PRESENTATION,
+	buildContactFormSettings,
+	buildContactIntro,
+} from "./index.ts";
 
 const notice = [
 	{ _type: "block", _key: "a1b2c3", children: [{ _type: "span", text: "Notice" }] },
 ] as never;
+
+describe("CONTACT_STATUS_PRESENTATION", () => {
+	it("never makes an undelivered enquiry look delivered", () => {
+		const looksDelivered = CONTACT_SUBMIT_STATUSES.filter(
+			(status) => CONTACT_STATUS_PRESENTATION[status].tone === "success",
+		);
+		assert.deepEqual(looksDelivered, ["sent"]);
+	});
+});
 
 describe("buildContactIntro", () => {
 	it("uses the Impostazioni sito title and subtitle", () => {
