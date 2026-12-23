@@ -108,6 +108,8 @@ export const ui = {
 		contactStatusSent: "Thanks — your message was sent.",
 		contactStatusError:
 			"Something went wrong. Please try again in a few minutes.",
+		contactStatusErrorEmail: "You can also write to",
+		contactSendAnother: "Send another message",
 		contactStatusInvalid:
 			"Please check the fields and try again.",
 		openAdmin: "Open admin",
@@ -224,6 +226,8 @@ export const ui = {
 		contactStatusSent: "Grazie — il messaggio è stato inviato.",
 		contactStatusError:
 			"Qualcosa non ha funzionato. Riprova tra qualche minuto.",
+		contactStatusErrorEmail: "Puoi anche scrivere a",
+		contactSendAnother: "Invia un altro messaggio",
 		contactStatusInvalid:
 			"Controlla i campi e riprova.",
 		openAdmin: "Apri l’admin",

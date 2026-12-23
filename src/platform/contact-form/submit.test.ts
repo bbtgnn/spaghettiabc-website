@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CONTACT_HONEYPOT_FIELD } from "./parse.ts";
+import { CONTACT_EXPERIENCE_SLUG_FIELD, CONTACT_HONEYPOT_FIELD } from "./parse.ts";
 import { resetContactRateLimitForTests } from "./rate-limit.ts";
 import { submitContactEnquiry } from "./submit.ts";
 import type { ContactMailPayload, ContactMailTransport } from "./transport.ts";
@@ -142,6 +142,38 @@ describe("submitContactEnquiry", () => {
 			},
 		);
 		assert.equal(status, "error");
+	});
+
+	it("takes the experience title from the CMS, not the form", async () => {
+		for (const [slug, subject] of [
+			["olive-oil-day", "[Spaghetti ABC] Contact — Olive oil day"],
+			["no-such-experience", "[Spaghetti ABC] Contact — General"],
+		] as const) {
+			resetContactRateLimitForTests();
+			const { transport, payloads } = recordingTransport();
+			const status = await submitContactEnquiry(
+				{
+					form: validForm({
+						[CONTACT_EXPERIENCE_SLUG_FIELD]: slug,
+						experience_title: "Forged subject",
+					}),
+					request: requestWithIp(),
+					locale: "en",
+				},
+				{
+					workerEnv: null,
+					loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+					loadExperience: async (requested) =>
+						requested === "olive-oil-day"
+							? { slug: requested, title: "Olive oil day" }
+							: null,
+					createTransport: () => transport,
+				},
+			);
+			assert.equal(status, "sent");
+			assert.equal(payloads[0]?.subject, subject);
+			assert.doesNotMatch(payloads[0]?.text ?? "", /Forged/);
+		}
 	});
 
 	it("returns error when transport send fails", async () => {

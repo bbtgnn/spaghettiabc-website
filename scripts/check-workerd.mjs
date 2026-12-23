@@ -76,10 +76,18 @@ async function checkContactForm(base) {
 	});
 	const location = res.headers.get("location") ?? "";
 	// No sending identity is configured here, so "sent" would mean mail was dropped silently.
-	if (res.status !== 303 || !/^\/contact\?status=error$/.test(location)) {
+	if (res.status !== 303 || !/^\/contact\?status=error#contact-form$/.test(location)) {
 		throw new Error(
 			`POST /api/contact responded HTTP ${res.status} location=${location || "none"}; expected 303 to /contact?status=error`,
 		);
+	}
+	const json = await fetch(`${base}/api/contact`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: "{}",
+	});
+	if (json.status !== 400) {
+		throw new Error(`non-form POST /api/contact responded HTTP ${json.status}; expected 400`);
 	}
 	console.log(`contact form: GET ${page.status}, POST 303 ${location}`);
 }

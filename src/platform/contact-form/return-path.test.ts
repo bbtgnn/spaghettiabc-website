@@ -27,34 +27,34 @@ describe("contactRedirectUrl", () => {
 	it("appends status on safe return paths", () => {
 		assert.equal(
 			contactRedirectUrl("/contact", "en", "sent"),
-			"/contact?status=sent",
+			"/contact?status=sent#contact-form",
 		);
 		assert.equal(
 			contactRedirectUrl("/it/contact", "it", "invalid"),
-			"/it/contact?status=invalid",
+			"/it/contact?status=invalid#contact-form",
 		);
 		assert.equal(
 			contactRedirectUrl("/experiences/olive-oil-day", "en", "sent"),
-			"/experiences/olive-oil-day?status=sent",
+			"/experiences/olive-oil-day?status=sent#contact-form",
 		);
 		assert.equal(
 			contactRedirectUrl("/it/experiences/olive-oil-day", "it", "error"),
-			"/it/experiences/olive-oil-day?status=error",
+			"/it/experiences/olive-oil-day?status=error#contact-form",
 		);
 	});
 
 	it("rejects open redirects", () => {
 		assert.equal(
 			contactRedirectUrl("https://evil.test/", "en", "error"),
-			"/contact?status=error",
+			"/contact?status=error#contact-form",
 		);
 		assert.equal(
 			contactRedirectUrl("//evil.test", "en", "sent"),
-			"/contact?status=sent",
+			"/contact?status=sent#contact-form",
 		);
 		assert.equal(
 			contactRedirectUrl("/.//evil.test", "en", "sent"),
-			"/contact?status=sent",
+			"/contact?status=sent#contact-form",
 		);
 	});
 });

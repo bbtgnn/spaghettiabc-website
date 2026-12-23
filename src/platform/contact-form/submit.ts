@@ -9,6 +9,10 @@ import {
 	type ContactInboxResult,
 } from "../impostazioni-sito/contact-email.ts";
 import { loadContactWorkerEnv, type ContactWorkerEnv } from "./env.ts";
+import {
+	loadEnquiryExperience,
+	type EnquiryExperience,
+} from "./experience.ts";
 import { parseContactForm } from "./parse.ts";
 import {
 	allowContactSubmission,
@@ -36,6 +40,10 @@ export type SubmitContactEnquiryDeps = {
 	/** Rate-limit store and mail binding both come from here. */
 	workerEnv?: ContactWorkerEnv | null;
 	loadInbox?: (locale: Locale) => Promise<ContactInboxResult>;
+	loadExperience?: (
+		slug: string,
+		locale: Locale,
+	) => Promise<EnquiryExperience | null>;
 	createTransport?: (env: ContactWorkerEnv | null) => ContactMailTransport;
 	rateLimitKey?: (request: Request) => string;
 };
@@ -72,9 +80,15 @@ export async function submitContactEnquiry(
 	const inbox = await loadInbox(locale);
 	if (!inbox.ok) return "error";
 
+	const { experienceSlug } = parsed.fields;
+	const loadExperience = deps.loadExperience ?? loadEnquiryExperience;
+	const experience = experienceSlug
+		? await loadExperience(experienceSlug, locale)
+		: null;
+
 	const createTransport = deps.createTransport ?? createContactMailTransport;
 	const transport = createTransport(workerEnv);
-	const payload = buildContactMailPayload(parsed.fields, inbox.to);
+	const payload = buildContactMailPayload(parsed.fields, inbox.to, experience);
 	const sent = await transport.send(payload);
 	return sent.ok ? "sent" : "error";
 }

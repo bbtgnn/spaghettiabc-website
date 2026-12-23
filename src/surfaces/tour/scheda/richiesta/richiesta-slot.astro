@@ -10,14 +10,12 @@ import { tourEntryPath } from "../../../../platform/public-routes";
 
 type Props = {
 	experienceSlug: string;
-	experienceTitle: string;
 	settings: ContactFormSettings;
 	locale?: string;
 };
 
 const {
 	experienceSlug,
-	experienceTitle,
 	settings,
 	locale: localeProp,
 } = Astro.props;
@@ -27,9 +25,6 @@ const returnPath = localePath(locale, tourEntryPath(experienceSlug));
 
 <div
 	class="richiesta-slot"
-	data-richiesta-slot
-	data-experience-slug={experienceSlug}
-	data-experience-title={experienceTitle}
 >
 	<h2 class="richiesta-slot__title" id="richiesta-heading">
 		{t(locale, "schedaEnquire")}
@@ -40,7 +35,6 @@ const returnPath = localePath(locale, tourEntryPath(experienceSlug));
 		settings={settings}
 		labelledBy="richiesta-heading"
 		experienceSlug={experienceSlug}
-		experienceTitle={experienceTitle}
 	/>
 </div>
 

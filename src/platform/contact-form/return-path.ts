@@ -3,6 +3,9 @@ import type { Locale } from "../i18n/ui.ts";
 import { defaultLocale } from "../i18n/ui.ts";
 import { contactPath } from "../public-routes.ts";
 
+/** Form section id — the redirect lands here so the result is on screen. */
+export const CONTACT_FORM_ANCHOR = "contact-form";
+
 export type ContactSubmitStatus = "sent" | "error" | "invalid";
 
 export function parseContactSubmitStatus(
@@ -29,7 +32,7 @@ export function localeFromReturnPath(path: string): Locale {
 }
 
 /**
- * Same-origin return path for contact POST (`return` field), then `?status=`.
+ * Same-origin return path for contact POST (`return` field), then `?status=…#contact-form`.
  * Reuses consent open-redirect guards.
  */
 export function contactRedirectUrl(
@@ -45,5 +48,6 @@ export function contactRedirectUrl(
 
 	const url = new URL(withLocale, "https://redirect.invalid");
 	url.searchParams.set("status", status);
+	url.hash = CONTACT_FORM_ANCHOR;
 	return `${url.pathname}${url.search}${url.hash}`;
 }

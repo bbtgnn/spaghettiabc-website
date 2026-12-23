@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	CONTACT_EXPERIENCE_SLUG_FIELD,
-	CONTACT_EXPERIENCE_TITLE_FIELD,
+	CONTACT_FIELD_MAX,
 	CONTACT_HONEYPOT_FIELD,
 	parseContactForm,
 } from "./parse.ts";
@@ -30,7 +30,6 @@ describe("parseContactForm", () => {
 		assert.equal(result.fields.name, "Ada Lovelace");
 		assert.equal(result.fields.topic, null);
 		assert.equal(result.fields.experienceSlug, null);
-		assert.equal(result.fields.experienceTitle, null);
 	});
 
 	it("accepts optional experience attribution", () => {
@@ -40,13 +39,11 @@ describe("parseContactForm", () => {
 				email: "ada@example.org",
 				message: "Book me in.",
 				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
-				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Olive oil day",
 			}),
 		);
 		assert.equal(result.ok, true);
 		if (!result.ok) return;
 		assert.equal(result.fields.experienceSlug, "olive-oil-day");
-		assert.equal(result.fields.experienceTitle, "Olive oil day");
 		assert.equal(result.fields.topic, null);
 	});
 
@@ -58,27 +55,25 @@ describe("parseContactForm", () => {
 				message: "Book me in.",
 				topic: "press",
 				[CONTACT_EXPERIENCE_SLUG_FIELD]: "olive-oil-day",
-				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Olive oil day",
 			}),
 		);
 		assert.equal(result.ok, true);
 		if (!result.ok) return;
 		assert.equal(result.fields.topic, null);
-		assert.equal(result.fields.experienceTitle, "Olive oil day");
 	});
 
-	it("drops experience fields with newlines", () => {
+	it("drops an experience slug with newlines", () => {
 		const result = parseContactForm(
 			form({
 				name: "Ada",
 				email: "ada@example.org",
 				message: "Hi",
-				[CONTACT_EXPERIENCE_TITLE_FIELD]: "Bad\nTitle",
+				[CONTACT_EXPERIENCE_SLUG_FIELD]: "bad\nslug",
 			}),
 		);
 		assert.equal(result.ok, true);
 		if (!result.ok) return;
-		assert.equal(result.fields.experienceTitle, null);
+		assert.equal(result.fields.experienceSlug, null);
 	});
 
 	it("accepts optional topic allowlist values", () => {
@@ -93,6 +88,19 @@ describe("parseContactForm", () => {
 		assert.equal(result.ok, true);
 		if (!result.ok) return;
 		assert.equal(result.fields.topic, "press");
+	});
+
+	it("counts a CRLF line break as one character, like maxlength", () => {
+		const atLimit = "a\r\n".repeat(CONTACT_FIELD_MAX.message / 2 - 1) + "ab";
+		const base = { name: "A", email: "a@b.co" };
+		const result = parseContactForm(form({ ...base, message: atLimit }));
+		assert.equal(result.ok, true);
+		if (!result.ok) return;
+		assert.equal(result.fields.message.length, CONTACT_FIELD_MAX.message);
+		assert.equal(
+			parseContactForm(form({ ...base, message: `${atLimit}c` })).ok,
+			false,
+		);
 	});
 
 	it("rejects invalid email and unknown topic", () => {

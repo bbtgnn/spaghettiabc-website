@@ -1,4 +1,5 @@
 import type { ContactWorkerEnv } from "./env.ts";
+import type { EnquiryExperience } from "./experience.ts";
 import {
 	CONTACT_TOPIC_LABELS,
 	type ContactFormFields,
@@ -25,32 +26,22 @@ function topicLabel(topic: ContactTopic | null): string {
 	return CONTACT_TOPIC_LABELS[topic].mail;
 }
 
-function enquirySubjectLabel(fields: ContactFormFields): string {
-	const experience = fields.experienceTitle ?? fields.experienceSlug;
-	if (experience) return experience;
-	return topicLabel(fields.topic);
-}
-
 export function buildContactMailPayload(
 	fields: ContactFormFields,
 	to: string,
+	experience: EnquiryExperience | null,
 ): ContactMailPayload {
 	const topicLine = fields.topic
 		? `Topic: ${topicLabel(fields.topic)}\n`
 		: "";
-	const experienceLine =
-		fields.experienceTitle || fields.experienceSlug
-			? `Experience: ${fields.experienceTitle ?? fields.experienceSlug}${
-					fields.experienceSlug && fields.experienceTitle
-						? ` (${fields.experienceSlug})`
-						: ""
-				}\n`
-			: "";
+	const experienceLine = experience
+		? `Experience: ${experience.title} (${experience.slug})\n`
+		: "";
 	const meta = `${topicLine}${experienceLine}`;
 	return {
 		to,
 		replyTo: fields.email,
-		subject: `[Spaghetti ABC] Contact — ${enquirySubjectLabel(fields)}`,
+		subject: `[Spaghetti ABC] Contact — ${experience?.title ?? topicLabel(fields.topic)}`,
 		text: `${meta ? `${meta}\n` : ""}Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`,
 	};
 }

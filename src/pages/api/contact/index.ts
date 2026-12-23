@@ -11,7 +11,12 @@ import {
  * Pipeline lives in {@link submitContactEnquiry}; this route only maps status → redirect.
  */
 export const POST: APIRoute = async ({ request, redirect }) => {
-	const form = await request.formData();
+	let form: FormData;
+	try {
+		form = await request.formData();
+	} catch {
+		return new Response("Bad Request", { status: 400 });
+	}
 	const locale: Locale = resolveLocale(form.get("locale")?.toString());
 	const returnRaw = form.get("return")?.toString();
 

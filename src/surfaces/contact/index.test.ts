@@ -28,17 +28,19 @@ describe("buildContactIntro", () => {
 describe("buildContactFormSettings", () => {
 	it("keeps the notice whatever block keys the admin generated", () => {
 		const settings = buildContactFormSettings({
-			data: { contact_privacy_notice: notice },
+			data: { contact_privacy_notice: notice, contact_email: "inbox@example.org" },
 			edit: {},
 		});
 		assert.equal(settings.privacyNotice, notice);
+		assert.equal(settings.inbox, "inbox@example.org");
 	});
 
-	it("has no notice when the field is empty", () => {
+	it("has no notice or fallback email when nothing is configured", () => {
 		const settings = buildContactFormSettings({
-			data: { contact_privacy_notice: [] },
+			data: { contact_privacy_notice: [], contact_email: "hello@example.com" },
 			edit: {},
 		});
 		assert.equal(settings.privacyNotice, null);
+		assert.equal(settings.inbox, null);
 	});
 });

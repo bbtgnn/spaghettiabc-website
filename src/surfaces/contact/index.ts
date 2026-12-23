@@ -3,6 +3,7 @@
  * once and pass it in, so the form never fetches `site_globals` on its own.
  */
 import type { SiteGlobal } from "../../../emdash-env";
+import { resolveContactInbox } from "../../platform/impostazioni-sito/contact-email.ts";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
 type EditAttributes = Record<string, unknown>;
@@ -11,7 +12,10 @@ export type ContactGlobalsSource =
 	| {
 			data: Pick<
 				SiteGlobal,
-				"contact_title" | "contact_subtitle" | "contact_privacy_notice"
+				| "contact_title"
+				| "contact_subtitle"
+				| "contact_privacy_notice"
+				| "contact_email"
 			>;
 			edit: {
 				contact_title?: EditAttributes;
@@ -32,6 +36,8 @@ export type ContactFormSettings = {
 	/** Null when Flavia has not written one; the policy link still shows. */
 	privacyNotice: NonNullable<SiteGlobal["contact_privacy_notice"]> | null;
 	privacyNoticeEdit: EditAttributes;
+	/** Offered when sending fails. Null while missing or still the seed placeholder. */
+	inbox: string | null;
 };
 
 /** CMS title/subtitle; empty values fall back to ui.ts, as the catalogs do. */
@@ -56,8 +62,10 @@ export function buildContactFormSettings(
 	globals: ContactGlobalsSource,
 ): ContactFormSettings {
 	const notice = globals?.data.contact_privacy_notice;
+	const inbox = resolveContactInbox(globals?.data.contact_email);
 	return {
 		privacyNotice: notice?.length ? notice : null,
 		privacyNoticeEdit: globals?.edit.contact_privacy_notice ?? {},
+		inbox: inbox.ok ? inbox.to : null,
 	};
 }

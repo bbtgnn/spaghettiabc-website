@@ -6,6 +6,7 @@ import SiteFooter from "../platform/site-chrome/site-footer.astro";
 import AdminBypassShortcut from "../platform/dev/admin-bypass-shortcut.astro";
 import MediaLightbox from "../platform/media/media-lightbox.astro";
 import { localePath, resolveLocale, t } from "../platform/i18n/utils";
+import { CONTACT_FORM_ANCHOR } from "../platform/contact-form/return-path";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/consent";
 import {
 	loadSiteChromeFrame,
@@ -13,7 +14,10 @@ import {
 } from "../platform/site-chrome/load-frame";
 import "../platform/styles/theme.css";
 
-const bookingHash = `#${PRENOTAZIONE_BOOKING_ANCHOR}`;
+const postReturnHashes = [
+	`#${PRENOTAZIONE_BOOKING_ANCHOR}`,
+	`#${CONTACT_FORM_ANCHOR}`,
+];
 
 interface Props {
 	title: string;
@@ -97,10 +101,10 @@ const pageCtx = createPublicPageContext({
 				}
 			})();
 		</script>
-		{/* Consent Gate return uses #prenota-calendly — skip theme smooth scroll. */}
-		<script is:inline define:vars={{ bookingHash }}>
+		{/* A form POST returned to its own section — skip theme smooth scroll. */}
+		<script is:inline define:vars={{ postReturnHashes }}>
 			(() => {
-				if (location.hash !== bookingHash) return;
+				if (!postReturnHashes.includes(location.hash)) return;
 				document.documentElement.style.setProperty("scroll-behavior", "auto");
 			})();
 		</script>

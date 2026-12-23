@@ -44,20 +44,33 @@ export function contactTopicSelectOptions(): ContactTopicSelectOption[] {
 	];
 }
 
-/** Hidden field — bots that fill it get a silent success redirect. */
-export const CONTACT_HONEYPOT_FIELD = "website";
+/**
+ * Hidden field — bots that fill it get a silent success redirect. The name must
+ * mean nothing to browser autofill (`website`, `company`, … get filled for real
+ * visitors, whose message would then vanish).
+ */
+export const CONTACT_HONEYPOT_FIELD = "leave_blank";
 
 /** Optional Scheda Richiesta attribution (hidden). */
 export const CONTACT_EXPERIENCE_SLUG_FIELD = "experience_slug";
-export const CONTACT_EXPERIENCE_TITLE_FIELD = "experience_title";
+
+/** Shared with the form's `maxlength`, so the browser stops what the server rejects. */
+export const CONTACT_FIELD_MAX = {
+	name: 200,
+	email: 254,
+	message: 10_000,
+} as const;
+
+/**
+ * Practical subset — delivery bounces are acceptable; block obvious garbage.
+ * Also the input's `pattern`: `type="email"` alone accepts `a@b`.
+ */
+export const CONTACT_EMAIL_PATTERN = "[^\\s@]+@[^\\s@]+\\.[^\\s@]+";
+const EMAIL_RE = new RegExp(`^${CONTACT_EMAIL_PATTERN}$`);
 
 const TOPIC_SET = new Set<string>(CONTACT_TOPICS);
 
-const NAME_MAX = 200;
-const MESSAGE_MIN = 1;
-const MESSAGE_MAX = 10_000;
 const EXPERIENCE_SLUG_MAX = 200;
-const EXPERIENCE_TITLE_MAX = 300;
 
 export type ContactFormFields = {
 	name: string;
@@ -65,7 +78,6 @@ export type ContactFormFields = {
 	message: string;
 	topic: ContactTopic | null;
 	experienceSlug: string | null;
-	experienceTitle: string | null;
 };
 
 export type ParseContactFormResult =
@@ -77,9 +89,7 @@ function trimField(raw: FormDataEntryValue | null): string {
 }
 
 function isValidEmail(email: string): boolean {
-	if (email.length < 3 || email.length > 254) return false;
-	// Practical subset — delivery bounces are acceptable; block obvious garbage.
-	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+	return email.length <= CONTACT_FIELD_MAX.email && EMAIL_RE.test(email);
 }
 
 export function isContactTopic(
@@ -88,13 +98,9 @@ export function isContactTopic(
 	return typeof raw === "string" && TOPIC_SET.has(raw);
 }
 
-function optionalExperienceField(
-	raw: FormDataEntryValue | null,
-	max: number,
-): string | null {
+function experienceSlugField(raw: FormDataEntryValue | null): string | null {
 	const value = trimField(raw);
-	if (!value) return null;
-	if (value.length > max) return null;
+	if (!value || value.length > EXPERIENCE_SLUG_MAX) return null;
 	// Single-line attribution only — reject control chars.
 	if (/[\r\n\0]/.test(value)) return null;
 	return value;
@@ -111,7 +117,6 @@ export function parseContactForm(form: FormData): ParseContactFormResult {
 				message: "",
 				topic: null,
 				experienceSlug: null,
-				experienceTitle: null,
 			},
 			honeypotFilled: true,
 		};
@@ -119,26 +124,22 @@ export function parseContactForm(form: FormData): ParseContactFormResult {
 
 	const name = trimField(form.get("name"));
 	const email = trimField(form.get("email"));
-	const message = trimField(form.get("message"));
+	// Forms submit line breaks as CRLF, but `maxlength` counts each as one character.
+	const message = trimField(form.get("message")).replaceAll("\r\n", "\n");
 	const topicRaw = trimField(form.get("topic"));
-	const experienceSlug = optionalExperienceField(
+	const experienceSlug = experienceSlugField(
 		form.get(CONTACT_EXPERIENCE_SLUG_FIELD),
-		EXPERIENCE_SLUG_MAX,
-	);
-	const experienceTitle = optionalExperienceField(
-		form.get(CONTACT_EXPERIENCE_TITLE_FIELD),
-		EXPERIENCE_TITLE_MAX,
 	);
 
-	if (!name || name.length > NAME_MAX) return { ok: false };
+	if (!name || name.length > CONTACT_FIELD_MAX.name) return { ok: false };
 	if (!isValidEmail(email)) return { ok: false };
-	if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) {
+	if (!message || message.length > CONTACT_FIELD_MAX.message) {
 		return { ok: false };
 	}
 
 	let topic: ContactTopic | null = null;
 	// Experience attribution is the subject; a posted topic is not part of Richiesta.
-	if (!experienceSlug && !experienceTitle && topicRaw) {
+	if (!experienceSlug && topicRaw) {
 		if (!isContactTopic(topicRaw)) return { ok: false };
 		topic = topicRaw;
 	}
@@ -151,7 +152,6 @@ export function parseContactForm(form: FormData): ParseContactFormResult {
 			message,
 			topic,
 			experienceSlug,
-			experienceTitle,
 		},
 		honeypotFilled: false,
 	};

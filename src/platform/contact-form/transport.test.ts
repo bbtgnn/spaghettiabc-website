@@ -16,9 +16,9 @@ describe("buildContactMailPayload", () => {
 				message: "Hello",
 				topic: null,
 				experienceSlug: "olive-oil-day",
-				experienceTitle: "Olive oil day",
 			},
 			"inbox@example.org",
+			{ slug: "olive-oil-day", title: "Olive oil day" },
 		);
 		assert.equal(payload.subject, "[Spaghetti ABC] Contact — Olive oil day");
 		assert.match(payload.text, /Experience: Olive oil day \(olive-oil-day\)/);
