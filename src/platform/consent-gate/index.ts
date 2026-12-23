@@ -1,11 +1,11 @@
 /**
  * Consent Gate — shared first-party grant/withdraw for third-party embeds.
- * Providers (Calendly Prenotazione today) adapt behind this seam; cookie,
+ * Providers (Calendly, Turnstile) adapt behind this seam; cookie,
  * return-path, and ≤6mo retention stay here so §8/§9 never reinvent them.
  */
 
 /** Known embed purposes — allowlisted so the POST endpoint rejects garbage. */
-export const CONSENT_PURPOSES = ["calendly", "turnstile"] as const;
+const CONSENT_PURPOSES = ["calendly", "turnstile"] as const;
 export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
 
 /** One first-party technical cookie (D1); value = sorted purpose ids. */
@@ -21,7 +21,7 @@ export function isConsentPurpose(raw: string | null | undefined): raw is Consent
 }
 
 /** Decode cookie value → granted purposes (unknown tokens dropped). */
-export function parseConsentGrants(
+function parseConsentGrants(
 	cookieValue: string | null | undefined,
 ): Set<ConsentPurpose> {
 	const grants = new Set<ConsentPurpose>();
@@ -34,30 +34,27 @@ export function parseConsentGrants(
 }
 
 /** Encode grants for Set-Cookie (stable order). */
-export function encodeConsentGrants(grants: Iterable<ConsentPurpose>): string {
+function encodeConsentGrants(grants: Iterable<ConsentPurpose>): string {
 	return [...new Set(grants)].sort().join(".");
 }
 
-export function hasConsentGrant(
-	cookieValue: string | null | undefined,
+/** The parts of `Astro` the gate needs. */
+type ConsentContext = {
+	cookies: { get(name: string): { value: string } | undefined };
+	response: { headers: Pick<Headers, "set"> };
+};
+
+/**
+ * Whether this visitor granted `purpose`. Either answer depends on the cookie,
+ * so asking also keeps the response out of shared caches: ask only from a server
+ * island, never while rendering the cacheable page (its fallback included).
+ */
+export function readConsentGrant(
+	{ cookies, response }: ConsentContext,
 	purpose: ConsentPurpose,
 ): boolean {
-	return parseConsentGrants(cookieValue).has(purpose);
-}
-
-/** Parse a raw `Cookie` header for embed grants. */
-export function consentGrantsFromCookieHeader(
-	cookieHeader: string | null | undefined,
-): Set<ConsentPurpose> {
-	if (!cookieHeader) return new Set();
-	for (const part of cookieHeader.split(";")) {
-		const eq = part.indexOf("=");
-		if (eq < 0) continue;
-		const name = part.slice(0, eq).trim();
-		if (name !== CONSENT_COOKIE) continue;
-		return parseConsentGrants(part.slice(eq + 1).trim());
-	}
-	return new Set();
+	response.headers.set("Cache-Control", "private, no-store");
+	return parseConsentGrants(cookies.get(CONSENT_COOKIE)?.value).has(purpose);
 }
 
 /** Add a purpose to an existing cookie value (idempotent). */
@@ -78,10 +75,8 @@ const RETURN_PATH_ORIGIN = "https://return.invalid";
  * segments, so `/\t/evil.test` and `/.//evil.test` only turn protocol-relative
  * after normalization.
  */
-export function safeConsentReturnPath(
-	raw: string | null | undefined,
-	fallback = "/",
-): string {
+export function safeConsentReturnPath(raw: string | null | undefined): string {
+	const fallback = "/";
 	if (raw == null) return fallback;
 	const trimmed = raw.trim();
 	if (!trimmed.startsWith("/")) return fallback;

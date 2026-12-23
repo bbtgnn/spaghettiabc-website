@@ -4,13 +4,11 @@ import {
 	CONSENT_COOKIE,
 	CONSENT_MAX_AGE_SEC,
 	consentCookieOptions,
-	consentGrantsFromCookieHeader,
-	encodeConsentGrants,
 	grantConsentPurpose,
-	hasConsentGrant,
 	isConsentPurpose,
-	parseConsentGrants,
+	readConsentGrant,
 	safeConsentReturnPath,
+	type ConsentPurpose,
 } from "./index.ts";
 
 describe("consent purpose allowlist", () => {
@@ -24,38 +22,11 @@ describe("consent purpose allowlist", () => {
 });
 
 describe("consent grants cookie", () => {
-	it("parses and encodes sorted purpose tokens", () => {
-		assert.deepEqual([...parseConsentGrants("calendly")], ["calendly"]);
-		assert.deepEqual([...parseConsentGrants("")], []);
-		assert.deepEqual([...parseConsentGrants(undefined)], []);
-		assert.deepEqual([...parseConsentGrants("evil.calendly")], ["calendly"]);
-		assert.equal(encodeConsentGrants(["calendly"]), "calendly");
-		assert.equal(encodeConsentGrants(new Set(["calendly"])), "calendly");
-	});
-
-	it("hasConsentGrant checks one purpose", () => {
-		assert.equal(hasConsentGrant("calendly", "calendly"), true);
-		assert.equal(hasConsentGrant("", "calendly"), false);
-		assert.equal(hasConsentGrant(undefined, "calendly"), false);
-	});
-
-	it("grantConsentPurpose is idempotent", () => {
+	it("grants add up in a stable order, once each, dropping unknown tokens", () => {
 		assert.equal(grantConsentPurpose(undefined, "calendly"), "calendly");
 		assert.equal(grantConsentPurpose("calendly", "calendly"), "calendly");
-	});
-
-	it("parses Cookie header for the shared grant", () => {
-		assert.deepEqual(
-			[...consentGrantsFromCookieHeader(
-				`session=abc; ${CONSENT_COOKIE}=calendly; other=1`,
-			)],
-			["calendly"],
-		);
-		assert.deepEqual(
-			[...consentGrantsFromCookieHeader(`${CONSENT_COOKIE}=0`)],
-			[],
-		);
-		assert.deepEqual([...consentGrantsFromCookieHeader(null)], []);
+		assert.equal(grantConsentPurpose("turnstile", "calendly"), "calendly.turnstile");
+		assert.equal(grantConsentPurpose("evil.turnstile", "turnstile"), "turnstile");
 	});
 
 	it("cookie options for grant stay ≤6 months and httpOnly", () => {
@@ -75,6 +46,46 @@ describe("consent grants cookie", () => {
 		assert.equal(opts.httpOnly, true);
 		assert.equal(opts.path, "/");
 		assert.equal(opts.secure, true);
+	});
+});
+
+describe("readConsentGrant", () => {
+	function ask(cookieValue: string | undefined, purpose: ConsentPurpose) {
+		const headers = new Headers({ "Cache-Control": "public, max-age=60" });
+		const granted = readConsentGrant(
+			{
+				cookies: {
+					get: (name) =>
+						name === CONSENT_COOKIE && cookieValue !== undefined
+							? { value: cookieValue }
+							: undefined,
+				},
+				response: { headers },
+			},
+			purpose,
+		);
+		return { granted, cacheControl: headers.get("Cache-Control") };
+	}
+
+	it("is granted when the cookie holds the purpose, alone or among others", () => {
+		assert.equal(ask("calendly", "calendly").granted, true);
+		assert.equal(ask("calendly.turnstile", "turnstile").granted, true);
+	});
+
+	it("is not granted without a cookie, after withdrawal, or for garbage", () => {
+		for (const value of [undefined, "", "0", "calendlyx"]) {
+			assert.equal(ask(value, "calendly").granted, false, String(value));
+		}
+	});
+
+	it("does not count a grant for another purpose", () => {
+		assert.equal(ask("calendly", "turnstile").granted, false);
+		assert.equal(ask("turnstile", "calendly").granted, false);
+	});
+
+	it("keeps the response out of shared caches whatever the answer", () => {
+		assert.equal(ask("turnstile", "turnstile").cacheControl, "private, no-store");
+		assert.equal(ask(undefined, "turnstile").cacheControl, "private, no-store");
 	});
 });
 
@@ -112,8 +123,8 @@ describe("safeConsentReturnPath", () => {
 		}
 	});
 
-	it("uses custom fallback when raw is empty", () => {
-		assert.equal(safeConsentReturnPath(null, "/experiences"), "/experiences");
-		assert.equal(safeConsentReturnPath("  ", "/experiences"), "/experiences");
+	it("returns home when the path is missing or blank", () => {
+		assert.equal(safeConsentReturnPath(null), "/");
+		assert.equal(safeConsentReturnPath("  "), "/");
 	});
 });

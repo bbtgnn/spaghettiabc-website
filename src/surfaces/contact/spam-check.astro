@@ -6,10 +6,7 @@
  */
 import { TURNSTILE_ACTION } from "@spaghettiabc/contact-form/form";
 import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
-import {
-	CONSENT_COOKIE,
-	hasConsentGrant,
-} from "../../platform/consent-gate/index.ts";
+import { readConsentGrant } from "../../platform/consent-gate/index.ts";
 import { t } from "../../platform/i18n/utils";
 import { TURNSTILE_CONSENT_PURPOSE } from "./index.ts";
 
@@ -31,10 +28,7 @@ const {
 	returnPath,
 	consentFormId,
 	fallback,
-	consented = hasConsentGrant(
-		Astro.cookies.get(CONSENT_COOKIE)?.value,
-		TURNSTILE_CONSENT_PURPOSE,
-	),
+	consented = readConsentGrant(Astro, TURNSTILE_CONSENT_PURPOSE),
 } = Astro.props;
 ---
 

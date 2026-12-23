@@ -16,10 +16,7 @@ import {
 	TURNSTILE_SITE_KEY_SETTING,
 	parseContactSubmitStatus,
 } from "@spaghettiabc/contact-form/form";
-import {
-	CONSENT_ENDPOINT,
-	safeConsentReturnPath,
-} from "../../platform/consent-gate/index.ts";
+import { CONSENT_ENDPOINT } from "../../platform/consent-gate/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
 import {
@@ -67,9 +64,7 @@ const turnstileSiteKey = (
 const spamCheck = turnstileSiteKey && {
 	locale,
 	siteKey: turnstileSiteKey,
-	returnPath: safeConsentReturnPath(
-		`${returnPath}#${CONTACT_SPAM_CHECK_ANCHOR}`,
-	),
+	returnPath: `${returnPath}#${CONTACT_SPAM_CHECK_ANCHOR}`,
 	consentFormId: "contact-spam-check-consent",
 	fallback: inbox
 		? {
