@@ -2,7 +2,7 @@
 
 End-to-end setup from a **new Cloudflare account** to a working **repo deploy** on `main`. This site is EmDash on Astro: Worker + D1 (`DB`) + R2 (`MEDIA`) + SESSION KV.
 
-CLI steps have companion scripts in [`scripts/deploy/`](scripts/deploy/). The scripts read Cloudflare credentials from `.env`. Do not `export` the token in the shell, commit `.env`, or paste the token into chat.
+CLI steps have companion scripts in [`scripts/deploy/`](scripts/deploy/), numbered in the order this guide runs them. They read Cloudflare credentials from `.env`, which wins over anything exported in the shell, and name the target account before they change it. Do not `export` the token, commit `.env`, or paste the token into chat.
 
 Current staging Worker: `spaghettiabc-staging`  
 Public URL shape: `https://spaghettiabc-staging.<subdomain>.workers.dev`
@@ -12,7 +12,7 @@ Public URL shape: `https://spaghettiabc-staging.<subdomain>.workers.dev`
 ## What you need
 
 - A Cloudflare account ([dash.cloudflare.com](https://dash.cloudflare.com))
-- This repo cloned; Node from [`mise.toml`](mise.toml) (CI installs the same pin via `jdx/mise-action`), npm
+- This repo cloned, and [mise](https://mise.jdx.dev) installed. `01-login.sh` trusts [`mise.toml`](mise.toml) and installs the pinned Node (CI uses the same pin via `jdx/mise-action`)
 - `gh` CLI logged into GitHub (for secrets/vars), or use the GitHub UI
 - Repo already contains: `cloudflare.config.ts`, `src/worker.ts`, `.github/workflows/deploy.yml`
 
@@ -32,17 +32,17 @@ R2 is **not** on by default. Without this, deploy fails with “Please enable R2
 1. Open [R2](https://dash.cloudflare.com/?to=/:account/r2).
 2. Accept / enable R2 for the account.
 
-### 3. Install deps and log the `cf` CLI in
+### 3. Install Node and deps, and log the `cf` CLI in
 
 ```bash
 scripts/deploy/01-login.sh
 ```
 
-Confirm `whoami` is the account you intend to use. The script writes `CLOUDFLARE_ACCOUNT_ID` to `.env`.
+If the login reaches several accounts, the script asks which one hosts staging. It writes `CLOUDFLARE_ACCOUNT_ID` to `.env`.
 
 ### 4. Create an API token and store it in `.env`
 
-Interactive `cf auth login` is enough for listing and creating storage. `emdash migrate` against remote D1 needs an API token.
+The login above only picks the account. Every later script uses this token, because `emdash migrate` against remote D1 does not accept the interactive login.
 
 1. [API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token**.
 2. Start from **Edit Cloudflare Workers**, or a custom token.
@@ -65,19 +65,19 @@ Copy the token **once**. Then:
 scripts/deploy/02-credentials.sh
 ```
 
-The script hides the paste and writes `CLOUDFLARE_API_TOKEN` to `.env`. Later scripts load that file. Replace the token with `FORCE_TOKEN=1 scripts/deploy/02-credentials.sh`.
+The script hides the paste, writes `CLOUDFLARE_API_TOKEN` to `.env`, and checks that the token reaches the account from step 3. Replace the token with `FORCE_TOKEN=1 scripts/deploy/02-credentials.sh`.
 
 ### 5. Encryption key
 
 ```bash
-scripts/deploy/06-encryption-key.sh
+scripts/deploy/03-encryption-key.sh
 ```
 
 Store the same key in a password manager. You must upload it to the Worker after the first deploy.
 
 ### 6. Create or reuse staging storage
 
-Deploys verify bindings; they never create or auto-provision storage. Pin these resources first:
+Storage must exist, with its IDs pinned in `cloudflare.config.ts`, before the first deploy. A binding without an ID would make `cf deploy` provision a new, empty resource, so never omit one (production mode throws until its IDs exist).
 
 | Resource | Binding | Typical name |
 |----------|---------|--------------|
@@ -88,17 +88,19 @@ Deploys verify bindings; they never create or auto-provision storage. Pin these 
 | Durable Object | `EMDASH_ROOMS` | `EmDashRoom` |
 
 ```bash
-scripts/deploy/03-list-storage.sh
-scripts/deploy/04-ensure-storage.sh
+scripts/deploy/04-list-storage.sh
+scripts/deploy/05-ensure-storage.sh
 ```
 
-`04-ensure-storage.sh` creates a missing resource, then pins the live D1 UUID and KV id in `cloudflare.config.ts`. R2 list checks the default location and the `eu` jurisdiction, because a jurisdictional bucket does not appear in the default list. If `MEDIA` already has a jurisdiction, create uses that jurisdiction. Commit the IDs once they are the resources CI should use.
+`05-ensure-storage.sh` creates what is missing, then pins the live D1 UUID and KV id (through `06-pin-config.sh`). New resources get the jurisdiction of the `MEDIA` binding, if it has one. The script stops if the bucket exists in another jurisdiction: the default R2 list does not show those, and the Worker would not see it.
 
-Production mode throws until production D1/KV IDs exist. Do not omit IDs: that path auto-provisions on `cf deploy`.
+Commit the pinned IDs and merge them to `main` before Part B: CI deploys the IDs on `main`.
 
 **Workers Cache (route cache):** production builds enable `cacheCloudflare()` in `astro.config.mjs` (the adapter writes `cache.enabled` into the generated Cloudflare config). Public pages opt in via existing `Astro.cache.set` hints; TTL is set once in `base.astro`. `src/worker.ts` must export `EmDashWorker` so scheduled publishes purge by tag. The editor toolbar is `toolbar: "client"` so Flavia still gets the edit pill on cached HTML.
 
 ### 7. First deploy
+
+If the sending domain is already onboarded ([below](#contact-form--emdash-system-email--turnstile-adr-0013)), put `CONTACT_SENDING_IDENTITY` in `.env` first. The script warns when it is missing.
 
 ```bash
 scripts/deploy/07-deploy.sh
@@ -123,7 +125,7 @@ The script reads the same value as `.env` and does not print it.
 `cloudflare.config.ts` declares `sendEmail` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
 
 1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
-2. Set the verified sending identity as the **build-time** env var `CONTACT_SENDING_IDENTITY` (public address, not a secret), so `cloudflareEmail({ from })` is registered in the Worker bundle — in CI, a GitHub Actions variable. Without it the build has no email provider: Settings → Email stays unconfigured and every enquiry fails.
+2. Set the verified sending identity as the **build-time** env var `CONTACT_SENDING_IDENTITY` (public address, not a secret), so `cloudflareEmail({ from })` is registered in the Worker bundle: in `.env` for `07-deploy.sh`, and a GitHub Actions variable for CI (`10-github.sh` copies it from `.env`). Without it the build has no email provider: Settings → Email stays unconfigured and every enquiry fails.
 3. Create a Turnstile widget (Managed) in the Cloudflare dashboard, listing every hostname the site is served on (submissions from any other are refused).
 
 Then, on each environment, after the first deploy and the admin setup (Part A step 9, below):
@@ -167,28 +169,37 @@ Collections/fields are deployed by the schema loop, see [Schema changes](#schema
 scripts/deploy/09-fingerprint.sh
 ```
 
-The script loads the API token from `.env`. Copy the printed fingerprint, not the whole JSON.
+It builds, then prints the fingerprint of the pinned D1 and the exact command for step 2.
 
-Update `EMDASH_TARGET_FINGERPRINT` only after you intentionally change migration target (account/DB) and have re-checked `--status` locally.
+Update `EMDASH_TARGET_FINGERPRINT` only after you intentionally change migration target (account/DB): it is the guard against migrating the wrong database.
 
 ### 2. GitHub secrets and variables
 
 | Name | Where it comes from |
 |------|---------------------|
 | `CLOUDFLARE_API_TOKEN` | `.env`, same token as Part A |
-| `CLOUDFLARE_ACCOUNT_ID` | `.env`, from `cf auth whoami` |
+| `CLOUDFLARE_ACCOUNT_ID` | `.env`, chosen in `01-login.sh` |
 | `D1_DATABASE_ID` | pinned staging D1 UUID in `cloudflare.config.ts` |
 | `EMDASH_TARGET_FINGERPRINT` | `scripts/deploy/09-fingerprint.sh` |
 | `STAGING_URL` | `.env`, public origin of the staging Worker |
-| `CONTACT_SENDING_IDENTITY` | Verified Cloudflare Email Sending identity (public) — registers `cloudflareEmail` at build |
+| `CONTACT_SENDING_IDENTITY` | `.env`, verified Cloudflare Email Sending identity (public); left unchanged on GitHub when `.env` has none |
+| `EMDASH_TOKEN` | staging admin, step 3 |
 
 ```bash
 scripts/deploy/10-github.sh '<fingerprint>'
 ```
 
-`gh secret set` / `gh variable set` in the GitHub UI still work if you prefer that.
+The script sets everything except `EMDASH_TOKEN`, and refuses to run while `main` pins other D1/KV IDs than your checkout. You can also set them by hand in the GitHub UI: **Settings → Secrets and variables → Actions**.
 
-### 3. Run CI once
+### 3. EmDash API token
+
+The workflow stops without it. As an admin user on staging, create a personal access token in the admin (prefix `ec_pat_`) with scopes `schema:read schema:write content:read content:write` (or `admin`), then:
+
+```bash
+gh secret set EMDASH_TOKEN
+```
+
+### 4. Run CI once
 
 ```bash
 gh workflow run Deploy --repo <owner>/<repo>
@@ -209,8 +220,9 @@ After that, every push to `main` deploys the same way.
 |------|------------------|
 | Local dev | `npm run dev` (Node + SQLite `./data.db` + `uploads/`; need `.env`) |
 | Workers smoke | `npm run check:workerd` (staging-mode `astro build` + `astro preview` under `workerd`; empty local D1 is fine) |
-| Manual deploy | `scripts/deploy/07-deploy.sh` (after `cf auth login`) |
-| CI deploy | push to `main` or workflow_dispatch |
+| Deploy | push to `main`, or `gh workflow run Deploy` to re-run it |
+| Deploy without CI | `scripts/deploy/07-deploy.sh`, only if Actions is unavailable: it uploads your checkout and skips `emdash migrate` and `schema:apply` |
+| Inspect or run core migrations | `scripts/deploy/migrate.sh --status` |
 | Admin (staging) | `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin` |
 | Pull content to local | `emdash site export` from staging → `site import` into an **empty** local content area |
 | Wipe staging D1 | [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md) (same DB id; then Sito vuoto) |
@@ -283,9 +295,8 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 ### One-time human setup
 
-1. As an admin user on staging, create a personal access token in the admin (prefix `ec_pat_`) with scopes `schema:read schema:write content:read content:write` (or `admin`). Store it: `gh secret set EMDASH_TOKEN --repo <owner>/<repo>`.
-2. Put the staging origin in `.env` as `STAGING_URL`, then run `scripts/deploy/10-github.sh` or `gh variable set STAGING_URL --body 'https://spaghettiabc-staging.<subdomain>.workers.dev' --repo <owner>/<repo>`.
-3. Locally, once per clone: `npm install` runs `prepare`, which sets `core.hooksPath=.githooks` (pre-commit `schema:check` only).
+1. `STAGING_URL` and `EMDASH_TOKEN` on GitHub: [Part B](#part-b--github-actions-deploy-repo-ci), steps 2 and 3.
+2. Locally, once per clone: `npm install` runs `prepare`, which sets `core.hooksPath=.githooks` (pre-commit `schema:check` only).
 
 ---
 
@@ -304,9 +315,10 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 
 | Error | Fix |
 |-------|-----|
-| Please enable R2 / bucket not found | Enable R2 in dashboard; `scripts/deploy/04-ensure-storage.sh` |
-| KV namespace title already exists | `scripts/deploy/03-list-storage.sh` → pin the existing id with `scripts/deploy/05-pin-config.sh` |
+| Please enable R2 / bucket not found | Enable R2 in dashboard; `scripts/deploy/05-ensure-storage.sh` |
+| KV namespace title already exists | `scripts/deploy/05-ensure-storage.sh` finds and pins the existing one |
 | Zone resource required on API token | Include → **All zones** |
+| `these credentials cannot access account …` | The token belongs to another account: re-run `01-login.sh` to choose the account, or `FORCE_TOKEN=1 scripts/deploy/02-credentials.sh` |
 | `CLOUDFLARE_API_TOKEN is required for D1 migrations` | Put the token in `.env` with `scripts/deploy/02-credentials.sh`; OAuth login alone is not enough |
 | CI migrate fingerprint mismatch | Re-run `scripts/deploy/09-fingerprint.sh`, update `EMDASH_TARGET_FINGERPRINT` |
 | Migration lock has been held since… | No other migrate running → [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) |
@@ -321,12 +333,12 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 - [ ] R2 enabled
 - [ ] `scripts/deploy/01-login.sh`
 - [ ] `scripts/deploy/02-credentials.sh` (token in `.env`)
-- [ ] `.env` with `EMDASH_ENCRYPTION_KEY`
-- [ ] Staging D1, KV, and R2 exist; IDs pinned in `cloudflare.config.ts`
+- [ ] `scripts/deploy/03-encryption-key.sh` (key also in a password manager)
+- [ ] `scripts/deploy/05-ensure-storage.sh`; pinned IDs merged to `main`
 - [ ] `scripts/deploy/07-deploy.sh` succeeds
 - [ ] `scripts/deploy/08-put-secret.sh`
 - [ ] Admin setup completed (empty site for client UAT)
 - [ ] GitHub secret `CLOUDFLARE_API_TOKEN` (includes **D1 Edit**)
-- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`, `CONTACT_SENDING_IDENTITY` (verified sending identity; enables `cloudflareEmail` at build)
+- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`, `CONTACT_SENDING_IDENTITY` (verified sending identity; enables `cloudflareEmail` at build): `scripts/deploy/10-github.sh`
 - [ ] GitHub secret `EMDASH_TOKEN` (EmDash admin API token, schema loop)
 - [ ] Manual **Deploy** workflow green

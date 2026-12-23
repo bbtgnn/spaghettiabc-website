@@ -39,6 +39,7 @@
     "schema:pull": "node scripts/schema/pull.mjs",
     "schema:drift": "node scripts/schema/drift.mjs",
     "schema:rehearse": "node scripts/schema/rehearse.mjs",
+    "test:deploy": "node --test scripts/deploy/helpers.test.mjs",
     "test:contact-form": "npm run test --prefix plugins/contact-form",
     "test:google-reviews": "npm run test --prefix plugins/google-reviews",
     "prepare": "git config core.hooksPath .githooks || exit 0"

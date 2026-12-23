@@ -4,11 +4,7 @@
 
 set -euo pipefail
 
-if [[ -z "${DEPLOY_DIR:-}" ]]; then
-	_deploy_src=${BASH_SOURCE[0]:-$0}
-	DEPLOY_DIR=$(cd "$(dirname "$_deploy_src")" && pwd)
-fi
-ROOT=$(cd "$DEPLOY_DIR/../.." && pwd)
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$ROOT"
 
 die() {
@@ -21,93 +17,34 @@ need_cmd() {
 }
 
 need_cmd mise
-NODE_BIN=$(mise which node)
-[[ -x "$NODE_BIN" ]] || die "mise could not resolve the Node pin in mise.toml"
+NODE_BIN=$(mise which node) || die "mise cannot provide the pinned Node; run scripts/deploy/01-login.sh"
 export PATH="$(dirname "$NODE_BIN"):$PATH"
-
-run() {
-	mise exec -- "$@"
-}
 
 need_local_cli() {
 	[[ -x "$ROOT/node_modules/.bin/$1" ]] || die "missing local $1; run scripts/deploy/01-login.sh"
 }
 
+helper() {
+	node "$ROOT/scripts/deploy/helpers.mjs" "$@"
+}
+
+# cloudflare.config.ts throws without a mode, and only staging is provisioned.
 cf() {
 	need_local_cli cf
-	local arg
-	for arg in "$@"; do
-		if [[ "$arg" == "--mode" ]]; then
-			run npx --no-install cf "$@"
-			return
-		fi
-	done
-	# This repo's cloudflare.config.ts throws unless --mode is staging or production.
-	run npx --no-install cf --mode staging "$@"
+	"$ROOT/node_modules/.bin/cf" --mode staging "$@"
 }
 
 emdash() {
 	need_local_cli emdash
-	run npx --no-install emdash "$@"
+	"$ROOT/node_modules/.bin/emdash" "$@"
 }
 
 confirm() {
 	local prompt=$1
 	local reply
-	if [[ ! -t 0 ]]; then
-		die "refusing to continue without a terminal confirmation: $prompt"
-	fi
+	[[ -t 0 ]] || die "refusing to continue without a terminal confirmation: $prompt"
 	read -r -p "$prompt [y/N] " reply
-	[[ "$reply" == "y" || "$reply" == "Y" ]]
-}
-
-read_env_value() {
-	local file=$1
-	local key=$2
-	[[ -f "$file" ]] || return 1
-	python3 - "$file" "$key" <<'PY'
-import pathlib, sys
-path = pathlib.Path(sys.argv[1])
-key = sys.argv[2]
-for raw in path.read_text().splitlines():
-    line = raw.strip()
-    if not line or line.startswith("#") or not line.startswith(key + "="):
-        continue
-    value = line.split("=", 1)[1]
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
-        value = value[1:-1]
-    print(value)
-    break
-PY
-}
-
-write_env_value() {
-	local file=$1
-	local key=$2
-	local value=$3
-	python3 - "$file" "$key" "$value" <<'PY'
-import pathlib, sys
-path = pathlib.Path(sys.argv[1])
-key = sys.argv[2]
-value = sys.argv[3]
-lines = path.read_text().splitlines() if path.exists() else []
-out = []
-written = False
-for line in lines:
-    stripped = line.strip()
-    if stripped.startswith(key + "=") or stripped.startswith("# " + key + "="):
-        if not written:
-            out.append(f"{key}={value}")
-            written = True
-        continue
-    out.append(line)
-if not written:
-    if out and out[-1] != "":
-        out.append("")
-    out.append(f"{key}={value}")
-path.write_text("\n".join(out) + "\n")
-path.chmod(0o600)
-PY
+	[[ "$reply" == "y" || "$reply" == "Y" ]] || die "stopped"
 }
 
 ensure_env_file() {
@@ -118,139 +55,86 @@ ensure_env_file() {
 	fi
 }
 
+# The value goes through stdin: arguments are visible to other local processes.
+save_env_key() {
+	ensure_env_file
+	printf '%s' "$2" | helper env-set "$1"
+	export "$1=$2"
+}
+
+# .env wins over the shell, so a forgotten export cannot retarget a script.
 load_env_key() {
 	local key=$1
-	local current=${!key:-}
-	if [[ -n "$current" ]]; then
-		return 0
-	fi
+	local from_shell=${!key:-}
 	local value
-	value=$(read_env_value .env "$key" || true)
+	value=$(helper env-get "$key")
 	if [[ -n "$value" ]]; then
+		if [[ -n "$from_shell" && "$from_shell" != "$value" ]]; then
+			echo "note: using $key from .env, not the different value exported in this shell" >&2
+		fi
 		export "$key=$value"
+	elif [[ -n "$from_shell" ]]; then
+		echo "note: $key is not in .env; using the value exported in this shell" >&2
 	fi
 }
 
-prompt_and_save() {
-	local key=$1
-	local prompt=$2
-	local secret=${3:-}
-	local value=""
-	[[ -t 0 ]] || die "put $key in .env, then re-run this script"
-	if [[ "$secret" == "secret" ]]; then
-		read -r -s -p "$prompt" value
-		echo
-	else
-		read -r -p "$prompt" value
+prompt_token() {
+	local value
+	[[ -t 0 ]] || die "put CLOUDFLARE_API_TOKEN in .env, then re-run this script"
+	echo "Paste the Cloudflare API token. Input is hidden and written to .env."
+	read -r -s -p "Cloudflare API token: " value
+	echo
+	[[ -n "$value" ]] || die "CLOUDFLARE_API_TOKEN is empty"
+	save_env_key CLOUDFLARE_API_TOKEN "$value"
+	echo "Saved CLOUDFLARE_API_TOKEN to .env"
+}
+
+# Prints the chosen account id. Asks when the login can reach more than one.
+select_account() {
+	need_local_cli cf
+	local accounts count choice
+	accounts=$(helper accounts)
+	[[ -n "$accounts" ]] || die "these credentials list no accounts; set CLOUDFLARE_ACCOUNT_ID in .env by hand"
+	count=$(printf '%s\n' "$accounts" | wc -l | tr -d ' ')
+	choice=1
+	if [[ "$count" -gt 1 ]]; then
+		[[ -t 0 ]] || die "this login has $count accounts; set CLOUDFLARE_ACCOUNT_ID in .env"
+		echo "This login has $count accounts:" >&2
+		printf '%s\n' "$accounts" | awk -F '\t' '{ printf "  %d) %s  %s\n", NR, $2, $1 }' >&2
+		read -r -p "Which one hosts staging? [1-$count] " choice
+		[[ "$choice" =~ ^[0-9]+$ && "$choice" -ge 1 && "$choice" -le "$count" ]] || die "not a listed account: $choice"
 	fi
-	[[ -n "$value" ]] || die "$key is empty"
-	ensure_env_file
-	write_env_value .env "$key" "$value"
-	export "$key=$value"
+	printf '%s\n' "$accounts" | sed -n "${choice}p" | cut -f 1
 }
 
-account_id_from_whoami() {
-	cf_json auth whoami --json | python3 -c '
-import json, sys
-raw = sys.stdin.read()
-start = raw.find("{")
-data = json.loads(raw[start:])
-accounts = data.get("accounts") or []
-if not accounts:
-    raise SystemExit("cf auth whoami returned no accounts; run scripts/deploy/01-login.sh")
-print(accounts[0]["id"])
-'
-}
-
+# Credentials for every script that talks to Cloudflare. Prints the account it will act on,
+# and stops if the token cannot reach it.
 load_cloudflare_env() {
+	need_local_cli cf
 	ensure_env_file
 	load_env_key CLOUDFLARE_ACCOUNT_ID
 	load_env_key CLOUDFLARE_API_TOKEN
-	load_env_key STAGING_URL
-
-	if [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
-		need_local_cli cf
-		CLOUDFLARE_ACCOUNT_ID=$(account_id_from_whoami)
-		write_env_value .env CLOUDFLARE_ACCOUNT_ID "$CLOUDFLARE_ACCOUNT_ID"
-		export CLOUDFLARE_ACCOUNT_ID
-		echo "Saved CLOUDFLARE_ACCOUNT_ID from cf auth whoami into .env"
-	fi
-
-	if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
-		echo "CLOUDFLARE_API_TOKEN is missing from .env."
-		echo "Create a token in the Cloudflare dashboard, then paste it here. It is stored in .env and not printed."
-		prompt_and_save CLOUDFLARE_API_TOKEN "Cloudflare API token: " secret
-	fi
+	[[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || die "no CLOUDFLARE_ACCOUNT_ID in .env; run scripts/deploy/01-login.sh"
+	[[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || die "no CLOUDFLARE_API_TOKEN in .env; run scripts/deploy/02-credentials.sh"
+	TARGET_ACCOUNT=$(helper account-label "$CLOUDFLARE_ACCOUNT_ID")
+	echo "Cloudflare account: $TARGET_ACCOUNT"
 }
 
-cf_json() {
-	cf "$@"
-}
-
-cf_payload() {
-	PAYLOAD="$1" python3 - <<'PY'
-import json, os, sys
-raw = os.environ["PAYLOAD"]
-lines = [line for line in raw.splitlines() if not line.startswith("result_info:")]
-text = "\n".join(lines).strip()
-if not text:
-    sys.exit("cf output was empty")
-try:
-    data = json.loads(text)
-except json.JSONDecodeError:
-    start = min([i for i in (text.find("{"), text.find("[")) if i >= 0], default=-1)
-    if start < 0:
-        sys.exit("cf output was not JSON")
-    data = json.loads(text[start:])
-if isinstance(data, dict) and "result" in data:
-    data = data["result"]
-json.dump(data, sys.stdout)
-PY
-}
-
-staging_field() {
-	local field=$1
-	FIELD="$field" python3 - <<'PY'
-import os, pathlib, re
-text = pathlib.Path("cloudflare.config.ts").read_text()
-field = os.environ["FIELD"]
-match = re.search(rf'const STAGING = \{{[\s\S]*?{field}: "([^"]+)"', text)
-print(match.group(1) if match else "")
-PY
-}
-
-media_jurisdiction() {
-	python3 - <<'PY'
-import pathlib, re
-text = pathlib.Path("cloudflare.config.ts").read_text()
-match = re.search(r'MEDIA:\s*bindings\.r2\(\{([^}]*)\}\)', text)
-if not match:
-    raise SystemExit(0)
-inner = match.group(1)
-jurisdiction = re.search(r'jurisdiction:\s*"([^"]+)"', inner)
-print(jurisdiction.group(1) if jurisdiction else "")
-PY
-}
-
-staging_url() {
-	if [[ -n "${STAGING_URL:-}" ]]; then
-		printf '%s\n' "$STAGING_URL"
-		return
-	fi
-	local from_env
-	from_env=$(read_env_value .env STAGING_URL || true)
-	if [[ -n "$from_env" ]]; then
-		printf '%s\n' "$from_env"
-		return
-	fi
-	die "set STAGING_URL in .env to the staging Worker origin, no trailing slash"
+staging_migrate() {
+	local d1_id
+	d1_id=$(helper config d1)
+	emdash migrate "$@" \
+		--cloudflare-config cloudflare.config.ts \
+		--cloudflare-mode staging \
+		--account-id "$CLOUDFLARE_ACCOUNT_ID" \
+		--d1 "$d1_id"
 }
 
 github_repo() {
+	need_cmd gh
 	if [[ -n "${GITHUB_REPO:-}" ]]; then
 		printf '%s\n' "$GITHUB_REPO"
-		return
+	else
+		gh repo view --json nameWithOwner -q .nameWithOwner
 	fi
-	need_cmd gh
-	gh repo view --json nameWithOwner -q .nameWithOwner
 }

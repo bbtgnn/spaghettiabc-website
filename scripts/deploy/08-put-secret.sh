@@ -5,12 +5,13 @@ source "$(cd "$(dirname "$0")" && pwd)/common.sh"
 
 load_cloudflare_env
 
-key=$(read_env_value .env EMDASH_ENCRYPTION_KEY || true)
-[[ -n "$key" ]] || die "put EMDASH_ENCRYPTION_KEY in .env first (scripts/deploy/06-encryption-key.sh)"
+key=$(helper env-get EMDASH_ENCRYPTION_KEY)
+[[ -n "$key" ]] || die "no EMDASH_ENCRYPTION_KEY in .env; run scripts/deploy/03-encryption-key.sh"
+# On its own line: inside echo "$(...)" a malformed key would not stop the script.
+fingerprint=$(printf '%s' "$key" | helper key-fingerprint)
 
-echo "Will set EMDASH_ENCRYPTION_KEY on the staging Worker"
-echo "Fingerprint: $(emdash secrets fingerprint "$key")"
-confirm "Upload this key to the staging Worker?" || die "stopped"
+echo "EMDASH_ENCRYPTION_KEY fingerprint: $fingerprint"
+confirm "Set this key on $(helper config worker) in $TARGET_ACCOUNT?"
 
-printf '%s' "$key" | cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret_text
-echo "Secret uploaded. Finish admin setup at the staging Worker /_emdash/admin URL."
+printf '%s' "$key" | cf workers secrets update EMDASH_ENCRYPTION_KEY --type secret_text
+echo "Secret uploaded. Finish admin setup at the staging Worker's /_emdash/admin."

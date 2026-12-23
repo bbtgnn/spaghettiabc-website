@@ -13,36 +13,23 @@ Upstream detail: [Release a stuck migration lock](https://docs.emdashcms.com/dep
 
 1. Confirm **no** Deploy job, local `emdash migrate`, or other migrate against this D1 is still running.
 2. Need a build that wrote `.emdash/migrations.json` (`npm run build:staging` if missing).
-3. Need `CLOUDFLARE_API_TOKEN` with **D1 Edit** (interactive Cloudflare login alone is not enough). Account id and D1 UUID match GitHub vars `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID`.
+3. Need `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (with **D1 Edit**) in `.env`: [DEPLOY.md](../../DEPLOY.md) Part A, steps 3 and 4. `migrate.sh` reads them, and the D1 UUID pinned in `cloudflare.config.ts`.
 
 ## Commands (repo root)
 
 ```bash
-export CLOUDFLARE_API_TOKEN='…'   # same token as the GitHub secret
-ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(gh variable get CLOUDFLARE_ACCOUNT_ID)}"
-D1_ID="${D1_DATABASE_ID:-$(gh variable get D1_DATABASE_ID)}"
-
-# Inspect lock id + fingerprint
-npx emdash migrate --status --json \
-  --cloudflare-config cloudflare.config.ts \
-  --cloudflare-mode staging \
-  --account-id "$ACCOUNT_ID" \
-  --d1 "$D1_ID"
+# Inspect lock id + target
+scripts/deploy/migrate.sh --status
 
 # If applied migrations are still changing, wait — a Worker may still be migrating.
-# Otherwise take over the lock id from status (never free the lock in between on auto mode):
-npx emdash migrate \
-  --cloudflare-config cloudflare.config.ts \
-  --cloudflare-mode staging \
-  --account-id "$ACCOUNT_ID" \
-  --d1 "$D1_ID" \
-  --take-over-lock <lock-id-from-status> \
-  --expected-target-fingerprint "$EMDASH_TARGET_FINGERPRINT"
+# Otherwise take over the lock id from status (never free the lock in between on auto mode).
+# It asks you to confirm the target first:
+scripts/deploy/migrate.sh --take-over-lock <lock-id-from-status>
 ```
 
-`--take-over-lock` applies pending migrations under that lock. To free without applying, use `--release-lock <id>` with the same fingerprint — on staging (`auto` mode) a request can grab the free lock first, so prefer take-over.
+`--take-over-lock` applies pending migrations under that lock. To free without applying, use `--release-lock <id>` — on staging (`auto` mode) a request can grab the free lock first, so prefer take-over.
 
-Interactive shells omit `--expected-target-fingerprint` and confirm the target prompt instead.
+Without a terminal there is no prompt: add `--expected-target-fingerprint` with the GitHub variable `EMDASH_TARGET_FINGERPRINT`.
 
 ## After a wipe
 
