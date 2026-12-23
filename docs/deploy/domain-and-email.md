@@ -32,7 +32,7 @@ A is the quick way to receive real enquiries now. B is the setup the code is bui
 3. **Send test email**, then re-run the **Deploy** workflow. Until then, other Worker instances keep the old provider and enquiries can still fail even though the test arrived.
 4. Set the inbox in the contact-form plugin settings, run **Settings → Cache → Refresh all pages**, and submit the form once.
 
-EmDash waits 5 seconds for a provider. If sending is slower, the visitor sees "could not confirm" although the mail may arrive.
+SMTP sending gives up after 25 seconds (EmDash 1.8.0), and the visitor then sees a failed send. If the server had already accepted the mail, it can still arrive. The 5-second limit and the "could not confirm" message in [ADR 0013](../adr/0013-contact-form-email.md) apply to route B.
 
 ## B. Move the DNS to Cloudflare, then send from there
 
