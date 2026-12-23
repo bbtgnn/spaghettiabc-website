@@ -4,18 +4,21 @@
  * Same POST /api/contact delivery; return lands on this Scheda with ?status=.
  */
 import ContactForm from "../../../contact/contact-form.astro";
+import type { ContactFormSettings } from "../../../contact/index.ts";
 import { localePath, resolveLocale, t } from "../../../../platform/i18n/utils";
 import { tourEntryPath } from "../../../../platform/public-routes";
 
 type Props = {
 	experienceSlug: string;
 	experienceTitle: string;
+	settings: ContactFormSettings;
 	locale?: string;
 };
 
 const {
 	experienceSlug,
 	experienceTitle,
+	settings,
 	locale: localeProp,
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
@@ -34,7 +37,7 @@ const returnPath = localePath(locale, tourEntryPath(experienceSlug));
 	<ContactForm
 		locale={locale}
 		returnPath={returnPath}
-		privacyProse={null}
+		settings={settings}
 		labelledBy="richiesta-heading"
 		experienceSlug={experienceSlug}
 		experienceTitle={experienceTitle}

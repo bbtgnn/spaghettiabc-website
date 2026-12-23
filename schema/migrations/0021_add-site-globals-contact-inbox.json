@@ -1,6 +1,6 @@
 {
 	"id": "0021_add-site-globals-contact-inbox",
-	"description": "updateField site_globals.contact_email; addField site_globals.legal_email; addField site_globals.form_heading_contact; reorderFields site_globals",
+	"description": "updateField site_globals.contact_email; addField site_globals.legal_email; addField site_globals.form_heading_contact; addField site_globals.contact_title; addField site_globals.contact_subtitle; addField site_globals.contact_privacy_notice; reorderFields site_globals",
 	"destructive": false,
 	"ops": [
 		{
@@ -34,6 +34,33 @@
 			}
 		},
 		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "contact_title",
+				"label": "Titolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "contact_subtitle",
+				"label": "Sottotitolo",
+				"type": "string"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "contact_privacy_notice",
+				"label": "Informativa privacy",
+				"type": "portableText"
+			}
+		},
+		{
 			"op": "reorderFields",
 			"collection": "site_globals",
 			"slugs": [
@@ -52,6 +79,9 @@
 				"vat_number",
 				"legal_email",
 				"form_heading_contact",
+				"contact_title",
+				"contact_subtitle",
+				"contact_privacy_notice",
 				"contact_email",
 				"form_heading_tour_cta",
 				"tour_cta_title",

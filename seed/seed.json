@@ -942,6 +942,21 @@
 					"translatable": false
 				},
 				{
+					"slug": "contact_title",
+					"label": "Titolo",
+					"type": "string"
+				},
+				{
+					"slug": "contact_subtitle",
+					"label": "Sottotitolo",
+					"type": "string"
+				},
+				{
+					"slug": "contact_privacy_notice",
+					"label": "Informativa privacy",
+					"type": "portableText"
+				},
+				{
 					"slug": "contact_email",
 					"label": "Email",
 					"type": "string",
@@ -2490,55 +2505,6 @@
 										}
 									],
 									"_key": "training-en-close-b3"
-								}
-							]
-						}
-					]
-				}
-			},
-			{
-				"id": "contact",
-				"slug": "contact",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"title": "Contact",
-					"content": [
-						{
-							"_type": "editorial_prose",
-							"_version": 1,
-							"_key": "contact-en-intro",
-							"body": [
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "Press, partnerships, training enquiries, or anything else — send a note and we will get back to you. Seed intro — Flavia can replace this from the admin.",
-											"_key": "contact-en-intro-s0"
-										}
-									],
-									"_key": "contact-en-intro-b0"
-								}
-							]
-						},
-						{
-							"_type": "editorial_prose",
-							"_version": 1,
-							"_key": "contact-en-privacy-prose",
-							"body": [
-								{
-									"_type": "block",
-									"style": "normal",
-									"children": [
-										{
-											"_type": "span",
-											"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
-											"_key": "contact-en-privacy-s0"
-										}
-									],
-									"_key": "contact-en-privacy-b0"
 								}
 							]
 						}
@@ -6045,6 +6011,22 @@
 					"business_address": "Bari (BA), Italy",
 					"vat_number": "IT00000000000",
 					"legal_email": "hello@example.com",
+					"contact_title": "Contact",
+					"contact_subtitle": "Press, partnerships, training enquiries, or anything else — send a note and we will get back to you.",
+					"contact_privacy_notice": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
+									"_key": "contact-en-privacy-s0"
+								}
+							],
+							"_key": "contact-en-privacy-b0"
+						}
+					],
 					"contact_email": "hello@example.com",
 					"faq": [
 						{

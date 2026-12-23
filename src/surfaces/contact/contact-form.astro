@@ -3,7 +3,6 @@ import CircleAlert from "@lucide/astro/icons/circle-exclamation-point";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
 import { PortableText } from "emdash/ui";
-import type { PageContentEditorialProseBlock } from "../../../emdash-env";
 import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
 import {
 	CONSENT_COOKIE,
@@ -18,16 +17,15 @@ import {
 	parseContactSubmitStatus,
 	TURNSTILE_CONSENT_PURPOSE,
 } from "../../platform/contact-form/index.ts";
-import { contactMailtoHref } from "../../platform/impostazioni-sito/contact-email.ts";
-import { loadImpostazioniSito } from "../../platform/impostazioni-sito/load.ts";
-import { localePath, resolveLocale, t } from "../../platform/i18n/utils";
+import { localePath, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
+import type { ContactFormSettings } from "./index.ts";
 
 interface Props {
 	locale: string;
 	/** Same-origin path for POST redirect (`return` field). */
 	returnPath: string;
-	privacyProse?: PageContentEditorialProseBlock | null;
+	settings: ContactFormSettings;
 	/** When set, form section is labelled by an external heading (no local h2). */
 	labelledBy?: string;
 	/** Scheda Richiesta: attribute the enquiry to this experience (email body). */
@@ -38,7 +36,7 @@ interface Props {
 const {
 	locale,
 	returnPath,
-	privacyProse = null,
+	settings,
 	labelledBy,
 	experienceSlug = null,
 	experienceTitle = null,
@@ -51,8 +49,7 @@ const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const turnstileSiteKey = await contactTurnstileSiteKey();
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
-const impostazioni = await loadImpostazioniSito(resolveLocale(locale));
-const mailtoHref = contactMailtoHref(impostazioni.entry?.data?.contact_email);
+const { privacyNotice, privacyNoticeEdit, mailtoHref } = settings;
 const turnstileRequired = Boolean(turnstileSiteKey);
 const turnstileConsented =
 	!turnstileRequired ||
@@ -246,9 +243,12 @@ const fallbackHref = mailtoHref ?? privacyHref;
 
 		<div class="contact-form__privacy">
 			{
-				privacyProse?.body && (
-					<div class="contact-form__privacy-copy type-body editorial-richtext">
-						<PortableText value={privacyProse.body} />
+				privacyNotice && (
+					<div
+						class="contact-form__privacy-copy type-body editorial-richtext"
+						{...privacyNoticeEdit}
+					>
+						<PortableText value={privacyNotice} />
 					</div>
 				)
 			}

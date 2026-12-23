@@ -87,6 +87,9 @@ export const ui = {
 		blogPrevPage: "Previous page",
 		blogNextPage: "Next page",
 		blogBackCatalog: "Blog",
+		contactPageTitle: "Contact",
+		contactPageLede:
+			"Press, partnerships, training enquiries, or anything else — send a note and we will get back to you.",
 		contactFormHeading: "Send a message",
 		contactNameLabel: "Name",
 		contactNamePlaceholder: "Your name",
@@ -205,6 +208,9 @@ export const ui = {
 		blogPrevPage: "Pagina precedente",
 		blogNextPage: "Pagina successiva",
 		blogBackCatalog: "Blog",
+		contactPageTitle: "Contatti",
+		contactPageLede:
+			"Stampa, partnership, formazione o qualsiasi altra cosa: scrivici e ti risponderemo.",
 		contactFormHeading: "Scrivici",
 		contactNameLabel: "Nome",
 		contactNamePlaceholder: "Il tuo nome",

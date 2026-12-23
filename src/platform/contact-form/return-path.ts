@@ -1,9 +1,7 @@
 import { safeConsentReturnPath } from "../consent-gate/index.ts";
 import type { Locale } from "../i18n/ui.ts";
 import { defaultLocale } from "../i18n/ui.ts";
-import { CONTACT_PAGE_SLUG } from "../public-routes.ts";
-
-export { CONTACT_PAGE_SLUG };
+import { contactPath } from "../public-routes.ts";
 
 export type ContactSubmitStatus = "sent" | "error" | "invalid";
 
@@ -16,7 +14,7 @@ export function parseContactSubmitStatus(
 
 /** Default Modulo contatti path before `localePath` (EN unprefixed). */
 export function contactPagePathSegment(locale: Locale): string {
-	return locale === defaultLocale ? CONTACT_PAGE_SLUG : `it/${CONTACT_PAGE_SLUG}`;
+	return locale === defaultLocale ? contactPath() : `it/${contactPath()}`;
 }
 
 /** Site-relative path to the contact page for redirects when `return` is absent. */

@@ -9,6 +9,7 @@ import {
 	type Locale,
 	type UiKey,
 } from "../../../platform/i18n/ui.ts";
+import type { ContactGlobalsSource } from "../../contact/index.ts";
 import {
 	resolveExperienceKind,
 	type ExperienceKind,
@@ -109,12 +110,15 @@ export type SchedaTourSource = {
 	};
 };
 
-export type SchedaTourGlobalsSource = {
-	data: Pick<SiteGlobal, "calendly_url" | "faq">;
-	edit: {
-		faq?: Record<string, unknown>;
-	};
-} | null | undefined;
+export type SchedaTourGlobalsSource =
+	| (NonNullable<ContactGlobalsSource> & {
+			data: Pick<SiteGlobal, "calendly_url" | "faq">;
+			edit: {
+				faq?: Record<string, unknown>;
+			};
+	  })
+	| null
+	| undefined;
 
 const SPEC_FIELDS: ReadonlyArray<{
 	key: SchedaTourSpecKey;

@@ -1,29 +1,70 @@
-import type { PageContentBlock } from "../../../emdash-env";
+/**
+ * Modulo contatti copy and settings from Impostazioni sito. Pages load the entry
+ * once and pass it in, so the form never fetches `site_globals` on its own.
+ */
+import type { SiteGlobal } from "../../../emdash-env";
+import { contactMailtoHref } from "../../platform/impostazioni-sito/contact-email.ts";
+import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
-const PRIVACY_PROSE_KEY = /-privacy-prose$/;
+type EditAttributes = Record<string, unknown>;
 
-/** Intro blocks vs seed privacy prose (`*_privacy-prose` keys) for the form notice. */
-export function splitContactPageContent(
-	content: readonly PageContentBlock[] | null | undefined,
-): {
-	intro: PageContentBlock[];
-	privacyProse: Extract<PageContentBlock, { _type: "editorial_prose" }> | null;
-} {
-	const blocks = Array.isArray(content) ? content : [];
-	const intro: PageContentBlock[] = [];
-	let privacyProse: Extract<PageContentBlock, { _type: "editorial_prose" }> | null =
-		null;
+export type ContactGlobalsSource =
+	| {
+			data: Pick<
+				SiteGlobal,
+				| "contact_title"
+				| "contact_subtitle"
+				| "contact_privacy_notice"
+				| "contact_email"
+			>;
+			edit: {
+				contact_title?: EditAttributes;
+				contact_subtitle?: EditAttributes;
+				contact_privacy_notice?: EditAttributes;
+			};
+	  }
+	| null
+	| undefined;
 
-	for (const block of blocks) {
-		if (
-			block._type === "editorial_prose" &&
-			PRIVACY_PROSE_KEY.test(block._key ?? "")
-		) {
-			privacyProse = block;
-			continue;
-		}
-		intro.push(block);
-	}
+export type ContactIntro = {
+	title: string;
+	subtitle: string;
+	edit: { title: EditAttributes; subtitle: EditAttributes };
+};
 
-	return { intro, privacyProse };
+export type ContactFormSettings = {
+	/** Null when Flavia has not written one; the policy link still shows. */
+	privacyNotice: NonNullable<SiteGlobal["contact_privacy_notice"]> | null;
+	privacyNoticeEdit: EditAttributes;
+	/** Null while the inbox is missing or still the seed placeholder. */
+	mailtoHref: string | null;
+};
+
+/** CMS title/subtitle; empty values fall back to ui.ts, as the catalogs do. */
+export function buildContactIntro(
+	globals: ContactGlobalsSource,
+	locale: Locale,
+): ContactIntro {
+	return {
+		title:
+			globals?.data.contact_title?.trim() || uiTerm(locale, "contactPageTitle"),
+		subtitle:
+			globals?.data.contact_subtitle?.trim() ||
+			uiTerm(locale, "contactPageLede"),
+		edit: {
+			title: globals?.edit.contact_title ?? {},
+			subtitle: globals?.edit.contact_subtitle ?? {},
+		},
+	};
+}
+
+export function buildContactFormSettings(
+	globals: ContactGlobalsSource,
+): ContactFormSettings {
+	const notice = globals?.data.contact_privacy_notice;
+	return {
+		privacyNotice: notice?.length ? notice : null,
+		privacyNoticeEdit: globals?.edit.contact_privacy_notice ?? {},
+		mailtoHref: contactMailtoHref(globals?.data.contact_email),
+	};
 }
