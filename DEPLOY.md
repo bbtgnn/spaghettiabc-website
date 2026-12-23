@@ -325,7 +325,7 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 | CI migrate fingerprint mismatch | Re-run `--status`, update `EMDASH_TARGET_FINGERPRINT` |
 | Migration lock has been held since… | No other migrate running → [`docs/ops/stuck-migration-lock.md`](docs/ops/stuck-migration-lock.md) |
 | Site package import: target not empty / cannot receive import | Wipe or empty content; if only seed relations remain, see [`docs/ops/wipe-staging.md`](docs/ops/wipe-staging.md#site-import-after-wipe) |
-| Install scripts warning (esbuild/workerd/fsevents) | Repo `package.json` → `allowScripts` (shared); re-approve pins after upgrades |
+| Install scripts warning (workerd/fsevents) | Repo `package.json` → `allowScripts` (shared); re-approve pins after upgrades |
 
 ---
 

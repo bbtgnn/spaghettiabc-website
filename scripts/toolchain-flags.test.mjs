@@ -54,6 +54,12 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.doesNotMatch(publicBlob, /\bwrangler\b/);
 	});
 
+	it("does not keep wrangler as a direct dependency", () => {
+		assert.equal(packageJson.dependencies?.wrangler, undefined);
+		assert.equal(packageJson.devDependencies?.wrangler, undefined);
+		assert.equal(packageJson.optionalDependencies?.wrangler, undefined);
+	});
+
 	it("passes --mode staging|production on every cf invocation", () => {
 		const cfLines = publicBlob.split("\n").flatMap((line, i) => {
 			const trimmed = line.trim();
