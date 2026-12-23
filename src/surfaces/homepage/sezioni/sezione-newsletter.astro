@@ -1,86 +1,19 @@
 ---
-/**
- * Homepage follow section: CMS title/lede and three cards.
- * Instagram and Newsletter URLs are CMS fields; Blog always goes to the catalog.
- * Illustrations are repo WebPs from `icon-instagram` / `icon-newsletter` / `icon-blog`.
- */
 import instagramIcon from "/src/assets/illustrations/icon-instagram.webp";
-import substackIcon from "/src/assets/illustrations/icon-newsletter.webp";
+import newsletterIcon from "/src/assets/illustrations/icon-newsletter.webp";
 import blogIcon from "/src/assets/illustrations/icon-blog.webp";
-import { localePath, resolveLocale } from "../../../platform/i18n/utils";
-import { blogCatalogPath } from "../../../platform/public-routes";
+import { localePath } from "../../../platform/i18n/utils";
+import type { HomepageNewsletter } from "../homepage";
 
-interface Props {
-	title?: string | null;
-	subtitle?: string | null;
-	instagramLabel?: string | null;
-	instagramSubtitle?: string | null;
-	instagramUrl?: string | null;
-	substackLabel?: string | null;
-	substackSubtitle?: string | null;
-	substackUrl?: string | null;
-	blogLabel?: string | null;
-	blogSubtitle?: string | null;
-	locale?: string;
-	edit?: {
-		newsletter_title?: Record<string, unknown>;
-		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_instagram_label?: Record<string, unknown>;
-		newsletter_instagram_subtitle?: Record<string, unknown>;
-		newsletter_substack_label?: Record<string, unknown>;
-		newsletter_substack_subtitle?: Record<string, unknown>;
-		newsletter_blog_label?: Record<string, unknown>;
-		newsletter_blog_subtitle?: Record<string, unknown>;
-	};
-}
+type Props = HomepageNewsletter;
 
-const {
-	title,
-	subtitle,
-	instagramLabel,
-	instagramSubtitle,
-	instagramUrl,
-	substackLabel,
-	substackSubtitle,
-	substackUrl,
-	blogLabel,
-	blogSubtitle,
-	locale: localeProp,
-	edit,
-} = Astro.props;
+const { title, subtitle, cards, locale, edit } = Astro.props;
 
-const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const blogHref = localePath(locale, blogCatalogPath());
-
-const cards = [
-	{
-		label: instagramLabel?.trim(),
-		cardSubtitle: instagramSubtitle?.trim(),
-		href: instagramUrl?.trim(),
-		icon: instagramIcon,
-		external: true,
-		editLabel: edit?.newsletter_instagram_label,
-		editSubtitle: edit?.newsletter_instagram_subtitle,
-	},
-	{
-		label: substackLabel?.trim(),
-		cardSubtitle: substackSubtitle?.trim(),
-		href: substackUrl?.trim(),
-		icon: substackIcon,
-		external: true,
-		editLabel: edit?.newsletter_substack_label,
-		editSubtitle: edit?.newsletter_substack_subtitle,
-	},
-	{
-		label: blogLabel?.trim(),
-		cardSubtitle: blogSubtitle?.trim(),
-		href: blogHref,
-		icon: blogIcon,
-		external: false,
-		editLabel: edit?.newsletter_blog_label,
-		editSubtitle: edit?.newsletter_blog_subtitle,
-	},
-].filter((card) => card.label && card.href);
+const icons = {
+	instagram: instagramIcon,
+	newsletter: newsletterIcon,
+	blog: blogIcon,
+};
 ---
 
 <section class="newsletter sezione-newsletter" aria-labelledby="newsletter-heading">
@@ -91,7 +24,7 @@ const cards = [
 					id="newsletter-heading"
 					class="type-h2"
 					data-reveal
-					{...edit?.newsletter_title}
+					{...edit.newsletter_title}
 				>
 					{title}
 				</h2>
@@ -99,7 +32,7 @@ const cards = [
 		}
 		{
 			subtitle && (
-				<p class="type-lead newsletter__lede" data-reveal {...edit?.newsletter_subtitle}>
+				<p class="type-lead newsletter__lede" data-reveal {...edit.newsletter_subtitle}>
 					{subtitle}
 				</p>
 			)
@@ -108,38 +41,41 @@ const cards = [
 		{
 			cards.length > 0 && (
 				<ul class="newsletter__cards" data-reveal>
-					{cards.map((card) => (
-						<li>
-							<a
-								class="newsletter-card"
-								href={card.href}
-								rel={card.external ? "noopener noreferrer" : undefined}
-							>
-								<img
-									src={card.icon.src}
-									alt=""
-									width={card.icon.width}
-									height={card.icon.height}
-									loading="lazy"
-									decoding="async"
-									class="newsletter-card__icon"
-								/>
-								<span class="newsletter-card__copy">
-									<span class="newsletter-card__label" {...card.editLabel}>
-										{card.label}
-									</span>
-									{card.cardSubtitle && (
-										<span
-											class="newsletter-card__subtitle"
-											{...card.editSubtitle}
-										>
-											{card.cardSubtitle}
+					{cards.map((card) => {
+						const icon = icons[card.kind];
+						return (
+							<li>
+								<a
+									class="card-link newsletter-card"
+									href={localePath(locale, card.href)}
+									rel={card.kind === "blog" ? undefined : "noopener noreferrer"}
+								>
+									<img
+										src={icon.src}
+										alt=""
+										width={icon.width}
+										height={icon.height}
+										loading="lazy"
+										decoding="async"
+										class="newsletter-card__icon"
+									/>
+									<span class="newsletter-card__copy">
+										<span class="newsletter-card__label" {...card.edit.label}>
+											{card.label}
 										</span>
-									)}
-								</span>
-							</a>
-						</li>
-					))}
+										{card.subtitle && (
+											<span
+												class="newsletter-card__subtitle"
+												{...card.edit.subtitle}
+											>
+												{card.subtitle}
+											</span>
+										)}
+									</span>
+								</a>
+							</li>
+						);
+					})}
 				</ul>
 			)
 		}
@@ -185,7 +121,11 @@ const cards = [
 
 	@media (min-width: 640px) {
 		.newsletter__cards {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			/* Always a third wide, and centred when a card has no URL yet. */
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: calc((100% - 2.5rem) / 3);
+			justify-content: center;
 			gap: 1.25rem;
 		}
 	}
@@ -198,18 +138,6 @@ const cards = [
 		gap: 1rem;
 		width: 100%;
 		padding: 1.85rem 1.15rem 1.6rem;
-		background: #fff;
-		border: 1px solid transparent;
-		border-radius: 0.75rem;
-		text-decoration: none;
-		color: inherit;
-		transition: border-color 280ms ease;
-	}
-
-	.newsletter-card:hover,
-	.newsletter-card:focus-visible {
-		border-color: var(--accent);
-		outline: none;
 	}
 
 	.newsletter-card__icon {

@@ -35,7 +35,7 @@ Brand tokens live in `theme.css`: pomodoro `--accent` / `--title` on warm paper 
 
 ## Newsletter
 
-Sezione Newsletter is title, subtitle, and three follow cards. Each card has a CMS label and subtitle; Instagram and Newsletter also have CMS URLs (`newsletter_instagram_*`, `newsletter_substack_*`). The Blog href is `blogCatalogPath`. Illustrations live in `src/assets/illustrations/source/` (`icon-instagram`, `icon-newsletter`, `icon-blog`) and convert with `npm run assets:illustrations-webp`. A plain outbound Substack link needs no Consent Gate.
+Sezione Newsletter links out; there is no signup form on the site. A plain Substack link needs no Consent Gate, but a Substack embed would. On a database that already has content, the Instagram and Newsletter cards stay hidden until their URLs are set in the admin.
 
 ## Seed
 
