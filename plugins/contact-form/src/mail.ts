@@ -5,6 +5,7 @@ import type { ContactFormFields } from "./parse.ts";
 export type EnquiryExperience = { slug: string; title: string };
 
 const TOPIC_LABELS: Record<ContactTopic, string> = {
+	tailored: "Tailored experience",
 	press: "Press",
 	formazione: "Formazione",
 	partnership: "Partnership",

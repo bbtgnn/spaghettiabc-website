@@ -5,7 +5,7 @@ import {
 	CONTACT_EMAIL_PATTERN,
 	CONTACT_FIELD_MAX,
 	CONTACT_FIELDS,
-	CONTACT_TOPICS,
+	parseContactTopic,
 	type ContactTopic,
 } from "./form.ts";
 
@@ -13,8 +13,6 @@ import {
 export type PostedForm = { get(name: string): unknown };
 
 const EMAIL_RE = new RegExp(`^${CONTACT_EMAIL_PATTERN}$`);
-
-const TOPIC_SET = new Set<string>(CONTACT_TOPICS);
 
 const EXPERIENCE_SLUG_MAX = 200;
 
@@ -36,12 +34,6 @@ function trimField(raw: unknown): string {
 
 function isValidEmail(email: string): boolean {
 	return email.length <= CONTACT_FIELD_MAX.email && EMAIL_RE.test(email);
-}
-
-function isContactTopic(
-	raw: string,
-): raw is ContactTopic {
-	return TOPIC_SET.has(raw);
 }
 
 function experienceSlugField(raw: unknown): string | null {
@@ -89,8 +81,8 @@ export function parseContactForm(form: PostedForm): ParseContactFormResult {
 	let topic: ContactTopic | null = null;
 	// Experience attribution is the subject; a posted topic is not part of Richiesta.
 	if (!experienceSlug && topicRaw) {
-		if (!isContactTopic(topicRaw)) return { ok: false };
-		topic = topicRaw;
+		topic = parseContactTopic(topicRaw);
+		if (!topic) return { ok: false };
 	}
 
 	return {

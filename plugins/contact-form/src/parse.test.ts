@@ -73,17 +73,14 @@ describe("parseContactForm", () => {
 	});
 
 	it("accepts optional topic allowlist values", () => {
-		const result = parseContactForm(
-			form({
-				name: "Test",
-				email: "t@example.org",
-				message: "Hi",
-				topic: "press",
-			}),
-		);
-		assert.equal(result.ok, true);
-		if (!result.ok) return;
-		assert.equal(result.fields.topic, "press");
+		for (const topic of ["press", "tailored"]) {
+			const result = parseContactForm(
+				form({ name: "Test", email: "t@example.org", message: "Hi", topic }),
+			);
+			assert.equal(result.ok, true);
+			if (!result.ok) return;
+			assert.equal(result.fields.topic, topic);
+		}
 	});
 
 	it("counts a CRLF line break as one character, like maxlength", () => {

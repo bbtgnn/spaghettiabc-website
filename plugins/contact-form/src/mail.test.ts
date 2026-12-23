@@ -30,6 +30,16 @@ describe("buildContactMail", () => {
 		assert.equal(subject("press"), "[Spaghetti ABC] Contact — Press");
 		assert.equal(subject(null), "[Spaghetti ABC] Contact — General");
 	});
+
+	it("names a tailored experience request in subject and body", () => {
+		const mail = buildContactMail(
+			{ ...fields, topic: "tailored" },
+			"inbox@example.org",
+			null,
+		);
+		assert.equal(mail.subject, "[Spaghetti ABC] Contact — Tailored experience");
+		assert.match(mail.text, /^Topic: Tailored experience\n/);
+	});
 });
 
 describe("isDeliveryTimeout", () => {

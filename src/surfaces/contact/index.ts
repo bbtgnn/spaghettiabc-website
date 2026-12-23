@@ -3,12 +3,15 @@
  * once and pass it in, so the form never fetches `site_globals` on its own.
  */
 import {
+	CONTACT_FIELDS,
+	parseContactTopic,
 	resolveContactInbox,
 	type ContactSubmitStatus,
 	type ContactTopic,
 } from "@spaghettiabc/contact-form/form";
 import type { SiteGlobal } from "../../../emdash-env";
 import { uiTerm, type Locale, type UiKey } from "../../platform/i18n/ui.ts";
+import { contactPath } from "../../platform/public-routes.ts";
 
 /** Consent Gate purpose for the Turnstile spam check. */
 export const TURNSTILE_CONSENT_PURPOSE = "turnstile" as const;
@@ -17,11 +20,22 @@ export const TURNSTILE_CONSENT_PURPOSE = "turnstile" as const;
 export const CONTACT_SPAM_CHECK_ANCHOR = "contact-spam-check";
 
 export const CONTACT_TOPIC_UI_KEYS = {
+	tailored: "contactTopicTailored",
 	press: "contactTopicPress",
 	formazione: "contactTopicFormazione",
 	partnership: "contactTopicPartnership",
 	other: "contactTopicOther",
 } as const satisfies Record<ContactTopic, string>;
+
+/** Modulo contatti with the topic already chosen (pass through `localePath`). */
+export function contactTopicPath(topic: ContactTopic): string {
+	return `${contactPath()}?${new URLSearchParams({ [CONTACT_FIELDS.topic]: topic })}`;
+}
+
+/** The topic a {@link contactTopicPath} link asked for; anything unknown is ignored. */
+export function requestedContactTopic(url: URL): ContactTopic | null {
+	return parseContactTopic(url.searchParams.get(CONTACT_FIELDS.topic));
+}
 
 export type ContactStatusTone = "success" | "error" | "warning";
 

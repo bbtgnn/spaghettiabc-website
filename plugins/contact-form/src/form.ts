@@ -28,12 +28,17 @@ export function parseContactSubmitStatus(
 
 /** Optional subject; each topic's mail label is in `mail.ts`, its page label in the site. */
 export const CONTACT_TOPICS = [
+	"tailored",
 	"press",
 	"formazione",
 	"partnership",
 	"other",
 ] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
+
+export function parseContactTopic(raw: string | null): ContactTopic | null {
+	return CONTACT_TOPICS.find((topic) => topic === raw) ?? null;
+}
 
 /** Posted name of every field this form writes. */
 export const CONTACT_FIELDS = {

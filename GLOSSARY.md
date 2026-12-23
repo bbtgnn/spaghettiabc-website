@@ -149,7 +149,7 @@ Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione
 _Avoid_: pagina newsletter; Modulo contatti (percorso enquiry distinto)
 
 **Modulo contatti**:
-Percorso pubblico di enquiry (press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact`, form HTML `method="post"` al plugin `plugins/contact-form`; delivery solo email, tramite il provider attivo in EmDash (le enquiry non si salvano in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`press` | `formazione` | `partnership` | `other`); destinazione = `contact_email` in Impostazioni sito. Anti-spam: honeypot + rate limit + Turnstile dietro Consent Gate (`turnstile`); mailto come fallback senza JS. Niente auto-reply in v1.
+Percorso pubblico di enquiry (esperienza su misura, press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact`, form HTML `method="post"` al plugin `plugins/contact-form`; delivery solo email, tramite il provider attivo in EmDash (le enquiry non si salvano in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`tailored` | `press` | `formazione` | `partnership` | `other`; la card «Esperienza su misura» lo preseleziona via `?topic=tailored`); destinazione = `contact_email` in Impostazioni sito. Anti-spam: honeypot + rate limit + Turnstile dietro Consent Gate (`turnstile`); mailto come fallback senza JS. Niente auto-reply in v1.
 _Avoid_: form contatti (come sinonimo vago); contact form widget di terze parti; confondere con Sezione Newsletter o Calendly; installare il plugin EmDash cf-form come drop-in; archivio submission in admin
 
 ## Schema migration loop

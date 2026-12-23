@@ -23,6 +23,7 @@ import {
 	CONTACT_SPAM_CHECK_ANCHOR,
 	CONTACT_STATUS_PRESENTATION,
 	CONTACT_TOPIC_UI_KEYS,
+	requestedContactTopic,
 	type ContactFormSettings,
 	type ContactStatusTone,
 } from "./index.ts";
@@ -50,6 +51,7 @@ const {
 /** Scheda Richiesta: the Esperienza name is the enquiry subject, so topic stays off. */
 const isExperienceEnquiry = Boolean(experienceSlug);
 
+const requestedTopic = requestedContactTopic(Astro.url);
 const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
@@ -175,7 +177,7 @@ const spamCheck = turnstileSiteKey && {
 								>
 									<option value="">{t(locale, "contactTopicEmpty")}</option>
 									{CONTACT_TOPICS.map((topic) => (
-										<option value={topic}>
+										<option value={topic} selected={topic === requestedTopic}>
 											{t(locale, CONTACT_TOPIC_UI_KEYS[topic])}
 										</option>
 									))}

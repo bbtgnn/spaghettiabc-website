@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CONTACT_SUBMIT_STATUSES } from "@spaghettiabc/contact-form/form";
+import {
+	CONTACT_SUBMIT_STATUSES,
+	CONTACT_TOPICS,
+} from "@spaghettiabc/contact-form/form";
 import {
 	CONTACT_STATUS_PRESENTATION,
 	buildContactFormSettings,
 	buildContactIntro,
+	contactTopicPath,
+	requestedContactTopic,
 } from "./index.ts";
 
 const notice = [
@@ -17,6 +22,23 @@ describe("CONTACT_STATUS_PRESENTATION", () => {
 			(status) => CONTACT_STATUS_PRESENTATION[status].tone === "success",
 		);
 		assert.deepEqual(looksDelivered, ["sent"]);
+	});
+});
+
+describe("requestedContactTopic", () => {
+	const requested = (path: string) =>
+		requestedContactTopic(new URL(path, "https://site.test"));
+
+	it("reads back every topic a link can ask for", () => {
+		for (const topic of CONTACT_TOPICS) {
+			assert.equal(requested(contactTopicPath(topic)), topic);
+		}
+	});
+
+	it("selects nothing for an unknown, empty or missing topic", () => {
+		for (const path of ["/contact?topic=bogus", "/contact?topic=", "/contact"]) {
+			assert.equal(requested(path), null);
+		}
 	});
 });
 
