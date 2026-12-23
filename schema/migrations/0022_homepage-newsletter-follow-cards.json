@@ -1,14 +1,22 @@
 {
 	"id": "0022_homepage-newsletter-follow-cards",
-	"description": "addField homepage.newsletter_instagram_label; addField homepage.newsletter_instagram_subtitle; addField homepage.newsletter_instagram_url; addField homepage.newsletter_substack_label; addField homepage.newsletter_substack_subtitle; addField homepage.newsletter_substack_url; addField homepage.newsletter_blog_label; addField homepage.newsletter_blog_subtitle; removeField homepage.newsletter_button_label; removeField homepage.newsletter_email_placeholder",
+	"description": "updateField homepage.form_heading_newsletter; addField homepage.newsletter_instagram_label; addField homepage.newsletter_instagram_subtitle; addField homepage.newsletter_instagram_url; addField homepage.newsletter_substack_label; addField homepage.newsletter_substack_subtitle; addField homepage.newsletter_substack_url; addField homepage.newsletter_blog_label; addField homepage.newsletter_blog_subtitle; removeField homepage.newsletter_button_label; removeField homepage.newsletter_email_placeholder",
 	"destructive": true,
 	"ops": [
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "form_heading_newsletter",
+			"set": {
+				"label": "Seguimi"
+			}
+		},
 		{
 			"op": "addField",
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_instagram_label",
-				"label": "Card Instagram",
+				"label": "Instagram – Titolo",
 				"type": "string"
 			}
 		},
@@ -17,7 +25,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_instagram_subtitle",
-				"label": "Sottotitolo Instagram",
+				"label": "Instagram – Sottotitolo",
 				"type": "string"
 			}
 		},
@@ -26,7 +34,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_instagram_url",
-				"label": "URL Instagram",
+				"label": "Instagram – Link",
 				"type": "url",
 				"translatable": false
 			}
@@ -36,7 +44,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_substack_label",
-				"label": "Card Newsletter",
+				"label": "Newsletter – Titolo",
 				"type": "string"
 			}
 		},
@@ -45,7 +53,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_substack_subtitle",
-				"label": "Sottotitolo Newsletter",
+				"label": "Newsletter – Sottotitolo",
 				"type": "string"
 			}
 		},
@@ -54,7 +62,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_substack_url",
-				"label": "URL Newsletter",
+				"label": "Newsletter – Link",
 				"type": "url",
 				"translatable": false
 			}
@@ -64,7 +72,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_blog_label",
-				"label": "Card Blog",
+				"label": "Blog – Titolo",
 				"type": "string"
 			}
 		},
@@ -73,7 +81,7 @@
 			"collection": "homepage",
 			"field": {
 				"slug": "newsletter_blog_subtitle",
-				"label": "Sottotitolo Blog",
+				"label": "Blog – Sottotitolo",
 				"type": "string"
 			}
 		},

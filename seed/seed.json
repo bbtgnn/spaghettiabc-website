@@ -523,7 +523,7 @@
 				},
 				{
 					"slug": "form_heading_newsletter",
-					"label": "Newsletter",
+					"label": "Seguimi",
 					"type": "boolean",
 					"required": false,
 					"defaultValue": false,
@@ -542,44 +542,44 @@
 				},
 				{
 					"slug": "newsletter_instagram_label",
-					"label": "Card Instagram",
+					"label": "Instagram – Titolo",
 					"type": "string"
 				},
 				{
 					"slug": "newsletter_instagram_subtitle",
-					"label": "Sottotitolo Instagram",
+					"label": "Instagram – Sottotitolo",
 					"type": "string"
 				},
 				{
 					"slug": "newsletter_instagram_url",
-					"label": "URL Instagram",
+					"label": "Instagram – Link",
 					"type": "url",
 					"translatable": false
 				},
 				{
 					"slug": "newsletter_substack_label",
-					"label": "Card Newsletter",
+					"label": "Newsletter – Titolo",
 					"type": "string"
 				},
 				{
 					"slug": "newsletter_substack_subtitle",
-					"label": "Sottotitolo Newsletter",
+					"label": "Newsletter – Sottotitolo",
 					"type": "string"
 				},
 				{
 					"slug": "newsletter_substack_url",
-					"label": "URL Newsletter",
+					"label": "Newsletter – Link",
 					"type": "url",
 					"translatable": false
 				},
 				{
 					"slug": "newsletter_blog_label",
-					"label": "Card Blog",
+					"label": "Blog – Titolo",
 					"type": "string"
 				},
 				{
 					"slug": "newsletter_blog_subtitle",
-					"label": "Sottotitolo Blog",
+					"label": "Blog – Sottotitolo",
 					"type": "string"
 				}
 			]

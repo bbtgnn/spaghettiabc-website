@@ -145,7 +145,7 @@ Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul s
 _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
 
 **Sezione Newsletter**:
-Blocco della homepage con titolo, sottotitolo e tre card (Instagram, Newsletter, Blog). Ogni card ha etichetta e sottotitolo CMS; gli URL Instagram/Newsletter sono campi CMS; la card Blog punta al Catalogo Blog.
+Blocco della homepage con titolo, sottotitolo e tre card (Instagram, Newsletter, Blog); nell’admin il gruppo si chiama «Seguimi». Ogni card ha etichetta e sottotitolo CMS; gli URL Instagram/Newsletter sono campi CMS; la card Blog punta al Catalogo Blog.
 _Avoid_: pagina newsletter; form iscrizione; Modulo contatti (percorso enquiry distinto)
 
 **Modulo contatti**:
