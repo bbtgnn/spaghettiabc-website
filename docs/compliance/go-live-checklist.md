@@ -43,7 +43,7 @@ Research §1 still describes pre-gate Calendly — **stale** after `#77`. Prefer
 | D-2 | Allergy / dietary FAQ copy matches Flavia Q6 | **Blocked** | Seed still invites noting intolerances in the booking form |
 | D-3 | Review disclosure line (Omnibus / D.Lgs. 26/2023) | **Open** | Needs Flavia F-11, then a translatable homepage field |
 | D-4 | Amazon affiliate disclosure if applicable | **Partial** | `rel="noopener"` already; disclosure UI only if F-12 = yes |
-| D-5 | Production D1 + R2 created with `eu` jurisdiction (D6) + ADR + `DEPLOY.md` | **Open** | Irreversible at create; no jurisdiction in `cloudflare.config.ts` |
+| D-5 | Production D1 + R2 created with `eu` jurisdiction (D6) + ADR + `DEPLOY.md` | **Open** | Irreversible at create; production D1/KV IDs still unset |
 | D-6 | Staging behind Cloudflare Access, or treat as fully in-scope (D7) | **Open** | Staging loads real Calendly |
 | D-7 | Cookie inventory on **production** hostname (incl. CF products) | **Open** | Localhost/Calendly capture in research §13.1 only |
 | D-8 | Art. 32 notes in `DEPLOY.md` (2FA/passkeys, access list, backup path) | **Partial** | Passkeys/backups mentioned; no compliance access list |

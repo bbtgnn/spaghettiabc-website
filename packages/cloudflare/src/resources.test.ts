@@ -77,21 +77,21 @@ describe("cloudflare names and ids (seam 1)", () => {
 		assert.equal(isCfEnv("preview"), false);
 	});
 
-	it("pins staging to the current old-account D1, KV, and R2", () => {
+	it("pins staging to the spaghettiabc-account D1, KV, and R2", () => {
 		assert.deepEqual(resources.staging, {
-			d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-			kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
+			d1: "a293e92a-e835-4210-90da-10b1a1e0f8d9",
+			kv: "873d0e1d00284e1db3df4c0d9114e3ad",
 			r2: "spaghettiabc-staging-media",
 		});
 		assert.deepEqual(resolveIds("staging"), {
-			d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-			kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
+			d1: "a293e92a-e835-4210-90da-10b1a1e0f8d9",
+			kv: "873d0e1d00284e1db3df4c0d9114e3ad",
 			r2: "spaghettiabc-staging-media",
 		});
 		assert.equal(hasStorageIds("staging"), true);
 		assert.deepEqual(requireStorageIds("staging"), {
-			d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-			kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
+			d1: "a293e92a-e835-4210-90da-10b1a1e0f8d9",
+			kv: "873d0e1d00284e1db3df4c0d9114e3ad",
 			r2: "spaghettiabc-staging-media",
 		});
 	});

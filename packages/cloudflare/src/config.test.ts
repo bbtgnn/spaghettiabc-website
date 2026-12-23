@@ -64,7 +64,7 @@ describe("cloudflare.config.ts imports IDs (seam 3)", () => {
 		}
 	});
 
-	it("staging binds from committed staging IDs without R2 jurisdiction", async () => {
+	it("staging binds from committed staging IDs with EU R2 jurisdiction", async () => {
 		const names = resourceNames("staging");
 		const ids = resources.staging;
 		assert.ok(ids.d1 && ids.kv && ids.r2);
@@ -104,7 +104,7 @@ describe("cloudflare.config.ts imports IDs (seam 3)", () => {
 		assert.equal(db.id, ids.d1);
 		assert.equal(db.name, names.d1);
 		assert.equal(media.name, ids.r2);
-		assert.equal(media.jurisdiction, undefined);
+		assert.equal(media.jurisdiction, JURISDICTION);
 		assert.equal(session.id, ids.kv);
 		assert.equal(rooms.exportName ?? rooms.className, "EmDashRoom");
 
@@ -130,10 +130,9 @@ describe("cloudflare.config.ts imports IDs (seam 3)", () => {
 		);
 	});
 
-	it("production path would bind EU R2 jurisdiction once storage IDs exist", () => {
-		assert.match(configSource, /r2Jurisdiction:\s*JURISDICTION/);
+	it("R2 bindings pass EU jurisdiction from names data", () => {
 		assert.equal(JURISDICTION, "eu");
-		assert.match(configSource, /jurisdiction:\s*options\.r2Jurisdiction/);
+		assert.match(configSource, /jurisdiction:\s*JURISDICTION/);
 	});
 
 	it("Vite's default production mode fails closed on missing IDs", async () => {

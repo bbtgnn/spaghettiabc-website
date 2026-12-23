@@ -9,7 +9,7 @@ EmDash on Astro: Worker + D1 (`DB`) + R2 (`MEDIA`) + SESSION KV, with `staging` 
 | URL | `https://spaghettiabc-staging.<subdomain>.workers.dev` | `workers.dev` first; custom domain later |
 | Deploy | push to `main` / `deploy:staging` | manual (`deploy:production`) until go-live |
 
-Bindings stay `DB`, `MEDIA`, `SESSION`, `IMAGES`, `EMDASH_ROOMS` in both modes.
+Bindings stay `DB`, `MEDIA`, `SESSION`, `IMAGES`, `EMDASH_ROOMS` in both modes. `MEDIA` passes `jurisdiction: "eu"` so the Worker resolves the jurisdictional bucket.
 
 ---
 

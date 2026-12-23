@@ -331,7 +331,7 @@ describe("cf:ensure run with fake client (seam 2)", () => {
 		const client = createFakeEnsureClient({
 			resources: {
 				d1: {
-					id: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
+					id: "a293e92a-e835-4210-90da-10b1a1e0f8d9",
 					name: "spaghettiabc-staging",
 					jurisdiction: "eu",
 				},
@@ -351,7 +351,7 @@ describe("cf:ensure run with fake client (seam 2)", () => {
 		const result = await runEnsure("staging", "check", {
 			client,
 			committedIds: {
-				d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
+				d1: "a293e92a-e835-4210-90da-10b1a1e0f8d9",
 				kv: "873d0e1d00284e1db3df4c0d9114e3ad",
 				r2: "spaghettiabc-staging-media",
 			},
@@ -431,7 +431,7 @@ describe("cf:ensure ids writer", () => {
 		});
 		assert.match(next, /new-prod-d1/);
 		assert.match(next, /new-prod-kv/);
-		assert.match(next, /9e31e1ba-bccd-4222-8fc8-ab40e327eb61/);
+		assert.match(next, /a293e92a-e835-4210-90da-10b1a1e0f8d9/);
 		assert.match(next, /staging: \{ d1\?: string; kv\?: string; r2\?: string \}/);
 		assert.doesNotMatch(next, /d1: null/);
 		assert.doesNotMatch(next, /kv: null/);

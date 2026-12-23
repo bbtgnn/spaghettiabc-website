@@ -5,24 +5,13 @@ import {
 	requireStorageIds,
 	resourceNames,
 	type CfEnv,
-	type Jurisdiction,
 } from "@spaghettiabc/cloudflare";
 
 const compatibilityDate = "2026-11-25";
 
-function siteWorker(options: {
-	env: CfEnv;
-	/**
-	 * EU R2 binding only for spaghettiabc end-state buckets.
-	 * Omit while staging still pins the old-account (non-EU) bucket.
-	 */
-	r2Jurisdiction?: Jurisdiction;
-}) {
-	const names = resourceNames(options.env);
-	const ids = requireStorageIds(options.env);
-	const media = options.r2Jurisdiction
-		? bindings.r2({ name: ids.r2, jurisdiction: options.r2Jurisdiction })
-		: bindings.r2({ name: ids.r2 });
+function siteWorker(env: CfEnv) {
+	const names = resourceNames(env);
+	const ids = requireStorageIds(env);
 
 	return {
 		worker: {
@@ -35,7 +24,10 @@ function siteWorker(options: {
 			triggers: [triggers.scheduled({ schedule: "* * * * *" })],
 			env: {
 				[BINDINGS.DB]: bindings.d1({ id: ids.d1, name: names.d1 }),
-				[BINDINGS.MEDIA]: media,
+				[BINDINGS.MEDIA]: bindings.r2({
+					name: ids.r2,
+					jurisdiction: JURISDICTION,
+				}),
 				[BINDINGS.SESSION]: bindings.kv({ id: ids.kv }),
 				[BINDINGS.IMAGES]: bindings.images(),
 				[BINDINGS.EMDASH_ROOMS]: bindings.durableObject({
@@ -52,7 +44,7 @@ function siteWorker(options: {
 
 export default defineConfig(({ mode }) => {
 	if (mode === "staging") {
-		return siteWorker({ env: "staging" });
+		return siteWorker("staging");
 	}
 
 	if (mode !== "production") {
@@ -62,6 +54,5 @@ export default defineConfig(({ mode }) => {
 	}
 
 	// requireStorageIds throws while production D1/KV are unset (OD-1 A).
-	// Once provisioned, bind with #119 names and EU R2 jurisdiction.
-	return siteWorker({ env: "production", r2Jurisdiction: JURISDICTION });
+	return siteWorker("production");
 });
