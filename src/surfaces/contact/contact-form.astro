@@ -217,7 +217,7 @@ const spamCheck = turnstileSiteKey && {
 						{
 							privacyNotice && (
 								<div
-									class="contact-form__privacy-copy type-body editorial-richtext"
+									class="contact-form__privacy-copy"
 									{...privacyNoticeEdit}
 								>
 									<PortableText value={privacyNotice} />
@@ -367,13 +367,21 @@ const spamCheck = turnstileSiteKey && {
 	.contact-form__privacy {
 		display: grid;
 		gap: var(--space-2);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--muted);
 	}
 
 	.contact-form__privacy-copy :global(p) {
 		margin: 0;
 		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	/* Reads as part of the notice; the shared link style is tuned for small capitals. */
+	.contact-form__privacy .text-link {
+		font-size: inherit;
+		letter-spacing: normal;
+		text-transform: none;
 	}
 
 	.contact-form__privacy-link,
