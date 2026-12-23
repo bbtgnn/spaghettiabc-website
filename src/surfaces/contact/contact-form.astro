@@ -3,19 +3,12 @@ import CircleAlert from "@lucide/astro/icons/circle-exclamation-point";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
 import { PortableText } from "emdash/ui";
-import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
-import {
-	CONSENT_COOKIE,
-	hasConsentGrant,
-} from "../../platform/consent-gate/index.ts";
 import {
 	CONTACT_API_PATH,
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_EXPERIENCE_TITLE_FIELD,
 	contactTopicSelectOptions,
-	contactTurnstileSiteKey,
 	parseContactSubmitStatus,
-	TURNSTILE_CONSENT_PURPOSE,
 } from "../../platform/contact-form/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
@@ -46,17 +39,9 @@ const {
 const isExperienceEnquiry = Boolean(experienceSlug || experienceTitle);
 
 const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
-const turnstileSiteKey = await contactTurnstileSiteKey();
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
-const { privacyNotice, privacyNoticeEdit, mailtoHref } = settings;
-const turnstileRequired = Boolean(turnstileSiteKey);
-const turnstileConsented =
-	!turnstileRequired ||
-	hasConsentGrant(
-		Astro.cookies.get(CONSENT_COOKIE)?.value,
-		TURNSTILE_CONSENT_PURPOSE,
-	);
+const { privacyNotice, privacyNoticeEdit } = settings;
 
 const statusUiKey =
 	status === "sent"
@@ -68,8 +53,6 @@ const statusUiKey =
 				: null;
 
 const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
-
-const fallbackHref = mailtoHref ?? privacyHref;
 ---
 
 <section
@@ -101,27 +84,6 @@ const fallbackHref = mailtoHref ?? privacyHref;
 				</span>
 				<span class="contact-form__banner-text">{t(locale, statusUiKey)}</span>
 			</p>
-		)
-	}
-
-	{
-		turnstileRequired && !turnstileConsented && (
-			<div class="contact-form__turnstile-gate">
-				<ConsentGate
-					consented={false}
-					purpose={TURNSTILE_CONSENT_PURPOSE}
-					title={t(locale, "contactTurnstileConsentTitle")}
-					body={t(locale, "contactTurnstileConsentBody")}
-					loadLabel={t(locale, "contactTurnstileConsentLoad")}
-					fallbackHref={fallbackHref}
-					fallbackLabel={
-						mailtoHref
-							? t(locale, "contactTurnstileConsentMailto")
-							: t(locale, "footerPrivacy")
-					}
-					returnPath={returnPath}
-				/>
-			</div>
 		)
 	}
 
@@ -224,23 +186,6 @@ const fallbackHref = mailtoHref ?? privacyHref;
 			/>
 		</div>
 
-		{
-			turnstileRequired && turnstileConsented && (
-				<div class="contact-form__turnstile">
-					<div
-						class="cf-turnstile"
-						data-sitekey={turnstileSiteKey}
-						data-theme="light"
-					/>
-					<script
-						is:inline
-						src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-						async
-						defer></script>
-				</div>
-			)
-		}
-
 		<div class="contact-form__privacy">
 			{
 				privacyNotice && (
@@ -259,11 +204,7 @@ const fallbackHref = mailtoHref ?? privacyHref;
 			</p>
 		</div>
 
-		<button
-			class="btn btn-primary"
-			type="submit"
-			disabled={turnstileRequired && !turnstileConsented}
-		>
+		<button class="btn btn-primary" type="submit">
 			<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
 		</button>
 	</form>
@@ -351,14 +292,6 @@ const fallbackHref = mailtoHref ?? privacyHref;
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
-	}
-
-	.contact-form__turnstile-gate {
-		max-width: var(--measure);
-	}
-
-	.contact-form__turnstile {
-		min-height: 4.5rem;
 	}
 
 	.contact-form__privacy {

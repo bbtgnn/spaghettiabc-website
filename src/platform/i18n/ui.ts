@@ -110,11 +110,6 @@ export const ui = {
 			"Something went wrong. Please try again in a few minutes.",
 		contactStatusInvalid:
 			"Please check the fields and try again.",
-		contactTurnstileConsentTitle: "Spam check",
-		contactTurnstileConsentBody:
-			"Load Cloudflare Turnstile to prove you are human before sending. This loads a third-party script from Cloudflare.",
-		contactTurnstileConsentLoad: "Load spam check",
-		contactTurnstileConsentMailto: "Email instead",
 		openAdmin: "Open admin",
 		notFoundTitle: "Page not found",
 		notFoundHeading: "Page not found",
@@ -231,11 +226,6 @@ export const ui = {
 			"Qualcosa non ha funzionato. Riprova tra qualche minuto.",
 		contactStatusInvalid:
 			"Controlla i campi e riprova.",
-		contactTurnstileConsentTitle: "Controllo antispam",
-		contactTurnstileConsentBody:
-			"Carica Cloudflare Turnstile per dimostrare di essere una persona prima di inviare. Viene caricato uno script di terze parti da Cloudflare.",
-		contactTurnstileConsentLoad: "Carica controllo antispam",
-		contactTurnstileConsentMailto: "Scrivi via email",
 		openAdmin: "Apri l’admin",
 		notFoundTitle: "Pagina non trovata",
 		notFoundHeading: "Pagina non trovata",

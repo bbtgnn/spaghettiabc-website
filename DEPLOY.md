@@ -116,24 +116,22 @@ npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret
 # paste the same value as in .env (do not put the secret on the command line)
 ```
 
-### Contact form + EmDash system email + Turnstile (ADR-0013)
+### Contact form + EmDash system email (ADR-0013)
 
 `cloudflare.config.ts` declares `sendEmail` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
 
 1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
-2. Set the verified sending identity (Worker secret) and Turnstile secret:
+2. Set the verified sending identity (Worker secret):
 
 ```sh
 npx cf workers secrets update CONTACT_SENDING_IDENTITY --mode staging --type secret_text
-npx cf workers secrets update TURNSTILE_SECRET_KEY --mode staging --type secret_text
 ```
 
 3. Set the **same** sending identity as a **build-time** env var for CI/`astro build` (public address, not a secret) so `cloudflareEmail({ from })` is registered in the Worker bundle — e.g. GitHub Actions variable `CONTACT_SENDING_IDENTITY`. Without it, the CMS email plugin is omitted from the build and Settings → Email stays unconfigured.
-4. Set the public Turnstile site key as a Worker **var** (embedded in page HTML), e.g. dashboard → Worker → Settings → Variables → `TURNSTILE_SITE_KEY`.
-5. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox in admin; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
-6. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+4. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox in admin; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
+5. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
 
-Local Node: CMS mail uses EmDash’s console provider; contact transport prints the would-be enquiry on the local console (no Cloudflare send). Without `TURNSTILE_SECRET_KEY`, Turnstile verify is skipped. For local Turnstile UI, put `TURNSTILE_SITE_KEY` in `.env.local`. Workers must not log enquiry PII.
+Local Node: CMS mail uses EmDash’s console provider; contact transport prints the would-be enquiry on the local console (no Cloudflare send). Workers must not log enquiry PII.
 
 ### 8. Finish EmDash setup (you first)
 

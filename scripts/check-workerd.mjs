@@ -76,7 +76,7 @@ async function checkContactForm(base) {
 	});
 	const location = res.headers.get("location") ?? "";
 	// No sending identity is configured here, so "sent" would mean mail was dropped silently.
-	if (res.status !== 303 || !/^\/contact\?status=(error|invalid)$/.test(location)) {
+	if (res.status !== 303 || !/^\/contact\?status=error$/.test(location)) {
 		throw new Error(
 			`POST /api/contact responded HTTP ${res.status} location=${location || "none"}; expected 303 to /contact?status=error`,
 		);

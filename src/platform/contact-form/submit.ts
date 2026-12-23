@@ -1,5 +1,5 @@
 /**
- * Enquiry submit Module — parse → honeypot → rate-limit → Turnstile → inbox → transport.
+ * Enquiry submit Module — parse → honeypot → rate-limit → inbox → transport.
  * HTTP adapters map the returned status to a redirect; they do not own this pipeline.
  */
 
@@ -8,15 +8,10 @@ import {
 	loadContactInbox,
 	type ContactInboxResult,
 } from "../impostazioni-sito/contact-email.ts";
-import {
-	contactTurnstileSecret,
-	loadContactWorkerEnv,
-	type ContactWorkerEnv,
-} from "./env.ts";
+import { loadContactWorkerEnv, type ContactWorkerEnv } from "./env.ts";
 import { parseContactForm } from "./parse.ts";
 import {
 	allowContactSubmission,
-	clientIpFromRequest,
 	contactRateLimitKey,
 	type ContactRateLimitStore,
 } from "./rate-limit.ts";
@@ -26,7 +21,6 @@ import {
 	createContactMailTransport,
 	type ContactMailTransport,
 } from "./transport.ts";
-import { readTurnstileToken, verifyTurnstileToken } from "./turnstile.ts";
 
 export type SubmitContactEnquiryInput = {
 	form: FormData;
@@ -39,22 +33,16 @@ export type SubmitContactEnquiryDeps = {
 		clientKey: string,
 		store?: ContactRateLimitStore | null,
 	) => Promise<boolean>;
-	/** Rate-limit store, Turnstile secret, and mail binding all come from here. */
+	/** Rate-limit store and mail binding both come from here. */
 	workerEnv?: ContactWorkerEnv | null;
-	verifyTurnstile?: (options: {
-		secret: string;
-		token: string;
-		remoteIp?: string | null;
-	}) => Promise<boolean>;
 	loadInbox?: (locale: Locale) => Promise<ContactInboxResult>;
 	createTransport?: (env: ContactWorkerEnv | null) => ContactMailTransport;
-	clientIp?: (request: Request) => string | null;
 	rateLimitKey?: (request: Request) => string;
 };
 
 /**
  * Run the full enquiry pipeline. Status semantics match the contact redirect
- * contract: honeypot → `sent`; bad parse / Turnstile → `invalid`;
+ * contract: honeypot → `sent`; bad parse → `invalid`;
  * rate-limit / inbox / send failure → `error`.
  */
 export async function submitContactEnquiry(
@@ -78,18 +66,6 @@ export async function submitContactEnquiry(
 		!(await allowSubmission(rateLimitKey(request), workerEnv?.SESSION ?? null))
 	) {
 		return "error";
-	}
-
-	const turnstileSecret = contactTurnstileSecret(workerEnv);
-	if (turnstileSecret) {
-		const verify = deps.verifyTurnstile ?? verifyTurnstileToken;
-		const clientIp = deps.clientIp ?? clientIpFromRequest;
-		const ok = await verify({
-			secret: turnstileSecret,
-			token: readTurnstileToken(form),
-			remoteIp: clientIp(request),
-		});
-		if (!ok) return "invalid";
 	}
 
 	const loadInbox = deps.loadInbox ?? loadContactInbox;

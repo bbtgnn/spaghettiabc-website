@@ -29,9 +29,6 @@ const [{ entry: siteGlobals }, chromeFrame] = await Promise.all([
 
 const path = localePath(locale, contactPath());
 const intro = buildContactIntro(siteGlobals, locale);
-
-/** Cookie-personalized Turnstile gate — keep off shared CDN caches. */
-Astro.response.headers.set("Cache-Control", "private, no-store");
 ---
 
 <Base

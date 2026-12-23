@@ -4,7 +4,6 @@ import { CONTACT_HONEYPOT_FIELD } from "./parse.ts";
 import { resetContactRateLimitForTests } from "./rate-limit.ts";
 import { submitContactEnquiry } from "./submit.ts";
 import type { ContactMailPayload, ContactMailTransport } from "./transport.ts";
-import { TURNSTILE_RESPONSE_FIELD } from "./turnstile.ts";
 
 function validForm(overrides?: Record<string, string>): FormData {
 	const form = new FormData();
@@ -126,24 +125,6 @@ describe("submitContactEnquiry", () => {
 			},
 		);
 		assert.equal(status, "error");
-	});
-
-	it("returns invalid when Turnstile verification fails", async () => {
-		resetContactRateLimitForTests();
-		const status = await submitContactEnquiry(
-			{
-				form: validForm({ [TURNSTILE_RESPONSE_FIELD]: "bad-token" }),
-				request: requestWithIp(),
-				locale: "en",
-			},
-			{
-				workerEnv: { TURNSTILE_SECRET_KEY: "test-secret" },
-				verifyTurnstile: async () => false,
-				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
-				createTransport: () => recordingTransport().transport,
-			},
-		);
-		assert.equal(status, "invalid");
 	});
 
 	it("returns error when inbox is unavailable", async () => {

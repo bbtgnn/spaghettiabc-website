@@ -1,6 +1,6 @@
 /**
- * Impostazioni sito `contact_email`: fail-closed inbox + mailto for Modulo contatti.
- * Seed placeholder fails closed for delivery / Consent Gate mailto until Flavia sets a real address.
+ * Impostazioni sito `contact_email`: fail-closed inbox for Modulo contatti.
+ * Seed placeholder fails closed for delivery until Flavia sets a real address.
  * Footer legal identity uses `legal_email` instead.
  */
 
@@ -34,12 +34,4 @@ export async function loadContactInbox(
 ): Promise<ContactInboxResult> {
 	const result = await loadImpostazioniSito(locale);
 	return resolveContactInbox(result.entry?.data?.contact_email);
-}
-
-/** Fail-closed `mailto:` for Consent Gate escape hatch; null when inbox is not deliverable. */
-export function contactMailtoHref(
-	raw: string | null | undefined,
-): string | null {
-	const inbox = resolveContactInbox(raw);
-	return inbox.ok ? `mailto:${inbox.to}` : null;
 }

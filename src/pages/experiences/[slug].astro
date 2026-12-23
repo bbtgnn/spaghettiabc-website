@@ -2,7 +2,6 @@
 import { getSeoMeta, decodeSlug } from "emdash";
 import Base from "../../layouts/base.astro";
 import SchedaTour from "../../surfaces/tour/scheda/scheda-tour.astro";
-import { resolveExperienceKind } from "../../surfaces/tour/experience-kind";
 import {
 	getEmDashEntryWithFallback,
 	localePath,
@@ -53,13 +52,6 @@ const seo = getSeoMeta(tour, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
-
-const isRichiesta = resolveExperienceKind(tour.data.kind) === "other";
-
-/** Cookie-personalized Turnstile gate on Richiesta — keep off shared CDN caches. */
-if (isRichiesta) {
-	Astro.response.headers.set("Cache-Control", "private, no-store");
-}
 ---
 
 <Base

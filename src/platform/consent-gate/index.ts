@@ -5,7 +5,7 @@
  */
 
 /** Known embed purposes — allowlisted so the POST endpoint rejects garbage. */
-export const CONSENT_PURPOSES = ["calendly", "turnstile"] as const;
+export const CONSENT_PURPOSES = ["calendly"] as const;
 export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
 
 /** One first-party technical cookie (D1); value = sorted purpose ids. */
