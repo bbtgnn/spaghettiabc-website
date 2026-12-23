@@ -6,9 +6,17 @@ import { pathToFileURL } from "node:url";
 const configUrl = pathToFileURL(new URL("./cloudflare.config.ts", import.meta.url).pathname);
 const configSource = readFileSync(new URL("./cloudflare.config.ts", import.meta.url), "utf8");
 
-const STAGING_D1 = "9e31e1ba-bccd-4222-8fc8-ab40e327eb61";
-const STAGING_KV = "d30d896b9e2b4b22bfd270bd524d1ca2";
-const STAGING_R2 = "spaghettiabc-staging-media";
+function stagingPin(field: "d1" | "kv" | "r2"): string {
+	const match = configSource.match(
+		new RegExp(`const STAGING = \\{[\\s\\S]*?${field}: "([^"]+)"`),
+	);
+	assert.ok(match, `STAGING.${field} pin`);
+	return match[1];
+}
+
+const STAGING_D1 = stagingPin("d1");
+const STAGING_KV = stagingPin("kv");
+const STAGING_R2 = stagingPin("r2");
 
 type ConfigFn = (ctx: { mode?: string; isPreview?: boolean }) => unknown;
 
@@ -32,9 +40,9 @@ function binding(env: Record<string, unknown>, name: string) {
 
 describe("cloudflare.config.ts shape (seam 2)", () => {
 	it("pins staging IDs and does not omit production IDs", () => {
-		assert.match(configSource, new RegExp(STAGING_D1));
-		assert.match(configSource, new RegExp(STAGING_KV));
-		assert.match(configSource, new RegExp(STAGING_R2));
+		assert.match(STAGING_D1, /^[0-9a-f-]{36}$/);
+		assert.match(STAGING_KV, /^[0-9a-f]{32}$/);
+		assert.equal(STAGING_R2, "spaghettiabc-staging-media");
 		assert.match(configSource, /IDs are not provisioned yet/);
 	});
 
