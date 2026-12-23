@@ -33,6 +33,8 @@ function siteWorker(options: {
 				MEDIA: bindings.r2({ name: options.r2 }),
 				SESSION: bindings.kv({ id: options.kv }),
 				IMAGES: bindings.images(),
+				// EMAIL: EmDash's cloudflareEmail provider, for system mail and Modulo contatti.
+				EMAIL: bindings.sendEmail(),
 				EMDASH_ROOMS: bindings.durableObject({
 					worker: options.worker,
 					exportName: "EmDashRoom",

@@ -1,7 +1,7 @@
 ---
 /**
  * Contact card: TourCardShell filled with the tailored-experience CTA from
- * Impostazioni sito. Fixed illustration (ragazza-pomodori); title and button label CMS-editable; whole card → /contact.
+ * Impostazioni sito. Fixed illustration (ragazza-pomodori); title and button label CMS-editable; whole card → /contact with the topic already chosen.
  */
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 // Root-absolute so Astro's assets plugin resolves against the project root
@@ -9,7 +9,7 @@ import ArrowRight from "@lucide/astro/icons/arrow-right";
 // WebP from `npm run assets:illustrations-webp` (master in illustrations/source/).
 import ragazzaPomodori from "/src/assets/illustrations/ragazza-pomodori.webp";
 import { localePath, resolveLocale, t } from "../../../platform/i18n/utils";
-import { contactPath } from "../../../platform/public-routes";
+import { contactTopicPath } from "../../contact/index.ts";
 import TourCardShell from "./tour-card-shell.astro";
 
 interface Props {
@@ -32,7 +32,7 @@ const {
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const contactHref = localePath(locale, contactPath());
+const contactHref = localePath(locale, contactTopicPath("tailored"));
 const resolvedButtonLabel = buttonLabel?.trim() || t(locale, "tourContactMe");
 ---
 

@@ -1,6 +1,6 @@
 # Legal pages are `pages` entries at fixed public slugs
 
-Privacy, Cookie, and Terms of booking need stable public URLs that Flavia and counsel can edit without a deploy, and that callers (footer, booking notice, newsletter) must not invent ([`docs/compliance/website-backlog.md`](../compliance/website-backlog.md) D4–D5).
+Privacy, Cookie, and Terms of booking need stable public URLs that Flavia and counsel can edit without a deploy, and that callers (footer, booking notice, newsletter) must not invent.
 
 **Decision:** ship them as `pages` entries at `/privacy-policy`, `/cookies-policy`, and `/terms-of-service` (EN/IT via existing `[slug].astro`), owned by the Public route map as named slugs + `legalPagePath` — same pattern as Formazione / `trainingPath`. Hard-coded Astro policy pages only if counsel later requires a frozen layout.
 

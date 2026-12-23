@@ -4,9 +4,9 @@ import {
 	loadSiteChromeFrame,
 	resolveSiteChromeBusiness,
 	type LoadFooterMenu,
+	type LoadImpostazioniSito,
 	type LoadPrimaryMenu,
 	type LoadSettings,
-	type LoadSiteGlobals,
 } from "./load-frame.ts";
 import type { Locale } from "../i18n/ui";
 
@@ -25,13 +25,13 @@ describe("resolveSiteChromeBusiness", () => {
 				business_name: "  Spaghetti ABC  ",
 				business_address: "\n",
 				vat_number: "IT123",
-				contact_email: null,
+				legal_email: null,
 			}),
 			{
 				businessName: "Spaghetti ABC",
 				businessAddress: null,
 				vatNumber: "IT123",
-				contactEmail: null,
+				legalEmail: null,
 			},
 		);
 	});
@@ -100,16 +100,31 @@ describe("loadSiteChromeFrame", () => {
 			};
 		};
 
-		const loadSiteGlobals: LoadSiteGlobals = async () => {
+		const entry = {
+			id: "site",
+			data: {
+				id: "01",
+				slug: "site",
+				status: "published",
+				createdAt: new Date(0),
+				updatedAt: new Date(0),
+				publishedAt: null,
+				business_name: "Flavia Giordano",
+				vat_number: "IT00000000000",
+				tour_cta_title: "Tailored experience?",
+				tour_cta_button_label: "Contact me",
+				contact_title: "Write to me",
+			},
+			edit: {
+				tour_cta_title: { "data-emdash-ref": "cta-title" },
+				contact_title: { "data-emdash-ref": "contact-title" },
+			},
+		};
+		const loadImpostazioniSito: LoadImpostazioniSito = async () => {
 			globalsStarted = true;
 			await globalsGate.promise;
 			return {
-				data: {
-					business_name: "Flavia Giordano",
-					vat_number: "IT00000000000",
-					tour_cta_title: "Tailored experience?",
-					tour_cta_button_label: "Contact me",
-				},
+				entry,
 				cacheHint: { tags: ["site_globals"] },
 			};
 		};
@@ -122,7 +137,7 @@ describe("loadSiteChromeFrame", () => {
 			loadSettings,
 			loadMenu,
 			loadFooterMenu,
-			loadSiteGlobals,
+			loadImpostazioniSito,
 		});
 
 		await Promise.resolve();
@@ -149,10 +164,14 @@ describe("loadSiteChromeFrame", () => {
 			businessName: "Flavia Giordano",
 			businessAddress: null,
 			vatNumber: "IT00000000000",
-			contactEmail: null,
+			legalEmail: null,
 		});
 		assert.equal(frame.tourCta?.title, "Tailored experience?");
 		assert.equal(frame.tourCta?.buttonLabel, "Contact me");
+		assert.deepEqual(frame.tourCta?.edit?.tour_cta_title, {
+			"data-emdash-ref": "cta-title",
+		});
+		assert.equal(frame.impostazioniSito, entry);
 		assert.deepEqual(frame.cacheHints, [
 			{ tags: ["settings"] },
 			{ tags: ["menu"] },
@@ -200,8 +219,8 @@ describe("loadSiteChromeFrame", () => {
 				},
 				cacheHint: { tags: ["footer-menu"] },
 			}),
-			loadSiteGlobals: async () => ({
-				data: null,
+			loadImpostazioniSito: async () => ({
+				entry: null,
 				cacheHint: { tags: ["site_globals"] },
 			}),
 			localizePath: (locale, path = "/") => {
@@ -213,13 +232,15 @@ describe("loadSiteChromeFrame", () => {
 		});
 
 		assert.equal(frame.identity.siteTitle, "My Site");
+		assert.equal(frame.impostazioniSito, null);
+		assert.equal(frame.tourCta, undefined);
 		assert.equal(frame.navItems[0]?.url, "/it/experiences");
 		assert.equal(frame.footerItems[0]?.children?.[0]?.url, "/it/experiences");
 		assert.deepEqual(frame.business, {
 			businessName: null,
 			businessAddress: null,
 			vatNumber: null,
-			contactEmail: null,
+			legalEmail: null,
 		});
 	});
 });

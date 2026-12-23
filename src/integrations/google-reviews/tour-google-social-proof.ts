@@ -49,7 +49,7 @@ export function fromPlugin(payload: FeaturedResponse): TourGoogleSocialProof {
 			rating: Number(review.rating) || 5,
 			reviewUrl: review.mapsUri ?? profileUrl,
 			// authorPhotoUri intentionally omitted — never reach the page
-			// (compliance backlog §13 / ADR-0008; first-party media later #75).
+			// (ADR-0008; first-party media later #75).
 		})),
 	};
 }

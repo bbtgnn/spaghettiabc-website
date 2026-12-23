@@ -3,10 +3,12 @@ import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
+import { contactFormPlugin } from "@spaghettiabc/contact-form";
 import { formHeadingsPlugin } from "@spaghettiabc/form-headings";
 import { googleReviewsPlugin } from "@spaghettiabc/google-reviews";
 import { layoutConsigliatoPlugin } from "@spaghettiabc/layout-consigliato";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 
@@ -21,6 +23,10 @@ const localUploadsDir = process.env.EMDASH_UPLOADS_DIR || "./uploads";
 try {
 	process.loadEnvFile(".env.local");
 } catch {}
+
+/** Verified Cloudflare Email Sending identity (public address), set at build time. */
+const contactSendingIdentity = process.env.CONTACT_SENDING_IDENTITY?.trim() || "";
+
 
 export default defineConfig({
 	output: "server",
@@ -63,9 +69,22 @@ export default defineConfig({
 			// Shared edge cache: client toolbar so editors still get the edit pill.
 			toolbar: "client",
 			plugins: [
+				contactFormPlugin({ localDefaults: !isProd }),
 				formHeadingsPlugin(),
 				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),
+				// Workers only: local Node keeps EmDash’s console provider (ADR-0009).
+				...(isProd && contactSendingIdentity
+					? [
+							cloudflareEmail({
+								binding: "EMAIL",
+								from: {
+									email: contactSendingIdentity,
+									name: "Spaghetti ABC",
+								},
+							}),
+						]
+					: []),
 			],
 			admin: {
 				// Keep Menus + Redirects; hide unused built-in admin areas (#31).

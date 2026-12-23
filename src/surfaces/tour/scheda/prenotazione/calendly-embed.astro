@@ -2,11 +2,7 @@
 import ConsentGate from "../../../../platform/consent-gate/consent-gate.astro";
 import { resolveLocale, t } from "../../../../platform/i18n/utils";
 import { CALENDLY_CONSENT_PURPOSE } from "./calendly-embed/consent";
-import {
-	CONSENT_COOKIE,
-	hasConsentGrant,
-	safeConsentReturnPath,
-} from "../../../../platform/consent-gate/index.ts";
+import { readConsentGrant } from "../../../../platform/consent-gate/index.ts";
 import { BASE_HEIGHT_PX } from "./calendly-embed/phase";
 import {
 	buildCalendlyEmbedUrl,
@@ -34,8 +30,8 @@ const {
 	url,
 	id,
 	locale: localeProp,
-	returnPath: returnPathProp,
-	consented: consentedProp,
+	returnPath,
+	consented = readConsentGrant(Astro, CALENDLY_CONSENT_PURPOSE),
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const buttonText = t(locale, "calendlyButtonText");
@@ -45,17 +41,6 @@ const consentTitle = t(locale, "calendlyConsentTitle");
 const consentBody = t(locale, "calendlyConsentBody");
 const consentLoad = t(locale, "calendlyConsentLoad");
 const consentFallback = t(locale, "calendlyConsentFallback");
-
-const consented =
-	consentedProp ??
-	hasConsentGrant(
-		Astro.cookies.get(CONSENT_COOKIE)?.value,
-		CALENDLY_CONSENT_PURPOSE,
-	);
-const returnPath = safeConsentReturnPath(returnPathProp, "/");
-
-/** Cookie-personalized HTML — never share this island response in a public CDN cache. */
-Astro.response.headers.set("Cache-Control", "private, no-store");
 
 /**
  * SSR fallback colors only — client boot overwrites from live `--accent` / `--ink`.
@@ -74,12 +59,12 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 ---
 
 <!--
-  Progressive enhancement host (#24) behind Consent Gate (backlog §6–§7 / D1–D2):
+  Progressive enhancement host (#24) behind Consent Gate (ADR-0011):
   Loaded as a server island from prenotazione-embed.astro so the Scheda shell
   can be route-cached without baking grant state into the shared HTML.
   - No consent: shared placeholder + POST form + plain Calendly link.
   - With consent: SSR iframe; calendly-embed.ts may swap to initInlineWidget.
-  - No-JS: parent nests this component with consented={false} as fallback (D2).
+  - No-JS: parent nests this component with consented={false} as fallback.
 -->
 <ConsentGate
 	consented={consented}
@@ -115,7 +100,7 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 			hidden
 			aria-hidden="true"
 		>
-			<span class="calendly-embed__spinner-ring" aria-hidden="true"></span>
+			<span class="spinner" aria-hidden="true"></span>
 			<span class="calendly-embed__spinner-label">{loadingLabel}</span>
 		</div>
 	</div>
@@ -181,31 +166,9 @@ const hostHeight = `${BASE_HEIGHT_PX}px`;
 		display: none;
 	}
 
-	.calendly-embed :global(.calendly-embed__spinner-ring) {
-		box-sizing: border-box;
-		width: 1.375rem;
-		height: 1.375rem;
-		border: 1.5px solid color-mix(in oklab, var(--ink) 14%, transparent);
-		border-top-color: var(--accent);
-		border-radius: 50%;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.calendly-embed :global(.calendly-embed__spinner-ring) {
-			animation: calendly-embed-spin 0.75s linear infinite;
-		}
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		.calendly-embed :global(.calendly-embed__spinner-ring) {
-			border-color: color-mix(in oklab, var(--ink) 14%, transparent);
-			border-top-color: var(--title);
-		}
-	}
-
-	@keyframes calendly-embed-spin {
-		to {
-			transform: rotate(360deg);
+		.calendly-embed :global(.spinner) {
+			--spinner-head: var(--title);
 		}
 	}
 

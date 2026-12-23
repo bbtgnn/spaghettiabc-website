@@ -1,0 +1,93 @@
+---
+import ContactForm from "./contact-form.astro";
+import type { ContactFormSettings, ContactIntro } from "./index.ts";
+
+interface Props {
+	locale: string;
+	returnPath: string;
+	intro: ContactIntro;
+	formSettings: ContactFormSettings;
+}
+
+const { locale, returnPath, intro, formSettings } = Astro.props;
+---
+
+<article class="contact-page">
+	<header class="contact-page__masthead shell">
+		<div class="contact-page__copy">
+			<h1
+				class="contact-page__title"
+				id="contact-heading"
+				{...intro.edit.title}
+			>
+				{intro.title}
+			</h1>
+			<p class="contact-page__lede type-lead" {...intro.edit.subtitle}>
+				{intro.subtitle}
+			</p>
+			<div class="contact-page__form">
+				<ContactForm
+					locale={locale}
+					returnPath={returnPath}
+					settings={formSettings}
+					labelledBy="contact-heading"
+				/>
+			</div>
+		</div>
+	</header>
+</article>
+
+<style>
+	.contact-page {
+		display: grid;
+		padding-block-start: var(--space-5);
+		padding-block-end: var(--space-7);
+	}
+
+	.contact-page__masthead {
+		display: grid;
+		gap: var(--space-5);
+		align-items: start;
+	}
+
+	.contact-page__copy {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		width: 100%;
+		max-width: var(--measure);
+		margin-inline: auto;
+	}
+
+	.contact-page__title {
+		font-size: var(--text-3xl);
+		text-wrap: balance;
+		margin: 0;
+	}
+
+	.contact-page__lede {
+		margin: 0;
+		text-align: left;
+		color: var(--ink);
+		line-height: 1.55;
+	}
+
+	.contact-page__form {
+		margin-block-start: var(--space-1);
+		padding: var(--space-4);
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: #fff;
+	}
+
+	.contact-page__form :global(.contact-form-section) {
+		margin-inline: 0;
+		padding-block: 0;
+	}
+
+	@media (min-width: 900px) {
+		.contact-page {
+			padding-block-start: var(--space-7);
+		}
+	}
+</style>

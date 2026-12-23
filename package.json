@@ -39,6 +39,7 @@
     "schema:pull": "node scripts/schema/pull.mjs",
     "schema:drift": "node scripts/schema/drift.mjs",
     "schema:rehearse": "node scripts/schema/rehearse.mjs",
+    "test:contact-form": "npm run test --prefix plugins/contact-form",
     "test:google-reviews": "npm run test --prefix plugins/google-reviews",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
@@ -52,6 +53,7 @@
     "@fontsource/fira-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@lucide/astro": "^1.80.0",
+    "@spaghettiabc/contact-form": "file:./plugins/contact-form",
     "@spaghettiabc/form-headings": "file:./plugins/form-headings",
     "@spaghettiabc/google-reviews": "file:./plugins/google-reviews",
     "@spaghettiabc/layout-consigliato": "file:./plugins/layout-consigliato",

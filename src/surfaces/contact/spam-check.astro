@@ -1,0 +1,79 @@
+---
+/**
+ * Turnstile behind the Consent Gate, plus the submit button it unlocks. Loaded as
+ * a server island so the grant cookie never reaches the cacheable page. Needing a
+ * script here costs nothing: Turnstile itself cannot run without JavaScript.
+ */
+import { TURNSTILE_ACTION } from "@spaghettiabc/contact-form/form";
+import ConsentGate from "../../platform/consent-gate/consent-gate.astro";
+import { readConsentGrant } from "../../platform/consent-gate/index.ts";
+import { t } from "../../platform/i18n/utils";
+import { TURNSTILE_CONSENT_PURPOSE } from "./index.ts";
+import SubmitButton from "./submit-button.astro";
+
+interface Props {
+	locale: string;
+	siteKey: string;
+	/** Page path for the consent POST; `Astro.url` is the island endpoint here. */
+	returnPath: string;
+	/** Form outside the enquiry form that the consent controls submit. */
+	consentFormId: string;
+	fallback: { href: string; label: string };
+	/** Set on the island fallback, so the cacheable page never reads the cookie. */
+	consented?: boolean;
+}
+
+const {
+	locale,
+	siteKey,
+	returnPath,
+	consentFormId,
+	fallback,
+	consented = readConsentGrant(Astro, TURNSTILE_CONSENT_PURPOSE),
+} = Astro.props;
+---
+
+<ConsentGate
+	consented={consented}
+	purpose={TURNSTILE_CONSENT_PURPOSE}
+	title={t(locale, "contactTurnstileConsentTitle")}
+	body={t(locale, "contactTurnstileConsentBody")}
+	loadLabel={t(locale, "contactTurnstileConsentLoad")}
+	fallbackHref={fallback.href}
+	fallbackLabel={fallback.label}
+	returnPath={returnPath}
+	formId={consentFormId}
+>
+	<div
+		class="cf-turnstile"
+		data-sitekey={siteKey}
+		data-action={TURNSTILE_ACTION}
+		data-theme="light"
+		data-size="flexible"
+		data-language={locale}
+	>
+	</div>
+	<script is:inline>
+		{
+			// Flexible needs 300px; narrow phones leave less inside the form card.
+			const widget = document.querySelector(".cf-turnstile");
+			if (widget && widget.clientWidth < 300) widget.dataset.size = "compact";
+		}
+	</script>
+	<script
+		is:inline
+		src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+		async></script>
+</ConsentGate>
+<SubmitButton locale={locale} disabled={!consented} />
+
+<style>
+	/* Reserve the widget's height: growing on load would scroll it under the header. */
+	.cf-turnstile {
+		min-height: 73px;
+	}
+
+	.cf-turnstile[data-size="compact"] {
+		min-height: 148px;
+	}
+</style>

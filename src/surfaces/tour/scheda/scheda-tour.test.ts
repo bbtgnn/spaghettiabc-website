@@ -74,46 +74,79 @@ describe("buildSchedaTour", () => {
 		assert.equal("price" in model.hero.edit, false);
 	});
 
-	it("defaults kind to tour; other ignores calendly even when set", () => {
-		const tourKind = buildSchedaTour(
-			tourSource({ kind: "tour" }),
-			null,
+	it("defaults to a tour whose booking is unavailable without a URL", () => {
+		const { hero } = buildSchedaTour(
+			tourSource({ calendly_url: "  " }),
+			{ data: { calendly_url: "" }, edit: {} },
 			"en",
 		);
-		assert.equal(tourKind.hero.kind, "tour");
-
-		const other = buildSchedaTour(
-			tourSource({
-				kind: "other",
-				calendly_url: "https://calendly.com/ignored",
-			}),
-			{
-				data: { calendly_url: "https://calendly.com/global" },
-				edit: {},
-			},
-			"en",
-		);
-		assert.equal(other.hero.kind, "other");
-		assert.equal(other.hero.calendlyUrl, "");
+		assert.equal(hero.kind, "tour");
+		assert.deepEqual(hero.action, { type: "unavailable" });
 	});
 
-	it("resolves Prenotazione URL tour → globals → empty", () => {
+	it("offers Prenotazione with the tour URL, else the one in Impostazioni sito", () => {
 		const globals: SchedaTourGlobalsSource = {
 			data: { calendly_url: " https://calendly.com/site " },
 			edit: {},
 		};
-		const fromTour = buildSchedaTour(
-			tourSource({ calendly_url: " https://calendly.com/tour " }),
-			globals,
+		const edit = { calendly_url: { "data-edit": "calendly_url" } };
+		assert.deepEqual(
+			buildSchedaTour(
+				tourSource({ calendly_url: " https://calendly.com/tour " }, edit),
+				globals,
+				"en",
+			).hero.action,
+			{
+				type: "prenotazione",
+				url: "https://calendly.com/tour",
+				edit: { "data-edit": "calendly_url" },
+			},
+		);
+		assert.deepEqual(
+			buildSchedaTour(tourSource({}, edit), globals, "en").hero.action,
+			{
+				type: "prenotazione",
+				url: "https://calendly.com/site",
+				edit: { "data-edit": "calendly_url" },
+			},
+		);
+	});
+
+	it("offers Richiesta for other, with slug and form settings, ignoring Calendly", () => {
+		const privacyNotice = [{ _type: "block", children: [] }] as never;
+		const { hero } = buildSchedaTour(
+			tourSource({
+				kind: "other",
+				slug: " narrative-dinner ",
+				calendly_url: "https://calendly.com/ignored",
+			}),
+			{
+				data: {
+					calendly_url: "https://calendly.com/global",
+					contact_privacy_notice: privacyNotice,
+				},
+				edit: { contact_privacy_notice: { "data-edit": "notice" } },
+			},
 			"en",
 		);
-		assert.equal(fromTour.hero.calendlyUrl, "https://calendly.com/tour");
+		assert.equal(hero.kind, "other");
+		assert.deepEqual(hero.action, {
+			type: "richiesta",
+			experienceSlug: "narrative-dinner",
+			settings: {
+				privacyNotice,
+				privacyNoticeEdit: { "data-edit": "notice" },
+			},
+		});
+	});
 
-		const fromGlobals = buildSchedaTour(tourSource(), globals, "en");
-		assert.equal(fromGlobals.hero.calendlyUrl, "https://calendly.com/site");
-
-		const empty = buildSchedaTour(tourSource(), null, "en");
-		assert.equal(empty.hero.calendlyUrl, "");
+	it("leaves the Richiesta unattributed when the entry has no slug", () => {
+		const { action } = buildSchedaTour(
+			tourSource({ kind: "other", slug: null }),
+			null,
+			"en",
+		).hero;
+		assert.equal(action.type === "richiesta" && action.experienceSlug, null);
 	});
 
 	it("keeps content and FAQ only when present; filters incomplete FAQ rows", () => {

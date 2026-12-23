@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/base.astro";
+import ContactPage from "../surfaces/contact/contact-page.astro";
+import {
+	buildContactFormSettings,
+	buildContactIntro,
+} from "../surfaces/contact/index.ts";
+import { localePath, resolveLocale } from "../platform/i18n/utils";
+import { contactPath } from "../platform/public-routes";
+import { loadSiteChromeFrame } from "../platform/site-chrome/load-frame";
+
+const locale = resolveLocale(Astro.currentLocale);
+const chromeFrame = await loadSiteChromeFrame(locale, {
+	localizePath: localePath,
+});
+const { impostazioniSito } = chromeFrame;
+
+const path = localePath(locale, contactPath());
+const intro = buildContactIntro(impostazioniSito, locale);
+---
+
+<Base
+	title={intro.title}
+	description={intro.subtitle}
+	canonical={new URL(path, Astro.url.origin).href}
+	chromeFrame={chromeFrame}
+>
+	<ContactPage
+		locale={locale}
+		returnPath={path}
+		intro={intro}
+		formSettings={buildContactFormSettings(impostazioniSito)}
+	/>
+</Base>
