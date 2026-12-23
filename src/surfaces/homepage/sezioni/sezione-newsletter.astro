@@ -1,30 +1,19 @@
 ---
-import { resolveLocale, t } from "../../../platform/i18n/utils";
+import instagramIcon from "/src/assets/illustrations/icon-instagram.webp";
+import newsletterIcon from "/src/assets/illustrations/icon-newsletter.webp";
+import blogIcon from "/src/assets/illustrations/icon-blog.webp";
+import { localePath } from "../../../platform/i18n/utils";
+import type { HomepageNewsletter } from "../homepage";
 
-interface Props {
-	title?: string | null;
-	subtitle?: string | null;
-	emailPlaceholder?: string | null;
-	buttonLabel?: string | null;
-	locale?: string;
-	edit?: {
-		newsletter_title?: Record<string, unknown>;
-		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_email_placeholder?: Record<string, unknown>;
-		newsletter_button_label?: Record<string, unknown>;
-	};
-}
+type Props = HomepageNewsletter;
 
-const {
-	title,
-	subtitle,
-	emailPlaceholder,
-	buttonLabel,
-	locale: localeProp,
-	edit,
-} = Astro.props;
+const { title, subtitle, cards, locale, edit } = Astro.props;
 
-const locale = resolveLocale(localeProp ?? Astro.currentLocale);
+const icons = {
+	instagram: instagramIcon,
+	newsletter: newsletterIcon,
+	blog: blogIcon,
+};
 ---
 
 <section class="newsletter sezione-newsletter" aria-labelledby="newsletter-heading">
@@ -35,7 +24,7 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 					id="newsletter-heading"
 					class="type-h2"
 					data-reveal
-					{...edit?.newsletter_title}
+					{...edit.newsletter_title}
 				>
 					{title}
 				</h2>
@@ -43,36 +32,53 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 		}
 		{
 			subtitle && (
-				<p class="type-lead newsletter__lede" data-reveal {...edit?.newsletter_subtitle}>
+				<p class="type-lead newsletter__lede" data-reveal {...edit.newsletter_subtitle}>
 					{subtitle}
 				</p>
 			)
 		}
 
-		<form class="newsletter-form" id="newsletter-form" novalidate data-reveal>
-			<label class="field-label" for="newsletter-email">Email</label>
-			<div class="newsletter-field">
-				<input
-					type="email"
-					id="newsletter-email"
-					name="email"
-					autocomplete="email"
-					placeholder={emailPlaceholder ?? ""}
-					{...edit?.newsletter_email_placeholder}
-				/>
-				<button class="btn btn-primary" type="submit" {...edit?.newsletter_button_label}>
-					{buttonLabel}
-				</button>
-			</div>
-			<p
-				class="newsletter-form__status"
-				id="newsletter-status"
-				role="status"
-				aria-live="polite"
-				hidden
-			/>
-		</form>
-		<p class="label newsletter__note">{t(locale, "newsletterNote")}</p>
+		{
+			cards.length > 0 && (
+				<ul class="newsletter__cards" data-reveal>
+					{cards.map((card) => {
+						const icon = icons[card.kind];
+						return (
+							<li>
+								<a
+									class="card-link newsletter-card"
+									href={localePath(locale, card.href)}
+									rel={card.kind === "blog" ? undefined : "noopener noreferrer"}
+								>
+									<img
+										src={icon.src}
+										alt=""
+										width={icon.width}
+										height={icon.height}
+										loading="lazy"
+										decoding="async"
+										class="newsletter-card__icon"
+									/>
+									<span class="newsletter-card__copy">
+										<span class="newsletter-card__label" {...card.edit.label}>
+											{card.label}
+										</span>
+										{card.subtitle && (
+											<span
+												class="newsletter-card__subtitle"
+												{...card.edit.subtitle}
+											>
+												{card.subtitle}
+											</span>
+										)}
+									</span>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			)
+		}
 	</div>
 </section>
 
@@ -98,78 +104,120 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 		max-width: 40ch;
 	}
 
-	.newsletter-form {
-		width: min(100%, 28rem);
+	.newsletter__cards {
 		display: grid;
-		gap: 0.65rem;
-		margin-top: 1rem;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		width: min(100%, 48rem);
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+		align-items: start;
 	}
 
-	.newsletter-field {
+	.newsletter__cards li {
+		container-type: inline-size;
+	}
+
+	@media (min-width: 640px) {
+		.newsletter__cards {
+			/* Always a third wide, and centred when a card has no URL yet. */
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: calc((100% - 2.5rem) / 3);
+			justify-content: center;
+			gap: 1.25rem;
+		}
+	}
+
+	.newsletter-card {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: 0.5rem;
-		border-bottom: 1px solid var(--line-strong);
-		transition: border-color 240ms ease;
+		justify-content: center;
+		gap: 1rem;
+		width: 100%;
+		padding: 1.85rem 1.15rem 1.6rem;
 	}
 
-	.newsletter-field:focus-within {
-		border-bottom-color: var(--accent);
+	.newsletter-card__icon {
+		width: 4.5rem;
+		height: 4.5rem;
+		transition: transform 280ms var(--ease-out-quart);
 	}
 
-	.newsletter-field input {
-		flex: 1;
-		min-width: 0;
-		padding-block: 0.875rem;
-		border: 0;
-		background: transparent;
-		text-align: center;
-		font-family: var(--font-ui);
-		font-size: 0.875rem;
+	@media (hover: hover) and (pointer: fine) {
+		.newsletter-card:hover .newsletter-card__icon,
+		.newsletter-card:focus-visible .newsletter-card__icon {
+			transform: translateY(-0.35rem) rotate(-4deg);
+		}
 	}
 
-	.newsletter-field input:focus {
-		outline: none;
+	@media (prefers-reduced-motion: reduce) {
+		.newsletter-card__icon {
+			transition: none;
+		}
+
+		.newsletter-card:hover .newsletter-card__icon,
+		.newsletter-card:focus-visible .newsletter-card__icon {
+			transform: none;
+		}
 	}
 
-	.newsletter-field input::placeholder {
-		color: color-mix(in oklab, var(--muted) 55%, transparent);
+	.newsletter-card__copy {
+		display: grid;
+		gap: 0.4rem;
+		justify-items: center;
 	}
 
-	.newsletter-form__status {
-		margin: 0;
-		font-family: var(--font-ui);
-		font-size: var(--font-ui-size);
-		letter-spacing: var(--font-ui-tracking);
+	.newsletter-card__label {
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 2vw, 1.5rem);
+		letter-spacing: -0.025em;
+		font-weight: var(--font-display-weight);
+		color: var(--title);
+		line-height: 1.1;
+	}
+
+	.newsletter-card__subtitle {
+		max-width: 22ch;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		letter-spacing: -0.006em;
 		color: var(--muted);
+		text-wrap: pretty;
 	}
 
-	.newsletter__note {
-		margin-top: 0.5rem;
+	@media (min-width: 640px) {
+		.newsletter-card {
+			min-height: 100cqi;
+		}
+
+		/* Subtitles are designed for two lines; a shorter one would sink its icon
+		   and title below the neighbours'. */
+		.newsletter-card__subtitle {
+			min-height: 2lh;
+		}
+	}
+
+	@media (max-width: 639px) {
+		.newsletter-card {
+			flex-direction: row-reverse;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1.25rem;
+			padding: 1.25rem 1.35rem;
+			text-align: left;
+		}
+
+		.newsletter-card__copy {
+			justify-items: start;
+			flex: 1;
+			min-width: 0;
+		}
+
+		.newsletter-card__subtitle {
+			max-width: none;
+		}
 	}
 </style>
-
-<script
-	define:vars={{
-		newsletterInvalid: t(locale, "newsletterInvalid"),
-		newsletterThanks: t(locale, "newsletterThanks"),
-	}}
->
-	const form = document.getElementById("newsletter-form");
-	const status = document.getElementById("newsletter-status");
-	if (form && status) {
-		form.addEventListener("submit", (event) => {
-			event.preventDefault();
-			const email = new FormData(form).get("email");
-			if (!email || typeof email !== "string" || !email.includes("@")) {
-				status.hidden = false;
-				status.textContent = newsletterInvalid;
-				return;
-			}
-			status.hidden = false;
-			status.textContent = newsletterThanks;
-			const button = form.querySelector('button[type="submit"]');
-			if (button instanceof HTMLButtonElement) button.disabled = true;
-		});
-	}
-</script>

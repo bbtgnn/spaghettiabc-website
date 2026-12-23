@@ -4,6 +4,7 @@
  */
 import type { Homepage } from "../../../emdash-env";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
+import { blogCatalogPath } from "../../platform/public-routes.ts";
 
 export type HomepageIdentitySource = {
 	siteTitle: string;
@@ -30,8 +31,14 @@ export type HomepageSource = {
 		| "partner_logos"
 		| "newsletter_title"
 		| "newsletter_subtitle"
-		| "newsletter_email_placeholder"
-		| "newsletter_button_label"
+		| "newsletter_instagram_label"
+		| "newsletter_instagram_subtitle"
+		| "newsletter_instagram_url"
+		| "newsletter_substack_label"
+		| "newsletter_substack_subtitle"
+		| "newsletter_substack_url"
+		| "newsletter_blog_label"
+		| "newsletter_blog_subtitle"
 	>;
 	edit: {
 		hero_title?: Record<string, unknown>;
@@ -50,8 +57,12 @@ export type HomepageSource = {
 		partner_logos?: Record<string, unknown>;
 		newsletter_title?: Record<string, unknown>;
 		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_email_placeholder?: Record<string, unknown>;
-		newsletter_button_label?: Record<string, unknown>;
+		newsletter_instagram_label?: Record<string, unknown>;
+		newsletter_instagram_subtitle?: Record<string, unknown>;
+		newsletter_substack_label?: Record<string, unknown>;
+		newsletter_substack_subtitle?: Record<string, unknown>;
+		newsletter_blog_label?: Record<string, unknown>;
+		newsletter_blog_subtitle?: Record<string, unknown>;
 	};
 };
 
@@ -118,17 +129,26 @@ export type HomepageDicono = {
 	};
 };
 
+export type HomepageFollowCard = {
+	kind: "instagram" | "newsletter" | "blog";
+	label: string;
+	subtitle?: string;
+	/** External URL, or a site path without its locale prefix. */
+	href: string;
+	edit: {
+		label?: Record<string, unknown>;
+		subtitle?: Record<string, unknown>;
+	};
+};
+
 export type HomepageNewsletter = {
 	title?: string;
 	subtitle?: string;
-	emailPlaceholder?: string;
-	buttonLabel?: string;
+	cards: HomepageFollowCard[];
 	locale: Locale;
 	edit: {
 		newsletter_title?: Record<string, unknown>;
 		newsletter_subtitle?: Record<string, unknown>;
-		newsletter_email_placeholder?: Record<string, unknown>;
-		newsletter_button_label?: Record<string, unknown>;
 	};
 };
 
@@ -141,6 +161,56 @@ export type HomepageModel<TTour = unknown, TBook = unknown> = {
 	dicono: HomepageDicono;
 	newsletter: HomepageNewsletter;
 };
+
+/**
+ * Labels fall back to UI copy so a card never disappears over an empty label:
+ * new CMS fields start empty on a database that already has content. A card
+ * without a URL has nowhere to go, so it is left out.
+ */
+function buildFollowCards(
+	{ data, edit }: HomepageSource,
+	locale: Locale,
+): HomepageFollowCard[] {
+	const cards: HomepageFollowCard[] = [
+		{
+			kind: "instagram",
+			label:
+				data.newsletter_instagram_label?.trim() ||
+				uiTerm(locale, "followInstagram"),
+			subtitle: data.newsletter_instagram_subtitle?.trim(),
+			href: data.newsletter_instagram_url?.trim() ?? "",
+			edit: {
+				label: edit.newsletter_instagram_label,
+				subtitle: edit.newsletter_instagram_subtitle,
+			},
+		},
+		{
+			kind: "newsletter",
+			label:
+				data.newsletter_substack_label?.trim() ||
+				uiTerm(locale, "followNewsletter"),
+			subtitle: data.newsletter_substack_subtitle?.trim(),
+			href: data.newsletter_substack_url?.trim() ?? "",
+			edit: {
+				label: edit.newsletter_substack_label,
+				subtitle: edit.newsletter_substack_subtitle,
+			},
+		},
+		{
+			kind: "blog",
+			label:
+				data.newsletter_blog_label?.trim() ||
+				uiTerm(locale, "blogCatalogTitle"),
+			subtitle: data.newsletter_blog_subtitle?.trim(),
+			href: blogCatalogPath(),
+			edit: {
+				label: edit.newsletter_blog_label,
+				subtitle: edit.newsletter_blog_subtitle,
+			},
+		},
+	];
+	return cards.filter((card) => card.href);
+}
 
 /**
  * Build the Modello Homepage from a CMS entry + featured refs + site identity.
@@ -217,15 +287,11 @@ export function buildHomepage<TTour, TBook>(
 		newsletter: {
 			title: home.data.newsletter_title,
 			subtitle: home.data.newsletter_subtitle,
-			emailPlaceholder: home.data.newsletter_email_placeholder,
-			buttonLabel: home.data.newsletter_button_label,
+			cards: buildFollowCards(home, locale),
 			locale,
 			edit: {
 				newsletter_title: home.edit.newsletter_title,
 				newsletter_subtitle: home.edit.newsletter_subtitle,
-				newsletter_email_placeholder:
-					home.edit.newsletter_email_placeholder,
-				newsletter_button_label: home.edit.newsletter_button_label,
 			},
 		},
 	};

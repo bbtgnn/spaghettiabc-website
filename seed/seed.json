@@ -523,7 +523,7 @@
 				},
 				{
 					"slug": "form_heading_newsletter",
-					"label": "Newsletter",
+					"label": "Seguimi",
 					"type": "boolean",
 					"required": false,
 					"defaultValue": false,
@@ -541,13 +541,45 @@
 					"type": "string"
 				},
 				{
-					"slug": "newsletter_button_label",
-					"label": "Testo pulsante",
+					"slug": "newsletter_instagram_label",
+					"label": "Instagram – Titolo",
 					"type": "string"
 				},
 				{
-					"slug": "newsletter_email_placeholder",
-					"label": "Placeholder email",
+					"slug": "newsletter_instagram_subtitle",
+					"label": "Instagram – Sottotitolo",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_instagram_url",
+					"label": "Instagram – Link",
+					"type": "url",
+					"translatable": false
+				},
+				{
+					"slug": "newsletter_substack_label",
+					"label": "Newsletter – Titolo",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_substack_subtitle",
+					"label": "Newsletter – Sottotitolo",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_substack_url",
+					"label": "Newsletter – Link",
+					"type": "url",
+					"translatable": false
+				},
+				{
+					"slug": "newsletter_blog_label",
+					"label": "Blog – Titolo",
+					"type": "string"
+				},
+				{
+					"slug": "newsletter_blog_subtitle",
+					"label": "Blog – Sottotitolo",
 					"type": "string"
 				}
 			]
@@ -1054,7 +1086,7 @@
 						{
 							"type": "custom",
 							"label": "Instagram",
-							"url": "https://instagram.com/",
+							"url": "https://www.instagram.com/spaghettiabc/",
 							"target": "_blank"
 						}
 					]
@@ -2235,10 +2267,16 @@
 							}
 						}
 					],
-					"newsletter_title": "Newsletter",
-					"newsletter_subtitle": "Seasonal recipes, events, and news — straight from Flavia’s kitchen",
-					"newsletter_button_label": "Subscribe",
-					"newsletter_email_placeholder": "Your email",
+					"newsletter_title": "The story continues",
+					"newsletter_subtitle": "Follow my journey through food, culture and everyday life in Puglia",
+					"newsletter_instagram_label": "Instagram",
+					"newsletter_instagram_subtitle": "Kitchens, markets, and daily life",
+					"newsletter_instagram_url": "https://www.instagram.com/spaghettiabc/",
+					"newsletter_substack_label": "Newsletter",
+					"newsletter_substack_subtitle": "Seasonal recipes in your inbox",
+					"newsletter_substack_url": "https://spaghettiabc.substack.com/",
+					"newsletter_blog_label": "Blog",
+					"newsletter_blog_subtitle": "Stories from Puglia",
 					"featured_books": [
 						"$ref:international",
 						"$ref:special"

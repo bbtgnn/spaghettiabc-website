@@ -3,7 +3,7 @@
  * Rasterize illustration SVGs → WebP for `astro:assets`.
  *
  * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
- * Outputs (imported by hero / SectionOrnament / libro / tour CTA): src/assets/illustrations/*.webp
+ * Outputs (imported by hero / SectionOrnament / libro / tour CTA / newsletter cards): src/assets/illustrations/*.webp
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
  * run this conversion. Re-run after Chiara drops new masters.
@@ -11,6 +11,7 @@
  * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
+ *   follow cards — 128×128 masters shown ~4.5rem CSS → 384
  *   density jobs — SVG × ORNAMENT_DENSITY × optional per-name scale (ornaments + libro vine + tour CTA)
  *
  * Usage: npm run assets:illustrations-webp
@@ -47,6 +48,13 @@ const heroJobs = [
 	{ name: "hero-mobile", width: 1000 },
 ];
 
+/** Homepage follow-card illustrations (128×128 masters; not ornaments). */
+const followCardJobs = [
+	{ name: "icon-instagram", width: 384 },
+	{ name: "icon-newsletter", width: 384 },
+	{ name: "icon-blog", width: 384 },
+];
+
 /** Section ornaments + libro vine + tour CTA (same density pipeline; not all are SectionOrnament names). */
 const densityNames = [
 	"mandarini",
@@ -75,7 +83,7 @@ function svgDesignWidth(svgText) {
 await mkdir(outDir, { recursive: true });
 
 /** @type {{ name: string; width: number }[]} */
-const jobs = [...heroJobs];
+const jobs = [...heroJobs, ...followCardJobs];
 for (const name of densityNames) {
 	const svgText = await readFile(path.join(sourceDir, `${name}.svg`), "utf8");
 	const scale = ornamentDisplayScale[name] ?? 1;

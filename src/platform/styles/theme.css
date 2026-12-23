@@ -291,7 +291,6 @@ html[data-shell="site"] {
 			.link-mono,
 			.text-link,
 			.field-label,
-			.newsletter-form__status,
 			.hero__caption > span
 		) {
 		text-transform: uppercase;
@@ -430,6 +429,23 @@ html[data-shell="site"] {
 		.spinner {
 			animation: spinner-turn 0.75s linear infinite;
 		}
+	}
+
+	/* White card that is one link. Keep it after `:focus-visible`, which has the
+	   same specificity and would square the corners. */
+	.card-link {
+		background: #fff;
+		border: 1px solid transparent;
+		border-radius: 0.75rem;
+		color: inherit;
+		text-decoration: none;
+		transition: border-color 280ms ease;
+	}
+
+	.card-link:hover,
+	.card-link:focus-visible {
+		border-color: var(--accent);
+		outline: none;
 	}
 
 	.link {

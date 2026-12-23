@@ -141,12 +141,12 @@ La pagina dettaglio di una voce Blog, composta con i blocchi editoriali.
 _Avoid_: post; pagina CMS `pages`
 
 **Newsletter**:
-Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è una sezione di iscrizione in homepage; non è (ancora) una landing dedicata né un provider collegato.
+Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è la card Newsletter della Sezione Newsletter, con URL Substack editabile in admin; non è una landing dedicata né un form di iscrizione sul sito.
 _Avoid_: mailing list (come nome UI), iscriviti (come nome di entità)
 
 **Sezione Newsletter**:
-Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione (per ora solo interfaccia, senza invio reale).
-_Avoid_: pagina newsletter; Modulo contatti (percorso enquiry distinto)
+Blocco della homepage con titolo, sottotitolo e tre card (Instagram, Newsletter, Blog); nell’admin il gruppo si chiama «Seguimi». Ogni card ha etichetta e sottotitolo CMS; gli URL Instagram/Newsletter sono campi CMS; la card Blog punta al Catalogo Blog.
+_Avoid_: pagina newsletter; form iscrizione; Modulo contatti (percorso enquiry distinto)
 
 **Modulo contatti**:
 Percorso pubblico di enquiry (esperienza su misura, press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact`, form HTML `method="post"` al plugin `plugins/contact-form`; delivery solo email, tramite il provider attivo in EmDash (le enquiry non si salvano in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`tailored` | `press` | `formazione` | `partnership` | `other`; la card «Esperienza su misura» lo preseleziona via `?topic=tailored`); destinazione = email nelle impostazioni del plugin. Anti-spam: honeypot + rate limit + Turnstile dietro Consent Gate (`turnstile`); mailto come fallback senza JS. Niente auto-reply in v1.

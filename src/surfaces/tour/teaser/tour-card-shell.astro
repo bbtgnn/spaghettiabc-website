@@ -38,7 +38,7 @@ const {
 		className,
 	]}
 >
-	<a class="tour-card__link" href={href}>
+	<a class="card-link tour-card__link" href={href}>
 		{
 			Astro.slots.has("image") && (
 				<div class="tour-card__media">
@@ -102,25 +102,12 @@ const {
 		--tour-card-media-ratio: 1 / 1;
 	}
 
-	/* `.tour-card .…` beats the shared `:focus-visible`, which squares corners. */
-	.tour-card .tour-card__link {
+	.tour-card__link {
 		position: relative;
 		display: flex;
 		flex-direction: column;
 		height: auto;
-		text-decoration: none;
-		color: inherit;
-		background: #fff;
-		border: 1px solid transparent;
-		border-radius: 0.75rem;
 		overflow: hidden;
-		transition: border-color 280ms ease;
-	}
-
-	.tour-card .tour-card__link:hover,
-	.tour-card .tour-card__link:focus-visible {
-		border-color: var(--accent);
-		outline: none;
 	}
 
 	.tour-card__media {

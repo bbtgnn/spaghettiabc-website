@@ -42,14 +42,23 @@ describe("buildHomepage", () => {
 					training_title: "Training",
 					dicono_title: "They say",
 					partner_logos: logos,
-					newsletter_title: "Newsletter",
-					newsletter_email_placeholder: "you@example.com",
-					newsletter_button_label: "Join",
+					newsletter_title: "The story continues",
+					newsletter_instagram_label: "Follow on Instagram",
+					newsletter_instagram_subtitle: "Kitchens, markets, and daily life",
+					newsletter_instagram_url: "https://www.instagram.com/spaghettiabc/",
+					newsletter_substack_label: "Letters",
+					newsletter_substack_subtitle: "Seasonal recipes in your inbox",
+					newsletter_substack_url: "https://spaghettiabc.substack.com/",
+					newsletter_blog_label: "Journal",
+					newsletter_blog_subtitle: "Stories from Puglia",
 				},
 				{
 					hero_title: { "data-edit": "hero_title" },
 					book_cta_label: { "data-edit": "book_cta_label" },
 					partner_logos: { "data-edit": "partner_logos" },
+					newsletter_instagram_label: {
+						"data-edit": "newsletter_instagram_label",
+					},
 				},
 			),
 			tours,
@@ -79,7 +88,37 @@ describe("buildHomepage", () => {
 		assert.deepEqual(model.dicono.edit.partner_logos, {
 			"data-edit": "partner_logos",
 		});
-		assert.equal(model.newsletter.emailPlaceholder, "you@example.com");
+		assert.deepEqual(
+			model.newsletter.cards.map(({ kind, label, subtitle, href }) => ({
+				kind,
+				label,
+				subtitle,
+				href,
+			})),
+			[
+				{
+					kind: "instagram",
+					label: "Follow on Instagram",
+					subtitle: "Kitchens, markets, and daily life",
+					href: "https://www.instagram.com/spaghettiabc/",
+				},
+				{
+					kind: "newsletter",
+					label: "Letters",
+					subtitle: "Seasonal recipes in your inbox",
+					href: "https://spaghettiabc.substack.com/",
+				},
+				{
+					kind: "blog",
+					label: "Journal",
+					subtitle: "Stories from Puglia",
+					href: "blog",
+				},
+			],
+		);
+		assert.deepEqual(model.newsletter.cards[0]?.edit.label, {
+			"data-edit": "newsletter_instagram_label",
+		});
 		assert.equal(model.newsletter.locale, "en");
 	});
 
@@ -100,6 +139,33 @@ describe("buildHomepage", () => {
 			identity,
 		);
 		assert.equal(it.libro.ctaLabel, "Scopri");
+	});
+
+	it("keeps only the Blog card while the follow fields are empty", () => {
+		const { cards } = buildHomepage(homeSource(), [], [], "en", identity)
+			.newsletter;
+		assert.deepEqual(
+			cards.map(({ kind, label, href }) => ({ kind, label, href })),
+			[{ kind: "blog", label: "Blog", href: "blog" }],
+		);
+	});
+
+	it("falls back to UI labels when only the URLs are set", () => {
+		const { cards } = buildHomepage(
+			homeSource({
+				newsletter_instagram_label: "  ",
+				newsletter_instagram_url: "https://www.instagram.com/spaghettiabc/",
+				newsletter_substack_url: "https://spaghettiabc.substack.com/",
+			}),
+			[],
+			[],
+			"en",
+			identity,
+		).newsletter;
+		assert.deepEqual(
+			cards.map((card) => card.label),
+			["Instagram", "Newsletter", "Blog"],
+		);
 	});
 
 	it("falls back SEO title to site identity when hero_title is empty", () => {

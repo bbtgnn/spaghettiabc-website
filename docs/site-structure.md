@@ -35,7 +35,7 @@ Brand tokens live in `theme.css`: pomodoro `--accent` / `--title` on warm paper 
 
 ## Newsletter
 
-The form validates on the client and sends nothing. Add a consent checkbox together with a real provider.
+Sezione Newsletter links out; there is no signup form on the site. A plain Substack link needs no Consent Gate, but a Substack embed would. On a database that already has content, the Instagram and Newsletter cards stay hidden until their URLs are set in the admin.
 
 ## Seed
 
