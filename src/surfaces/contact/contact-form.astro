@@ -4,18 +4,26 @@ import CircleCheck from "@lucide/astro/icons/circle-check";
 import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
 import { PortableText } from "emdash/ui";
 import {
+	CONSENT_ENDPOINT,
+	safeConsentReturnPath,
+} from "../../platform/consent-gate/index.ts";
+import {
 	CONTACT_API_PATH,
 	CONTACT_EMAIL_PATTERN,
 	CONTACT_EXPERIENCE_SLUG_FIELD,
 	CONTACT_FIELD_MAX,
 	CONTACT_FORM_ANCHOR,
 	CONTACT_HONEYPOT_FIELD,
+	CONTACT_SPAM_CHECK_ANCHOR,
 	contactTopicSelectOptions,
+	loadContactWorkerEnv,
 	parseContactSubmitStatus,
+	turnstileConfig,
 } from "../../platform/contact-form/index.ts";
 import { localePath, t } from "../../platform/i18n/utils";
 import { legalPagePath } from "../../platform/public-routes";
 import type { ContactFormSettings } from "./index.ts";
+import SpamCheck from "./spam-check.astro";
 
 interface Props {
 	locale: string;
@@ -44,14 +52,30 @@ const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
 const { privacyNotice, privacyNoticeEdit, inbox } = settings;
 
-const statusUiKey =
-	status === "sent"
-		? "contactStatusSent"
-		: status === "error"
-			? "contactStatusError"
-			: status === "invalid"
-				? "contactStatusInvalid"
-				: null;
+const statusUiKeys = {
+	sent: "contactStatusSent",
+	error: "contactStatusError",
+	invalid: "contactStatusInvalid",
+	unverified: "contactStatusUnverified",
+} as const;
+const statusUiKey = status && statusUiKeys[status];
+const offerInbox = status === "error" || status === "unverified";
+
+const turnstile = turnstileConfig(await loadContactWorkerEnv());
+const spamCheck = turnstile && {
+	locale,
+	siteKey: turnstile.siteKey,
+	returnPath: safeConsentReturnPath(
+		`${returnPath}#${CONTACT_SPAM_CHECK_ANCHOR}`,
+	),
+	consentFormId: "contact-spam-check-consent",
+	fallback: inbox
+		? {
+				href: `mailto:${inbox}`,
+				label: t(locale, "contactTurnstileConsentMailto"),
+			}
+		: { href: privacyHref, label: t(locale, "footerPrivacy") },
+};
 
 const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 ---
@@ -60,7 +84,6 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 	class="contact-form-section"
 	id={CONTACT_FORM_ANCHOR}
 	data-contact-form
-	data-status={status ?? undefined}
 	aria-labelledby={labelledBy ?? undefined}
 	aria-label={labelledBy ? undefined : t(locale, "contactFormHeading")}
 >
@@ -71,7 +94,8 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 					"contact-form__banner",
 					status === "sent" && "contact-form__banner--sent",
 					status === "error" && "contact-form__banner--error",
-					status === "invalid" && "contact-form__banner--invalid",
+					(status === "invalid" || status === "unverified") &&
+						"contact-form__banner--invalid",
 				]}
 				role="status"
 			>
@@ -79,16 +103,16 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 					{
 						status === "sent" ? (
 							<CircleCheck size={16} stroke-width={1.75} />
-						) : status === "invalid" ? (
-							<TriangleAlert size={16} stroke-width={1.75} />
-						) : (
+						) : status === "error" ? (
 							<CircleAlert size={16} stroke-width={1.75} />
+						) : (
+							<TriangleAlert size={16} stroke-width={1.75} />
 						)
 					}
 				</span>
 				<span class="contact-form__banner-text">
 					{t(locale, statusUiKey)}
-					{status === "error" && inbox && (
+					{offerInbox && inbox && (
 						<>
 							{" "}
 							{t(locale, "contactStatusErrorEmail")}{" "}
@@ -220,10 +244,33 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 						</p>
 					</div>
 
-					<button class="btn btn-primary" type="submit">
-						<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
-					</button>
+					{
+						spamCheck ? (
+							<div
+								class="contact-form__spam-check"
+								id={CONTACT_SPAM_CHECK_ANCHOR}
+							>
+								<SpamCheck server:defer {...spamCheck}>
+									<SpamCheck slot="fallback" {...spamCheck} consented={false} />
+								</SpamCheck>
+							</div>
+						) : (
+							<button class="btn btn-primary" type="submit">
+								<span class="btn__label">{t(locale, "contactSubmitLabel")}</span>
+							</button>
+						)
+					}
 				</form>
+		)
+	}
+	{
+		spamCheck && status !== "sent" && (
+			<form
+				id={spamCheck.consentFormId}
+				method="post"
+				action={CONSENT_ENDPOINT}
+				hidden
+			/>
 		)
 	}
 </section>
@@ -322,6 +369,12 @@ const topicOptions = isExperienceEnquiry ? [] : contactTopicSelectOptions();
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
+	}
+
+	.contact-form__spam-check {
+		scroll-margin-top: 7rem;
+		display: grid;
+		gap: var(--space-3);
 	}
 
 	.contact-form__privacy {

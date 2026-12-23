@@ -110,6 +110,13 @@ export const ui = {
 			"Something went wrong. Please try again in a few minutes.",
 		contactStatusErrorEmail: "You can also write to",
 		contactSendAnother: "Send another message",
+		contactStatusUnverified:
+			"We could not confirm the spam check. Please complete it and send again.",
+		contactTurnstileConsentTitle: "Spam check",
+		contactTurnstileConsentBody:
+			"To send your message, load Cloudflare Turnstile, which checks that you are human. This loads a third-party script from Cloudflare.",
+		contactTurnstileConsentLoad: "Load spam check",
+		contactTurnstileConsentMailto: "Email instead",
 		contactStatusInvalid:
 			"Please check the fields and try again.",
 		openAdmin: "Open admin",
@@ -228,6 +235,13 @@ export const ui = {
 			"Qualcosa non ha funzionato. Riprova tra qualche minuto.",
 		contactStatusErrorEmail: "Puoi anche scrivere a",
 		contactSendAnother: "Invia un altro messaggio",
+		contactStatusUnverified:
+			"Non siamo riusciti a confermare il controllo antispam. Completalo e invia di nuovo.",
+		contactTurnstileConsentTitle: "Controllo antispam",
+		contactTurnstileConsentBody:
+			"Per inviare il messaggio, carica Cloudflare Turnstile, che verifica che tu sia una persona. Viene caricato uno script di terze parti da Cloudflare.",
+		contactTurnstileConsentLoad: "Carica controllo antispam",
+		contactTurnstileConsentMailto: "Scrivi via email",
 		contactStatusInvalid:
 			"Controlla i campi e riprova.",
 		openAdmin: "Apri l’admin",

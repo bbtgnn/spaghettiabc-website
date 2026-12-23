@@ -1,6 +1,6 @@
 /**
- * Worker env slice for Modulo contatti delivery.
- * Secret: CONTACT_SENDING_IDENTITY (`cf workers secrets update`).
+ * Worker env slice for Modulo contatti delivery and Turnstile.
+ * Values are set with `cf workers secrets update` (DEPLOY.md).
  */
 
 type SendEmailBinding = {
@@ -17,6 +17,9 @@ export type ContactWorkerEnv = {
 	/** Shared with EmDash `cloudflareEmail` (system mail). */
 	EMAIL?: SendEmailBinding;
 	CONTACT_SENDING_IDENTITY?: string;
+	/** Public: printed in the page HTML. */
+	TURNSTILE_SITE_KEY?: string;
+	TURNSTILE_SECRET_KEY?: string;
 	SESSION?: {
 		get(key: string): Promise<string | null>;
 		put(

@@ -1,5 +1,6 @@
 /**
- * Keeps the visitor's message across the POST → 303 round trip when sending fails.
+ * Keeps the visitor's message across POST → 303 round trips: a failed send, or the
+ * consent step before the spam check.
  * It stays in this tab's sessionStorage: a server-side copy would store personal data.
  */
 const STORAGE_KEY = "contact-draft";
@@ -43,15 +44,17 @@ function quietly(run: () => void): void {
 	}
 }
 
+/**
+ * A stored draft means the last send did not go through, or the page reloaded to
+ * grant the spam check, so any form page may restore it.
+ */
 export function initContactDraft(section: HTMLElement): void {
-	const { status } = section.dataset;
-	if (status === "sent") {
+	const form = section.querySelector<HTMLFormElement>("form.contact-form");
+	if (!form) {
 		quietly(() => sessionStorage.removeItem(STORAGE_KEY));
+		return;
 	}
-	const form = section.querySelector("form");
-	if (!form) return;
-	if (status === "error" || status === "invalid") {
-		quietly(() => restoreDraft(form));
-	}
-	form.addEventListener("submit", () => quietly(() => saveDraft(form)));
+	quietly(() => restoreDraft(form));
+	// On the section, because the consent form is a sibling of the enquiry form.
+	section.addEventListener("submit", () => quietly(() => saveDraft(form)));
 }

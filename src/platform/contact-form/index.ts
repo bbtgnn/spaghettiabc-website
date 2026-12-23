@@ -1,6 +1,9 @@
 export { submitContactEnquiry } from "./submit.ts";
+export { loadContactWorkerEnv } from "./env.ts";
+export { TURNSTILE_CONSENT_PURPOSE, turnstileConfig } from "./turnstile.ts";
 export {
 	CONTACT_FORM_ANCHOR,
+	CONTACT_SPAM_CHECK_ANCHOR,
 	contactRedirectUrl,
 	parseContactSubmitStatus,
 } from "./return-path.ts";

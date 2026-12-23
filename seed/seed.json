@@ -6020,7 +6020,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Seed draft — replace with Flavia’s Art. 13 text before go-live.",
+									"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
 									"_key": "contact-en-privacy-s0"
 								}
 							],

@@ -116,22 +116,25 @@ npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret
 # paste the same value as in .env (do not put the secret on the command line)
 ```
 
-### Contact form + EmDash system email (ADR-0013)
+### Contact form + EmDash system email + Turnstile (ADR-0013)
 
 `cloudflare.config.ts` declares `sendEmail` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
 
 1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
-2. Set the verified sending identity (Worker secret):
+2. Create a Turnstile widget (Managed) for the site's hostnames in the Cloudflare dashboard, then set the verified sending identity and both Turnstile keys:
 
 ```sh
 npx cf workers secrets update CONTACT_SENDING_IDENTITY --mode staging --type secret_text
+npx cf workers secrets update TURNSTILE_SITE_KEY --mode staging --type secret_text
+npx cf workers secrets update TURNSTILE_SECRET_KEY --mode staging --type secret_text
 ```
 
 3. Set the **same** sending identity as a **build-time** env var for CI/`astro build` (public address, not a secret) so `cloudflareEmail({ from })` is registered in the Worker bundle — e.g. GitHub Actions variable `CONTACT_SENDING_IDENTITY`. Without it, the CMS email plugin is omitted from the build and Settings → Email stays unconfigured.
-4. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox in admin; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
-5. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+4. The site key is public, but it is stored as a secret so a deploy cannot drop it. It switches Turnstile on: without it the form has no spam check, and with it but no secret key every submission fails.
+5. Replace seed `site_globals.contact_email` (`hello@example.com`) with Flavia’s enquiry inbox in admin; the form fails closed on the placeholder. Footer Email / PEC is the separate `legal_email` field.
+6. After deploy: **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
 
-Local Node: CMS mail uses EmDash’s console provider; contact transport prints the would-be enquiry on the local console (no Cloudflare send). Workers must not log enquiry PII.
+Local Node: CMS mail uses EmDash’s console provider; contact transport prints the would-be enquiry on the local console (no Cloudflare send). Turnstile is off locally; to try it, put both keys in `.env.local`, using Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). Workers must not log enquiry PII.
 
 ### 8. Finish EmDash setup (you first)
 

@@ -6,7 +6,10 @@ import SiteFooter from "../platform/site-chrome/site-footer.astro";
 import AdminBypassShortcut from "../platform/dev/admin-bypass-shortcut.astro";
 import MediaLightbox from "../platform/media/media-lightbox.astro";
 import { localePath, resolveLocale, t } from "../platform/i18n/utils";
-import { CONTACT_FORM_ANCHOR } from "../platform/contact-form/return-path";
+import {
+	CONTACT_FORM_ANCHOR,
+	CONTACT_SPAM_CHECK_ANCHOR,
+} from "../platform/contact-form/return-path";
 import { PRENOTAZIONE_BOOKING_ANCHOR } from "../surfaces/tour/scheda/prenotazione/calendly-embed/consent";
 import {
 	loadSiteChromeFrame,
@@ -17,6 +20,7 @@ import "../platform/styles/theme.css";
 const postReturnHashes = [
 	`#${PRENOTAZIONE_BOOKING_ANCHOR}`,
 	`#${CONTACT_FORM_ANCHOR}`,
+	`#${CONTACT_SPAM_CHECK_ANCHOR}`,
 ];
 
 interface Props {

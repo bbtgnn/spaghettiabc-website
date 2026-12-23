@@ -5,14 +5,16 @@ import { contactPath } from "../public-routes.ts";
 
 /** Form section id — the redirect lands here so the result is on screen. */
 export const CONTACT_FORM_ANCHOR = "contact-form";
+/** Where the Turnstile consent POST returns, so the loaded check is on screen. */
+export const CONTACT_SPAM_CHECK_ANCHOR = "contact-spam-check";
 
-export type ContactSubmitStatus = "sent" | "error" | "invalid";
+const SUBMIT_STATUSES = ["sent", "error", "invalid", "unverified"] as const;
+export type ContactSubmitStatus = (typeof SUBMIT_STATUSES)[number];
 
 export function parseContactSubmitStatus(
 	raw: string | null,
 ): ContactSubmitStatus | null {
-	if (raw === "sent" || raw === "error" || raw === "invalid") return raw;
-	return null;
+	return SUBMIT_STATUSES.find((status) => status === raw) ?? null;
 }
 
 /** Default Modulo contatti path before `localePath` (EN unprefixed). */

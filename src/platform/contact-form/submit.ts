@@ -1,5 +1,5 @@
 /**
- * Enquiry submit Module — parse → honeypot → rate-limit → inbox → transport.
+ * Enquiry submit Module — parse → honeypot → rate-limit → Turnstile → inbox → transport.
  * HTTP adapters map the returned status to a redirect; they do not own this pipeline.
  */
 
@@ -25,6 +25,12 @@ import {
 	createContactMailTransport,
 	type ContactMailTransport,
 } from "./transport.ts";
+import {
+	readTurnstileToken,
+	turnstileConfig,
+	verifyTurnstileToken,
+	type VerifyTurnstile,
+} from "./turnstile.ts";
 
 export type SubmitContactEnquiryInput = {
 	form: FormData;
@@ -37,8 +43,9 @@ export type SubmitContactEnquiryDeps = {
 		clientKey: string,
 		store?: ContactRateLimitStore | null,
 	) => Promise<boolean>;
-	/** Rate-limit store and mail binding both come from here. */
+	/** Rate-limit store, Turnstile keys, and mail binding all come from here. */
 	workerEnv?: ContactWorkerEnv | null;
+	verifyTurnstile?: VerifyTurnstile;
 	loadInbox?: (locale: Locale) => Promise<ContactInboxResult>;
 	loadExperience?: (
 		slug: string,
@@ -51,7 +58,8 @@ export type SubmitContactEnquiryDeps = {
 /**
  * Run the full enquiry pipeline. Status semantics match the contact redirect
  * contract: honeypot → `sent`; bad parse → `invalid`;
- * rate-limit / inbox / send failure → `error`.
+ * Turnstile missing or refused → `unverified`;
+ * rate-limit / inbox / configuration / send failure → `error`.
  */
 export async function submitContactEnquiry(
 	input: SubmitContactEnquiryInput,
@@ -74,6 +82,16 @@ export async function submitContactEnquiry(
 		!(await allowSubmission(rateLimitKey(request), workerEnv?.SESSION ?? null))
 	) {
 		return "error";
+	}
+
+	const turnstile = turnstileConfig(workerEnv);
+	if (turnstile) {
+		if (!turnstile.secret) return "error";
+		const token = readTurnstileToken(form);
+		const verifyTurnstile = deps.verifyTurnstile ?? verifyTurnstileToken;
+		if (!token || !(await verifyTurnstile({ secret: turnstile.secret, token }))) {
+			return "unverified";
+		}
 	}
 
 	const loadInbox = deps.loadInbox ?? loadContactInbox;

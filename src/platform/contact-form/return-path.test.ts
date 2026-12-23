@@ -11,6 +11,7 @@ describe("parseContactSubmitStatus", () => {
 		assert.equal(parseContactSubmitStatus("sent"), "sent");
 		assert.equal(parseContactSubmitStatus("error"), "error");
 		assert.equal(parseContactSubmitStatus("invalid"), "invalid");
+		assert.equal(parseContactSubmitStatus("unverified"), "unverified");
 		assert.equal(parseContactSubmitStatus("oops"), null);
 		assert.equal(parseContactSubmitStatus(null), null);
 	});

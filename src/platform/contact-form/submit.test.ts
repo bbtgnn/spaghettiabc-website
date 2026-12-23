@@ -4,6 +4,7 @@ import { CONTACT_EXPERIENCE_SLUG_FIELD, CONTACT_HONEYPOT_FIELD } from "./parse.t
 import { resetContactRateLimitForTests } from "./rate-limit.ts";
 import { submitContactEnquiry } from "./submit.ts";
 import type { ContactMailPayload, ContactMailTransport } from "./transport.ts";
+import { TURNSTILE_RESPONSE_FIELD } from "./turnstile.ts";
 
 function validForm(overrides?: Record<string, string>): FormData {
 	const form = new FormData();
@@ -125,6 +126,41 @@ describe("submitContactEnquiry", () => {
 			},
 		);
 		assert.equal(status, "error");
+	});
+
+	it("delivers only with a verified Turnstile token once configured", async () => {
+		const keys = { TURNSTILE_SITE_KEY: "site", TURNSTILE_SECRET_KEY: "secret" };
+		const cases = [
+			{ env: keys, token: "good", status: "sent", delivered: 1 },
+			{ env: keys, token: "bad", status: "unverified", delivered: 0 },
+			{ env: keys, token: null, status: "unverified", delivered: 0 },
+			{
+				env: { TURNSTILE_SITE_KEY: "site" },
+				token: "good",
+				status: "error",
+				delivered: 0,
+			},
+		] as const;
+		for (const { env, token, status: expected, delivered } of cases) {
+			resetContactRateLimitForTests();
+			const { transport, payloads } = recordingTransport();
+			const status = await submitContactEnquiry(
+				{
+					form: validForm(token ? { [TURNSTILE_RESPONSE_FIELD]: token } : {}),
+					request: requestWithIp(),
+					locale: "en",
+				},
+				{
+					workerEnv: env,
+					verifyTurnstile: async (options) =>
+						options.secret === "secret" && options.token === "good",
+					loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+					createTransport: () => transport,
+				},
+			);
+			assert.equal(status, expected);
+			assert.equal(payloads.length, delivered);
+		}
 	});
 
 	it("returns error when inbox is unavailable", async () => {

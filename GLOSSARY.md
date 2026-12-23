@@ -73,11 +73,11 @@ Prenotazione su Calendly dalla colonna Prenotazione della Scheda Esperienza, sol
 _Avoid_: acquisto, Add to cart, carrello, checkout, booking (come nome di dominio); Richiesta (colonna diversa)
 
 **Richiesta**:
-Messaggio di interesse inviato dal visitatore dalla colonna Richiesta della Scheda Esperienza (solo `kind` other): riusa il modulo contatto ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)); niente Calendly né Consent Gate per quella colonna; deve funzionare senza JavaScript. Il topic non compare: l’oggetto è il nome dell’Esperienza. In inglese: Enquiry.
+Messaggio di interesse inviato dal visitatore dalla colonna Richiesta della Scheda Esperienza (solo `kind` other): riusa il modulo contatto ([#87](https://github.com/bbtgnn/spaghettiabc-website/issues/87)), incluso Turnstile dietro Consent Gate (`turnstile`); niente Calendly; senza JavaScript resta il mailto. Il topic non compare: l’oggetto è il nome dell’Esperienza. In inglese: Enquiry.
 _Avoid_: prenotazione, booking; form esperienza separato dal contatto
 
 **Consent Gate**:
-Shared first-party gate in front of every third-party embed (`src/platform/consent-gate/`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione today) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda Esperienza (`kind` tour) mounts the cookie-aware Calendly host as a server island (`src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro`) so route caching can share the scheda shell.
+Shared first-party gate in front of every third-party embed (`src/platform/consent-gate/`, `/api/consent`): placeholder that names the provider, POST grant without JS, one technical cookie (purpose tokens, ≤6 months), and withdraw for footer Cookie settings. Providers (Calendly Prenotazione; Turnstile on Modulo contatti) keep only their boot/DOM adapter + copy; they do not own cookie or return-path. Scheda Esperienza (`kind` tour) mounts the cookie-aware Calendly host as a server island (`src/surfaces/tour/scheda/prenotazione/prenotazione-embed.astro`) so route caching can share the scheda shell.
 _Avoid_: CMP; site-wide cookie banner; per-vendor consent modules that reimplement grant/cookie/return-path; inventing a second DOM boot adapter before a second embed exists; baking grant state into a shared cached Scheda HTML
 
 **Fase embed Prenotazione**:
@@ -149,7 +149,7 @@ Blocco della homepage con titolo, sottotitolo e casella email per l’iscrizione
 _Avoid_: pagina newsletter; Modulo contatti (percorso enquiry distinto)
 
 **Modulo contatti**:
-Percorso pubblico di enquiry (press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact`, form HTML `method="post"` a `/api/contact`; delivery solo email via Cloudflare Email Sending (niente store D1 in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`press` | `formazione` | `partnership` | `other`); destinazione = `contact_email` in Impostazioni sito. Anti-spam: honeypot + rate limit (SESSION KV su Workers); funziona senza JavaScript. Niente auto-reply in v1.
+Percorso pubblico di enquiry (press, partnership, formazione, generico) separato da Newsletter e da Prenotazione. Pagina `/contact`, form HTML `method="post"` a `/api/contact`; delivery solo email via Cloudflare Email Sending (niente store D1 in v1; [`ADR-0013`](docs/adr/0013-contact-form-email.md)). Campi: nome, email, messaggio, topic opzionale (`press` | `formazione` | `partnership` | `other`); destinazione = `contact_email` in Impostazioni sito. Anti-spam: honeypot + rate limit (SESSION KV su Workers) + Turnstile dietro Consent Gate (`turnstile`); mailto come fallback senza JS. Niente auto-reply in v1.
 _Avoid_: form contatti (come sinonimo vago); contact form widget di terze parti; confondere con Sezione Newsletter o Calendly; installare il plugin EmDash cf-form come drop-in; archivio submission in admin
 
 ## Schema migration loop
