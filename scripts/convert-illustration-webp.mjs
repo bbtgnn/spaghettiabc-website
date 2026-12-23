@@ -5,9 +5,6 @@
  * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
  * Outputs (imported by hero / SectionOrnament / libro / tour CTA / newsletter cards): src/assets/illustrations/*.webp
  *
- * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
- * run this conversion. Re-run after Chiara drops new masters.
- *
  * Widths (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
  *   hero-mobile  — ≤424px + gutter/bleed ≈ ~500px CSS → 1000
@@ -17,10 +14,10 @@
  * Usage: npm run assets:illustrations-webp
  * Env:   HERO_WEBP_QUALITY (default 82), HERO_WEBP_EFFORT (default 6)
  */
-import { mkdir, readFile, stat } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
+import { svgToWebp } from "./lib/svg-to-webp.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(root, "src/assets/illustrations/source");
@@ -65,12 +62,6 @@ const densityNames = [
 	"ragazza-pomodori",
 ];
 
-function fmtBytes(n) {
-	if (n < 1024) return `${n} B`;
-	if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
-	return `${(n / 1024 ** 2).toFixed(2)} MB`;
-}
-
 /** Design width from SVG `viewBox` or `width` (Chiara’s export units). */
 function svgDesignWidth(svgText) {
 	const viewBox = svgText.match(/viewBox=["']\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)/);
@@ -79,8 +70,6 @@ function svgDesignWidth(svgText) {
 	if (width) return Number(width[1]);
 	throw new Error("SVG has no viewBox or width");
 }
-
-await mkdir(outDir, { recursive: true });
 
 /** @type {{ name: string; width: number }[]} */
 const jobs = [...heroJobs, ...followCardJobs];
@@ -94,20 +83,11 @@ for (const name of densityNames) {
 }
 
 for (const { name, width } of jobs) {
-	const input = path.join(sourceDir, `${name}.svg`);
-	const output = path.join(outDir, `${name}.webp`);
-	const before = (await stat(input)).size;
-
-	// unlimited: Frame 5/6 masters embed large base64 payloads past libxml's default limit.
-	await sharp(input, { unlimited: true })
-		.resize({ width, withoutEnlargement: false })
-		.webp({ quality, alphaQuality: 90, effort })
-		.toFile(output);
-
-	const after = (await stat(output)).size;
-	const meta = await sharp(output).metadata();
-	console.log(
-		`${name}: ${fmtBytes(before)} SVG → ${fmtBytes(after)} WebP ` +
-			`(${meta.width}×${meta.height}, q=${quality})`,
-	);
+	await svgToWebp({
+		input: path.join(sourceDir, `${name}.svg`),
+		output: path.join(outDir, `${name}.webp`),
+		size: { width },
+		quality,
+		effort,
+	});
 }
