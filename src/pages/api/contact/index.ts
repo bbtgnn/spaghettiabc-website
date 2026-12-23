@@ -10,7 +10,7 @@ import {
  * Modulo contatti delivery — multipart POST, 303 back to the contact page.
  * Pipeline lives in {@link submitContactEnquiry}; this route only maps status → redirect.
  */
-export const POST: APIRoute = async ({ request, redirect, locals }) => {
+export const POST: APIRoute = async ({ request, redirect }) => {
 	const form = await request.formData();
 	const locale: Locale = resolveLocale(form.get("locale")?.toString());
 	const returnRaw = form.get("return")?.toString();
@@ -19,7 +19,6 @@ export const POST: APIRoute = async ({ request, redirect, locals }) => {
 		form,
 		request,
 		locale,
-		locals,
 	});
 	return redirect(contactRedirectUrl(returnRaw, locale, status), 303);
 };

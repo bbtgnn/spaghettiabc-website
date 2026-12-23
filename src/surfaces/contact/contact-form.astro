@@ -48,7 +48,7 @@ const {
 const isExperienceEnquiry = Boolean(experienceSlug || experienceTitle);
 
 const status = parseContactSubmitStatus(Astro.url.searchParams.get("status"));
-const turnstileSiteKey = contactTurnstileSiteKey(Astro.locals);
+const turnstileSiteKey = await contactTurnstileSiteKey();
 
 const privacyHref = localePath(locale, legalPagePath("privacy-policy"));
 const impostazioni = await loadImpostazioniSito(resolveLocale(locale));

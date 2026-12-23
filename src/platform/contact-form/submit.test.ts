@@ -55,7 +55,7 @@ describe("submitContactEnquiry", () => {
 				locale: "en",
 			},
 			{
-				turnstileSecret: null,
+				workerEnv: null,
 				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
 				createTransport: () => transport,
 			},
@@ -120,7 +120,7 @@ describe("submitContactEnquiry", () => {
 			},
 			{
 				allowSubmission: async () => false,
-				turnstileSecret: null,
+				workerEnv: null,
 				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
 				createTransport: () => recordingTransport().transport,
 			},
@@ -137,7 +137,7 @@ describe("submitContactEnquiry", () => {
 				locale: "en",
 			},
 			{
-				turnstileSecret: "test-secret",
+				workerEnv: { TURNSTILE_SECRET_KEY: "test-secret" },
 				verifyTurnstile: async () => false,
 				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
 				createTransport: () => recordingTransport().transport,
@@ -155,7 +155,7 @@ describe("submitContactEnquiry", () => {
 				locale: "en",
 			},
 			{
-				turnstileSecret: null,
+				workerEnv: null,
 				loadInbox: async () => ({ ok: false, reason: "placeholder" }),
 				createTransport: () => recordingTransport().transport,
 			},
@@ -172,12 +172,68 @@ describe("submitContactEnquiry", () => {
 				locale: "en",
 			},
 			{
-				turnstileSecret: null,
+				workerEnv: null,
 				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
 				createTransport: () =>
 					recordingTransport({ ok: false, reason: "send_failed" }).transport,
 			},
 		);
 		assert.equal(status, "error");
+	});
+
+	it("fails closed on a Worker without a sending identity", async () => {
+		const originalInfo = console.info;
+		const logged: unknown[][] = [];
+		console.info = (...args: unknown[]) => {
+			logged.push(args);
+		};
+		try {
+			const status = await submitContactEnquiry(
+				{ form: validForm(), request: requestWithIp(), locale: "en" },
+				{
+					workerEnv: {
+						SESSION: { get: async () => null, put: async () => {} },
+						EMAIL: { send: async () => ({ messageId: "unused" }) },
+					},
+					loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+				},
+			);
+			assert.equal(status, "error");
+			assert.equal(logged.length, 0);
+		} finally {
+			console.info = originalInfo;
+		}
+	});
+
+	it("sends through the Worker binding and rate-limits in SESSION", async () => {
+		const sent: { to: string; from: string; replyTo?: string }[] = [];
+		const keys: string[] = [];
+		const status = await submitContactEnquiry(
+			{ form: validForm(), request: requestWithIp(), locale: "en" },
+			{
+				workerEnv: {
+					CONTACT_SENDING_IDENTITY: "site@example.org",
+					SESSION: {
+						get: async () => null,
+						put: async (key) => {
+							keys.push(key);
+						},
+					},
+					EMAIL: {
+						send: async (message) => {
+							sent.push(message);
+							return { messageId: "1" };
+						},
+					},
+				},
+				loadInbox: async () => ({ ok: true, to: "inbox@example.org" }),
+			},
+		);
+		assert.equal(status, "sent");
+		assert.deepEqual(keys, ["contact-rl:cf:203.0.113.10"]);
+		assert.equal(sent.length, 1);
+		assert.equal(sent[0]?.to, "inbox@example.org");
+		assert.equal(sent[0]?.from, "site@example.org");
+		assert.equal(sent[0]?.replyTo, "ada@example.org");
 	});
 });

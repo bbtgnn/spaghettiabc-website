@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * Smoke-check the Cloudflare build under workerd: staging-mode `astro build` then
- * `astro preview`, fetch `/`, stop. Any HTTP response means the Worker booted;
- * seeded D1 is not required (and not set up here — see ADR 0009).
+ * `astro preview`, fetch `/`, stop. Any HTTP response for `/` means the Worker
+ * booted; seeded D1 is not required (and not set up here — see ADR 0009).
+ * The Modulo contatti POST is checked too: it is the only site code that reads
+ * Worker bindings directly, which Node dev and unit tests cannot exercise.
  */
 import { spawn } from "node:child_process";
 import net from "node:net";
@@ -57,6 +59,31 @@ async function waitForHttp(url, deadline) {
 	throw lastErr ?? new Error(`timed out waiting for ${url}`);
 }
 
+async function checkContactForm(base) {
+	const page = await fetch(`${base}/contact`, { redirect: "manual" });
+	if (page.status >= 500) throw new Error(`GET /contact responded HTTP ${page.status}`);
+
+	const res = await fetch(`${base}/api/contact`, {
+		method: "POST",
+		redirect: "manual",
+		headers: { Origin: base },
+		body: new URLSearchParams({
+			name: "check:workerd",
+			email: "check@example.com",
+			message: "Smoke check",
+			return: "/contact",
+		}),
+	});
+	const location = res.headers.get("location") ?? "";
+	// No sending identity is configured here, so "sent" would mean mail was dropped silently.
+	if (res.status !== 303 || !/^\/contact\?status=(error|invalid)$/.test(location)) {
+		throw new Error(
+			`POST /api/contact responded HTTP ${res.status} location=${location || "none"}; expected 303 to /contact?status=error`,
+		);
+	}
+	console.log(`contact form: GET ${page.status}, POST 303 ${location}`);
+}
+
 if (!(await isPortFree(port))) {
 	console.error(`Port ${port} is in use. Set PREVIEW_PORT to a free port and retry.`);
 	process.exit(1);
@@ -97,6 +124,7 @@ process.on("SIGINT", () => {
 try {
 	const res = await waitForHttp(`http://${host}:${port}/`, Date.now() + readyMs);
 	console.log(`workerd preview responded HTTP ${res.status} for /`);
+	await checkContactForm(`http://${host}:${port}`);
 	console.log("check:workerd ok");
 } catch (err) {
 	console.error("check:workerd failed:", err.message);

@@ -1,4 +1,4 @@
-import { contactWorkerEnv, type ContactWorkerEnv } from "./env.ts";
+import type { ContactWorkerEnv } from "./env.ts";
 import {
 	CONTACT_TOPIC_LABELS,
 	type ContactFormFields,
@@ -19,8 +19,6 @@ export type ContactMailSendResult =
 export interface ContactMailTransport {
 	send(payload: ContactMailPayload): Promise<ContactMailSendResult>;
 }
-
-export type ContactMailWorkerEnv = ContactWorkerEnv;
 
 function topicLabel(topic: ContactTopic | null): string {
 	if (!topic) return "General";
@@ -102,8 +100,9 @@ class WorkersContactMailTransport implements ContactMailTransport {
 	}
 }
 
-export function createContactMailTransport(locals: unknown): ContactMailTransport {
-	const env = contactWorkerEnv(locals);
+export function createContactMailTransport(
+	env: ContactWorkerEnv | null,
+): ContactMailTransport {
 	if (env) {
 		return new WorkersContactMailTransport(env);
 	}

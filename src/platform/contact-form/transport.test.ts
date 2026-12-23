@@ -27,7 +27,7 @@ describe("buildContactMailPayload", () => {
 });
 
 describe("createContactMailTransport", () => {
-	it("uses local sink without Worker runtime", async () => {
+	it("uses local sink without a Worker env", async () => {
 		resetLocalContactMailSinkForTests();
 		const lines: unknown[][] = [];
 		const original = console.info;
@@ -35,7 +35,7 @@ describe("createContactMailTransport", () => {
 			lines.push(args);
 		};
 		try {
-			const transport = createContactMailTransport(undefined);
+			const transport = createContactMailTransport(null);
 			const result = await transport.send({
 				to: "inbox@example.org",
 				replyTo: "visitor@example.org",
@@ -54,9 +54,7 @@ describe("createContactMailTransport", () => {
 	});
 
 	it("returns not_configured when Worker env lacks send_email binding", async () => {
-		const transport = createContactMailTransport({
-			runtime: { env: { DB: {} } },
-		});
+		const transport = createContactMailTransport({});
 		const result = await transport.send({
 			to: "inbox@example.org",
 			replyTo: "visitor@example.org",
