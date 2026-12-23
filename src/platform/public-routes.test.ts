@@ -5,7 +5,6 @@ import {
 	blogEntryPath,
 	bookEntryPath,
 	contactPath,
-	CONTACT_PAGE_SLUG,
 	contentPublicPath,
 	entrySlug,
 	legalPagePath,
@@ -15,6 +14,7 @@ import {
 	trainingPath,
 	TRAINING_PAGE_SLUG,
 	PREFIXED_PAGE_LOCALES,
+	RESERVED_ROOT_SEGMENTS,
 } from "./public-routes.ts";
 
 describe("entrySlug", () => {
@@ -36,8 +36,8 @@ describe("call-site path helpers", () => {
 		assert.equal(blogEntryPath("/it/olive-oil-morning"), "blog/olive-oil-morning");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));
-		assert.equal(contactPath(), CONTACT_PAGE_SLUG);
-		assert.equal(contactPath(), contentPublicPath("pages", "contact"));
+		assert.equal(contactPath(), "contact");
+		assert.ok(RESERVED_ROOT_SEGMENTS.has(contactPath()));
 		assert.deepEqual(
 			[...LEGAL_PAGE_SLUGS],
 			["privacy-policy", "cookies-policy", "terms-of-service"],

@@ -16,20 +16,22 @@ type PublicCollectionRoute = {
 	path: (slug: string) => string;
 };
 
-const FIXED_LOCALE_PAGES = ["index.astro", "404.astro"] as const;
+const FIXED_LOCALE_PAGES = [
+	"index.astro",
+	"404.astro",
+	"contact.astro",
+] as const;
 const FIXED_RESERVED_SEGMENTS = [
 	"it",
 	"_emdash",
 	"_astro",
 	"_server-islands",
 	"api",
+	"contact",
 ] as const;
 
 /** Formazione landing lives as a `pages` entry at this slug (ADR-0003 / 0010). */
 export const TRAINING_PAGE_SLUG = "training";
-
-/** Modulo contatti lives as a `pages` entry at this slug (ADR-0013 / #87). */
-export const CONTACT_PAGE_SLUG = "contact";
 
 /**
  * Legal policy pages live as `pages` entries at these slugs (ADR-0012 / D4–D5).
@@ -132,9 +134,9 @@ export function trainingPath(): string {
 	return contentPublicPath("pages", TRAINING_PAGE_SLUG);
 }
 
-/** Modulo contatti path (`pages` entry at {@link CONTACT_PAGE_SLUG}). */
+/** Modulo contatti path (fixed page; its copy lives in Impostazioni sito, ADR-0013). */
 export function contactPath(): string {
-	return contentPublicPath("pages", CONTACT_PAGE_SLUG);
+	return "contact";
 }
 
 /** Legal policy path (`pages` entry at a {@link LEGAL_PAGE_SLUGS} slug). */

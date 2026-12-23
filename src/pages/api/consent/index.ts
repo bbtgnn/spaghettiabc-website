@@ -15,7 +15,7 @@ import {
  */
 export const POST: APIRoute = async ({ request, cookies, redirect, url }) => {
 	const form = await request.formData();
-	const returnTo = safeConsentReturnPath(form.get("return")?.toString(), "/");
+	const returnTo = safeConsentReturnPath(form.get("return")?.toString());
 	const intent = form.get("intent")?.toString() ?? "grant";
 	const secure = url.protocol === "https:";
 

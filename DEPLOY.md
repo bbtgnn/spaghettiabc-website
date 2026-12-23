@@ -116,6 +116,27 @@ npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging --type secret
 # paste the same value as in .env (do not put the secret on the command line)
 ```
 
+### Contact form + EmDash system email + Turnstile (ADR-0013)
+
+`cloudflare.config.ts` declares `sendEmail` binding `EMAIL` (Modulo contatti + EmDash `cloudflareEmail` for magic links / invites).
+
+1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
+2. Set the verified sending identity as the **build-time** env var `CONTACT_SENDING_IDENTITY` (public address, not a secret), so `cloudflareEmail({ from })` is registered in the Worker bundle — in CI, a GitHub Actions variable. Without it the build has no email provider: Settings → Email stays unconfigured and every enquiry fails.
+3. Create a Turnstile widget (Managed) in the Cloudflare dashboard, listing every hostname the site is served on (submissions from any other are refused).
+
+Then, on each environment, after the first deploy and the admin setup (Part A step 8, below):
+
+4. **Plugins → contact-form → Settings:** enter Flavia’s enquiry inbox, the Turnstile secret key, and the site key. Without the inbox every enquiry fails. The secret is stored encrypted, so it needs `EMDASH_ENCRYPTION_KEY` on the Worker (above). The site key switches Turnstile on: until it is set the form works without it, and with it but no secret every submission fails on purpose.
+5. **Settings → Cache → Refresh all pages**, now and after every change to these settings: saving plugin settings does not purge cached pages, which stay fresh for 5 minutes and are then served stale while revalidating for up to a day.
+6. Check **Impostazioni sito → Email / PEC** (`legal_email`), the public address in the footer.
+7. **Settings → Email** should show Cloudflare Email Sending; use **Send test email**.
+
+If `CONTACT_SENDING_IDENTITY`, `TURNSTILE_SITE_KEY`, or `TURNSTILE_SECRET_KEY` were ever set as Worker secrets, they are unused and can be deleted by hand.
+
+**Enquiry not delivered?** Look for `[plugin:contact-form] enquiry not delivered: <cause>` in the Worker's logs, e.g. `send failed E_SENDER_DOMAIN_NOT_AVAILABLE`, `no email provider`, `inbox missing`, or `turnstile hostname-mismatch`. For a failed send, EmDash's `[email:deliver]` line has the provider's full error. `provider timeout, delivery unconfirmed` means the mail may still have arrived. `cloudflare.config.ts` does not enable Workers Logs, so past lines are not kept: open the Worker → **Logs** → **Live** and submit again. Rate-limited, invalid, and ordinary refused-token submissions are not logged.
+
+Local Node: EmDash’s console provider prints CMS mail and enquiries (no Cloudflare send). Every `npm run dev` stores a test inbox, so submissions work, and Cloudflare's always-pass Turnstile [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), so the consent step shows; the keys need `EMDASH_ENCRYPTION_KEY`, and submitting with them needs internet access. Workers must not log enquiry PII.
+
 ### 8. Finish EmDash setup (you first)
 
 1. Open `https://spaghettiabc-staging.<subdomain>.workers.dev/_emdash/admin`
@@ -174,6 +195,7 @@ Or: Repo → Settings → Secrets and variables → Actions → **New repository
 | `D1_DATABASE_ID` | `npx cf d1 list` → UUID for `spaghettiabc-staging` |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
 | `STAGING_URL` | Public origin of the staging Worker, no trailing slash (schema loop, see below) |
+| `CONTACT_SENDING_IDENTITY` | Verified Cloudflare Email Sending identity (public) — registers `cloudflareEmail` at build |
 
 ```bash
 gh variable set CLOUDFLARE_ACCOUNT_ID --body '<account-id>' --repo <owner>/<repo>
@@ -340,6 +362,6 @@ Treat `.emdash` packages like DB backups (they include emails). Users/passkeys a
 - [ ] `cf workers secrets update EMDASH_ENCRYPTION_KEY --mode staging`  
 - [ ] Admin setup completed (empty site for client UAT)  
 - [ ] GitHub secret `CLOUDFLARE_API_TOKEN` (includes **D1 Edit**)  
-- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`  
+- [ ] GitHub vars `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `EMDASH_TARGET_FINGERPRINT`, `STAGING_URL`, `CONTACT_SENDING_IDENTITY` (verified sending identity; enables `cloudflareEmail` at build)  
 - [ ] GitHub secret `EMDASH_TOKEN` (EmDash admin API token, schema loop)  
 - [ ] Manual **Deploy** workflow green  

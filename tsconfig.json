@@ -5,6 +5,7 @@
 	},
 	"include": [
 		"src",
+		"plugins/contact-form/src",
 		".astro/types.d.ts",
 		"emdash-env.d.ts",
 		"cloudflare.config.ts",

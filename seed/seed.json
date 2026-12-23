@@ -927,10 +927,34 @@
 					"translatable": false
 				},
 				{
-					"slug": "contact_email",
+					"slug": "legal_email",
 					"label": "Email / PEC",
 					"type": "string",
 					"translatable": false
+				},
+				{
+					"slug": "form_heading_contact",
+					"label": "Modulo contatti",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "contact_title",
+					"label": "Titolo",
+					"type": "string"
+				},
+				{
+					"slug": "contact_subtitle",
+					"label": "Sottotitolo",
+					"type": "string"
+				},
+				{
+					"slug": "contact_privacy_notice",
+					"label": "Informativa privacy",
+					"type": "portableText"
 				},
 				{
 					"slug": "form_heading_tour_cta",
@@ -1024,8 +1048,8 @@
 					"children": [
 						{
 							"type": "custom",
-							"label": "Email",
-							"url": "mailto:hello@example.com"
+							"label": "Contact",
+							"url": "/contact"
 						},
 						{
 							"type": "custom",
@@ -2470,7 +2494,7 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Write from the contact channel you prefer, or open a short call. Replace this paragraph with the real email or Calendly link when ready.",
+											"text": "Use the contact form at /contact to tell us about your group, where you meet, and what you want people to take home. We will reply with a sketched agenda.",
 											"_key": "training-en-close-s3"
 										}
 									],
@@ -2813,7 +2837,7 @@
 									"children": [
 										{
 											"_type": "span",
-											"text": "Press, partnerships, and private tables all start with a short note. This closing block is seed CTA copy — swap in the real contact path when the site goes live for Flavia’s voice.",
+											"text": "Press, partnerships, and private tables all start with a short note. Use the contact form at /contact — Flavia can refine this copy in the admin when ready.",
 											"_key": "about-en-close-s1"
 										}
 									],
@@ -5980,7 +6004,23 @@
 					"business_name": "Flavia Giordano",
 					"business_address": "Bari (BA), Italy",
 					"vat_number": "IT00000000000",
-					"contact_email": "hello@example.com",
+					"legal_email": "hello@example.com",
+					"contact_title": "Contact",
+					"contact_subtitle": "Press, partnerships, training enquiries, or anything else — send a note and we will get back to you.",
+					"contact_privacy_notice": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
+									"_key": "contact-en-privacy-s0"
+								}
+							],
+							"_key": "contact-en-privacy-b0"
+						}
+					],
 					"faq": [
 						{
 							"question": "What happens if it rains?",

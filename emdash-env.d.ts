@@ -416,7 +416,11 @@ export interface SiteGlobal {
   business_name?: string;
   business_address?: string;
   vat_number?: string;
-  contact_email?: string;
+  legal_email?: string;
+  form_heading_contact?: boolean;
+  contact_title?: string;
+  contact_subtitle?: string;
+  contact_privacy_notice?: PortableTextBlock[];
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
   tour_cta_button_label?: string;

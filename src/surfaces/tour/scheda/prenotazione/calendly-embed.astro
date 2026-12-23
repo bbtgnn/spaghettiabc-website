@@ -2,11 +2,7 @@
 import ConsentGate from "../../../../platform/consent-gate/consent-gate.astro";
 import { resolveLocale, t } from "../../../../platform/i18n/utils";
 import { CALENDLY_CONSENT_PURPOSE } from "./calendly-embed/consent";
-import {
-	CONSENT_COOKIE,
-	hasConsentGrant,
-	safeConsentReturnPath,
-} from "../../../../platform/consent-gate/index.ts";
+import { readConsentGrant } from "../../../../platform/consent-gate/index.ts";
 import { BASE_HEIGHT_PX } from "./calendly-embed/phase";
 import {
 	buildCalendlyEmbedUrl,
@@ -34,8 +30,8 @@ const {
 	url,
 	id,
 	locale: localeProp,
-	returnPath: returnPathProp,
-	consented: consentedProp,
+	returnPath,
+	consented = readConsentGrant(Astro, CALENDLY_CONSENT_PURPOSE),
 } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 const buttonText = t(locale, "calendlyButtonText");
@@ -45,17 +41,6 @@ const consentTitle = t(locale, "calendlyConsentTitle");
 const consentBody = t(locale, "calendlyConsentBody");
 const consentLoad = t(locale, "calendlyConsentLoad");
 const consentFallback = t(locale, "calendlyConsentFallback");
-
-const consented =
-	consentedProp ??
-	hasConsentGrant(
-		Astro.cookies.get(CONSENT_COOKIE)?.value,
-		CALENDLY_CONSENT_PURPOSE,
-	);
-const returnPath = safeConsentReturnPath(returnPathProp, "/");
-
-/** Cookie-personalized HTML — never share this island response in a public CDN cache. */
-Astro.response.headers.set("Cache-Control", "private, no-store");
 
 /**
  * SSR fallback colors only — client boot overwrites from live `--accent` / `--ink`.

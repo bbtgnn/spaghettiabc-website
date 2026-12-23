@@ -21,6 +21,11 @@ interface Props {
 	class?: string;
 	style?: string;
 	id?: string;
+	/**
+	 * Set when the gate sits inside another form, since forms cannot nest: the
+	 * controls then submit the empty form with this id, rendered by the caller.
+	 */
+	formId?: string;
 }
 
 const {
@@ -35,7 +40,12 @@ const {
 	class: className,
 	style,
 	id,
+	formId,
 } = Astro.props;
+const FormTag = formId ? "div" : "form";
+const formAttributes = formId
+	? {}
+	: { method: "post", action: CONSENT_ENDPOINT };
 ---
 
 {
@@ -50,18 +60,14 @@ const {
 			<div class="consent-gate__panel">
 				<p class="consent-gate__title">{title}</p>
 				<p class="consent-gate__body">{body}</p>
-				<form
-					class="consent-gate__form"
-					method="post"
-					action={CONSENT_ENDPOINT}
-				>
-					<input type="hidden" name="intent" value="grant" />
-					<input type="hidden" name="purpose" value={purpose} />
-					<input type="hidden" name="return" value={returnPath} />
-					<button class="btn btn-primary" type="submit">
+				<FormTag class="consent-gate__form" {...formAttributes}>
+					<input type="hidden" name="intent" value="grant" form={formId} />
+					<input type="hidden" name="purpose" value={purpose} form={formId} />
+					<input type="hidden" name="return" value={returnPath} form={formId} />
+					<button class="btn btn-primary" type="submit" form={formId}>
 						<span class="btn__label">{loadLabel}</span>
 					</button>
-				</form>
+				</FormTag>
 				<p class="consent-gate__fallback">
 					<a href={fallbackHref} rel="noopener noreferrer" target="_blank">
 						{fallbackLabel}
