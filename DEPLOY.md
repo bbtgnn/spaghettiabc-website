@@ -4,8 +4,8 @@ EmDash on Astro: Worker + D1 (`DB`) + R2 (`MEDIA`) + SESSION KV, with `staging` 
 
 | | Staging | Production |
 |--|---------|------------|
-| Worker / D1 / R2 / KV names | `cloudflare/names.ts` | same module |
-| Committed IDs | `cloudflare/ids.ts` | same file (absent until bootstrap) |
+| Worker / D1 / R2 / KV names | `cloudflare.names.ts` | same module |
+| Committed IDs | `cloudflare.ids.ts` | same file (absent until bootstrap) |
 | URL | `https://spaghettiabc-staging.<subdomain>.workers.dev` | `workers.dev` first; custom domain later |
 | Deploy | push to `main` / `deploy:staging` | manual (`deploy:production`) until go-live |
 
@@ -29,7 +29,7 @@ Bindings stay `DB`, `MEDIA`, `SESSION`, `IMAGES`, `EMDASH_ROOMS` in both modes.
 | Bootstrap (operator, once per env) | `npm run cf:ensure -- <staging\|production>` | Yes — missing D1/R2/KV with `eu`; writes IDs; tags |
 | Verify (deploy + CI) | `npm run cf:ensure -- <env> --check` | **No** — fails if missing, ID mismatch, or non-EU |
 
-`cf deploy` does **not** auto-provision storage. Create with ensure, commit the IDs it wrote, then deploy. Implementation: `cloudflare/ensure/`, `npm run cf:ensure`.
+`cf deploy` does **not** auto-provision storage. Create with ensure, commit the IDs it wrote, then deploy. Names and IDs: root `cloudflare.names.ts` and `cloudflare.ids.ts`. Implementation: local package `packages/cloudflare` (`@spaghettiabc/cloudflare`), `npm run cf:ensure`.
 
 ---
 
@@ -60,13 +60,13 @@ Each environment gets its **own** key. Generate and store it before ensure; `cf:
 
 ```bash
 npm run cf:ensure -- staging            # or production
-# commit cloudflare/ids.ts when the env block is written
+# commit cloudflare.ids.ts when the env block is written
 npm run cf:ensure -- staging --check    # should exit 0
 ```
 
 Create mode: look up by name → create missing with `eu` → hard-error if present but not EU → write that env’s IDs → apply tags → print what is still manual (GitHub vars, wizard URL). A second create run reports already present and exits 0.
 
-Resource names and tags: `cloudflare/names.ts`. Do not invent IDs by hand.
+Resource names and tags: `cloudflare.names.ts`. Do not invent IDs by hand.
 
 ### 4. First deploy
 
@@ -137,7 +137,7 @@ gh secret set CLOUDFLARE_API_TOKEN --repo <owner>/<repo>
 | Variable | Where it comes from |
 |----------|---------------------|
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard / ensure auth |
-| `D1_DATABASE_ID` | `cloudflare/ids.ts` staging `d1` (same UUID ensure wrote) |
+| `D1_DATABASE_ID` | `cloudflare.ids.ts` staging `d1` (same UUID ensure wrote) |
 | `EMDASH_TARGET_FINGERPRINT` | Short hash from migrate status (see below) — **not** the whole JSON |
 | `STAGING_URL` | Public origin of the staging Worker, no trailing slash |
 

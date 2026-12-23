@@ -2,13 +2,9 @@
  * Orchestrates create / --check for one environment behind an injected API client.
  */
 
-import { resolveIds, type EnvResourceIds } from "../ids.ts";
-import {
-	JURISDICTION,
-	resourceNames,
-	resourceTags,
-	type CfEnv,
-} from "../names.ts";
+import { resolveIds, resourceNames, resourceTags } from "../resources.ts";
+import { JURISDICTION } from "../site.ts";
+import type { CfEnv, EnvResourceIds } from "../types.ts";
 import type { EnsureApiClient } from "./client.ts";
 import {
 	decideCheck,
@@ -32,7 +28,7 @@ export type EnsureDeps = {
 	client: EnsureApiClient;
 	writeIds?: IdsWriter;
 	log?: (line: string) => void;
-	/** Override committed IDs (tests). Defaults to cloudflare/ids.ts. */
+	/** Override committed IDs (tests). Defaults to cloudflare.ids.ts. */
 	committedIds?: EnvResourceIds;
 };
 
@@ -130,7 +126,7 @@ export async function runEnsure(
 
 	if (deps.writeIds) {
 		await deps.writeIds(env, nextIds);
-		messages.push(`wrote ${env} block to cloudflare/ids.ts`);
+		messages.push(`wrote ${env} block to cloudflare.ids.ts`);
 	}
 
 	const workerName = names.worker;

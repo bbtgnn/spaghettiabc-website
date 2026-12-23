@@ -1,11 +1,12 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
-import { requireStorageIds } from "./cloudflare/ids.ts";
 import {
+	BINDINGS,
 	JURISDICTION,
+	requireStorageIds,
 	resourceNames,
 	type CfEnv,
 	type Jurisdiction,
-} from "./cloudflare/names.ts";
+} from "@spaghettiabc/cloudflare";
 
 const compatibilityDate = "2026-11-25";
 
@@ -33,11 +34,11 @@ function siteWorker(options: {
 			previewUrls: true,
 			triggers: [triggers.scheduled({ schedule: "* * * * *" })],
 			env: {
-				DB: bindings.d1({ id: ids.d1, name: names.d1 }),
-				MEDIA: media,
-				SESSION: bindings.kv({ id: ids.kv }),
-				IMAGES: bindings.images(),
-				EMDASH_ROOMS: bindings.durableObject({
+				[BINDINGS.DB]: bindings.d1({ id: ids.d1, name: names.d1 }),
+				[BINDINGS.MEDIA]: media,
+				[BINDINGS.SESSION]: bindings.kv({ id: ids.kv }),
+				[BINDINGS.IMAGES]: bindings.images(),
+				[BINDINGS.EMDASH_ROOMS]: bindings.durableObject({
 					worker: names.worker,
 					exportName: "EmDashRoom",
 				}),

@@ -5,7 +5,7 @@ Staging used to live on a personal Cloudflare account, and production did not ex
 **Decision:**
 
 - Staging **and** production run on the spaghettiabc Cloudflare account.
-- Each environment has its **own** Worker, D1, R2 bucket, and SESSION KV (no shared storage across envs). Resource names and bindings live in `cloudflare/names.ts`; committed non-secret IDs in `cloudflare/ids.ts`.
+- Each environment has its **own** Worker, D1, R2 bucket, and SESSION KV (no shared storage across envs). The site adds root data files: resource names and bindings in `cloudflare.names.ts`; committed non-secret IDs in `cloudflare.ids.ts`. Lookups live in the local package `packages/cloudflare` (`@spaghettiabc/cloudflare`).
 - Production first ships on `workers.dev`. A custom domain is a separate decision later.
 - Production deploys stay **manual** (workflow dispatch / `deploy:production`) until go-live; `main` keeps deploying staging only.
 

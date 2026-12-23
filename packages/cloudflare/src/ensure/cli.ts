@@ -5,9 +5,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { isCfEnv, type CfEnv } from "../names.ts";
+import { isCfEnv } from "../resources.ts";
+import { siteRoot } from "../site-root.ts";
+import { CF_ENVS } from "../site.ts";
+import type { CfEnv } from "../types.ts";
 import { createFetchEnsureClient } from "./client.ts";
-import { resolveAccountId } from "./decide.ts";
 import { runEnsure, type EnsureMode } from "./run.ts";
 import { createFileIdsWriter } from "./write-ids.ts";
 
@@ -23,10 +25,20 @@ export function parseEnsureArgs(argv: string[]): ParsedArgs {
 	const envArg = positional[0];
 	if (!envArg || !isCfEnv(envArg)) {
 		throw new Error(
-			"usage: npm run cf:ensure -- <staging|production> [--check]",
+			`usage: npm run cf:ensure -- <${CF_ENVS.join("|")}> [--check]`,
 		);
 	}
 	return { env: envArg, mode: check ? "check" : "create" };
+}
+
+export function resolveAccountId(envVars: NodeJS.ProcessEnv = process.env): string {
+	const accountId = envVars.CLOUDFLARE_ACCOUNT_ID?.trim();
+	if (!accountId) {
+		throw new Error(
+			"CLOUDFLARE_ACCOUNT_ID is required (resolve account at runtime; never commit it)",
+		);
+	}
+	return accountId;
 }
 
 function resolveApiToken(envVars: NodeJS.ProcessEnv = process.env): string {
@@ -50,8 +62,7 @@ export async function main(
 	const accountId = resolveAccountId(envVars);
 	const apiToken = resolveApiToken(envVars);
 
-	const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-	const idsPath = path.join(root, "cloudflare/ids.ts");
+	const idsPath = path.join(siteRoot(), "cloudflare.ids.ts");
 
 	const client = createFetchEnsureClient({ accountId, apiToken });
 	const writeIds =

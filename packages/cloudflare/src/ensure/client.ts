@@ -4,7 +4,8 @@
  * Unit tests never construct the live adapter.
  */
 
-import { JURISDICTION, type CfEnv } from "../names.ts";
+import { JURISDICTION } from "../site.ts";
+import type { CfEnv } from "../types.ts";
 import type { RemoteResource, ResourceKind } from "./decide.ts";
 
 /**

@@ -1,0 +1,13 @@
+{
+	"name": "@spaghettiabc/cloudflare",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./cli": "./src/ensure/cli.ts"
+	},
+	"scripts": {
+		"test": "node --test --experimental-strip-types src/*.test.ts src/**/*.test.ts"
+	}
+}

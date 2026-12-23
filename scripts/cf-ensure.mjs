@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Thin entry for `npm run cf:ensure`. Implementation lives in cloudflare/ensure/.
+ * Thin entry for `npm run cf:ensure`. Implementation lives in `@spaghettiabc/cloudflare`.
  */
-import { main } from "../cloudflare/ensure/cli.ts";
+import { main } from "@spaghettiabc/cloudflare/cli";
 
 main(process.argv.slice(2))
 	.then((code) => {

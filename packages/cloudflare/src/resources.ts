@@ -1,36 +1,26 @@
 /**
- * Committed non-secret Cloudflare resource identifiers per environment.
- * accountId is resolved at runtime (CLOUDFLARE_ACCOUNT_ID / auth), never here.
- *
- * Staging pins the current old-account IDs until remote phase 4.
- * Production omits d1/kv so config stays fail-closed until bootstrap.
+ * Pure lookups over root Cloudflare name and ID data.
+ * No I/O — config and cf:ensure import these helpers.
  */
 
-import { type CfEnv, resourceNames } from "./names.ts";
+import { APP_TAG, CF_ENVS, NAMES, resources } from "./site.ts";
+import type { CfEnv, EnvResourceIds, ResourceNames } from "./types.ts";
 
-export type EnvResourceIds = {
-	d1?: string;
-	kv?: string;
-	/** R2 identity is the bucket name. */
-	r2?: string;
-};
+export function isCfEnv(value: string): value is CfEnv {
+	return (CF_ENVS as readonly string[]).includes(value);
+}
 
-export type ResourcesByEnv = {
-	staging: EnvResourceIds;
-	production: EnvResourceIds;
-};
+export function resourceNames(env: CfEnv): ResourceNames {
+	return NAMES[env];
+}
 
-export const resources: ResourcesByEnv = {
-	staging: {
-		d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-		kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
-		r2: "spaghettiabc-staging-media",
-	},
-	production: {
-		// d1 and kv intentionally unset until cf:ensure -- production
-		r2: "spaghettiabc-media",
-	},
-};
+/** Resource Tagging key-value pairs for an environment. */
+export function resourceTags(env: CfEnv): Readonly<Record<string, string>> {
+	return {
+		app: APP_TAG,
+		environment: env,
+	};
+}
 
 export type ResolvedIds = {
 	d1: string | undefined;
@@ -39,7 +29,7 @@ export type ResolvedIds = {
 };
 
 export function resolveIds(env: CfEnv): ResolvedIds {
-	const block = resources[env];
+	const block: EnvResourceIds = resources[env];
 	return {
 		d1: block.d1,
 		kv: block.kv,

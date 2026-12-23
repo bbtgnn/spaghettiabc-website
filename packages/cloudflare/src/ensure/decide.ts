@@ -2,7 +2,8 @@
  * Pure ensure/check decisions. No I/O — tests inject fake remote records.
  */
 
-import { JURISDICTION, type CfEnv } from "../names.ts";
+import { JURISDICTION } from "../site.ts";
+import type { CfEnv } from "../types.ts";
 
 export type ResourceKind = "d1" | "kv" | "r2";
 
@@ -72,7 +73,7 @@ export function decideCheck(
 			return {
 				kind: "error",
 				code: "missing_committed_id",
-				message: `${kind} id for ${env} is not in cloudflare/ids.ts; ${hint}`,
+				message: `${kind} id for ${env} is not in cloudflare.ids.ts; ${hint}`,
 			};
 		}
 	}
@@ -136,14 +137,4 @@ export function stillManualMessages(env: CfEnv): string[] {
 		`Store EMDASH_ENCRYPTION_KEY for ${env} in the password manager (Worker secrets cannot be read back).`,
 		`Open /_emdash/admin on the new Worker hostname and complete the wizard (first completer is admin).`,
 	];
-}
-
-export function resolveAccountId(envVars: NodeJS.ProcessEnv = process.env): string {
-	const accountId = envVars.CLOUDFLARE_ACCOUNT_ID?.trim();
-	if (!accountId) {
-		throw new Error(
-			"CLOUDFLARE_ACCOUNT_ID is required (resolve account at runtime; never commit it)",
-		);
-	}
-	return accountId;
 }

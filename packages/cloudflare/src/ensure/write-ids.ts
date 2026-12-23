@@ -1,10 +1,9 @@
 /**
- * Patch cloudflare/ids.ts for one environment without touching the other.
+ * Patch cloudflare.ids.ts for one environment without touching the other.
  * Pure string transform so tests assert without writing the real file.
  */
 
-import type { CfEnv } from "../names.ts";
-import type { EnvResourceIds } from "../ids.ts";
+import type { CfEnv, EnvResourceIds } from "../types.ts";
 
 function quote(value: string): string {
 	return JSON.stringify(value);
@@ -22,6 +21,33 @@ function renderEnvBlock(env: CfEnv, ids: EnvResourceIds): string {
 	return lines.join("\n");
 }
 
+function findEnvObjectStart(source: string, env: CfEnv, from: number): number {
+	const marker = `${env}:`;
+	let searchFrom = from;
+	while (searchFrom < source.length) {
+		const start = source.indexOf(marker, searchFrom);
+		if (start === -1) return -1;
+		let i = start + marker.length;
+		while (i < source.length && /\s/.test(source[i]!)) i++;
+		if (source[i] === "{") return start;
+		searchFrom = start + marker.length;
+	}
+	return -1;
+}
+
+/** Skip the type annotation; `staging:` also appears there as `{ d1?: string; ... }`. */
+function resourcesValueStart(source: string, resourcesAt: number): number {
+	const assignAt = source.indexOf("=", resourcesAt);
+	if (assignAt === -1) {
+		throw new Error(`cloudflare.ids.ts: could not find resources assignment`);
+	}
+	const brace = source.indexOf("{", assignAt);
+	if (brace === -1) {
+		throw new Error(`cloudflare.ids.ts: could not find resources value object`);
+	}
+	return brace;
+}
+
 /**
  * Replace the `staging:` or `production:` object literal inside `resources`.
  * Matches a braced block starting at `${env}: {` with brace depth tracking.
@@ -31,15 +57,23 @@ export function patchIdsFileContent(
 	env: CfEnv,
 	ids: EnvResourceIds,
 ): string {
-	const marker = `${env}:`;
-	const start = source.indexOf(marker);
+	const resourcesAt = source.indexOf("export const resources");
+	if (resourcesAt === -1) {
+		throw new Error(`cloudflare.ids.ts: could not find resources export`);
+	}
+
+	const start = findEnvObjectStart(
+		source,
+		env,
+		resourcesValueStart(source, resourcesAt),
+	);
 	if (start === -1) {
-		throw new Error(`cloudflare/ids.ts: could not find "${env}:" block`);
+		throw new Error(`cloudflare.ids.ts: could not find "${env}:" block`);
 	}
 
 	const braceStart = source.indexOf("{", start);
 	if (braceStart === -1) {
-		throw new Error(`cloudflare/ids.ts: malformed "${env}" block`);
+		throw new Error(`cloudflare.ids.ts: malformed "${env}" block`);
 	}
 
 	let depth = 0;
@@ -56,7 +90,7 @@ export function patchIdsFileContent(
 		}
 	}
 	if (end === -1) {
-		throw new Error(`cloudflare/ids.ts: unclosed "${env}" block`);
+		throw new Error(`cloudflare.ids.ts: unclosed "${env}" block`);
 	}
 
 	// Include a trailing comma after the closing brace when present.

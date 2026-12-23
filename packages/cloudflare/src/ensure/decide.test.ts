@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
+import { siteRoot } from "../site-root.ts";
 import {
 	createFakeEnsureClient,
 	createFetchEnsureClient,
 	TAGGING_RESOURCE_TYPE,
 	taggingApiResourceType,
 } from "./client.ts";
+import { resolveAccountId } from "./cli.ts";
 import {
 	decideCheck,
 	decideCreate,
 	decideEncryptionKey,
-	resolveAccountId,
 	stillManualMessages,
 } from "./decide.ts";
 import { runEnsure } from "./run.ts";
@@ -309,5 +312,54 @@ describe("cf:ensure ids writer", () => {
 		assert.match(next, /new-prod-kv/);
 		assert.match(next, /old-staging-d1/);
 		assert.doesNotMatch(next, /production: \{\s*r2:/);
+	});
+
+	it("patches the committed cloudflare.ids.ts production block and omits unset keys", () => {
+		const source = readFileSync(path.join(siteRoot(), "cloudflare.ids.ts"), "utf8");
+		const next = patchIdsFileContent(source, "production", {
+			d1: "new-prod-d1",
+			kv: "new-prod-kv",
+			r2: "spaghettiabc-media",
+		});
+		assert.match(next, /new-prod-d1/);
+		assert.match(next, /new-prod-kv/);
+		assert.match(next, /9e31e1ba-bccd-4222-8fc8-ab40e327eb61/);
+		assert.match(next, /staging: \{ d1\?: string; kv\?: string; r2\?: string \}/);
+		assert.doesNotMatch(next, /d1: null/);
+		assert.doesNotMatch(next, /kv: null/);
+
+		const cleared = patchIdsFileContent(source, "production", {
+			r2: "spaghettiabc-media",
+		});
+		assert.match(cleared, /\/\/ d1 and kv intentionally unset until cf:ensure -- production/);
+		assert.doesNotMatch(cleared, /production: \{\s*d1:/);
+	});
+
+	it("patches the value object when resources has a type annotation", () => {
+		const source = `export const resources: {
+	staging: { d1?: string; kv?: string; r2?: string };
+	production: { d1?: string; kv?: string; r2?: string };
+} = {
+	staging: {
+		d1: "old-staging-d1",
+		kv: "old-staging-kv",
+		r2: "spaghettiabc-staging-media",
+	},
+	production: {
+		r2: "spaghettiabc-media",
+	},
+};
+`;
+		const next = patchIdsFileContent(source, "staging", {
+			d1: "new-staging-d1",
+			kv: "new-staging-kv",
+			r2: "spaghettiabc-staging-media",
+		});
+		assert.match(next, /staging: \{ d1\?: string; kv\?: string; r2\?: string \}/);
+		assert.match(next, /d1: "new-staging-d1"/);
+		assert.match(next, /kv: "new-staging-kv"/);
+		assert.doesNotMatch(next, /old-staging-d1/);
+		assert.doesNotMatch(next, /\},;/);
+		assert.match(next, /r2: "spaghettiabc-media"/);
 	});
 });

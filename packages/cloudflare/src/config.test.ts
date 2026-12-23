@@ -1,17 +1,20 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
-import { resources } from "./cloudflare/ids.ts";
-import { JURISDICTION, resourceNames } from "./cloudflare/names.ts";
+import { JURISDICTION, resourceNames, resources } from "./index.ts";
+import { siteRoot } from "./site-root.ts";
 
-const configUrl = pathToFileURL(new URL("./cloudflare.config.ts", import.meta.url).pathname);
-const configSource = readFileSync(new URL("./cloudflare.config.ts", import.meta.url), "utf8");
+const root = siteRoot();
+const configPath = path.join(root, "cloudflare.config.ts");
+const configUrl = pathToFileURL(configPath);
+const configSource = readFileSync(configPath, "utf8");
 
 type ConfigFn = (ctx: { mode?: string; isPreview?: boolean }) => unknown;
 
 async function loadConfig(): Promise<ConfigFn> {
-	assert.equal(existsSync(new URL("./cloudflare.config.ts", import.meta.url)), true);
+	assert.equal(existsSync(configPath), true);
 	const mod = await import(configUrl.href);
 	assert.equal(typeof mod.default, "function");
 	return mod.default as ConfigFn;
@@ -29,16 +32,36 @@ function binding(env: Record<string, unknown>, name: string) {
 }
 
 describe("cloudflare.config.ts imports IDs (seam 3)", () => {
-	it("imports cloudflare/ids and names instead of inlining resource pins", () => {
-		assert.match(configSource, /from\s+["']\.\/cloudflare\/ids\.ts["']/);
-		assert.match(configSource, /from\s+["']\.\/cloudflare\/names\.ts["']/);
+	it("imports the package instead of inlining resource pins", () => {
+		assert.match(configSource, /from\s+["']@spaghettiabc\/cloudflare["']/);
 		assert.match(configSource, /requireStorageIds/);
 		assert.match(configSource, /resourceNames/);
+		assert.match(configSource, /BINDINGS/);
+		assert.doesNotMatch(configSource, /cloudflare\/ids\.ts/);
+		assert.doesNotMatch(configSource, /cloudflare\/names\.ts/);
+		assert.doesNotMatch(configSource, /cloudflare\/resources\.ts/);
 		assert.doesNotMatch(
 			configSource,
 			/9e31e1ba-bccd-4222-8fc8-ab40e327eb61/,
-			"staging D1 id must come from cloudflare/ids.ts, not a literal",
+			"staging D1 id must come from cloudflare.ids.ts, not a literal",
 		);
+		assert.doesNotMatch(
+			configSource,
+			/spaghettiabc-staging-media/,
+			"resource names must come from cloudflare.names.ts, not a literal",
+		);
+	});
+
+	it("ensure does not evaluate Worker config", () => {
+		const ensureSources = [
+			"packages/cloudflare/src/ensure/cli.ts",
+			"packages/cloudflare/src/ensure/run.ts",
+			"packages/cloudflare/src/resources.ts",
+			"packages/cloudflare/src/site.ts",
+		].map((rel) => readFileSync(path.join(root, rel), "utf8"));
+		for (const source of ensureSources) {
+			assert.doesNotMatch(source, /cloudflare\.config\.ts/);
+		}
 	});
 
 	it("staging binds from committed staging IDs without R2 jurisdiction", async () => {
@@ -120,7 +143,7 @@ describe("cloudflare.config.ts imports IDs (seam 3)", () => {
 			},
 			(error: unknown) => {
 				assert.ok(error instanceof Error);
-				assert.equal(existsSync(new URL("./cloudflare.config.ts", import.meta.url)), true);
+				assert.equal(existsSync(configPath), true);
 				assert.match(error.message, /production/i);
 				return true;
 			},
