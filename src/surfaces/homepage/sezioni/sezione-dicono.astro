@@ -1,38 +1,17 @@
 ---
 import PartnerLogoMarquee from "../partner-logo-marquee.astro";
+import type { HomepageDicono } from "../homepage";
 
-type PartnerLogo = {
-	logo?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-		[key: string]: unknown;
-	} | null;
-	name?: string | null;
-	url?: string | null;
-};
+type Props = HomepageDicono;
 
-interface Props {
-	title?: string | null;
-	subtitle?: string | null;
-	logos?: PartnerLogo[];
-	edit?: {
-		dicono_title?: Record<string, unknown>;
-		dicono_subtitle?: Record<string, unknown>;
-		partner_logos?: Record<string, unknown>;
-	};
-}
-
-const { title, subtitle, logos = [], edit } = Astro.props;
+const { title, subtitle, logos, edit } = Astro.props;
 ---
 
 <section class="shell section sezione-dicono" aria-labelledby="dicono-heading">
 	<div class="sezione-dicono__head" data-reveal>
 		{
 			title && (
-				<h2 class="type-h2" id="dicono-heading" {...edit?.dicono_title}>
+				<h2 class="type-h2" id="dicono-heading" {...edit.dicono_title}>
 					{title}
 				</h2>
 			)
@@ -40,7 +19,7 @@ const { title, subtitle, logos = [], edit } = Astro.props;
 	</div>
 	{
 		subtitle && (
-			<p class="type-lead sezione-dicono__lede" data-reveal {...edit?.dicono_subtitle}>
+			<p class="type-lead sezione-dicono__lede" data-reveal {...edit.dicono_subtitle}>
 				{subtitle}
 			</p>
 		)
@@ -48,7 +27,7 @@ const { title, subtitle, logos = [], edit } = Astro.props;
 
 	{
 		logos.length > 0 && (
-			<div data-reveal {...edit?.partner_logos}>
+			<div data-reveal {...edit.partner_logos}>
 				<PartnerLogoMarquee logos={logos} />
 			</div>
 		)

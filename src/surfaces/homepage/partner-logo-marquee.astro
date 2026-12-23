@@ -1,21 +1,9 @@
 ---
+import type { HomepagePartnerLogo } from "./homepage";
 import PartnerLogoItem from "./partner-logo-item.astro";
 
-type PartnerLogo = {
-	logo?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-		[key: string]: unknown;
-	} | null;
-	name?: string | null;
-	url?: string | null;
-};
-
 interface Props {
-	logos: PartnerLogo[];
+	logos: HomepagePartnerLogo[];
 	/** Seconds for one full loop when marquee is needed. */
 	duration?: number;
 }
@@ -41,7 +29,7 @@ const { logos, duration = 36 } = Astro.props;
 					</ul>
 					<ul class="logo-marquee__list logo-marquee__list--clone" aria-hidden="true">
 						{logos.map((item) => (
-							<PartnerLogoItem item={item} inert />
+							<PartnerLogoItem item={item} isClone />
 						))}
 					</ul>
 				</div>
@@ -56,8 +44,15 @@ const { logos, duration = 36 } = Astro.props;
 		margin-top: 2.5rem;
 	}
 
+	/* Scrolls by hand until the script adds .is-marquee: without JS or with reduced
+	   motion it never does, and every logo still has to be reachable. */
 	.logo-marquee__viewport {
-		overflow: hidden;
+		/* Room for the first and last link's focus ring, which overflow would clip. */
+		margin-inline: -0.375rem;
+		padding-inline: 0.375rem;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: thin;
 	}
 
 	.logo-marquee__track {
@@ -87,11 +82,9 @@ const { logos, duration = 36 } = Astro.props;
 		place-items: center;
 	}
 
-	.logo-marquee :global(.logo-marquee__link) {
+	.logo-marquee :global(.logo-marquee__mark) {
 		display: grid;
 		place-items: center;
-		color: inherit;
-		text-decoration: none;
 	}
 
 	.logo-marquee :global(img) {
@@ -122,6 +115,10 @@ const { logos, duration = 36 } = Astro.props;
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__viewport {
+		overflow: hidden;
+	}
+
+	.logo-marquee.is-marquee:not(:has(:focus-visible)) .logo-marquee__viewport {
 		mask-image: linear-gradient(
 			to right,
 			transparent,
@@ -143,9 +140,14 @@ const { logos, duration = 36 } = Astro.props;
 		animation: logo-marquee-scroll var(--logo-marquee-duration, 36s) linear infinite;
 	}
 
-	.logo-marquee.is-marquee .logo-marquee__track:hover,
-	.logo-marquee.is-marquee .logo-marquee__track:focus-within {
+	.logo-marquee.is-marquee .logo-marquee__track:hover {
 		animation-play-state: paused;
+	}
+
+	/* Stopped, not paused: a paused offset can leave the focused logo left of the
+	   scroll origin, where scrollIntoView cannot reach it. */
+	.logo-marquee.is-marquee .logo-marquee__track:has(:focus-visible) {
+		animation: none;
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__list {
@@ -163,31 +165,10 @@ const { logos, duration = 36 } = Astro.props;
 			transform: translateX(-50%);
 		}
 	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.logo-marquee.is-marquee .logo-marquee__viewport {
-			mask-image: none;
-			-webkit-mask-image: none;
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
-			-webkit-overflow-scrolling: touch;
-			scrollbar-width: thin;
-		}
-
-		.logo-marquee.is-marquee .logo-marquee__track {
-			animation: none;
-		}
-
-		.logo-marquee.is-marquee .logo-marquee__list--clone {
-			display: none;
-		}
-	}
 </style>
 
 <script>
-	function prefersReducedMotion() {
-		return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	}
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 	function contentWidth(list: HTMLElement) {
 		const items = [...list.children] as HTMLElement[];
@@ -198,13 +179,12 @@ const { logos, duration = 36 } = Astro.props;
 	}
 
 	function syncMarquee(root: HTMLElement) {
-		const viewport = root.querySelector<HTMLElement>(".logo-marquee__viewport");
 		const primary = root.querySelector<HTMLElement>("[data-logo-marquee-primary]");
-		if (!viewport || !primary) return;
+		if (!primary) return;
 
 		root.classList.remove("is-marquee");
 		const needsMarquee =
-			!prefersReducedMotion() && contentWidth(primary) > viewport.clientWidth + 1;
+			!reducedMotion.matches && contentWidth(primary) > primary.clientWidth + 1;
 		root.classList.toggle("is-marquee", needsMarquee);
 	}
 
@@ -221,4 +201,21 @@ const { logos, duration = 36 } = Astro.props;
 	document.addEventListener("astro:page-load", run);
 	window.addEventListener("resize", syncAll);
 	window.addEventListener("load", syncAll);
+	reducedMotion.addEventListener("change", syncAll);
+
+	// Browsers skip scrolling to a focused element that is already partly in view,
+	// which leaves a logo at the edge of the row almost entirely hidden.
+	document.addEventListener("focusin", ({ target }) => {
+		if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+		if (!target.closest("[data-logo-marquee]")) return;
+		target.scrollIntoView({ block: "nearest", inline: "center" });
+	});
+
+	document.addEventListener("focusout", ({ target, relatedTarget }) => {
+		if (!(target instanceof HTMLElement)) return;
+		const root = target.closest("[data-logo-marquee].is-marquee");
+		if (!root || (relatedTarget instanceof Node && root.contains(relatedTarget))) return;
+		// The loop assumes it starts unscrolled.
+		root.querySelector(".logo-marquee__viewport")?.scrollTo({ left: 0 });
+	});
 </script>

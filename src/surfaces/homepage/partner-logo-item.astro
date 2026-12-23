@@ -1,57 +1,46 @@
 ---
 import { sanitizeHref } from "emdash";
 import { Image } from "emdash/ui";
-
-type PartnerLogo = {
-	logo?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-		[key: string]: unknown;
-	} | null;
-	name?: string | null;
-	url?: string | null;
-};
+import type { HomepagePartnerLogo } from "./homepage";
 
 interface Props {
-	item: PartnerLogo;
-	/** Clone track is aria-hidden; keep its links out of tab order. */
-	inert?: boolean;
+	item: HomepagePartnerLogo;
+	/** Repeat of a logo in the aria-hidden loop: stays clickable, leaves the tab order. */
+	isClone?: boolean;
 }
 
-const { item, inert = false } = Astro.props;
+const { item, isClone = false } = Astro.props;
 
 function logoHref(url?: string | null) {
-	const trimmed = url?.trim();
-	if (!trimmed) return null;
-	const href = sanitizeHref(trimmed);
-	return href === "#" ? null : href;
+	const href = sanitizeHref(url?.trim());
+	return href === "#" ? undefined : href;
 }
 
 const href = logoHref(item.url);
 const external = href ? /^https?:/i.test(href) : false;
+
+/** The image is the link's only content, so a linked logo always needs a name. */
+const label =
+	item.name?.trim() ||
+	item.logo?.alt?.trim() ||
+	(href ? new URL(href, Astro.url).hostname : "");
+
+const Mark = href ? "a" : "span";
 ---
 
-<li class="logo-marquee__item">
-	{
-		href ? (
-			<a
-				class="logo-marquee__link"
+{
+	item.logo && (
+		<li class="logo-marquee__item">
+			<Mark
+				class:list={["logo-marquee__mark", href && "logo-marquee__link"]}
 				href={href}
-				tabindex={inert ? -1 : undefined}
+				tabindex={href && isClone ? -1 : undefined}
 				target={external ? "_blank" : undefined}
 				rel={external ? "noopener noreferrer" : undefined}
 			>
-				{item.logo && <Image image={item.logo} />}
-				{item.name && <span class="visually-hidden">{item.name}</span>}
-			</a>
-		) : (
-			<>
-				{item.logo && <Image image={item.logo} />}
-				{item.name && <span class="visually-hidden">{item.name}</span>}
-			</>
-		)
-	}
-</li>
+				{/* Widest rendered logo (img max-width in partner-logo-marquee): without it the browser fetches the full master. */}
+				<Image image={item.logo} alt={label} sizes="17.5rem" />
+			</Mark>
+		</li>
+	)
+}
