@@ -37,11 +37,12 @@ const effort = Number(process.env.WEBP_EFFORT) || 6;
 const ORNAMENT_DENSITY = 3;
 
 /**
- * Per-ornament display nudge baked into WebP width (pesci / foglie read small at 1×).
+ * Per-ornament display nudge baked into WebP width (pesci / foglie / pumi read small at 1×).
  * Libro vine (`pomodori-vite`) is density-only — do not add a scale here.
  * @type {Record<string, number>}
  */
 const ornamentDisplayScale = {
+	"or-pumi": 1.2,
 	pesci: 1.2,
 	"pomodori-foglie": 1.2,
 };
@@ -63,6 +64,7 @@ const followCardJobs = [
 const densityNames = [
 	"mandarini",
 	"nodi",
+	"or-pumi",
 	"pesci",
 	"pomodori-foglie",
 	"pomodori-vite",
