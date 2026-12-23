@@ -2,26 +2,45 @@ import { bindings, defineConfig, exports, triggers } from "cf/config";
 
 const compatibilityDate = "2026-11-25";
 
-// Staging still pins the live old-account resources. Production IDs are absent
-// until bootstrap; throw rather than omit IDs (omitting auto-provisions on deploy).
-const STAGING = {
-	worker: "spaghettiabc-staging",
-	d1: "9e31e1ba-bccd-4222-8fc8-ab40e327eb61",
-	d1Name: "spaghettiabc-staging",
-	kv: "d30d896b9e2b4b22bfd270bd524d1ca2",
-	r2: "spaghettiabc-staging-media",
-} as const;
+// Hosting account for both environments (ADR 0017). Not a secret. `cf` and
+// `emdash migrate` read it from here, so neither needs CLOUDFLARE_ACCOUNT_ID.
+const ACCOUNT_ID = "460164b39263cff9f7bad64cf3caeafd";
 
-function siteWorker(options: {
-	worker: string;
-	d1: string;
-	d1Name: string;
-	kv: string;
-	r2: string;
-}) {
+// Storage is created by hand, in `eu`, before an environment's first deploy
+// (DEPLOY.md). Location is fixed at creation, so a deploy must never create it.
+const ENVIRONMENTS = {
+	staging: {
+		worker: "spaghettiabc-staging",
+		d1: { name: "spaghettiabc-staging", id: "a293e92a-e835-4210-90da-10b1a1e0f8d9" },
+		r2: "spaghettiabc-staging-media",
+		kv: "873d0e1d00284e1db3df4c0d9114e3ad",
+	},
+	production: {
+		worker: "spaghettiabc",
+		d1: { name: "spaghettiabc", id: "" },
+		r2: "spaghettiabc-media",
+		kv: "",
+	},
+};
+
+export default defineConfig(({ mode }) => {
+	if (mode !== "staging" && mode !== "production") {
+		throw new Error(
+			`Cloudflare config requires --mode staging or production (got ${String(mode)})`,
+		);
+	}
+
+	const { worker, d1, r2, kv } = ENVIRONMENTS[mode];
+	if (!d1.id || !kv) {
+		throw new Error(
+			`${mode} storage is not provisioned yet: set its D1 and KV ids in cloudflare.config.ts (DEPLOY.md)`,
+		);
+	}
+
 	return {
+		accountId: ACCOUNT_ID,
 		worker: {
-			name: options.worker,
+			name: worker,
 			compatibilityDate,
 			compatibilityFlags: ["nodejs_compat"],
 			entrypoint: "./src/worker.ts",
@@ -29,14 +48,16 @@ function siteWorker(options: {
 			previewUrls: true,
 			triggers: [triggers.scheduled({ schedule: "* * * * *" })],
 			env: {
-				DB: bindings.d1({ id: options.d1, name: options.d1Name }),
-				MEDIA: bindings.r2({ name: options.r2 }),
-				SESSION: bindings.kv({ id: options.kv }),
+				DB: bindings.d1({ id: d1.id, name: d1.name }),
+				MEDIA: bindings.r2({ name: r2, jurisdiction: "eu" }),
+				SESSION: bindings.kv({ id: kv }),
 				IMAGES: bindings.images(),
 				// EMAIL: EmDash's cloudflareEmail provider, for system mail and Modulo contatti.
 				EMAIL: bindings.sendEmail(),
+				// Declared so a deploy stops when the Worker has no key.
+				EMDASH_ENCRYPTION_KEY: bindings.secret(),
 				EMDASH_ROOMS: bindings.durableObject({
-					worker: options.worker,
+					worker,
 					exportName: "EmDashRoom",
 				}),
 			},
@@ -45,20 +66,4 @@ function siteWorker(options: {
 			},
 		},
 	};
-}
-
-export default defineConfig(({ mode }) => {
-	if (mode === "staging") {
-		return siteWorker(STAGING);
-	}
-
-	if (mode !== "production") {
-		throw new Error(
-			`Cloudflare config requires --mode staging or production (got ${String(mode)})`,
-		);
-	}
-
-	throw new Error(
-		"production Cloudflare config requires D1 id and KV id; IDs are not provisioned yet",
-	);
 });

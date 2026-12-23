@@ -6,7 +6,7 @@ Prefer this over deleting / recreating the D1 database. After a wipe: hit the Wo
 
 Export first if anything on staging must survive: `npx emdash site export --url "$STAGING_URL" --output staging-backup.emdash`.
 
-`cf d1` commands take the D1 **UUID** (GitHub var `D1_DATABASE_ID`), not the binding name `DB` or the database display name. Always pass `--mode staging`. Set `STAGING_URL` to the staging Worker origin (no trailing slash).
+`cf d1` commands take the D1 **UUID** (staging `d1.id` in `cloudflare.config.ts`; set it as `D1_DATABASE_ID` in your shell), not the binding name `DB` or the database display name. Always pass `--mode staging`. Set `STAGING_URL` to the staging Worker origin (no trailing slash).
 
 ## Commands (repo root)
 

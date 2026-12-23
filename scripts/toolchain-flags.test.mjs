@@ -28,17 +28,17 @@ describe("toolchain public scripts and CI flags", () => {
 	it("exposes staged and production build/deploy entrypoints", () => {
 		assert.match(script("build:staging"), /astro build --mode staging/);
 		assert.match(script("build:production"), /astro build --mode production/);
-		assert.match(script("deploy:staging"), /cf deploy --prebuilt --mode staging/);
-		assert.match(script("deploy:production"), /cf deploy --prebuilt --mode production/);
+		assert.match(script("deploy:staging"), /cf deploy --prebuilt --no-provision --mode staging/);
+		assert.match(script("deploy:production"), /cf deploy --prebuilt --no-provision --mode production/);
 		assert.equal(scripts.deploy, undefined, "unscoped deploy must not remain a Wrangler path");
-		assert.equal(scripts["cf:ensure"], undefined, "bootstrap ensure belongs on the next PR");
 	});
 
 	it("points migrate commands at cloudflare.config.ts with an explicit mode", () => {
-		for (const name of ["migrate", "migrate:status", "migrate:check"]) {
-			const cmd = script(name);
+		assert.equal(scripts.migrate, undefined, "emdash migrate defaults to production without a mode");
+		for (const mode of ["staging", "production"]) {
+			const cmd = script(`migrate:${mode}`);
 			assert.match(cmd, /--cloudflare-config\s+cloudflare\.config\.ts/);
-			assert.match(cmd, /--cloudflare-mode\s+(staging|production)/);
+			assert.match(cmd, new RegExp(`--cloudflare-mode\\s+${mode}$`));
 			assert.doesNotMatch(cmd, /wrangler/);
 		}
 	});
@@ -60,7 +60,7 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.equal(packageJson.optionalDependencies?.wrangler, undefined);
 	});
 
-	it("passes --mode staging|production on every cf invocation", () => {
+	it("passes an explicit --mode on every cf invocation", () => {
 		const cfLines = publicBlob.split("\n").flatMap((line, i) => {
 			const trimmed = line.trim();
 			if (trimmed.startsWith("#")) return [];
@@ -74,37 +74,34 @@ describe("toolchain public scripts and CI flags", () => {
 		for (const { line, n } of cfLines) {
 			assert.match(
 				line,
-				/--mode\s+(staging|production)/,
+				/--mode\s+(staging|production|"?\$DEPLOY_ENV)/,
 				`cf call without --mode at line ${n}: ${line}`,
 			);
 		}
 	});
 
-	it("Deploy workflow builds and deploys staging with --prebuilt", () => {
-		assert.match(deployYml, /npm run build:staging|astro build --mode staging/);
-		assert.match(deployYml, /cf deploy --prebuilt --mode staging/);
-		assert.doesNotMatch(deployYml, /\bwrangler\b/);
-		assert.doesNotMatch(deployYml, /cf:ensure/);
+	it("never lets a deploy create storage", () => {
+		const deploys = publicBlob.split("\n").filter((line) => /\bcf deploy\b/.test(line));
+		assert.ok(deploys.length >= 3, "expected both package scripts and the workflow");
+		for (const line of deploys) assert.match(line, /--no-provision/);
 	});
 
-	it("Deploy migrate steps use --cloudflare-config and --cloudflare-mode staging", () => {
-		const migrateBlocks = deployYml.match(/emdash migrate[\s\S]*?(?=\n\n|\n\s+- name:|$)/g) ?? [];
-		assert.ok(migrateBlocks.length >= 3, "expected status/apply/check migrate steps");
-		for (const block of migrateBlocks) {
-			assert.match(block, /--cloudflare-config\s+cloudflare\.config\.ts/);
-			assert.match(block, /--cloudflare-mode\s+staging/);
-		}
+	it("Deploy workflow uses one environment for every step", () => {
+		assert.match(deployYml, /environment: \$\{\{ inputs\.environment \|\| 'staging' \}\}/);
+		assert.match(deployYml, /npm run "build:\$DEPLOY_ENV"/);
+		assert.match(deployYml, /cf deploy --prebuilt --no-provision --mode "\$DEPLOY_ENV"/);
+		assert.equal(deployYml.match(/"migrate:\$DEPLOY_ENV"/g)?.length, 3, "status, apply, check");
+		assert.doesNotMatch(deployYml, /--mode staging|:staging\b/);
 	});
 
-	it("Time Travel uses cf get-bookmark with the D1 UUID and --mode staging", () => {
+	it("Deploy workflow never falls back from production's URL to staging's", () => {
 		assert.match(
 			deployYml,
-			/cf d1 time-travel get-bookmark\s+"\$\{\{\s*vars\.D1_DATABASE_ID\s*\}\}"\s+--mode staging/,
+			/SITE_URL: \$\{\{ vars\[inputs\.environment == 'production' && 'PRODUCTION_URL' \|\| 'STAGING_URL'\] \}\}/,
 		);
-		assert.match(
-			deployYml,
-			/cf d1 time-travel restore[\s\S]*?vars\.D1_DATABASE_ID[\s\S]*?--bookmark=\$bookmark[\s\S]*?--mode staging/,
-		);
-		assert.doesNotMatch(deployYml, /time-travel (info|restore) DB\b/);
+	});
+
+	it("takes the account and database from cloudflare.config.ts, not GitHub variables", () => {
+		assert.doesNotMatch(deployYml, /vars\.(CLOUDFLARE_ACCOUNT_ID|D1_DATABASE_ID)/);
 	});
 });
