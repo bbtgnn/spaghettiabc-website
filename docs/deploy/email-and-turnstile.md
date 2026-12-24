@@ -5,7 +5,7 @@ The Worker sends the contact form's enquiries and EmDash's own mail (magic links
 ## Once for the account
 
 1. Onboard the sending domain in Cloudflare Email Service (SPF/DKIM).
-2. Set the verified sending address as the `CONTACT_SENDING_IDENTITY` GitHub variable. It is read at **build time**: without it the build has no email provider and every enquiry fails.
+2. Set the verified sending address as the `CONTACT_SENDING_IDENTITY` repository variable on GitHub. It is read at **build time**: without it the build has no email provider and every enquiry fails.
 3. Create a Turnstile widget (Managed) in the Cloudflare dashboard, listing every hostname the site is served on (submissions from any other are refused).
 
 ## On each environment

@@ -94,9 +94,11 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.doesNotMatch(deployYml, /--mode staging|:staging\b/);
 	});
 
-	it("Deploy workflow never falls back from production's URL to staging's", () => {
+	it("Deploy workflow reads the site URL inside the job, never falling back to staging's", () => {
+		const [beforeSteps, steps] = deployYml.split(/^    steps:$/m);
+		assert.doesNotMatch(beforeSteps, /\b(vars|secrets)\b/, "environment values exist only inside the job");
 		assert.match(
-			deployYml,
+			steps,
 			/SITE_URL: \$\{\{ vars\[inputs\.environment == 'production' && 'PRODUCTION_URL' \|\| 'STAGING_URL'\] \}\}/,
 		);
 	});

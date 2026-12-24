@@ -17,19 +17,21 @@ concurrency:
 
 env:
   DEPLOY_ENV: ${{ inputs.environment || 'staging' }}
-  # Repository-level settings are staging's; the `production` GitHub environment
-  # overrides them. The URL variable has its own name so a missing one stays empty
-  # and stops the job, instead of falling back to staging's.
-  SITE_URL: ${{ vars[inputs.environment == 'production' && 'PRODUCTION_URL' || 'STAGING_URL'] }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || 'staging' }}
     steps:
+      # Read in a step: a GitHub environment's variables exist only once its job runs.
+      # Production's URL has its own name, so a missing one stops the job instead of
+      # falling back to the repository-level STAGING_URL.
       - name: Check settings
+        env:
+          SITE_URL: ${{ vars[inputs.environment == 'production' && 'PRODUCTION_URL' || 'STAGING_URL'] }}
         run: |
-          : "${SITE_URL:?set the STAGING_URL repository variable, or PRODUCTION_URL in the production environment}"
+          : "${SITE_URL:?set STAGING_URL or PRODUCTION_URL in the $DEPLOY_ENV GitHub environment}"
+          echo "SITE_URL=$SITE_URL" >> "$GITHUB_ENV"
           echo "### Deploy $DEPLOY_ENV to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/checkout@v4
@@ -78,7 +80,7 @@ jobs:
         env:
           EMDASH_TOKEN: ${{ secrets.EMDASH_TOKEN }}
         run: |
-          : "${EMDASH_TOKEN:?set the EMDASH_TOKEN repository secret}"
+          : "${EMDASH_TOKEN:?set EMDASH_TOKEN in the $DEPLOY_ENV GitHub environment}"
           set +e
           npm run -s schema:apply -- --url "$SITE_URL" --phase pre 2>&1 | tee schema-pre.log
           code=${PIPESTATUS[0]}

@@ -42,6 +42,8 @@ jobs:
         run: npm run -s schema:rehearse
 
       # Plans remaining migrations against live staging; does not write. Needs same-repo PR secrets.
+      # Repository-level settings: only `main` may use the `staging` environment, so the token
+      # here is a separate, read-only one.
       - name: Schema plan against staging (dry-run)
         env:
           EMDASH_TOKEN: ${{ secrets.EMDASH_TOKEN }}

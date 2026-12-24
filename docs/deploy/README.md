@@ -5,7 +5,7 @@ Two environments on the spaghettiabc Cloudflare account, each with its own Worke
 | | Staging | Production |
 |--|---------|------------|
 | Deploy | push to `main` | `gh workflow run Deploy -f environment=production` |
-| GitHub settings | repository level | `production` environment |
+| GitHub settings | `staging` environment | `production` environment |
 
 The [Deploy workflow](../../.github/workflows/deploy.yml) builds, migrates the EmDash core tables, applies the [schema](../schema-changes.md), and deploys the Worker. It never creates storage. Re-run staging with `gh workflow run Deploy`.
 
