@@ -7,7 +7,7 @@
 1. Edit `seed/seed.json`, **or** change fields in the local admin and run `npm run schema:pull` (this checkout's server running; writes the live local schema back into the seed). `schema:pull` defaults to this worktree's dev port (`PORT` in `.env.local`, else 4321) and exits 2 if that port is served by another checkout; pass `--url` to point elsewhere.
 2. `npm run schema:generate [name]` writes `schema/migrations/NNNN_<name>.json`. Exit 3 prints a STOP (table below).
 3. `npm run schema:check` (also the pre-commit hook, which `npm install` sets up), then commit seed + migration together.
-4. Open a PR: `schema.yml` runs check, tests, `schema:rehearse` (base seed with content, then all migrations on a throwaway server), `schema:apply --dry-run` against staging (with the [repository-level settings](deploy/new-environment.md#for-the-pr-check)), and typecheck. You can also run `npm run schema:rehearse` by hand (not on Windows).
+4. Open a PR: `schema.yml` runs check, tests, `schema:rehearse` (base seed with content, then all migrations on a throwaway server), `schema:apply --dry-run` against staging (with a [read-only token](deploy/new-environment.md#5-github-settings)), and typecheck. You can also run `npm run schema:rehearse` by hand (not on Windows).
 5. Merge to `main`: deploy applies **pre** ops and backfills, deploys the Worker, applies **post** ops, then `schema:verify` asserts live == seed.
 
 Never change collections/fields in the staging admin: `schema:drift --url <staging>` reports it and the next deploy stops with DRIFT.

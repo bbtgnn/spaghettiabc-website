@@ -17,21 +17,17 @@ concurrency:
 
 env:
   DEPLOY_ENV: ${{ inputs.environment || 'staging' }}
+  # Repository variables: a GitHub environment's own may not resolve outside its job.
+  SITE_URL: ${{ vars[inputs.environment == 'production' && 'PRODUCTION_URL' || 'STAGING_URL'] }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || 'staging' }}
     steps:
-      # Read in a step: a GitHub environment's variables exist only once its job runs.
-      # Production's URL has its own name, so a missing one stops the job instead of
-      # falling back to the repository-level STAGING_URL.
       - name: Check settings
-        env:
-          SITE_URL: ${{ vars[inputs.environment == 'production' && 'PRODUCTION_URL' || 'STAGING_URL'] }}
         run: |
-          : "${SITE_URL:?set STAGING_URL or PRODUCTION_URL in the $DEPLOY_ENV GitHub environment}"
-          echo "SITE_URL=$SITE_URL" >> "$GITHUB_ENV"
+          : "${SITE_URL:?set the STAGING_URL or PRODUCTION_URL repository variable}"
           echo "### Deploy $DEPLOY_ENV to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/checkout@v4

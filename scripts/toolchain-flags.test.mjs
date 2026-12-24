@@ -94,13 +94,16 @@ describe("toolchain public scripts and CI flags", () => {
 		assert.doesNotMatch(deployYml, /--mode staging|:staging\b/);
 	});
 
-	it("Deploy workflow reads the site URL inside the job, never falling back to staging's", () => {
-		const [beforeSteps, steps] = deployYml.split(/^    steps:$/m);
-		assert.doesNotMatch(beforeSteps, /\b(vars|secrets)\b/, "environment values exist only inside the job");
+	it("Deploy workflow never falls back from production's URL to staging's", () => {
 		assert.match(
-			steps,
+			deployYml,
 			/SITE_URL: \$\{\{ vars\[inputs\.environment == 'production' && 'PRODUCTION_URL' \|\| 'STAGING_URL'\] \}\}/,
 		);
+	});
+
+	it("PR check never asks for a deploy credential", () => {
+		assert.match(schemaYml, /secrets\.STAGING_SCHEMA_READ_TOKEN\b/);
+		assert.doesNotMatch(schemaYml, /secrets\.(EMDASH_TOKEN|CLOUDFLARE_API_TOKEN)\b/);
 	});
 
 	it("takes the account and database from cloudflare.config.ts, not GitHub variables", () => {

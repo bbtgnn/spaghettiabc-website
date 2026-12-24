@@ -42,15 +42,14 @@ jobs:
         run: npm run -s schema:rehearse
 
       # Plans remaining migrations against live staging; does not write. Needs same-repo PR secrets.
-      # Repository-level settings: only `main` may use the `staging` environment, so the token
-      # here is a separate, read-only one.
+      # Only `main` may use the `staging` environment and its EMDASH_TOKEN, so this has its own token.
       - name: Schema plan against staging (dry-run)
         env:
-          EMDASH_TOKEN: ${{ secrets.EMDASH_TOKEN }}
+          EMDASH_TOKEN: ${{ secrets.STAGING_SCHEMA_READ_TOKEN }}
           STAGING_URL: ${{ vars.STAGING_URL }}
         run: |
           : "${STAGING_URL:?set the STAGING_URL repository variable}"
-          : "${EMDASH_TOKEN:?set the EMDASH_TOKEN repository secret}"
+          : "${EMDASH_TOKEN:?set the STAGING_SCHEMA_READ_TOKEN repository secret}"
           npm run -s schema:apply -- --url "$STAGING_URL" --dry-run --json
 
       - name: Typecheck

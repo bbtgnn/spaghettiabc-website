@@ -58,35 +58,34 @@ Later deploys keep the key, and stop if the Worker has none.
 
 ## 5. GitHub settings
 
-Create a GitHub [environment](https://github.com/spaghettiabc/website/settings/environments) named `production`, limited to the `main` branch, with required reviewers. Staging's is named `staging` and needs no reviewers. Set these **in the environment**, not at repository level, so that only deploys from `main` can use them:
+Create a GitHub [environment](https://github.com/spaghettiabc/website/settings/environments) named `production`, limited to the `main` branch, with required reviewers. Staging's is named `staging` and needs no reviewers.
+
+**In the environment**, so that only deploys from `main` can use them:
 
 | Name | Kind | Value |
 |------|------|-------|
 | `CLOUDFLARE_API_TOKEN` | secret | the [API token](#cloudflare-api-token) |
 | `EMDASH_TOKEN` | secret | from step 4 |
-| `STAGING_URL` or `PRODUCTION_URL` | variable | site origin, no trailing slash |
 | `EMDASH_TARGET_FINGERPRINT` | variable | `target.fingerprint` from the first command below |
 
 ```bash
 npm run -s migrate:production -- --status --json
 gh variable set EMDASH_TARGET_FINGERPRINT --env production
-gh variable set PRODUCTION_URL --env production
 gh secret set CLOUDFLARE_API_TOKEN --env production
 gh secret set EMDASH_TOKEN --env production
 ```
 
 The fingerprint identifies the account and database: CI refuses to migrate any other. Change it only when you mean to move the environment.
 
-### For the PR check
-
-The Schema workflow compares each PR with staging. PR branches cannot use the `staging` environment, so set these at **repository level** (no `--env`):
+**At repository level** (no `--env`):
 
 | Name | Kind | Value |
 |------|------|-------|
-| `STAGING_URL` | variable | the same as in `staging` |
-| `EMDASH_TOKEN` | secret | a second token from staging's admin, with only `schema:read` |
+| `STAGING_URL`, `PRODUCTION_URL` | variable | site origin, no trailing slash |
+| `STAGING_SCHEMA_READ_TOKEN` | secret | staging only: a second token from its admin, with only `schema:read` |
+| `CONTACT_SENDING_IDENTITY` | variable | verified [sending address](email-and-turnstile.md#once-for-the-account), shared by both environments |
 
-`CONTACT_SENDING_IDENTITY`, the verified [sending address](email-and-turnstile.md#once-for-the-account), is also a repository variable: both environments share it.
+The read token is for the Schema workflow, which compares each PR with staging: PR branches cannot use the `staging` environment.
 
 ## 6. Run the workflow
 

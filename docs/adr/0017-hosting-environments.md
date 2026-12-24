@@ -8,7 +8,7 @@ Staging and production run on the spaghettiabc Cloudflare account, each with its
 - D1, R2, and KV are created by hand in the `eu` jurisdiction, following [New environment](../deploy/new-environment.md). Personal data stays in the EU, and Cloudflare fixes the location at creation.
 - Deploys never create storage (`--no-provision`), and stop when the Worker has no `EMDASH_ENCRYPTION_KEY`.
 - One Deploy workflow serves both environments. Staging deploys on push to `main`; production is started by hand and first ships on `workers.dev`.
-- Each environment's deploy credentials live in the GitHub environment of the same name, limited to `main`. The PR check cannot use those, so it has its own repository-level token, which can only read the schema.
+- Each environment's deploy credentials live in the GitHub environment of the same name, limited to `main`. The PR check cannot use those, so it has its own token, which can only read the schema. No name is set in both places: GitHub would silently fall back from one to the other.
 
 **Rejected:**
 
