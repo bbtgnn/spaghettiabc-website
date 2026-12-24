@@ -4,9 +4,9 @@
  */
 import { uiTerm, type Locale } from "../../../platform/i18n/ui.ts";
 import {
-	displayRecipeIngredients,
+	readRecipeFacts,
 	splitRecipeIngredientGroups,
-	type RecipeIngredientLine,
+	type RecipeFacts,
 } from "../recipe-facts.ts";
 
 export type SchedaRicettaCategory = {
@@ -75,14 +75,9 @@ export type RecipeGalleryRow = {
 	image?: unknown;
 };
 
-export type SchedaRecipeSet = {
+export type SchedaRecipeSet = RecipeFacts & {
 	title: string;
 	image: unknown;
-	prepTime: string;
-	restTime: string;
-	servings: string;
-	foodLines: RecipeIngredientLine[];
-	toolLines: RecipeIngredientLine[];
 	steps: unknown[];
 };
 
@@ -159,13 +154,6 @@ export function splitRecipeSets(input: {
 		.filter((block) => !isMainPicture(block));
 
 	const sets = groups.map((group, setIndex) => {
-		const facts = displayRecipeIngredients(
-			input.locale,
-			group,
-			null,
-			null,
-			null,
-		);
 		const cookIndex = cookIndexes[setIndex];
 		const nextTitleIndex =
 			setIndex + 1 < titles.length
@@ -180,11 +168,7 @@ export function splitRecipeSets(input: {
 				setIndex === 0
 					? input.featuredImage
 					: (galleryImages[setIndex - 1] ?? null),
-			prepTime: facts.prepTime,
-			restTime: facts.restTime,
-			servings: facts.servings,
-			foodLines: facts.lines.filter((line) => line.kind !== "tool"),
-			toolLines: facts.lines.filter((line) => line.kind === "tool"),
+			...readRecipeFacts(input.locale, { ingredients: group }),
 			steps,
 		};
 	});

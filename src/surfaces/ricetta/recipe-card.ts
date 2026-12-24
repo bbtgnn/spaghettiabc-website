@@ -3,7 +3,7 @@
  * and related Schede, so a card cannot show different facts on the two surfaces.
  */
 import type { Locale } from "../../platform/i18n/ui.ts";
-import { displayRecipeIngredients } from "./recipe-facts.ts";
+import { readRecipeFacts } from "./recipe-facts.ts";
 
 export type RecipeCardCategory = {
 	slug?: string | null;
@@ -52,13 +52,11 @@ export function buildRecipeCard(
 	locale: Locale,
 	recipe: RecipeCardSource,
 ): RecipeCard {
-	const facts = displayRecipeIngredients(
-		locale,
-		recipe.ingredients,
-		recipe.prepTime,
-		recipe.restTime,
-		null,
-	);
+	const facts = readRecipeFacts(locale, {
+		ingredients: recipe.ingredients,
+		prep_time: recipe.prepTime,
+		rest_time: recipe.restTime,
+	});
 
 	const diet = recipeDietMarks(recipe);
 

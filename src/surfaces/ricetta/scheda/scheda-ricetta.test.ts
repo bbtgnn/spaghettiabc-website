@@ -82,10 +82,7 @@ describe("splitRecipeSets", () => {
 		assert.equal(split.sets[0].title, "Red lentils, spinach and tomato salad");
 		assert.equal(split.sets[0].servings, "1 person");
 		assert.equal(split.sets[0].prepTime, "10 minutes");
-		assert.deepEqual(
-			split.sets[0].foodLines.map((line) => line.text),
-			["100 g lentils"],
-		);
+		assert.deepEqual(split.sets[0].foodLines, ["100 g lentils"]);
 		assert.equal(split.sets[0].image, cover);
 		assert.equal(split.sets[1].title, "Sautéed fava beans");
 		assert.equal(split.sets[1].prepTime, "15 minutes");

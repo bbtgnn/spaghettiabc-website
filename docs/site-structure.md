@@ -12,7 +12,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
   - `tour/catalogo/` — `catalogo-tour.ts` + `catalogo-tour.astro`
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)
-  - `ricetta/recipe-facts.ts` — peel Time / servings from the ingredients blob, capitalize list items, and mark tools for Catalogo cards and Scheda Ricetta
+  - `ricetta/recipe-facts.ts` — times, servings, food lines and tool lines of a Ricetta, for Catalogo cards and Scheda Ricetta; CMS fields win over what it peels from the ingredients blob
   - `ricetta/recipe-card.ts` + `recipe-card.astro` — shared Ricetta card (prep time, rest time, diet marks from `recipes.plant_based` / `recipes.gluten_free`, card/list look) for Catalogo and related on Scheda
   - `ricetta/catalogo/` — `catalogo-ricette.ts` + `catalogo-ricette.astro`
   - `ricetta/scheda/` — `scheda-ricetta.ts` + `scheda-ricetta.astro`; `related-ricette.ts` loads related Schede as the shared card shape. Posts with several inner recipes stay one URL: Curiosity under the post hero, then one photo / ingredients / method block per inner recipe. Extra photos live on `recipes.gallery`.

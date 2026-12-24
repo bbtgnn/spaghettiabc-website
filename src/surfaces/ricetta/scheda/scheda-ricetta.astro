@@ -16,7 +16,7 @@ import {
 	recipeEntryPath,
 	recipesCatalogPath,
 } from "../../../platform/public-routes";
-import { displayRecipeIngredients } from "../recipe-facts";
+import { readRecipeFacts } from "../recipe-facts";
 import RecipeCard from "../recipe-card.astro";
 import {
 	buildSchedaRicetta,
@@ -70,21 +70,11 @@ const scheda = buildSchedaRicetta(
 	categories,
 );
 
-const ingredientsDisplay = displayRecipeIngredients(
+const { prepTime, restTime, servings, foodLines, toolLines } = readRecipeFacts(
 	locale,
-	recipe.data.ingredients,
-	recipe.data.prep_time,
-	recipe.data.rest_time,
-	recipe.data.servings,
+	recipe.data,
 );
-const {
-	prepTime,
-	restTime,
-	servings,
-	lines: ingredientLines,
-} = ingredientsDisplay;
-const foodLines = ingredientLines.filter((line) => line.kind !== "tool");
-const toolLines = ingredientLines.filter((line) => line.kind === "tool");
+const hasIngredients = foodLines.length > 0 || toolLines.length > 0;
 const recipeSets = splitRecipeSets({
 	locale,
 	ingredients: recipe.data.ingredients,
@@ -192,7 +182,7 @@ const hasMethod = methodSteps.length > 0;
 			!recipeSets && (
 				<div class="recipe-detail__col recipe-detail__col--ingredients">
 					{
-						ingredientLines.length > 0 && (
+						hasIngredients && (
 							<section
 								class="recipe-detail__section"
 								aria-labelledby="recipe-ingredients"
@@ -230,7 +220,7 @@ const hasMethod = methodSteps.length > 0;
 															class="recipe-detail__check"
 														/>
 														<span class="recipe-detail__ingredient-text">
-															{line.text}
+															{line}
 														</span>
 													</label>
 												</li>
@@ -246,7 +236,7 @@ const hasMethod = methodSteps.length > 0;
 											)}
 											<ul class="recipe-detail__tools type-body">
 												{toolLines.map((line) => (
-													<li class="recipe-detail__tool">{line.text}</li>
+													<li class="recipe-detail__tool">{line}</li>
 												))}
 											</ul>
 										</>
@@ -404,7 +394,7 @@ const hasMethod = methodSteps.length > 0;
 														class="recipe-detail__check"
 													/>
 													<span class="recipe-detail__ingredient-text">
-														{line.text}
+														{line}
 													</span>
 												</label>
 											</li>
@@ -418,7 +408,7 @@ const hasMethod = methodSteps.length > 0;
 										)}
 										<ul class="recipe-detail__tools type-body">
 											{set.toolLines.map((line) => (
-												<li class="recipe-detail__tool">{line.text}</li>
+												<li class="recipe-detail__tool">{line}</li>
 											))}
 										</ul>
 									</>

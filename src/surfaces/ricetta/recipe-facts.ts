@@ -5,25 +5,22 @@
  */
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 
-export type RecipeIngredientLine = {
-	text: string;
-	/** Tools stay in the list but are not checklist items. */
-	kind: "ingredient" | "tool";
+/** Named after the CMS fields, so a `recipes` entry's `data` fits as is. */
+export type RecipeFactsEntry = {
+	ingredients?: string | null;
+	prep_time?: string | null;
+	rest_time?: string | null;
+	servings?: string | null;
 };
 
-/** Presentation fields derived from CMS strings + leftover WXR lines. */
-export type RecipeFactsDisplay = {
-	body: string;
-	/** Non-empty lines for the ingredients block (tools included, unmarked). */
-	lines: RecipeIngredientLine[];
+/** Empty string or list when unknown. */
+export type RecipeFacts = {
 	prepTime: string;
 	restTime: string;
 	servings: string;
-	/**
-	 * Original Time line when CMS fields are empty, so rest wording stays
-	 * (“45 minutes + 60 minutes resting”). Fields win once Flavia fills them.
-	 */
-	indicatedTime: string;
+	foodLines: string[];
+	/** Equipment listed among the ingredients; not checklist items. */
+	toolLines: string[];
 };
 
 const TIME_LINE = /^(?:time|tempo)\s*:\s*(.+)$/i;
@@ -46,24 +43,19 @@ const WAIT_HINT =
 const WAIT_TRAILING =
 	/\s*(?:resting(?:\s+time)?|of\s+rest|to\s+rest|rest|di\s+riposo|for the dough to rise|of leavening|leavening|lievitazione)\s*$/i;
 
-export type SplitRecipeTimes = {
-	prep: string;
-	rest: string;
-};
-
 /** Split “45 minutes + 60 minutes resting” into prep vs rest; leave prep-only as-is. */
-export function splitRecipeTimes(raw: string): SplitRecipeTimes {
-	const trimmed = raw.replace(/\u00a0/g, " ").trim();
+function splitRecipeTimes(raw: string): { prep: string; rest: string } {
+	const trimmed = raw.replace(/\s+/g, " ").trim();
 	if (!trimmed) return { prep: "", rest: "" };
 
 	const plus = trimmed.match(/^(.+?)\s*\+\s*(.+)$/);
 	if (plus && WAIT_HINT.test(plus[2])) {
-		const restRaw = plus[2].replace(/\s+/g, " ").trim();
+		const restRaw = plus[2].trim();
 		const restClean = /^time\s+to\s+rest$/i.test(restRaw)
 			? restRaw
 			: restRaw.replace(WAIT_TRAILING, "").trim() || restRaw;
 		return {
-			prep: plus[1].replace(/\s+/g, " ").trim(),
+			prep: plus[1].trim(),
 			rest: restClean,
 		};
 	}
@@ -75,32 +67,24 @@ export function splitRecipeTimes(raw: string): SplitRecipeTimes {
  * Equipment listed in the ingredients blob (tray, dish, teglia…), not edible items.
  * Skip measuring phrases like “1 dish of flour”.
  */
-export function isRecipeToolLine(line: string): boolean {
-	const trimmed = line.trim();
-	if (!trimmed) return false;
-	if (/^\d/.test(trimmed) && /\bof\b/i.test(trimmed)) return false;
+function isRecipeToolLine(line: string): boolean {
+	if (/^\d/.test(line) && /\bof\b/i.test(line)) return false;
 
 	return (
 		/\b(?:baking\s+(?:tray|dish|pan|tin)|anti-?stick\s+baking\s+tray|nonstick\s+baking\s+dish|teglia(?:\s+da\s+forno)?|stampo|pasta\s+machine|rolling\s+pin|mattarello)\b/i.test(
-			trimmed,
+			line,
 		) ||
-		/^\d+\s*cm\b.+\b(?:tray|pan|dish|teglia)\b/i.test(trimmed) ||
-		/^A\s+.+\b(?:baking\s+(?:dish|tray|pan)|teglia|stampo)\b/i.test(trimmed)
+		/^\d+\s*cm\b.+\b(?:tray|pan|dish|teglia)\b/i.test(line) ||
+		/^A\s+.+\b(?:baking\s+(?:dish|tray|pan)|teglia|stampo)\b/i.test(line)
 	);
 }
 
 /**
  * Keep non-headcount yields as-is (“12 cannoli”); force person/persone on counts.
  */
-export function formatRecipeServings(
-	locale: Locale,
-	servings: string,
-): string {
-	const trimmed = servings.trim();
-	if (!trimmed) return "";
-
-	const headcount = trimmed.match(HEADCOUNT_SERVINGS);
-	if (!headcount) return trimmed;
+function formatRecipeServings(locale: Locale, servings: string): string {
+	const headcount = servings.match(HEADCOUNT_SERVINGS);
+	if (!headcount) return servings;
 
 	const amount = headcount[1].replace(/\s+/g, "");
 	const singular = amount === "1";
@@ -110,20 +94,13 @@ export function formatRecipeServings(
 	return `${amount} ${unit}`;
 }
 
-function composeFieldTime(prep: string, rest: string): string {
-	if (prep && rest) return `${prep} + ${rest}`;
-	return prep || rest;
-}
-
 /** Capitalize a list item when it starts with a letter (“salt” → “Salt”). */
-export function capitalizeIngredientLine(line: string): string {
-	const trimmed = line.trim();
-	if (!trimmed) return trimmed;
-	const first = trimmed[0];
+function capitalizeIngredientLine(line: string): string {
+	const first = line[0];
 	if (first.toLocaleLowerCase("en") === first.toLocaleUpperCase("en")) {
-		return trimmed;
+		return line;
 	}
-	return first.toLocaleUpperCase("en") + trimmed.slice(1);
+	return first.toLocaleUpperCase("en") + line.slice(1);
 }
 
 function yieldFromServingsLine(trimmed: string): string | null {
@@ -136,95 +113,57 @@ function yieldFromServingsLine(trimmed: string): string | null {
 	return YIELD_VALUE.test(rest) ? rest : null;
 }
 
-export function displayRecipeIngredients(
+/** CMS fields win over the blob; lines peeled as facts leave the lists either way. */
+export function readRecipeFacts(
 	locale: Locale,
-	ingredients: string | null | undefined,
-	prepTimeField: string | null | undefined,
-	restTimeField: string | null | undefined,
-	servingsField: string | null | undefined,
-): RecipeFactsDisplay {
-	const lines = (ingredients ?? "")
-		.replace(/\r\n/g, "\n")
-		.split("\n")
-		.map((line) => line.trimEnd());
-
-	const prepField = (prepTimeField ?? "").trim();
-	const restField = (restTimeField ?? "").trim();
-	let prepTime = prepField;
-	let restTime = restField;
-	let servings = (servingsField ?? "").trim();
-	let peeledTime = "";
+	entry: RecipeFactsEntry,
+): RecipeFacts {
+	let prepTime = (entry.prep_time ?? "").trim();
+	let restTime = (entry.rest_time ?? "").trim();
+	let servings = (entry.servings ?? "").trim();
 	let peeledServingsLine = false;
 	let peeledBareHeading = false;
 	const kept: string[] = [];
 
+	const lines = (entry.ingredients ?? "")
+		.split("\n")
+		.map((line) => line.trim())
+		.filter(Boolean);
+
 	for (const line of lines) {
-		const trimmed = line.trim();
-		if (!trimmed) {
-			kept.push(line);
-			continue;
-		}
-
-		const timeMatch = trimmed.match(TIME_LINE);
+		const timeMatch = line.match(TIME_LINE);
 		if (timeMatch) {
-			const raw = timeMatch[1].replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-			if (!peeledTime) peeledTime = raw;
-			const split = splitRecipeTimes(raw);
-			if (!prepTime && split.prep) prepTime = split.prep;
-			if (!restTime && split.rest) restTime = split.rest;
+			const split = splitRecipeTimes(timeMatch[1]);
+			prepTime ||= split.prep;
+			restTime ||= split.rest;
 			continue;
 		}
 
-		const yieldValue = yieldFromServingsLine(trimmed);
-		if (yieldValue) {
-			if (!peeledServingsLine) {
-				if (!servings) servings = yieldValue;
-				peeledServingsLine = true;
-				continue;
-			}
-			kept.push(trimmed);
+		const yieldValue = yieldFromServingsLine(line);
+		if (yieldValue && !peeledServingsLine) {
+			servings ||= yieldValue;
+			peeledServingsLine = true;
 			continue;
 		}
 
-		if (BARE_INGREDIENTS_HEADING.test(trimmed)) {
-			if (!peeledBareHeading && kept.every((keptLine) => !keptLine.trim())) {
-				peeledBareHeading = true;
-				continue;
-			}
-			kept.push(trimmed);
+		if (
+			BARE_INGREDIENTS_HEADING.test(line) &&
+			!peeledBareHeading &&
+			kept.length === 0
+		) {
+			peeledBareHeading = true;
 			continue;
 		}
 
-		kept.push(line);
+		kept.push(capitalizeIngredientLine(line));
 	}
 
-	const body = kept
-		.join("\n")
-		.replace(/^\n+|\n+$/g, "")
-		.replace(/\n{3,}/g, "\n\n");
-
 	return {
-		body,
-		lines: body
-			.split("\n")
-			.map((line) => line.trim())
-			.filter(Boolean)
-			.map((text) => {
-				const labeled = capitalizeIngredientLine(text);
-				return {
-					text: labeled,
-					kind: isRecipeToolLine(labeled)
-						? ("tool" as const)
-						: ("ingredient" as const),
-				};
-			}),
 		prepTime,
 		restTime,
 		servings: formatRecipeServings(locale, servings),
-		indicatedTime:
-			prepField || restField
-				? composeFieldTime(prepField, restField)
-				: peeledTime,
+		foodLines: kept.filter((line) => !isRecipeToolLine(line)),
+		toolLines: kept.filter(isRecipeToolLine),
 	};
 }
 
