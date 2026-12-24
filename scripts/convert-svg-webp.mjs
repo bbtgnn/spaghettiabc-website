@@ -42,9 +42,9 @@ const ORNAMENT_DENSITY = 3;
  * @type {Record<string, number>}
  */
 const ornamentDisplayScale = {
-	"or-pumi": 1.2,
 	pesci: 1.2,
 	"pomodori-foglie": 1.2,
+	pumi: 1.2,
 };
 
 /** @type {{ name: string; width: number }[]} */
@@ -64,10 +64,10 @@ const followCardJobs = [
 const densityNames = [
 	"mandarini",
 	"nodi",
-	"or-pumi",
 	"pesci",
 	"pomodori-foglie",
 	"pomodori-vite",
+	"pumi",
 	"ragazza-pomodori",
 ];
 
