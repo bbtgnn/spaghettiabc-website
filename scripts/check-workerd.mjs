@@ -14,6 +14,7 @@ import { devPort } from "./lib/dev-port.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PREVIEW_PORT) || devPort(root) + 1000;
+const astroBin = path.join(root, "node_modules/astro/bin/astro.mjs");
 const host = "127.0.0.1";
 const readyMs = Number(process.env.CHECK_WORKERD_TIMEOUT_MS) || 120_000;
 
@@ -102,16 +103,18 @@ console.log("Building for Cloudflare (workerd, staging mode)…");
 await run("npm", ["run", "build:staging"]);
 
 console.log(`Starting astro preview on http://${host}:${port}…`);
+// Spawned without npm, whose shell can leave Astro running on SIGTERM (dash on Debian and Ubuntu).
 const preview = spawn(
-	"npm",
-	["run", "preview:staging", "--", "--host", host, "--port", String(port)],
+	process.execPath,
+	[astroBin, "preview", "--mode", "staging", "--host", host, "--port", String(port)],
 	{
 		cwd: root,
 		stdio: ["ignore", "pipe", "pipe"],
-		env: process.env,
-		shell: process.platform === "win32",
+		// Under an AI agent Astro would detach the server, and it would outlive this script.
+		env: { ...process.env, ASTRO_PREVIEW_BACKGROUND: "0" },
 	},
 );
+const previewExited = new Promise((resolve) => preview.once("exit", resolve));
 
 let previewLog = "";
 const append = (chunk) => {
@@ -120,15 +123,23 @@ const append = (chunk) => {
 preview.stdout.on("data", append);
 preview.stderr.on("data", append);
 
-const stop = () => {
-	if (!preview.killed) preview.kill("SIGTERM");
-};
+async function stop() {
+	preview.kill("SIGTERM");
+	const force = setTimeout(() => preview.kill("SIGKILL"), 5_000);
+	await previewExited;
+	clearTimeout(force);
+}
 
-process.on("exit", stop);
-process.on("SIGINT", () => {
-	stop();
-	process.exit(130);
-});
+process.on("exit", () => preview.kill());
+for (const [signal, code] of [
+	["SIGINT", 130],
+	["SIGTERM", 143],
+]) {
+	process.on(signal, async () => {
+		await stop();
+		process.exit(code);
+	});
+}
 
 try {
 	const res = await waitForHttp(`http://${host}:${port}/`, Date.now() + readyMs);
@@ -143,13 +154,5 @@ try {
 	}
 	process.exitCode = 1;
 } finally {
-	stop();
-	await new Promise((resolve) => {
-		if (preview.exitCode !== null) resolve();
-		else preview.once("exit", resolve);
-		setTimeout(() => {
-			if (!preview.killed) preview.kill("SIGKILL");
-			resolve();
-		}, 5_000);
-	});
+	await stop();
 }
