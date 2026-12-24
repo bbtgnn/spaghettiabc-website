@@ -38,6 +38,9 @@ jobs:
       - name: Schema unit tests
         run: npm run -s schema:test
 
+      - name: Seed unit tests
+        run: npm run -s seed:test
+
       - name: Schema rehearsal (throwaway server, base seed -> all migrations)
         run: npm run -s schema:rehearse
 

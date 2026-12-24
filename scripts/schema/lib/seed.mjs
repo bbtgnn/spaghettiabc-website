@@ -7,6 +7,19 @@ import {
 } from "./model.mjs";
 import { repoRoot, seedPath } from "./paths.mjs";
 
+const SCHEMA_ONLY_KEYS = ["$schema", "version", "meta", "defaultLocale", "blockTypes", "collections", "taxonomies"];
+
+/** `seed.json` is embedded in the Worker and applied by the setup wizard, so content left in it would reach every new site. */
+export function lintSchemaOnly(seed) {
+	const errors = [];
+	const err = (message) => errors.push({ code: "SEED_NOT_SCHEMA", message });
+	for (const k of Object.keys(seed))
+		if (!SCHEMA_ONLY_KEYS.includes(k)) err(`seed/seed.json is schema only: move "${k}" to seed/content (real) or seed/demo (test data)`);
+	for (const t of seed.taxonomies ?? [])
+		if (t.terms) err(`seed/seed.json is schema only: move the terms of taxonomy "${t.name}" to seed/content/terms/${t.name}.json`);
+	return errors;
+}
+
 /** Structural lint beyond `validateSeed`: keys the model does not know would silently not be hashed. */
 export function lintSeedCollections(collections) {
 	const errors = [];

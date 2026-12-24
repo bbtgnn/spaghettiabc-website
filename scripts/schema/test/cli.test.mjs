@@ -340,3 +340,15 @@ test("check: refs lint reports references to a deleted collection", () =>
 		assert.match(r.stderr, /REMOVED_COLLECTION_REFERENCED/);
 		assert.ok(existsSync(path.join(t.root, "src/pages/t.astro")));
 	}, { withSrc: true }));
+
+test("check: content left in seed.json is refused", () => {
+	withRepo((r) => {
+		r.writeSeed({ ...r.seed(), content: { pages: [] }, taxonomies: [{ name: "recipe_category", label: "Categorie", terms: [] }] });
+		const res = run("check", ["--json"], r.root);
+		assert.equal(res.status, 1);
+		const messages = JSON.parse(res.stdout).errors.filter((e) => e.code === "SEED_NOT_SCHEMA").map((e) => e.message);
+		assert.equal(messages.length, 2);
+		assert.match(messages[0], /move "content"/);
+		assert.match(messages[1], /recipe_category/);
+	});
+});

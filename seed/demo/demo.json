@@ -1,0 +1,4827 @@
+{
+	"settings": {
+		"title": "Spaghetti ABC",
+		"tagline": "Small-group tours, a book, and training — Italian food culture shaped by hand, shared on the road."
+	},
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Sidebar",
+			"description": "Sidebar widget area",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Search"
+				}
+			]
+		}
+	],
+	"content": {
+		"tours": [
+			{
+				"id": "tour-polignano",
+				"slug": "polignano-food-tour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "tour",
+					"title": "Polignano food tour",
+					"excerpt": "Discover Apulian cuisine with all your senses",
+					"destination": "Polignano a Mare",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "5 tastings + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1697310904924-ec1c03c8ba9b?w=1600&h=1067&fit=crop",
+							"alt": "Aerial view of Polignano a Mare on the sea",
+							"filename": "polignano-food-tour.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A gastronomic stroll through the heart of Polignano to uncover the typical products of Puglia and its artisan shops, guided by Flavia Giordano, cookbook author, taster, and food educator.",
+									"_key": "tour-polignano-en-s0"
+								}
+							],
+							"_key": "tour-polignano-en-b0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A sensory experience dedicated to those who want to delve into the culture of Apulian food, its agricultural excellences (PDO, DOC, Slow Food presidia), and gastronomic traditions.",
+									"_key": "tour-polignano-en-s1"
+								}
+							],
+							"_key": "tour-polignano-en-b1"
+						},
+						{
+							"_type": "image",
+							"_key": "tour-polignano-en-img0",
+							"asset": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Shared table with plates and wine",
+									"filename": "polignano-pt-table.jpg",
+									"caption": "A stop at the table"
+								}
+							},
+							"caption": "A stop at the table"
+						},
+						{
+							"_type": "gallery",
+							"_key": "tour-polignano-en-gallery",
+							"images": [
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g0",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=800&fit=crop",
+											"alt": "Plated seasonal dishes",
+											"filename": "polignano-pt-gallery-plates.jpg"
+										}
+									},
+									"caption": "Seasonal plates"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g1",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Fresh pasta on a wooden board",
+											"filename": "polignano-pt-gallery-pasta.jpg"
+										}
+									},
+									"caption": "Pasta from the mill"
+								},
+								{
+									"_type": "image",
+									"_key": "tour-polignano-en-g2",
+									"asset": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&h=800&fit=crop",
+											"alt": "Wine glasses on a tasting table",
+											"filename": "polignano-pt-gallery-wine.jpg"
+										}
+									},
+									"caption": "Native grape tastings"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "From coffee to “caffè speciale”, passing through caciocavallo and mozzarella, traditional breads, and the finest EVO oils from the best local olive mills, artisanal cold cuts, focaccias, preserves, and wines from native grape varieties – the sensory food tour is a roaming masterclass on Apulian cuisine.",
+									"_key": "tour-polignano-en-s2"
+								}
+							],
+							"_key": "tour-polignano-en-b2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Flavia Giordano – who for several years managed the first Italian cooking school in Malmö, Sweden – will also share golden rules and tips with guests on how to shop and choose quality products, as well as recipes and cooking techniques.",
+									"_key": "tour-polignano-en-s3"
+								}
+							],
+							"_key": "tour-polignano-en-b3"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "As a taster of oil, cheese, and wines, the sensory food tour will be a way to savor Apulian cuisine with all your senses.",
+									"_key": "tour-polignano-en-s4"
+								}
+							],
+							"_key": "tour-polignano-en-b4"
+						}
+					],
+					"calendly_url": "https://calendly.com/spaghettiabc/polignano-sensory-food-tour"
+				}
+			},
+			{
+				"id": "tour-bari",
+				"slug": "bari-food-tour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "tour",
+					"title": "Bari food tour",
+					"excerpt": "Between Bari Vecchia and the markets: focaccia, orecchiette, and street food of the Apulian capital.",
+					"destination": "Bari",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "5 tastings + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Bari_-_Lungomare_Araldo_di_Crollalanza.jpg",
+							"alt": "Bari waterfront",
+							"filename": "bari-food-tour.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Explore the local market stalls and the alleys of Bari Vecchia and taste the best artisanal specialties. An intimate experience for small groups, guided by local experts.",
+									"_key": "tour-bari-en-s0"
+								}
+							],
+							"_key": "tour-bari-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-ostuni",
+				"slug": "ostuni-food-tour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "tour",
+					"title": "Ostuni food tour",
+					"excerpt": "In the White City: olives, cheeses, and flavours of the Brindisi countryside among whitewashed alleys.",
+					"destination": "Ostuni",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "5 tastings + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1634561527613-172d7489214b?w=1600&h=1067&fit=crop",
+							"alt": "Aerial view of Ostuni and olive groves",
+							"filename": "ostuni-food-tour.jpg"
+						}
+					},
+					"hover_image": {
+						"$media": {
+							"file": "demo/media/ostuni3.jpg",
+							"alt": "Ostuni alley from a visitor’s eye level",
+							"filename": "ostuni-hover.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Walk among Ostuni’s white houses and taste specialties of the Brindisi Murgia. An intimate experience for small groups, guided by local experts.",
+									"_key": "tour-ostuni-en-s0"
+								}
+							],
+							"_key": "tour-ostuni-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-altamura",
+				"slug": "altamura-food-tour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "tour",
+					"title": "Altamura food tour",
+					"excerpt": "PDO bread, wood-fired ovens, and Murgia flavours in Altamura’s historic centre.",
+					"destination": "Altamura",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "5 tastings + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Puglia_Altamura1_tango7174.jpg",
+							"alt": "Cathedral and historic centre of Altamura",
+							"filename": "altamura-food-tour.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Discover the historic bakeries and shops of Altamura, the city of PDO bread. An intimate experience for small groups, guided by local experts.",
+									"_key": "tour-altamura-en-s0"
+								}
+							],
+							"_key": "tour-altamura-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-monopoli",
+				"slug": "monopoli-food-tour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "tour",
+					"title": "Monopoli food tour",
+					"excerpt": "From the old harbour to the shops: fish, fritters, and specialties of Monopoli’s historic centre.",
+					"destination": "Monopoli",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "5 tastings + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1682347641333-b9080bfe7af3?w=1600&h=1067&fit=crop",
+							"alt": "Aerial view of Monopoli on the sea",
+							"filename": "monopoli-food-tour.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Explore Monopoli’s alleys and harbour and taste the best artisanal specialties. An intimate experience for small groups, guided by local experts.",
+									"_key": "tour-monopoli-en-s0"
+								}
+							],
+							"_key": "tour-monopoli-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-narrative-dinner",
+				"slug": "narrative-dinner",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "other",
+					"title": "Narrative dinner",
+					"excerpt": "A storytelling dinner: dishes, stories, and Apulian landscapes at the table, in an intimate evening experience.",
+					"destination": "Narrative dinner",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "Tasting menu + drinks",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1672636401322-b909b15b7c57?w=1600&h=1067&fit=crop",
+							"alt": "Table with a plate and a glass of wine",
+							"filename": "narrative-dinner.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "An evening at the table where every course opens a story about Puglia. An intimate experience for small groups, guided by Flavia.",
+									"_key": "tour-narrative-dinner-en-s0"
+								}
+							],
+							"_key": "tour-narrative-dinner-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-mice-sensory",
+				"slug": "mice-sensory-food-quiz",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "other",
+					"title": "MICE and team building — Sensory food quiz",
+					"excerpt": "A sensory food quiz for teams and corporate groups: taste, storytelling, and collaboration around the table.",
+					"destination": "MICE & team building",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "Sensory activity + tastings",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+							"alt": "Group at the table during a shared experience",
+							"filename": "mice-sensory-food-quiz.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A MICE and team-building format that uses food as a tool for play and listening: sensory quizzes, tastings, and group exchange.",
+									"_key": "tour-mice-sensory-en-s0"
+								}
+							],
+							"_key": "tour-mice-sensory-en-b0"
+						}
+					]
+				}
+			},
+			{
+				"id": "tour-customized",
+				"slug": "customized-experience",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"kind": "other",
+					"title": "Customized experience",
+					"excerpt": "A tailored experience around Apulian food: itinerary, pace, and tastings built together with you.",
+					"destination": "Tailored",
+					"duration": "3 hours",
+					"group_size": "Max 8 people",
+					"language": "Italian / English",
+					"included": "Custom path and tastings",
+					"price": "€60 / person",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+							"alt": "Set table for a gastronomic experience",
+							"filename": "customized-experience.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Start from an idea — family, team, international guests — and we build the right format together: places, timing, and flavours of Puglia.",
+									"_key": "tour-customized-en-s0"
+								}
+							],
+							"_key": "tour-customized-en-b0"
+						}
+					]
+				}
+			}
+		],
+		"libri": [
+			{
+				"id": "international",
+				"slug": "international",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Puglia – International edition",
+					"subtitle": "A culinary journey through a land and its unique ingredients",
+					"cover": {
+						"$media": {
+							"file": "demo/media/copertina-libro-international.webp",
+							"alt": "Cover of the book Puglia — international edition (purple)",
+							"filename": "copertina-libro-international.webp"
+						}
+					},
+					"buy_url": "https://example.com/shop/puglia-international",
+					"buy_label": "Buy",
+					"composed_body": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The International edition of Puglia is a culinary journey through a land and its unique ingredients — written for readers who want the research in English without losing the texture of the place.",
+											"_key": "libro-intl-en-lead-s0"
+										}
+									],
+									"_key": "libro-intl-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What this volume holds",
+											"_key": "libro-intl-en-lead-s1"
+										}
+									],
+									"_key": "libro-intl-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Chapters move from markets and mills to the table: olive oil, bread, vegetables from the coast, and the people who grow and cook them. This seed page shows how the editorial blocks compose a book landing — replace the copy from the admin when the manuscript is final.",
+											"_key": "libro-intl-en-lead-s2"
+										}
+									],
+									"_key": "libro-intl-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Expect short essays, producer portraits, and tasting notes that travel well for guests who discover Puglia from abroad.",
+											"_key": "libro-intl-en-lead-s3"
+										}
+									],
+									"_key": "libro-intl-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-intl-en-split",
+							"image_first": true,
+							"image_caption": "Bread as a chapter, not only a side — demo photograph",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "libro-intl-split-bread.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ingredients as characters",
+											"_key": "libro-intl-en-split-s0"
+										}
+									],
+									"_key": "libro-intl-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Each section follows one product long enough to show season, craft, and a recipe that guests can actually cook at home. The International edition keeps names bilingual where it helps — dialect beside clear English.",
+											"_key": "libro-intl-en-split-s1"
+										}
+									],
+									"_key": "libro-intl-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Who it is for",
+											"_key": "libro-intl-en-split-s2"
+										}
+									],
+									"_key": "libro-intl-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Travellers, cooks, and hospitality teams who want a portable companion after a tour — or a first map before they land in Puglia.",
+											"_key": "libro-intl-en-split-s3"
+										}
+									],
+									"_key": "libro-intl-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-intl-en-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "Open pages from the research stack — demo",
+							"stack_image_caption": "A glass on the table beside the reading",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1600&h=1067&fit=crop",
+									"alt": "Open hardcover book on a table",
+									"filename": "libro-intl-duo-solo-book.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&h=1067&fit=crop",
+									"alt": "Wine glasses and a bottle on a table",
+									"filename": "libro-intl-duo-stack-wine.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Two columns, one story",
+											"_key": "libro-intl-en-duo-s0"
+										}
+									],
+									"_key": "libro-intl-en-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The duo block pairs a full-height image with a stack of photograph and prose — useful when a chapter needs atmosphere beside a short reading note. Seed layout: image column first, text above the stack image.",
+											"_key": "libro-intl-en-duo-s1"
+										}
+									],
+									"_key": "libro-intl-en-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Swap these photographs for spreads from the finished book when print files are ready.",
+											"_key": "libro-intl-en-duo-s2"
+										}
+									],
+									"_key": "libro-intl-en-duo-b2"
+								}
+							],
+							"anchor_id": "preview"
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-intl-en-quote",
+							"quote": "A land becomes readable when you can name its ingredients out loud.",
+							"attribution": "Flavia Giordano — seed attribution",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-intl-en-image",
+							"image_caption": "Pasta as teaching material — full-width demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of pasta with tomato sauce",
+									"filename": "libro-intl-fullwidth-pasta.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-intl-en-gallery",
+							"heading": "Inside the chapters",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&h=800&fit=crop",
+											"alt": "Assorted cheeses on a board",
+											"filename": "libro-intl-gallery-cheese.jpg"
+										}
+									},
+									"caption": "Dairy from inland producers"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&h=800&fit=crop",
+											"alt": "Fresh mixed vegetables",
+											"filename": "libro-intl-gallery-veg.jpg"
+										}
+									},
+									"caption": "Market colour as a season cue"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop",
+											"alt": "Wood-fired pizza",
+											"filename": "libro-intl-gallery-pizza.jpg"
+										}
+									},
+									"caption": "Everyday tables after the essays"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-intl-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Get the International edition",
+											"_key": "libro-intl-en-close-s0"
+										}
+									],
+									"_key": "libro-intl-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Use the buy button above for the shop link (placeholder URL in seed). This closing prose is layout filler — replace with shipping notes, ISBN, and language details when the edition ships.",
+											"_key": "libro-intl-en-close-s1"
+										}
+									],
+									"_key": "libro-intl-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Also available",
+											"_key": "libro-intl-en-close-s2"
+										}
+									],
+									"_key": "libro-intl-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Look for the Special edition if you want the collector format — same research, different object.",
+											"_key": "libro-intl-en-close-s3"
+										}
+									],
+									"_key": "libro-intl-en-close-b3"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "special",
+				"slug": "special",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Puglia – Special edition",
+					"subtitle": "Stories of ingredients, cooking, and territory in a collector’s volume",
+					"cover": {
+						"$media": {
+							"file": "demo/media/copertina-libro-special.webp",
+							"alt": "Cover of the book Puglia — special edition (white)",
+							"filename": "copertina-libro-special.webp"
+						}
+					},
+					"buy_url": "https://example.com/shop/puglia-special",
+					"buy_label": "Buy the special edition",
+					"composed_body": [
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The Special edition is the collector’s object: the same research on Puglia’s ingredients, bound for readers who want paper, ink, and a slower keep.",
+											"_key": "libro-spec-en-lead-s0"
+										}
+									],
+									"_key": "libro-spec-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A volume to hold",
+											"_key": "libro-spec-en-lead-s1"
+										}
+									],
+									"_key": "libro-spec-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stories of cooking and territory sit beside photographs and short recipes. This seed page exercises the editorial kit — including the duo block with a different column order than the International edition — so designers can see both layouts.",
+											"_key": "libro-spec-en-lead-s2"
+										}
+									],
+									"_key": "libro-spec-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Replace titles, captions, and shop details from the admin when the print run is confirmed.",
+											"_key": "libro-spec-en-lead-s3"
+										}
+									],
+									"_key": "libro-spec-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "libro-spec-en-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Tomato and oil still life — solo column demo",
+							"stack_image_caption": "Prep before a long table",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Fresh tomatoes with herbs and oil",
+									"filename": "libro-spec-duo-solo-tomatoes.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "libro-spec-duo-stack-prep.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stack first, image column second",
+											"_key": "libro-spec-en-duo-s0"
+										}
+									],
+									"_key": "libro-spec-en-duo-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Here the duo flips: the text-and-image stack leads, and the solo photograph sits in the second column. Useful when a captioned process shot should introduce the reading before a quiet still life.",
+											"_key": "libro-spec-en-duo-s1"
+										}
+									],
+									"_key": "libro-spec-en-duo-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Seed flags: image_column_first false, stack_image_first true — the inverse of the International edition demo.",
+											"_key": "libro-spec-en-duo-s2"
+										}
+									],
+									"_key": "libro-spec-en-duo-b2"
+								}
+							],
+							"anchor_id": "special-preview"
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "libro-spec-en-split",
+							"image_first": false,
+							"image_caption": "A finished plate as chapter close — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=1600&h=1067&fit=crop",
+									"alt": "Grilled vegetables and protein on a plate",
+									"filename": "libro-spec-split-plate.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Paper as hospitality",
+											"_key": "libro-spec-en-split-s0"
+										}
+									],
+									"_key": "libro-spec-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The Special edition treats the book like a guest at the table: generous margins, room for notes, and images that reward a second look. Text leads in this split so the plate arrives after the argument.",
+											"_key": "libro-spec-en-split-s1"
+										}
+									],
+									"_key": "libro-spec-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Print details (seed)",
+											"_key": "libro-spec-en-split-s2"
+										}
+									],
+									"_key": "libro-spec-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Format, paper stock, and signed copies will live here — placeholder only until production locks.",
+											"_key": "libro-spec-en-split-s3"
+										}
+									],
+									"_key": "libro-spec-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "libro-spec-en-quote",
+							"quote": "Some stories need a shelf, not a feed — this edition is for the ones you keep.",
+							"attribution": "Flavia Giordano — seed quote",
+							"size": "large"
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "libro-spec-en-gallery",
+							"heading": "Mood from the special run",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1478144592103-25e218a04891?w=1600&h=1067&fit=crop",
+											"alt": "Brunch plate with eggs and greens",
+											"filename": "libro-spec-gallery-brunch.jpg"
+										}
+									},
+									"caption": "Morning light on a test table"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "libro-spec-gallery-salad.jpg"
+										}
+									},
+									"caption": "Colour proofs for chapter openers"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=1200&h=800&fit=crop",
+											"alt": "Spiced bowl with herbs",
+											"filename": "libro-spec-gallery-bowl.jpg"
+										}
+									},
+									"caption": "Warm tones for inland chapters"
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "libro-spec-en-image",
+							"image_caption": "Soup as a winter chapter — full-bleed demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of soup with herbs",
+									"filename": "libro-spec-fullwidth-soup.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "libro-spec-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Reserve the Special edition",
+											"_key": "libro-spec-en-close-s0"
+										}
+									],
+									"_key": "libro-spec-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The buy button above points at a placeholder shop URL. Swap this closing copy for preorder windows, edition numbers, and gift wrapping notes when the run opens.",
+											"_key": "libro-spec-en-close-s1"
+										}
+									],
+									"_key": "libro-spec-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prefer the travel edition?",
+											"_key": "libro-spec-en-close-s2"
+										}
+									],
+									"_key": "libro-spec-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The International edition carries the same research in a format meant to move — see that page for the lighter object.",
+											"_key": "libro-spec-en-close-s3"
+										}
+									],
+									"_key": "libro-spec-en-close-b3"
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"homepage": [
+			{
+				"id": "home",
+				"slug": "home",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"hero_title": "Puglia: Beyond the Plate",
+					"hero_subtitle": "Culinary Experiences Curated by Flavia Giordano",
+					"tour_title": "Tours & experiences",
+					"tour_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters",
+					"tour_cta_label": "See all tours",
+					"featured_tours": [
+						"$ref:tour-polignano",
+						"$ref:tour-bari",
+						"$ref:tour-ostuni",
+						"$ref:tour-altamura",
+						"$ref:tour-monopoli",
+						"$ref:tour-narrative-dinner",
+						"$ref:tour-mice-sensory"
+					],
+					"book_title": "The book",
+					"book_subtitle": "Puglia told through places, flavours, and encounters",
+					"book_cta_label": "Discover the book",
+					"training_title": "Training",
+					"training_subtitle": "Paths and meetings for companies and professionals, around food culture",
+					"training_cta_label": "Discover training",
+					"dicono_title": "They say about me",
+					"dicono_subtitle": "Partners and reviews from those who shared table, markets, and stories with Flavia",
+					"newsletter_title": "The story continues",
+					"newsletter_subtitle": "Follow my journey through food, culture and everyday life in Puglia",
+					"newsletter_instagram_label": "Instagram",
+					"newsletter_instagram_subtitle": "Kitchens, markets, and daily life",
+					"newsletter_instagram_url": "https://www.instagram.com/spaghettiabc/",
+					"newsletter_substack_label": "Newsletter",
+					"newsletter_substack_subtitle": "Seasonal recipes in your inbox",
+					"newsletter_substack_url": "https://spaghettiabc.substack.com/",
+					"newsletter_blog_label": "Blog",
+					"newsletter_blog_subtitle": "Stories from Puglia",
+					"featured_books": [
+						"$ref:international",
+						"$ref:special"
+					]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "training",
+				"slug": "training",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Training for companies",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "training-en-hero",
+							"layout": "bleed",
+							"subtitle": "Food culture for teams and professionals — workshops, tastings, and shared tables.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Long table set for a shared meal",
+									"filename": "training-cover.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-en-prose-lead",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Spaghetti ABC builds training paths around food as culture: not a cooking class alone, but a way for teams to listen, taste, and work together. This page is seed content — replace it from the admin when the programmes are final.",
+											"_key": "training-en-lead-s0"
+										}
+									],
+									"_key": "training-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Who these paths are for",
+											"_key": "training-en-lead-s1"
+										}
+									],
+									"_key": "training-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "We design sessions for companies, hospitality groups, and professionals who want a sharper language around ingredients, territory, and hospitality. Groups can meet in Puglia or in a room you already use — the rhythm stays the same: short briefings, tasting, conversation.",
+											"_key": "training-en-lead-s2"
+										}
+									],
+									"_key": "training-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Formats range from a half-day workshop to a multi-meeting path. Seed copy only: durations, prices, and calendars will live here later.",
+											"_key": "training-en-lead-s3"
+										}
+									],
+									"_key": "training-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "training-en-split",
+							"image_first": true,
+							"image_caption": "Hands at work during a seed workshop scene",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1067&fit=crop",
+									"alt": "People cooking together in a bright kitchen",
+									"filename": "training-split-workshop.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Around the table, not only the stove",
+											"_key": "training-en-split-s0"
+										}
+									],
+									"_key": "training-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A typical module opens with a short story of a product — olive oil, bread, vegetables from the coast — then moves into tasting and a facilitated discussion. Teams leave with shared vocabulary, not a recipe list alone.",
+											"_key": "training-en-split-s1"
+										}
+									],
+									"_key": "training-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What we can tailor",
+											"_key": "training-en-split-s2"
+										}
+									],
+									"_key": "training-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Language (EN/IT), group size, sensory focus, and whether the day ends with a seated lunch or a standing tasting. Placeholder detail for demo rhythm.",
+											"_key": "training-en-split-s3"
+										}
+									],
+									"_key": "training-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "training-en-quote",
+							"quote": "Food is a language teams already share — training is learning to speak it with more care.",
+							"attribution": "Flavia Giordano — seed attribution",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "training-en-image",
+							"image_caption": "A quiet pause between courses — demo photograph",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=1067&fit=crop",
+									"alt": "Plated seasonal dish on a wooden table",
+									"filename": "training-fullwidth-table.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "training-en-gallery",
+							"heading": "Moments from past workshops",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=800&fit=crop",
+											"alt": "Fresh ingredients laid out for a workshop",
+											"filename": "training-gallery-ingredients.jpg"
+										}
+									},
+									"caption": "Mise en place before a tasting"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&h=800&fit=crop",
+											"alt": "Hands chopping vegetables on a board",
+											"filename": "training-gallery-prep.jpg"
+										}
+									},
+									"caption": "Shared prep as icebreaker"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&h=800&fit=crop",
+											"alt": "Fresh pasta on a floured surface",
+											"filename": "training-gallery-pasta.jpg"
+										}
+									},
+									"caption": "Pasta as a teaching tool"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "training-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Start a conversation",
+											"_key": "training-en-close-s0"
+										}
+									],
+									"_key": "training-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Tell us who your group is, where you meet, and what you want people to take home. We will reply with a sketched agenda — this CTA block is seed copy for layout, not a live booking form.",
+											"_key": "training-en-close-s1"
+										}
+									],
+									"_key": "training-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Next step",
+											"_key": "training-en-close-s2"
+										}
+									],
+									"_key": "training-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Use the contact form at /contact to tell us about your group, where you meet, and what you want people to take home. We will reply with a sketched agenda.",
+											"_key": "training-en-close-s3"
+										}
+									],
+									"_key": "training-en-close-b3"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "about-en-hero",
+							"layout": "split",
+							"subtitle": "Food, stories, and places — Spaghetti ABC in a few frames.",
+							"image_first": true,
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+									"alt": "Friends sharing a meal outdoors",
+									"filename": "about-cover.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose-lead",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Spaghetti ABC is Flavia Giordano’s studio for food culture: tours in Puglia, a book about a land and its ingredients, and training for people who work with hospitality. Seed page — tighten the biography from the admin when ready.",
+											"_key": "about-en-lead-s0"
+										}
+									],
+									"_key": "about-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A practice rooted in Puglia",
+											"_key": "about-en-lead-s1"
+										}
+									],
+									"_key": "about-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The work moves between markets, kitchens, and long tables. We care about how a place tastes, how a story is told, and how guests feel when they sit down. Tours, the Libro, and Formazione are three doors into the same house.",
+											"_key": "about-en-lead-s2"
+										}
+									],
+									"_key": "about-en-lead-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Nothing here is final copy. It exists so the blocks composer can show rhythm: prose, image beside text, a quote, a gallery, a closing invite.",
+											"_key": "about-en-lead-s3"
+										}
+									],
+									"_key": "about-en-lead-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "about-en-split",
+							"image_first": false,
+							"image_caption": "Morning light in a working kitchen — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=1600&h=1067&fit=crop",
+									"alt": "Kitchen counter with bowls and prep tools",
+									"filename": "about-split-kitchen.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "How Flavia works",
+											"_key": "about-en-split-s0"
+										}
+									],
+									"_key": "about-en-split-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Research first — producers, seasons, dialects of taste — then a format that guests can inhabit. On a tour that might mean a baker’s courtyard; in training, a guided tasting that unlocks a team conversation.",
+											"_key": "about-en-split-s1"
+										}
+									],
+									"_key": "about-en-split-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What stays constant",
+											"_key": "about-en-split-s2"
+										}
+									],
+									"_key": "about-en-split-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Curiosity without jargon, respect for the people who grow and cook, and enough structure that a stranger feels welcome by the second course.",
+											"_key": "about-en-split-s3"
+										}
+									],
+									"_key": "about-en-split-b3"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "about-en-quote",
+							"quote": "I want people to leave the table knowing one more story about where their food comes from.",
+							"attribution": "Flavia Giordano — seed quote",
+							"size": "large"
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose-mid",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Three doors, one house",
+											"_key": "about-en-mid-s0"
+										}
+									],
+									"_key": "about-en-mid-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Tour takes you into the streets and tables of Puglia. Libro holds the slower research on paper. Formazione brings the same curiosity into company rooms. Use the nav to open any door — this mid-page prose is here for breathing room between quote and gallery.",
+											"_key": "about-en-mid-s1"
+										}
+									],
+									"_key": "about-en-mid-b1"
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "about-en-gallery",
+							"heading": "Scenes from the practice",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1200&h=800&fit=crop",
+											"alt": "Simple breakfast table with bread and fruit",
+											"filename": "about-gallery-table.jpg"
+										}
+									},
+									"caption": "Everyday tables matter as much as staged ones"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&h=800&fit=crop",
+											"alt": "Colourful plated salad",
+											"filename": "about-gallery-plate.jpg"
+										}
+									},
+									"caption": "Colour as a cue to season"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop",
+											"alt": "Warm restaurant interior with diners",
+											"filename": "about-gallery-room.jpg"
+										}
+									},
+									"caption": "Rooms where stories land"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "about-en-prose-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Say hello",
+											"_key": "about-en-close-s0"
+										}
+									],
+									"_key": "about-en-close-b0"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Press, partnerships, and private tables all start with a short note. Use the contact form at /contact — Flavia can refine this copy in the admin when ready.",
+											"_key": "about-en-close-s1"
+										}
+									],
+									"_key": "about-en-close-b1"
+								},
+								{
+									"_type": "block",
+									"style": "h3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Prefer a call?",
+											"_key": "about-en-close-s2"
+										}
+									],
+									"_key": "about-en-close-b2"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ask for a twenty-minute introduction. Placeholder only — link it to Calendly or email from the admin later.",
+											"_key": "about-en-close-s3"
+										}
+									],
+									"_key": "about-en-close-b3"
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"blog": [
+			{
+				"id": "olive-oil-morning",
+				"slug": "olive-oil-morning",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "A morning with olive oil",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-oil-en-hero",
+							"layout": "bleed",
+							"subtitle": "From the mill to the table — seed notes for the Blog composer.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olive oil poured into a small bowl",
+									"filename": "blog-olive-oil.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-oil-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "This seed article exercises the same editorial blocks as Pagine: hero, prose, split, and quote. Replace the copy from the admin when the first real post is ready.",
+											"_key": "blog-oil-en-lead-s0"
+										}
+									],
+									"_key": "blog-oil-en-lead-b0"
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What the mill keeps",
+											"_key": "blog-oil-en-lead-s1"
+										}
+									],
+									"_key": "blog-oil-en-lead-b1"
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A short visit is enough to hear how harvest timing, stone, and rest change the oil. The blog is the place for those notes — season, producer, and the taste that stays after the bread is gone.",
+											"_key": "blog-oil-en-lead-s2"
+										}
+									],
+									"_key": "blog-oil-en-lead-b2"
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-oil-en-split",
+							"image_first": true,
+							"image_caption": "Green oil, still cloudy from the press — demo",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Bottle of olive oil beside bread",
+									"filename": "blog-olive-oil-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Taste it plain first. Pepper on the throat is a sign of freshness, not a flaw. Then bread, then a vegetable that can stand up to it.",
+											"_key": "blog-oil-en-split-s0"
+										}
+									],
+									"_key": "blog-oil-en-split-b0"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-oil-en-quote",
+							"quote": "The oil tells you the year before anyone writes it down.",
+							"attribution": "Seed note",
+							"size": "medium"
+						}
+					]
+				}
+			},
+			{
+				"id": "harvest-timing",
+				"slug": "harvest-timing",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "When the olives are ready",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-harvest-en-hero",
+							"layout": "bleed",
+							"subtitle": "Harvest week is a colour chart. One extra day on the tree, or in the crate, changes the oil.",
+							"image_caption": "Green oil from the first days of harvest.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olive oil poured into a small bowl",
+									"filename": "blog-harvest-timing-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-harvest-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-prose-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "In the groves around Bari, and inland toward the Murgia, harvest week is a walk under the trees in the morning, when the fruit is cool and the nets still hold dew. Someone pulls a handful, nicks one olive with a thumbnail, and looks at the flesh. Green, violet at the equator, or already dark. The skin tells you how far the season has moved, tree by tree.",
+											"_key": "blog-harvest-en-prose-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-prose-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The first lots to the mill are often Coratina: small fruit, still tight, smelling of cut leaf when crushed. Other cultivars colour on their own clock. None waits well. Once an olive leaves the branch, heat and bruising begin their work. A crate left in the sun through an afternoon smells different from a crate that reached the mill the same night.",
+											"_key": "blog-harvest-en-prose-s1"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-harvest-en-prose-b2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What one day does",
+											"_key": "blog-harvest-en-prose-s2"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-prose-b3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "A day is enough for the olives to warm and start fermenting in their own juice. The grassy note that later people call tomato leaf or green almond thins out. The oil can still look handsome in a clear bottle. In the mouth it is flatter. The bitterness is duller. The pepper on the throat, if it comes, arrives late and leaves quickly. Waiting one extra day is a delay the fruit cannot undo.",
+											"_key": "blog-harvest-en-prose-s3"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-prose-b4",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Mills that press the same day, or the next morning at the latest, are keeping what the tree already finished. The grower’s job is to read colour, smell, and weather together, then move the fruit before the crates heat up.",
+											"_key": "blog-harvest-en-prose-s4"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-harvest-en-split",
+							"image_first": true,
+							"image_caption": "A working table before the mill run.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1600&h=1067&fit=crop",
+									"alt": "Fresh ingredients laid out for a workshop",
+									"filename": "blog-harvest-timing-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-split-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Colour is a useful cue and a poor reason to rush every tree at once. Fruit still fully green can give an oil that is all angles: high in polyphenols, short on roundness. Fruit gone fully black can give a softer oil that fades faster. Most weeks in Puglia the nets come down on a mixed invaiatura, and the miller works by lot.",
+											"_key": "blog-harvest-en-split-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-harvest-en-split-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Smell the crushed fruit, taste a drop if the mill allows it, then decide whether tomorrow is too late. Ask what was thrown away this morning: leaves, twigs, fruit that fell last week into the mud. A clean crate is part of timing.",
+											"_key": "blog-harvest-en-split-s1"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-harvest-en-gallery",
+							"heading": "Three signals before the nets come down",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&h=800&fit=crop",
+											"alt": "Fresh mixed vegetables",
+											"filename": "blog-harvest-timing-gallery-veg.jpg"
+										}
+									},
+									"caption": "Mixed ripeness in the crate, not one shade for the grove."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1200&h=800&fit=crop",
+											"alt": "Fresh tomatoes with herbs and oil",
+											"filename": "blog-harvest-timing-gallery-fruit.jpg"
+										}
+									},
+									"caption": "Fruit handled before the sun warms the crates."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "blog-harvest-timing-gallery-green.jpg"
+										}
+									},
+									"caption": "The green that later shows up in the glass."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "pepper-on-the-throat",
+				"slug": "pepper-on-the-throat",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Pepper on the throat",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-pepper-en-hero",
+							"layout": "split",
+							"image_first": true,
+							"subtitle": "New oil is tasted in a small glass. Bitterness on the tongue and a catch in the throat are signs of freshness.",
+							"image_caption": "A small bowl is enough. Warm it in the palm, then smell.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olive oil poured into a small bowl",
+									"filename": "blog-pepper-on-the-throat-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-pepper-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-pepper-en-prose-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The first tasting of the year happens standing, often beside the mill scale, with oil still slightly warm. The glass is small and tulip-shaped if the mill has them; a coffee cup works if it does not. You cover the mouth with one hand, warm the glass in the other palm, then uncover and breathe. Fresh oil smells of cut grass, artichoke, tomato leaf, sometimes almond. Defects announce themselves without help: wet cardboard, vinegar, mud, a rancid nut.",
+											"_key": "blog-pepper-en-prose-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-pepper-en-prose-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Then a sip. Take a little air with the oil so it coats the tongue. Bitterness sits toward the back and the sides. A few seconds later, if the oil is young and the fruit was milled in time, the throat prickles. That prickle is pungency. People who only know supermarket oil call it pepper, or a fault. It is neither. It is the polyphenols that kept the fruit alive on the tree, still present because the mill was fast and the bottle was not heated.",
+											"_key": "blog-pepper-en-prose-s1"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-pepper-en-prose-b2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "After the glass, the bread",
+											"_key": "blog-pepper-en-prose-s2"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-pepper-en-prose-b3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Taste the oil plain first. If you start with bread, the crumb hides the defects and softens the pepper. Only after you have named what you smell and felt in the throat should you pour a ribbon on a slice. A mild oil is not a failed oil. Some cultivars and later harvests are naturally rounder. Mildness plus no pepper, on oil sold as new, is a reason to ask the date of milling.",
+											"_key": "blog-pepper-en-prose-s3"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-pepper-en-image",
+							"image_caption": "Plain first. Bread comes after the throat has had its say.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=1067&fit=crop",
+									"alt": "Simple breakfast table with bread and fruit",
+									"filename": "blog-pepper-on-the-throat-image.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-pepper-en-quote",
+							"quote": "If it does not catch in the throat, ask when the olives were milled.",
+							"attribution": "A miller in the Murgia, November",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-pepper-en-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "A loaf that can take a green oil without falling apart.",
+							"stack_image_caption": "Food with edges: the oil wants a clean mouth, then something that answers it.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-pepper-on-the-throat-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=1067&fit=crop",
+									"alt": "Plated seasonal dish on a wooden table",
+									"filename": "blog-pepper-on-the-throat-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-pepper-en-duo-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The table after a tasting is simple on purpose. A loaf, a pinch of salt if the oil is very green, maybe a tomato that can stand the bitterness. Wine comes later. New oil wants the mouth clean. Pair it with food that has its own edges: bitter leaves, grilled peppers, a soup that still tastes of the pot. Sweet pastries flatten it. Aged cheese can fight it.",
+											"_key": "blog-pepper-en-duo-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-pepper-en-duo-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "When the pepper fades over months, that is time doing its work. Drink the peppery bottles first. Keep the rounder ones for cooking that wants a quieter fat. Freshness is a sensation you can check at home, with a small glass and a quiet minute.",
+											"_key": "blog-pepper-en-duo-s1"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "stone-or-steel",
+				"slug": "stone-or-steel",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Stone, steel, and the mill floor",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-mill-en-hero",
+							"layout": "bleed",
+							"subtitle": "A mill visit is mostly sound and smell: wet paste, running water, stone or steel.",
+							"image_caption": "Hands at the counter. In a mill the floor stays wet.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "blog-stone-or-steel-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-mill-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-mill-en-prose-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "You hear the mill before you see the oil. A destemmer rattles leaves into a bin. Crates thud onto the scale. Someone shouts a lot number over the crusher. The floor is tiled and wet, with a film of paste near the drain. If the mill still uses granite wheels, the room turns slowly: stone on stone, paste exposed in a wide basin. If the line is continuous and closed, the noise is sharper — pumps, a centrifuge, water hissing — and the paste travels in pipes you cannot see into.",
+											"_key": "blog-mill-en-prose-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-mill-en-prose-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The smell is crushed olive, green and slightly bitter, mixed with wet stone or warm steel depending on the plant. Steam rises when hot water washes the equipment. None of this is theatre. It is the working weather of harvest week, and it tells you more than a speech about tradition.",
+											"_key": "blog-mill-en-prose-s1"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-mill-en-prose-b2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "What the equipment does to time",
+											"_key": "blog-mill-en-prose-s2"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-mill-en-prose-b3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Stone mills are slow. The paste sits longer, and a careless miller can let it heat or oxidise. A careful one keeps the wheels clean, the batches short, and the wait between crushing and malaxing brief. Steel lines are faster and, when well run, more consistent: less fruit waiting in bins, less air on the paste, easier washing between lots. Speed is not a virtue by itself. Cleanliness is. A neglected steel plant can ruin fruit as surely as a dirty stone basin.",
+											"_key": "blog-mill-en-prose-s3"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-mill-en-gallery",
+							"heading": "In the mill room",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&h=800&fit=crop",
+											"alt": "People cooking together in a bright kitchen",
+											"filename": "blog-stone-or-steel-gallery-room.jpg"
+										}
+									},
+									"caption": "Harvest week does not pause for visitors."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&h=800&fit=crop",
+											"alt": "Hands chopping vegetables on a board",
+											"filename": "blog-stone-or-steel-gallery-hands.jpg"
+										}
+									},
+									"caption": "In the mill the check is the paste."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=800&fit=crop",
+											"alt": "Fresh ingredients laid out for a workshop",
+											"filename": "blog-stone-or-steel-gallery-fruit.jpg"
+										}
+									},
+									"caption": "The best mills keep this wait short."
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-mill-en-split",
+							"image_first": false,
+							"image_caption": "Oil at the end of the line.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Bottle of olive oil beside bread",
+									"filename": "blog-stone-or-steel-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-mill-en-split-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Ask to see the washing, not only the pour. Leaves and twigs should leave before crushing. The oil should come out cloudy and smell of the fruit, not of metal or yesterday’s lot. Taste a drop from the separator if they offer it: warm, slightly bitter, with the throat catch still intact.",
+											"_key": "blog-mill-en-split-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-mill-en-split-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Visitors often want a winner between stone and steel. The miller usually shrugs. The fruit arrived today. The equipment is clean. The paste did not wait. Those three facts matter more than the romance of granite. Leave with wet shoes and the smell still on your coat.",
+											"_key": "blog-mill-en-split-s1"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-mill-en-quote",
+							"quote": "The floor tells you the truth. If it is dry and quiet in November, the mill is not working.",
+							"attribution": "Heard at a plant near Andria",
+							"size": "large"
+						}
+					]
+				}
+			},
+			{
+				"id": "first-press-night",
+				"slug": "first-press-night",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "The night of the first press",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-press-en-hero",
+							"layout": "split",
+							"image_first": false,
+							"subtitle": "The first mill run of the year finishes after dark. The oil is warm, cloudy, and already on bread.",
+							"image_caption": "Lights stay on late. Harvest night is a working night, not a festival.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=1067&fit=crop",
+									"alt": "Warm restaurant interior with diners",
+									"filename": "blog-first-press-night-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-press-en-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Bread torn, not sliced, while the oil is still warm.",
+							"stack_image_caption": "A table that appears only after the last crate has gone through.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-first-press-night-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=1067&fit=crop",
+									"alt": "Simple breakfast table with bread and fruit",
+									"filename": "blog-first-press-night-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-press-en-duo-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Headlights on the farm track. Nets rolled wet. Hands stained dark from handling fruit all afternoon. The first lot of the season often reaches the mill at dusk, because the morning was spent deciding which trees were ready. Nobody dresses for it. Jackets stay on. Someone brings a loaf from the baker in town, still in paper, and a knife that is mostly for show. The bread is torn.",
+											"_key": "blog-press-en-duo-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-press-en-duo-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "When the separator starts, the room changes. The noise drops a little. People drift toward the spout. The first oil is green, almost opaque, warmer than the night air. It smells of leaf and unripe almond. A drop on the tongue is sharp. On bread it soaks the crumb and leaves a bitter line that fades into pepper. That is the year’s first argument about whether the harvest was early enough.",
+											"_key": "blog-press-en-duo-s1"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-press-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-press-en-prose-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The night of the first press is practical. Tanks need to be ready. New oil is tasted cloudy, then left to settle. Someone writes the lot weight, the time in, the time out. Outside, the crates that missed today’s slot sit under a tarp, and someone checks them with a torch. Fruit that warmed in the afternoon will not wait kindly until morning.",
+											"_key": "blog-press-en-prose-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-press-en-prose-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Warm oil, torn bread",
+											"_key": "blog-press-en-prose-s1"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-press-en-prose-b2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "There is a short window when the oil is still at mill temperature and the bread is still from today. After that, both cool and the tasting becomes a different thing: still useful, less immediate. Growers argue about bitterness. Millers listen more than they talk. A neighbour who arrived late asks for a second piece of bread, which is a compliment. Salt is optional. Water is necessary. Wine can wait until the tanks are closed and the floor is hosed.",
+											"_key": "blog-press-en-prose-s2"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-press-en-prose-b3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "By midnight the first bottles, if anyone bottles that night, are few. Most of the oil goes into steel to rest. What stays in the glass on the bench is enough to remember the year by: colour, smell, the catch in the throat, and the mill finally switching off. Tomorrow the same work starts again. Tonight the bread is gone, and the paper it came in is stained green.",
+											"_key": "blog-press-en-prose-s3"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-press-en-quote",
+							"quote": "The first oil of the year is not for keeping. It is for tasting while it is still warm.",
+							"attribution": "A grower after the first lot",
+							"size": "small"
+						}
+					]
+				}
+			},
+			{
+				"id": "bread-that-waits",
+				"slug": "bread-that-waits",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "The bread that waits for oil",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-bread-en-hero",
+							"layout": "bleed",
+							"subtitle": "Pane di Altamura keeps a thick crust and a yellow crumb. It waits, and then it takes the oil slowly.",
+							"image_caption": "Loaves with a hard crust. The crumb inside stays pale and close.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-bread-that-waits-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-bread-en-split",
+							"image_first": true,
+							"image_caption": "A morning table. Bread first, oil after, nothing hurried.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=1067&fit=crop",
+									"alt": "Simple breakfast table with bread and fruit",
+									"filename": "blog-bread-that-waits-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-bread-en-split-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "In Altamura the loaf is large, high-crusted, baked from durum wheat. The crust cracks under the knife and smells of toasted grain. The crumb is pale yellow, tighter than a soft sandwich bread, with holes that are irregular rather than pretty. Cut a thick slice. Leave it on the board a minute. It does not collapse. That is the point of a bread that waits: it holds until the oil arrives, and then it drinks without turning to paste.",
+											"_key": "blog-bread-en-split-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-bread-en-split-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Day-old pane is still useful. The crust dries a little more. The crumb firms. A ribbon of new oil sits on the surface for a moment, then sinks. You hear the crust when you bite. Salt is optional. Tomato is optional. The bread already has enough flavour to meet a bitter, peppery oil without disappearing.",
+											"_key": "blog-bread-en-split-s1"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-bread-en-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-bread-en-prose-b0",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Durum wheat gives the crumb its colour and its chew. In the wood oven the crust thickens and darkens at the edges. What comes out is a loaf that can sit on a table through a meal, or through a morning of mill visits, and still be bread at the end.",
+											"_key": "blog-bread-en-prose-s0"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-bread-en-prose-b1",
+									"children": [
+										{
+											"_type": "span",
+											"text": "Crust, crumb, oil",
+											"_key": "blog-bread-en-prose-s1"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-bread-en-prose-b2",
+									"children": [
+										{
+											"_type": "span",
+											"text": "The crust is the first resistance. It keeps moisture in and keeps the slice from going limp the moment oil touches it. The crumb is the sponge, but a slow one. Soft white bread drinks too fast and tastes of almost nothing beside a strong Coratina. Pane di Altamura answers. You taste grain, then oil, then the pepper that returns in the throat. The order matters. Bread that waits is bread that still has something to say after the oil has spoken.",
+											"_key": "blog-bread-en-prose-s2"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-bread-en-prose-b3",
+									"children": [
+										{
+											"_type": "span",
+											"text": "At home, buy a whole loaf if you can. Keep it cut-side down on a board, not sealed in plastic while it is still warm. On the second day, the same slice with the same oil tastes slightly nuttier. That is the bread finishing its work. If the oil is new and green, the pairing is blunt and clear. If the oil is rounder, the bread still carries it. The loaf needs time, a knife, and a bottle milled close to the harvest.",
+											"_key": "blog-bread-en-prose-s3"
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-bread-en-gallery",
+							"heading": "What sits beside the loaf",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1200&h=800&fit=crop",
+											"alt": "Fresh tomatoes with herbs and oil",
+											"filename": "blog-bread-that-waits-gallery-tomato.jpg"
+										}
+									},
+									"caption": "A tomato that can stand next to bitter oil, without drowning the bread."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&h=800&fit=crop",
+											"alt": "Assorted cheeses on a board",
+											"filename": "blog-bread-that-waits-gallery-cheese.jpg"
+										}
+									},
+									"caption": "Cheese can wait. The first bite is usually bread and oil alone."
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-bread-en-quote",
+							"quote": "The bread waits. The oil does the talking.",
+							"attribution": "At a bakery counter in Altamura",
+							"size": "medium"
+						}
+					]
+				}
+			},
+			{
+				"id": "bari-market-dawn",
+				"slug": "bari-market-dawn",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Dawn at the Bari market",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-market-en-dawn-hero",
+							"layout": "bleed",
+							"subtitle": "Wet crates, ice, and a light that lasts twenty minutes.",
+							"image_caption": "Mixed vegetables still cool from the night, before the city is fully awake.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600&h=1067&fit=crop",
+									"alt": "Fresh mixed vegetables",
+									"filename": "blog-bari-market-dawn-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-market-en-dawn-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-dawn-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s0",
+											"text": "The market opens while the streets are still damp. Someone hoses a crate. Ice ticks as it melts. The first light is pale; then, for a short while, it turns wet leaves almost black-green and the parsley sharp. Vendors call weights without theatre. A van idles and leaves. After that the day is voices, paper bags, and the slap of a scale."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-dawn-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s1",
+											"text": "The hour that counts"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-dawn-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s2",
+											"text": "Come early if you want to see how the morning is sorted. Tight artichokes, clean roots, greens that still hold water in the ribs. After eight the colours flatten and the talk gets louder. You can still buy dinner later. You miss the choosing."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-dawn-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s3",
+											"text": "A woman stacks bitter greens into paper. A man trims with a short knife, thumbs stained. Nobody performs. The work is enough. Prices move with the weather and what arrived, not with a story for visitors. Ask what came in this morning. If the answer is vague, walk on. The good stalls do not need a speech."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-dawn-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s4",
+											"text": "What to carry home"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-dawn-p-b5",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-dawn-p-s5",
+											"text": "Buy what you can cook the same day. Fish if you trust the ice. Greens if the stems snap. Bread if a nearby tray is still warm. Keep the bag out of the sun on the walk back. The market is not a museum of Puglia. It is breakfast, lunch, and the smell that stays on your hands until you wash them. If you only have time for one stall, choose the one where the ice is still white and the greens still snap."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-market-en-dawn-gallery",
+							"heading": "The morning in three frames",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1200&h=800&fit=crop",
+											"alt": "Hands preparing food on a kitchen counter",
+											"filename": "blog-bari-market-dawn-gal-prep.jpg"
+										}
+									},
+									"caption": "Hands at work before the bags are tied"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=800&fit=crop",
+											"alt": "Fresh ingredients laid out for a workshop",
+											"filename": "blog-bari-market-dawn-gal-ingredients.jpg"
+										}
+									},
+									"caption": "What the morning actually sells"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "blog-bari-market-dawn-gal-salad.jpg"
+										}
+									},
+									"caption": "Leaves washed and piled, ready to bag"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-market-en-dawn-quote",
+							"quote": "Come when the ice is still white. After that the market is only louder.",
+							"attribution": "A vendor near the fish row",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-market-en-dawn-image",
+							"image_caption": "A closer plate of colour after the first buying rush.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1600&h=1067&fit=crop",
+									"alt": "Colourful plated salad",
+									"filename": "blog-bari-market-dawn-image.jpg"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "orecchiette-hands",
+				"slug": "orecchiette-hands",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Orecchiette, made by hand",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-market-en-orec-hero",
+							"layout": "split",
+							"image_first": true,
+							"subtitle": "Flour, water, and a thumb that knows the pressure.",
+							"image_caption": "Fresh pasta on a wooden board, still dusted with semola.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&h=1067&fit=crop",
+									"alt": "Fresh pasta on a wooden board",
+									"filename": "blog-orecchiette-hands-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-market-en-orec-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "Pasta in a bowl, the shape already holding sauce.",
+							"stack_image_caption": "A kitchen where the work happens in company.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of pasta with tomato sauce",
+									"filename": "blog-orecchiette-hands-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1067&fit=crop",
+									"alt": "People cooking together in a bright kitchen",
+									"filename": "blog-orecchiette-hands-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-orec-duo-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-duo-s0",
+											"text": "The ear, not the ribbon"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-orec-duo-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-duo-s1",
+											"text": "Orecchiette are small cups. The shape is the method. A rope of dough, a short cut, a drag of the thumb, a turn inside out. If the cup is flat it will not hold the sauce. If it is thick at the rim it will cook slowly and still taste of wheat. Both can be right. The cook who made them knows the pot."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-orec-duo-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-duo-s2",
+											"text": "Keep a cloth beside the board. Finished pieces go on the cloth in rows, not in a heap. Heap them and they glue. Dust with semola, not a snow of flour that turns the dough dull. The light in a doorway is enough to see whether the ears dry on the outside."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-market-en-orec-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-orec-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-p-s0",
+											"text": "The dough is simple and unforgiving. Semola and water, a pinch of salt if the house wants it, then rest. Too wet and the ear stays sticky on the board. Too dry and it cracks when you drag it. Hands learn faster than recipes. The thumb presses, the board drags, and a small cup turns. That cup is the point: it holds sauce, oil, the bitterness of greens."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-orec-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-p-s1",
+											"text": "In Bari Vecchia the work often happens at a doorway, not in a classroom. Wooden boards fill with rows that look alike until you look closer. Some ears are thick. Some are thin enough to cook in a few minutes. Fresh orecchiette wants boiling water, salt, and little else until the pan is ready. Watch the water, not the clock."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-orec-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-p-s2",
+											"text": "Drying is part of the making"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-orec-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-orec-p-s3",
+											"text": "A few hours on a board, not a sealed box. They should feel dry on the outside and still give a little if you press. Cook them the same day if you can. If you must wait, keep them cool and uncovered. Frozen ears can save a weeknight; they will not taste like the board this morning. The rhythm is quiet. Flour hangs in the light. Someone talks; the hands do not stop. A child may press a few badly and eat them anyway. The good ones go to the pot."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-market-en-orec-quote",
+							"quote": "The thumb does the work. The recipe only tells you when to stop adding water.",
+							"attribution": "From a Bari doorway",
+							"size": "small"
+						}
+					]
+				}
+			},
+			{
+				"id": "bitter-greens",
+				"slug": "bitter-greens",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Bitter greens worth cooking",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-market-en-bitter-hero",
+							"layout": "bleed",
+							"subtitle": "Cime di rapa, garlic, and oil that still tastes green.",
+							"image_caption": "Hands at the counter: the greens go in before the pan is rushed.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "blog-bitter-greens-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-market-en-bitter-split",
+							"image_first": true,
+							"frameless": true,
+							"image_caption": "A board, a knife, and stems that still snap.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&h=1067&fit=crop",
+									"alt": "Hands chopping vegetables on a board",
+									"filename": "blog-bitter-greens-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-bitter-sp-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-sp-s0",
+											"text": "Choose the bunch"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-bitter-sp-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-sp-s1",
+											"text": "Firm stems. Leaves that have not yellowed. Skip anything slimy at the cut. Wash in plenty of water; grit hides in the ribs. Trim only what is woody. Wild greens, if you trust the stall, are darker and tougher; they need more water and a longer boil. Either way the pot is the tool, not a timid steam. In winter the bunches are darker and the buds fewer. In spring they are milder and cook faster. Taste one leaf raw if you want to know the field. Then cook the rest."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-market-en-bitter-gallery",
+							"heading": "From bunch to pan",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "blog-bitter-greens-gal-salad.jpg"
+										}
+									},
+									"caption": "Leaves washed, still wet, still sharp"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&h=800&fit=crop",
+											"alt": "Colourful plated salad",
+											"filename": "blog-bitter-greens-gal-plate.jpg"
+										}
+									},
+									"caption": "Colour as a season cue, not a garnish"
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-market-en-bitter-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-bitter-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-p-s0",
+											"text": "Bitter is not a fault in this kitchen. Cime di rapa arrive with tight buds and leaves that smell of the field. Boil them until the stems give. Keep some of the cooking water. It is cloudy and useful, especially if the pan looks dry. Drain them well, but do not squeeze the life out of the leaves."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-bitter-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-p-s1",
+											"text": "Garlic, oil, heat"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-bitter-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-p-s2",
+											"text": "Warm oil. Garlic sliced, not burnt. If the garlic goes brown and bitter in the wrong way, start again. Add the greens while they still steam. Salt. A pinch of chilli if the house likes it. The pan should hiss, then settle. The leaves darken. The buds soften. Taste before you add more oil. The bitterness should stay; it is the reason you cooked them."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-bitter-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-bitter-p-s3",
+											"text": "Eat them with orecchiette, with bread, or alone with a fried egg if that is the meal. Cold leftovers are not a failure. Next day they sit well on toast, still green, still sharp. A spoon of the cooking water loosens them if the fridge has tightened the leaves. Buy the bunch that still smells of soil and damp paper. Cook it before the stems go limp."
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "burrata-same-day",
+				"slug": "burrata-same-day",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Burrata, the same day",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-market-en-burrata-hero",
+							"layout": "split",
+							"image_first": false,
+							"subtitle": "Cream inside, a thin skin, and a clock that starts at the dairy.",
+							"image_caption": "Cheeses on a board, the dairy hour still close.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1600&h=1067&fit=crop",
+									"alt": "Assorted cheeses on a board",
+									"filename": "blog-burrata-same-day-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-market-en-burrata-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-burrata-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-burrata-p-s0",
+											"text": "Burrata is mozzarella that still holds cream. The pouch should feel full and cool, not swollen and warm. Cut it and the stracciatella spills: shreds of curd in cream, not a rubber ball with a white filling. That texture does not travel well. Heat, time, and a long van flatten it. What you buy near the maker, the same day, is a different food from what sits in a distant fridge."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-burrata-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-burrata-p-s1",
+											"text": "Why distance matters"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-burrata-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-burrata-p-s2",
+											"text": "A long trip dries the skin and dulls the cream. The cheese may still look handsome on a plate. It will not taste of milk the way it did in the morning. Ask when it was made. If nobody knows, buy something else. Burrata is not a cheese for waiting. The dairy smell should be clean, like milk and a little salt, not sour. The knot at the top is a handle, not a decoration."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-burrata-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-burrata-p-s3",
+											"text": "At the table, keep it simple. Let it sit a short while, not hours. Olive oil. Salt. Tomatoes if they are ripe. Bread. Do not cook it. Do not bury it under a heavy sauce. The cream is the dish. Lift the pouch, set it on a plate, cut from the side. Let the cream run. If nothing runs, you waited too long or travelled too far."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-burrata-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-burrata-p-s4",
+											"text": "If you must keep it, eat it the same day and do not freeze it. Freezing breaks the cream. A leftover that weeps water has already lost the argument. Buy less, buy closer, eat it while the skin still shines. A tomato beside it should taste of sun. If the tomato is pale and hard, wait for a better tomato. The cheese will not hide a bad one."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-market-en-burrata-image",
+							"frameless": false,
+							"image_caption": "Tomatoes, herbs, and oil: enough company for a cheese that arrived this morning.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Fresh tomatoes with herbs and oil",
+									"filename": "blog-burrata-same-day-image.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-market-en-burrata-quote",
+							"quote": "If the cream does not run, the day has already moved on.",
+							"attribution": "From a dairy counter in Puglia",
+							"size": "large"
+						}
+					]
+				}
+			},
+			{
+				"id": "focaccia-barese",
+				"slug": "focaccia-barese",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Focaccia barese, still warm",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-market-en-foca-hero",
+							"layout": "bleed",
+							"subtitle": "Tomatoes pressed in, olives, and a tray that still ticks with heat.",
+							"image_caption": "Bread on a board, the crust still open from the oven.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-focaccia-barese-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-market-en-foca-split",
+							"image_first": false,
+							"image_caption": "A hot tray, oil at the edges, tomatoes collapsed in the heat.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&h=1067&fit=crop",
+									"alt": "Wood-fired pizza",
+									"filename": "blog-focaccia-barese-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-foca-sp-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-sp-s0",
+											"text": "The tray"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-foca-sp-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-sp-s1",
+											"text": "Focaccia barese is a tray bread, not a pizza in disguise. The dough is soft, often with potato, and it rises in the tin until the edges brown. Cherry tomatoes are pressed in with the thumb so they burst in the oven. Olives sit in the dimples. Oregano. Olive oil that pools and then soaks. Salt on top. When it comes out the tray ticks as it cools and the kitchen smells of tomato skin and yeast."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-foca-sp-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-sp-s2",
+											"text": "Tomatoes should be ripe enough to collapse. Olives can be the local green or black; both work if they are not brine-soaked into bitterness. Cut squares, not polite triangles. Share them if you must. A second slice is allowed. The third is a decision, not an accident."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-market-en-foca-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Tomatoes and oil, the topping before it meets the dough.",
+							"stack_image_caption": "A shared table after the tray has already been cut.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Fresh tomatoes with herbs and oil",
+									"filename": "blog-focaccia-barese-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+									"alt": "Group at the table during a shared experience",
+									"filename": "blog-focaccia-barese-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-market-en-foca-duo-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-duo-s0",
+											"text": "Street timing"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-foca-duo-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-duo-s1",
+											"text": "In Bari you often eat it on the street, still warm, folded in paper. It burns the fingers a little. That is part of the timing. Wait until it is cold and the crumb tightens; the oil sits heavier. A slice at the bakery, eaten on the pavement, is the version that makes sense."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-market-en-foca-duo-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-market-en-foca-duo-s2",
+											"text": "The tin matters. A well-used tray holds heat and gives the base a thin crust. Home ovens can come close if the tray is dark and hot before the dough goes in. Do not skimp on oil. Dry focaccia is a different, sadder bread. Eat it with your hands. A fork is for later, if anything is left. Oil on the paper is a good sign. If the tomatoes are pale and hard, the tray was assembled for the photograph, not for the oven. Walk on."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-market-en-foca-quote",
+							"quote": "The tray should still tick when you break the first square.",
+							"attribution": "Outside a Bari bakery",
+							"size": "medium"
+						}
+					]
+				}
+			},
+			{
+				"id": "winter-citrus",
+				"slug": "winter-citrus",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Winter citrus on the table",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-table-en-citrus-hero",
+							"layout": "split",
+							"image_first": true,
+							"subtitle": "Cold fruit, thick peel, and a salad that belongs to January.",
+							"image_caption": "The bowl stays on the table until the last orange is gone.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=1067&fit=crop",
+									"alt": "Simple breakfast table with bread and fruit",
+									"filename": "blog-winter-citrus-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-table-en-citrus-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s0",
+											"text": "In January the fruit bowl holds oranges first, then a lemon or two that nobody planned to buy. They sit on the balcony overnight and come in cold. The peel is thick. A fingernail catches in the zest and the oil jumps — bitter, bright, a little sticky."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s1",
+											"text": "We eat them after lunch, standing or sitting, depending on who is still at the table. Some people use a knife. Some tear the peel with their hands and leave the white pith on. Juice runs down a wrist. Nobody makes a speech about vitamin C."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s2",
+											"text": "The salad is a different job. Slice the orange thin. Leave the pith on the thicker rounds if you like the bitter edge. Toss with hardy leaves, salt, and olive oil that still stings a little at the back of the throat. If there is fennel, shave it. If there is not, the citrus still stains the plate, and that is enough."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-citrus-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s3",
+											"text": "Keep the peel in the kitchen"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s4",
+											"text": "A strip of peel goes into a pan of greens. A twist finishes a piece of fish. Grated zest waits in a small dish when someone is baking. What is left can sit with salt in a jar; it will smell of the fruit for days."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-p-b5",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-p-s5",
+											"text": "Candied peel is a project for a quiet afternoon, not a daily duty. Most days the wedge on the cutting board is the whole plan. Winter citrus is seasonal because it is here, not because a recipe asked for colour."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-table-en-citrus-split",
+							"image_first": false,
+							"image_caption": "Orange, oil, and whatever leaves the market still had.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1600&h=1067&fit=crop",
+									"alt": "Colourful plated salad",
+									"filename": "blog-winter-citrus-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-sp-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-sp-s0",
+											"text": "Cut the orange over the bowl so the juice falls in with the leaves. Do not dress it early. The salt and the oil wait until you are ready to sit down."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-citrus-sp-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-citrus-sp-s1",
+											"text": "Eat it while the leaves are still firm. A winter salad should look a little wet, a little uneven, and finished before the coffee."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-table-en-citrus-gallery",
+							"heading": "Three things January still offers",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=800&fit=crop",
+											"alt": "Fresh green salad bowl",
+											"filename": "blog-winter-citrus-gallery-leaves.jpg"
+										}
+									},
+									"caption": "Leaves that can take a bitter dressing"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&h=800&fit=crop",
+											"alt": "Fresh mixed vegetables",
+											"filename": "blog-winter-citrus-gallery-market.jpg"
+										}
+									},
+									"caption": "Whatever the winter market still had"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1478144592103-25e218a04891?w=1200&h=800&fit=crop",
+											"alt": "Brunch plate with eggs and greens",
+											"filename": "blog-winter-citrus-gallery-plate.jpg"
+										}
+									},
+									"caption": "The plate when lunch is almost gone"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "tomato-conserve",
+				"slug": "tomato-conserve",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Putting tomatoes away",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-table-en-tomato-hero",
+							"layout": "bleed",
+							"subtitle": "August heat, clean jars, and the sauce you open when the kitchen is dark at five.",
+							"image_caption": "The fruit that will not last the week still has a winter ahead of it.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=1600&h=1067&fit=crop",
+									"alt": "Fresh tomatoes with herbs and oil",
+									"filename": "blog-tomato-conserve-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-table-en-tomato-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-p-s0",
+											"text": "The tomatoes arrive in crates that still smell of the field. Some are split. Some are too ripe to last the week. In August you do not debate. You wash, you score, you drop them in boiling water, and the skins slip off under cold water. The kitchen floor gets sticky. That is part of the work."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-p-s1",
+											"text": "Jars wait on a cloth. You fill them with whole fruit or with a rough passata, basil if you have it, a pinch of salt. Lids tight. The pot of water comes back to a simmer. Later the jars tick as they cool. You write the year on a piece of tape even if you already know it."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-tomato-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-p-s2",
+											"text": "February opens what August closed"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-p-s3",
+											"text": "In winter the cupboard is darker and quieter. You take down a jar, wipe the lid, and listen for the seal. The tomatoes taste of summer, but flatter, cooked, ready for a pan. Onion, oil, the jar, twenty minutes. Pasta. The heat of August is gone; the flavour is not."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-p-s4",
+											"text": "A jar is not a fresh market tomato, and it should not pretend to be. It is thicker, sweeter, sometimes a little brown at the edges if it cooked hard. That is the point of putting fruit away: the season moves into glass, and the glass waits."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-table-en-tomato-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "Hands at the counter while the jars are still empty.",
+							"stack_image_caption": "Winter pasta dressed from a jar opened at dusk.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "blog-tomato-conserve-duo-prep.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of pasta with tomato sauce",
+									"filename": "blog-tomato-conserve-duo-pasta.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-tomato-d-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-d-s0",
+											"text": "Labour moved to a Tuesday"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-d-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-d-s1",
+											"text": "On a weekday the jar is the shortcut that is not a shortcut. The work was done in August, when the kitchen was too hot to linger. You open it now, smell the cooked tomato, and start the pan. The pasta takes the sauce without fuss."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-tomato-d-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-tomato-d-s2",
+											"text": "Keep a few jars where you can see them. An empty shelf in March tells you next August will come around again, and the crates will smell of the field once more."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-table-en-tomato-quote",
+							"quote": "Put the summer in glass, and winter will still have something to say.",
+							"attribution": "A kitchen habit",
+							"size": "large"
+						}
+					]
+				}
+			},
+			{
+				"id": "wine-without-speech",
+				"slug": "wine-without-speech",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Wine, without a speech",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-table-en-wine-hero",
+							"layout": "split",
+							"image_first": false,
+							"subtitle": "A glass at lunch. Local red or white. No tasting notes read aloud.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&h=1067&fit=crop",
+									"alt": "Wine glasses and a bottle on a table",
+									"filename": "blog-wine-without-speech-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-table-en-wine-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-wine-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s0",
+											"text": "At lunch the bottle is already on the table, or it is not there at all. If it is, someone pours a modest glass. The wine is local: a red with a little grip, or a white that still tastes of the year it was made. Nobody turns the glass against the window unless they feel like it. The food is on its way, and that is the clock that matters."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-wine-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s1",
+											"text": "A tasting lesson has its own room. There you can talk about soil, grape, and the year, because that is why you came. At lunch the point is the meal. Bread on the cloth, a plate that needs attention, talk that has nothing to do with tannin. If the wine is honest, it sits beside the food and does its work. It does not ask to be introduced."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-wine-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s2",
+											"text": "Pour, then eat"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-wine-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s3",
+											"text": "A good lunch wine does not need a story about altitude or barrels. It needs to be cool enough, or not too warm, and poured without a pause for applause. When the bottle is empty you notice because the glasses are empty. The table does not wait for a closing remark."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-wine-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s4",
+											"text": "If a guest asks what they are drinking, you give the name and the town. Then you pass the water, or the bread. Curiosity can wait until coffee. Often it never comes back, and the meal is better for it. Wine at lunch is company, not a subject that has to fill the hour."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-wine-p-b5",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-wine-p-s5",
+											"text": "Some days there is no bottle. Water is enough, and nobody apologises. The habit is a glass when it belongs there, not a rule that every plate must have a pairing. Local red with a tomato sauce. White with fish or vegetables. Or the other way around, if that is what is open in the kitchen. Rigidity is another kind of speech."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-table-en-wine-quote",
+							"quote": "If the wine needs a speech, it is not yet lunch.",
+							"size": "medium"
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-table-en-wine-image",
+							"frameless": false,
+							"image_caption": "The bottle stays between the plates, not on a tasting mat.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Long table set for a shared meal",
+									"filename": "blog-wine-without-speech-table.jpg"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "sunday-sauce",
+				"slug": "sunday-sauce",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "The Sunday sauce",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-table-en-sauce-hero",
+							"layout": "bleed",
+							"subtitle": "A pot that starts before noon and feeds Monday as well.",
+							"image_caption": "The sauce clings; the plates do not stay clean for long.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of pasta with tomato sauce",
+									"filename": "blog-sunday-sauce-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-table-en-sauce-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-p-s0",
+											"text": "Sunday sauce starts while the house is still quiet. Onion in oil, then the tomato, then time. The pot is never in a hurry. It ticks, it darkens, it smells of the stairwell if someone leaves the door open. Children learn the sound of the lid before they learn the recipe."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-p-s1",
+											"text": "The table fills late. Plates, bread, a salad if anyone remembered leaves. The pasta is dressed from the pot, not from a pan of last-minute garlic. Sauce clings. Someone asks for more cheese. Someone else is already thinking about the leftover."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-sauce-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-p-s2",
+											"text": "Monday is part of the recipe"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-p-s3",
+											"text": "On Monday the fridge holds a bowl of sauce and maybe a few pieces of meat from the pot. You reheat gently. The pasta is yesterday’s shape or whatever is in the cupboard. It tastes rounder than Sunday, because the sauce has rested. Nobody calls it a new dish. It is the same meal, one day later."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-p-s4",
+											"text": "The slow pot is not nostalgia for its own sake. It is a way of cooking that makes two meals from one fire. The family table is the first. The quiet plate on Monday is the second. Both count."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-table-en-sauce-split",
+							"image_first": true,
+							"frameless": false,
+							"image_caption": "Pasta waits on the board while the pot finishes its work.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&h=1067&fit=crop",
+									"alt": "Fresh pasta on a wooden board",
+									"filename": "blog-sunday-sauce-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-sp-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-sp-s0",
+											"text": "You do not stir every minute. You check, you add a splash of water if the bottom catches, you taste for salt. The sauce is ready when it no longer tastes raw, and when the oil has come to the surface in small orange pools."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-sauce-sp-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-sauce-sp-s1",
+											"text": "Leave the lid slightly ajar if the room is full of steam. The pot should reduce without burning. Sunday has time for that. Monday will thank you for the extra ladle."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-table-en-sauce-gallery",
+							"heading": "From the stove to the table",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&h=800&fit=crop",
+											"alt": "People cooking together in a bright kitchen",
+											"filename": "blog-sunday-sauce-gallery-kitchen.jpg"
+										}
+									},
+									"caption": "More than one pair of hands around the pot"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&h=800&fit=crop",
+											"alt": "Hands chopping vegetables on a board",
+											"filename": "blog-sunday-sauce-gallery-chop.jpg"
+										}
+									},
+									"caption": "Onion and whatever else goes in first"
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&h=800&fit=crop",
+											"alt": "Friends sharing a meal outdoors",
+											"filename": "blog-sunday-sauce-gallery-table.jpg"
+										}
+									},
+									"caption": "The table when everyone has sat down"
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-table-en-sauce-quote",
+							"quote": "Sunday feeds Monday if you leave enough in the pot.",
+							"attribution": "From the kitchen door",
+							"size": "small"
+						}
+					]
+				}
+			},
+			{
+				"id": "leftover-bread",
+				"slug": "leftover-bread",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "What leftover bread becomes",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-table-en-bread-hero",
+							"layout": "split",
+							"image_first": true,
+							"subtitle": "Pancotto, crumbs, and the last of the oil.",
+							"image_caption": "A hard loaf is not finished; it is waiting.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-leftover-bread-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-table-en-bread-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-p-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-p-s0",
+											"text": "Bread that has gone hard is not finished. In a Puglian kitchen it waits in a cloth, or on the board, until someone decides what it will become. Sometimes it is pancotto: torn into a pot with water or a light broth, olive oil, maybe a tomato, maybe greens. The bread drinks. The bowl steams. It is a meal, not a salvage project."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-p-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-p-s1",
+											"text": "Other days the loaf becomes crumbs. You grate or pound what is left, toast the crumbs in oil until they smell of the pan, and scatter them over pasta or vegetables. The crunch is the point. Oil and salt make the old bread useful again."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-bread-p-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-p-s2",
+											"text": "The heel has a job"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-p-b3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-p-s3",
+											"text": "The heel, the dry slices, the piece nobody wanted at breakfast — they all have a second table. Pancotto wants bread that can still soften. Crumbs want bread that has already given up. You choose by touch. A loaf that bends a little can still be toast. A loaf that knocks on the board is ready for the pot or the grater."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-p-b4",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-p-s4",
+											"text": "Thrift here is a habit, not a speech. You look at leftover bread and see dinner. The oil is the same oil as always. The bowl is simple. You eat it while it is hot, and the kitchen is quiet again."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-table-en-bread-image",
+							"frameless": true,
+							"image_caption": "Oil in the bowl, before the bread goes in.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&h=1067&fit=crop",
+									"alt": "Olive oil poured into a small bowl",
+									"filename": "blog-leftover-bread-oil.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-table-en-bread-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Greens and oil, if the pot wants colour.",
+							"stack_image_caption": "The bowl when the bread has given in.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&h=1067&fit=crop",
+									"alt": "Fresh green salad bowl",
+									"filename": "blog-leftover-bread-duo-greens.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=1600&h=1067&fit=crop",
+									"alt": "Bowl of soup with herbs",
+									"filename": "blog-leftover-bread-duo-bowl.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-table-en-bread-d-b0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-d-s0",
+											"text": "Eat it with a spoon"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-d-b1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-d-s1",
+											"text": "Pancotto is not meant to look tidy. The bread collapses into the liquid and takes the oil with it. A spoon is the right tool. If there are greens, they wilt at the last minute. If there is a tomato from a jar, it stains the broth and that is welcome."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-table-en-bread-d-b2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-table-en-bread-d-s2",
+											"text": "Crumbs are the other path: dry, toasted, kept in a jar by the stove. A handful finishes a plate of bitter greens or a bowl of pasta when cheese is not the answer. Either way, the loaf does not go in the bin. It goes back to the table."
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "ostuni-white-streets",
+				"slug": "ostuni-white-streets",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "White streets, late lunch",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-places-en-ostuni-hero",
+							"layout": "split",
+							"image_first": true,
+							"subtitle": "Lime walls, a strip of shade, and a plate that waits until the heat eases.",
+							"image_caption": "The hill town holding the afternoon glare.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1634561527613-172d7489214b?w=1600&h=1067&fit=crop",
+									"alt": "Aerial view of Ostuni and olive groves",
+									"filename": "blog-ostuni-white-streets-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-ostuni-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-ostuni-p0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-ostuni-p0s",
+											"text": "Ostuni keeps the sun on its walls longer than the coast. At midday the white streets throw the light back at you. You walk on the shaded edge, bag close to the plaster, and the air smells of warm lime. When a kitchen door stands open, there is tomato that has been on the stove since morning."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-ostuni-p1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-ostuni-p1s",
+											"text": "Lunch comes late because the stone has to cool. People sit where the lane narrows, or in a courtyard if the door is left ajar. The plate is plain: bread, a vegetable cooked down in oil, cheese that has stood out of the cold. Water is the first glass. Wine, if it arrives, is poured small. Nobody is in a hurry to clear the table."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-places-en-ostuni-h2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-ostuni-h2s",
+											"text": "After the glare"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-ostuni-p2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-ostuni-p2s",
+											"text": "By three the shadows lengthen on the steps. A wall that looked blank at noon shows cracks, uneven wash, a patch of older grey. Scooters thin out. You eat more slowly because there is less to push against: less heat, less glare, less hurry from the street. Oil from the groves below the town is the thread through the plate. It is green and slightly bitter, still talking about the last press. Bread soaks it. The rest can wait its turn. This is lunch, not a flight of tastes — hill air, a late hour, and food that does not need a speech."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-places-en-ostuni-split",
+							"image_first": false,
+							"image_caption": "A simple plate, oil first, bread after.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&h=1067&fit=crop",
+									"alt": "Plated seasonal dish on a wooden table",
+									"filename": "blog-ostuni-white-streets-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-ostuni-sp0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-ostuni-sp0s",
+											"text": "Look for shade first. A table against a wall, a vine if the house keeps one, the awning of a room that opens after the heat. The plate arrives without ceremony. You notice the oil, then the bread, then the vegetable. Hands slow down. The street outside stays bright; the table stays cool enough to finish what is on it."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-places-en-ostuni-quote",
+							"quote": "In Ostuni the shade is part of the meal. Without it the plate tastes of glare.",
+							"attribution": "A cook in the old town",
+							"size": "medium"
+						}
+					]
+				}
+			},
+			{
+				"id": "altamura-crust",
+				"slug": "altamura-crust",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "The crust of Altamura",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-places-en-altamura-hero",
+							"layout": "bleed",
+							"subtitle": "Ovens, durum flour, and a loaf you carry while the crust is still ticking.",
+							"image_caption": "Loaves cooling after the oven.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&h=1067&fit=crop",
+									"alt": "Loaves of fresh bread on a wooden board",
+									"filename": "blog-altamura-crust-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-altamura-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-altamura-p0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-altamura-p0s",
+											"text": "Altamura smells of bread before you see the bakeries. The town sits inland, dry and high, and durum wheat from the plain around it is what the ovens are built for. Loaves come out wide and high, with a crust that holds a dark blister where the heat bit hardest."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-altamura-p1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-altamura-p1s",
+											"text": "Buying a loaf still warm is ordinary. You wait a few minutes at the counter, or you take it wrapped and feel the heat through the paper. The crust cracks when you press it. Inside, the crumb is pale yellow and close, not the wide holes of a wetter dough. A heel torn off on the walk home is enough if you have oil in your pocket."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-places-en-altamura-h2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-altamura-h2s",
+											"text": "What the oven keeps"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-altamura-p2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-altamura-p2s",
+											"text": "The fuel matters less than the timing. Dough that has rested, a peel, a floor hot enough to set the crust before the inside dries. Bakers talk about the flour the way millers talk about the harvest: the year, the protein, how much water the dough drank that morning. You do not need the full account. The loaf tells it when you break it open on a step and the steam leaves the crumb."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-altamura-p3",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-altamura-p3s",
+											"text": "Bread here is not a side. It is the measure of the day. Salt on the crust, the slight sourness under it, the way oil sits in the holes instead of running off. People buy two loaves when they can: one for the table, one to last until tomorrow, when the crust has hardened and the crumb has settled."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-places-en-altamura-image",
+							"frameless": true,
+							"image_caption": "The crust still dark where the oven marked it.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=1067&fit=crop",
+									"alt": "Toasted bread with a simple topping",
+									"filename": "blog-altamura-crust-image.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-places-en-altamura-gallery",
+							"heading": "From oven to table",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&h=800&fit=crop",
+											"alt": "High loaves with a dark crust",
+											"filename": "blog-altamura-crust-gal-loaves.jpg"
+										}
+									},
+									"caption": "A high loaf, crust blistered."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&h=800&fit=crop",
+											"alt": "Assorted cheeses on a board",
+											"filename": "blog-altamura-crust-gal-cheese.jpg"
+										}
+									},
+									"caption": "Cheese that belongs beside the loaf."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200&h=800&fit=crop",
+											"alt": "Olive oil poured into a small bowl",
+											"filename": "blog-altamura-crust-gal-oil.jpg"
+										}
+									},
+									"caption": "Oil for the heel, nothing else."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "monopoli-harbour",
+				"slug": "monopoli-harbour",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Harbour air in Monopoli",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-places-en-monopoli-hero",
+							"layout": "bleed",
+							"subtitle": "Salt in the air, boats at the quay, and a walk that starts when the plates are empty.",
+							"image_caption": "The town facing the water, harbour first.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1682347641333-b9080bfe7af3?w=1600&h=1067&fit=crop",
+									"alt": "Aerial view of Monopoli on the sea",
+									"filename": "blog-monopoli-harbour-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-monopoli-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-monopoli-p0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-monopoli-p0s",
+											"text": "Monopoli faces the Adriatic with a harbour that still works. Nets, diesel, wet rope, and the smell of fish that sat on ice an hour ago. Lunch is often what came in that morning: small fry, a grilled catch, tomatoes beside it, bread to push the oil around the plate. The room may be small. The window, if there is one, looks toward the quay rather than a postcard sea."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-places-en-monopoli-h2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-monopoli-h2s",
+											"text": "After the plates"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-monopoli-p1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-monopoli-p1s",
+											"text": "The walk belongs to the meal. You leave while coffee is still a thought, and the harbour air does the rest. Boats knock against the stone. Someone hoses a deck. Gulls argue over a crate. The old town sits just behind the waterfront, its lanes cooler than the open quay. You walk until salt is on your lips and the lunch has settled, then you turn back because the light on the water has changed and the boats look different."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-monopoli-p2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-monopoli-p2s",
+											"text": "You notice the town in layers: harbour noise first, then the quieter streets where laundry hangs and a shop sells ice. Lunch sits well because the walk asks nothing of you except to keep going. The taste that stays is not only the fish. It is diesel mixed with lemon, wet stone, and the last crust used to wipe the plate."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-places-en-monopoli-duo",
+							"image_column_first": true,
+							"stack_image_first": false,
+							"solo_image_caption": "A table after the catch, glass still full.",
+							"stack_image_caption": "What lunch leaves on the board.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1672636401322-b909b15b7c57?w=1600&h=1067&fit=crop",
+									"alt": "Table with a plate and a glass of wine",
+									"filename": "blog-monopoli-harbour-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=1600&h=1067&fit=crop",
+									"alt": "Grilled vegetables and protein on a plate",
+									"filename": "blog-monopoli-harbour-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-monopoli-d0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-monopoli-d0s",
+											"text": "Fish here is judged by the morning, not by a menu written a week ago. A simple grill, lemon if the catch can take it, oil that does not hide the flesh. You eat with bread because the juices belong on the plate. Afterward the harbour is the right pace: slow, a little loud, honest about work."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_gallery",
+							"_version": 1,
+							"_key": "blog-places-en-monopoli-gallery",
+							"heading": "After lunch, still by the water",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1682347641333-b9080bfe7af3?w=1200&h=800&fit=crop",
+											"alt": "Monopoli from above, sea and rooftops",
+											"filename": "blog-monopoli-harbour-gal-aerial.jpg"
+										}
+									},
+									"caption": "The town from above, quay in the middle."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop",
+											"alt": "Restaurant interior with set tables",
+											"filename": "blog-monopoli-harbour-gal-room.jpg"
+										}
+									},
+									"caption": "A small room, tables cleared slowly."
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&h=800&fit=crop",
+											"alt": "Wine glasses and a bottle on a table",
+											"filename": "blog-monopoli-harbour-gal-wine.jpg"
+										}
+									},
+									"caption": "A glass left while the walk begins."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "kitchen-table-lesson",
+				"slug": "kitchen-table-lesson",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "A lesson at the kitchen table",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-places-en-kitchen-hero",
+							"layout": "split",
+							"image_first": false,
+							"subtitle": "Flour on the wood, a bowl of vegetables, and a lesson that happens while you cook.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1067&fit=crop",
+									"alt": "People cooking together in a bright kitchen",
+									"filename": "blog-kitchen-table-lesson-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_duo",
+							"_version": 1,
+							"_key": "blog-places-en-kitchen-duo",
+							"image_column_first": false,
+							"stack_image_first": true,
+							"solo_image_caption": "Hands at the board, flour already on the wood.",
+							"stack_image_caption": "Fresh pasta waiting to be finished.",
+							"solo_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=1067&fit=crop",
+									"alt": "Hands preparing food on a kitchen counter",
+									"filename": "blog-kitchen-table-lesson-duo-solo.jpg"
+								}
+							},
+							"stack_image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&h=1067&fit=crop",
+									"alt": "Fresh pasta on a floured surface",
+									"filename": "blog-kitchen-table-lesson-duo-stack.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-kitchen-d0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-kitchen-d0s",
+											"text": "Hands learn faster than notes. Watch once, then repeat. The person beside you may pinch the orecchiette differently; both ways can be right if the pasta holds sauce. On the other board, peppers or bitter greens wait for a pan that is ready. Talk happens in the gaps — about the flour, about a grandmother’s knife, about why the dough rested overnight."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-kitchen-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-kitchen-p0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-kitchen-p0s",
+											"text": "The table is the room. There are no rows of chairs and no screen on the wall. A bowl of flour, a pile of greens, knives that have been used for years. You stand or sit as the work asks. Someone shows the pinch, the fold, the way a vegetable wants to be cut so it cooks evenly. Then your hands do it — awkward at first, then with a little more sense. The mess is part of it. Flour on the sleeve, a leaf that tears, dough that sticks until you add a pinch more flour and wait."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-places-en-kitchen-h2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-kitchen-h2s",
+											"text": "Dough and leaves"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-kitchen-p1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-kitchen-p1s",
+											"text": "Pasta teaches patience. Water a little at a time, rest, roll until the sheet holds its own weight. Vegetables teach the week: what the market had, how much oil, when to stop so the colour stays. Questions come when the dough sticks or the pan is too hot, not from a list written in advance. You eat what you made, standing if the chairs are full of bowls. The taste is ordinary and exact: salt, oil, the vegetable as it is today."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-kitchen-p2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-kitchen-p2s",
+											"text": "A classroom would put the recipe on a board and keep the hands clean. Here the recipe lives in the dough’s resistance and in how the greens smell when they hit oil. You leave with flour still in a crease of the palm, and with a clearer sense of when to stop."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_image",
+							"_version": 1,
+							"_key": "blog-places-en-kitchen-image",
+							"image_caption": "Vegetables laid out before anyone has picked up a knife.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600&h=1067&fit=crop",
+									"alt": "Fresh mixed vegetables",
+									"filename": "blog-kitchen-table-lesson-image.jpg"
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "why-small-groups",
+				"slug": "why-small-groups",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"title": "Why the group stays small",
+					"content": [
+						{
+							"_type": "editorial_hero",
+							"_version": 1,
+							"_key": "blog-places-en-groups-hero",
+							"layout": "bleed",
+							"subtitle": "Fewer voices, so a producer can finish a sentence and a taste can land.",
+							"image_caption": "A table that can still hear one person speak.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600&h=1067&fit=crop",
+									"alt": "Friends sharing a meal outdoors",
+									"filename": "blog-why-small-groups-hero.jpg"
+								}
+							}
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-groups-prose",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-groups-p0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-groups-p0s",
+											"text": "A small group is a practical choice. In a mill, a bakery, or a kitchen, one person speaking can be heard without raising their voice. Questions come one at a time. You can stand close enough to see the press, the dough, the knife. Nobody has to repeat the visit for people at the back. The producer can look at the people they are talking to."
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "h2",
+									"_key": "blog-places-en-groups-h2",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-groups-h2s",
+											"text": "Tasting without a clock"
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-groups-p1",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-groups-p1s",
+											"text": "Tasting needs a pause. Oil on bread, a sip of water, the second bite that tells you more than the first. When the group is large, that pause disappears: someone is already moving, someone else is looking for a coat. With fewer people the taste has time to change in the mouth. You hear what others notice — bitterness, salt, the smell of the harvest — and the conversation stays at the table instead of spilling into a corridor."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_quote",
+							"_version": 2,
+							"_key": "blog-places-en-groups-quote",
+							"quote": "You cannot hear a harvest if twenty people are asking at once.",
+							"attribution": "A miller after the press",
+							"size": "large"
+						},
+						{
+							"_type": "editorial_split",
+							"_version": 1,
+							"_key": "blog-places-en-groups-split",
+							"image_first": true,
+							"frameless": false,
+							"image_caption": "A long table, still quiet enough for a question.",
+							"image": {
+								"$media": {
+									"url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1067&fit=crop",
+									"alt": "Long table set for a shared meal",
+									"filename": "blog-why-small-groups-split.jpg"
+								}
+							},
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-groups-sp0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-groups-sp0s",
+											"text": "Producers have work to return to. A short visit can still be complete if no one is waiting for a crowd to find their bags. You taste, you ask, you leave the room as you found it. The memory is specific: a voice, a smell, the temperature of a loaf. That is harder to keep when the visit is a queue."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "editorial_prose",
+							"_version": 1,
+							"_key": "blog-places-en-groups-close",
+							"body": [
+								{
+									"_type": "block",
+									"style": "normal",
+									"_key": "blog-places-en-groups-c0",
+									"children": [
+										{
+											"_type": "span",
+											"_key": "blog-places-en-groups-c0s",
+											"text": "Small also means the tasting is shared, not performed. A piece of bread goes around. Someone who usually stays quiet asks about the flour. The producer answers that person, not the room in general. Later, walking outside, the group can still talk without splitting into people who heard and people who missed it. The size is what makes the listening possible."
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"site_globals": [
+			{
+				"id": "site",
+				"slug": "site",
+				"locale": "en",
+				"status": "published",
+				"data": {
+					"calendly_url": "https://calendly.com/spaghettiabc/tailored-tour",
+					"tour_catalog_title": "Tours & experiences",
+					"tour_catalog_subtitle": "Guided tours and bespoke experiences in Puglia — flavours, stories, and encounters.",
+					"blog_catalog_title": "Blog",
+					"blog_catalog_subtitle": "Notes from the mill, the market, and the table.",
+					"business_name": "Flavia Giordano",
+					"business_address": "Bari (BA), Italy",
+					"vat_number": "IT00000000000",
+					"legal_email": "hello@example.com",
+					"contact_title": "Contact",
+					"contact_subtitle": "Press, partnerships, training enquiries, or anything else — send a note and we will get back to you.",
+					"contact_privacy_notice": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We use your name, email, and message only to reply to this enquiry. Candidate basis for counsel: GDPR Art. 6(1)(b) (steps prior to a contract) and/or Art. 6(1)(f) (answering unsolicited requests). Messages are emailed to Flavia and not stored in the site database; retention is the mailbox copy until answered or deleted (counsel to set a period). Cloudflare Turnstile may run after you consent, to block bots. Seed draft — replace with Flavia’s Art. 13 text before go-live.",
+									"_key": "contact-en-privacy-s0"
+								}
+							],
+							"_key": "contact-en-privacy-b0"
+						}
+					],
+					"faq": [
+						{
+							"question": "What happens if it rains?",
+							"answer": "Our tours run as planned in light rain. In case of severe weather alerts, we will contact you to reschedule or refund."
+						},
+						{
+							"question": "Can I join if I have intolerances or am vegetarian?",
+							"answer": "Absolutely! Note it in the booking form above and we will adapt the tour stops to your dietary needs."
+						},
+						{
+							"question": "How does payment work?",
+							"answer": "Once you send the request on Calendly, you will receive the direct SumUp link to pay and confirm your spots."
+						},
+						{
+							"question": "What is the cancellation policy?",
+							"answer": "Free cancellation and 100% refund up to 48 hours before the tour."
+						}
+					],
+					"tour_cta_title": "Looking for a tailored experience?",
+					"tour_cta_button_label": "Contact me"
+				}
+			}
+		]
+	}
+}

@@ -1,6 +1,6 @@
 # Schema changes
 
-`seed/seed.json` collections + fields **and** `blockTypes` are the single source of truth. Migrations in `schema/migrations/` are generated from it and replayed on each environment by CI. Taxonomies, menus, settings and content are out of scope (seed content is local fixtures only).
+`seed/seed.json` collections + fields **and** `blockTypes` are the single source of truth. Migrations in `schema/migrations/` are generated from it and replayed on each environment by CI. Taxonomies, menus, settings and content are out of scope: [`content:push`](deploy/content-and-backups.md#push-content-from-the-repo) sends the real content, and the demo data stays local.
 
 ## The loop
 

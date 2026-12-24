@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Every `npm run dev` wipes and reseeds the local SQLite database and uploads from [`seed/seed.json`](seed/seed.json), so local content is disposable. The site runs on `http://localhost:4321` (in a Cursor worktree, on the `PORT` set in `.env.local`). Sign in to the admin without a passkey through `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`.
+Every `npm run dev` wipes and reseeds the local SQLite database and uploads from [`seed/`](docs/site-structure.md#seed), so local content is disposable. The site runs on `http://localhost:4321` (in a Cursor worktree, on the `PORT` set in `.env.local`). Sign in to the admin without a passkey through `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`.
 
 ## Further reading
 

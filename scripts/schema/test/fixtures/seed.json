@@ -6,10 +6,6 @@
 		"description": "Travel site with homepage and tours",
 		"author": "Spaghetti ABC"
 	},
-	"settings": {
-		"title": "Spaghetti ABC",
-		"tagline": "Viaggi e tour"
-	},
 	"collections": [
 		{
 			"slug": "homepage",
