@@ -1,5 +1,23 @@
 # Content and backups
 
+## Push content from the repo
+
+`content:push` sends [`seed/content/`](../site-structure.md#seed) to a site: policies, partner logos, menus, redirects. It adds what is missing and skips what is already there, so it is safe to run again.
+
+1. On the site, as an Admin, create a personal access token with scopes `content:read content:write media:write settings:manage`. Put it in `.env` as `EMDASH_TOKEN`. Do not widen the one GitHub uses.
+2. Deploy first, so that the site has the collections.
+3. Look, then push:
+
+```bash
+npm run content:push -- --url <site URL> --dry-run
+npm run content:push -- --url <site URL>
+```
+
+- To overwrite one item, name it as the script prints it: `--replace menu:primary`. Edits made in the admin are lost.
+- The logos are a field of the homepage entry. If the homepage does not exist yet, they are skipped: create it, then run again.
+- If the homepage has unpublished edits, the logos are added to that draft: publish it in the admin.
+- **Do not push to production before the go-live import below.** It would no longer be empty, and EmDash would refuse the import.
+
 ## Copy content from one site to another
 
 The target must have no content: a new site set up with **Sito vuoto**, or a [wiped](wipe-staging.md) one. Sign in to each site first with `npx emdash login --url <site URL>`.

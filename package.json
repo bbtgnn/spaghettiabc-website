@@ -28,6 +28,7 @@
     "typecheck": "CLOUDFLARE_CONFIG_MODE=staging astro check",
     "seed": "node scripts/seed/local.mjs",
     "seed:test": "node --test \"scripts/seed/test/*.test.mjs\"",
+    "content:push": "node --env-file-if-exists=.env scripts/seed/push.mjs",
     "wipe:local": "node scripts/wipe-local.mjs",
     "migrate:staging": "node --env-file-if-exists=.env node_modules/emdash/dist/cli/index.mjs migrate --cloudflare-config cloudflare.config.ts --cloudflare-mode staging",
     "migrate:production": "node --env-file-if-exists=.env node_modules/emdash/dist/cli/index.mjs migrate --cloudflare-config cloudflare.config.ts --cloudflare-mode production",

@@ -52,7 +52,7 @@ Later deploys keep the key, and stop if the Worker has none.
 ## 4. Finish the EmDash setup (you first)
 
 1. Open `<site URL>/_emdash/admin` right away: whoever completes the wizard first is the admin.
-2. Choose **Sito vuoto** (schema from the seed, no demo content) and register a passkey.
+2. Choose **Sito vuoto** and register a passkey. The site starts with the schema only: its content comes later, [pushed from the repo](content-and-backups.md#push-content-from-the-repo) on staging, imported on production.
 3. **Settings → Backups** → enable daily automatic backups.
 4. Create a personal access token with scopes `schema:read schema:write content:read content:write`, for `EMDASH_TOKEN` below.
 
