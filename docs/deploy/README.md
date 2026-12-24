@@ -17,7 +17,7 @@ The [Deploy workflow](../../.github/workflows/deploy.yml) builds, migrates the E
 |------|------------------|
 | Admin | `<site URL>/_emdash/admin` |
 | Add the repo's content to staging | [`npm run content:push`](content-and-backups.md#push-content-from-the-repo) |
-| Try the staging build locally | `npm run check:workerd` |
+| Try the staging build locally | `npm run workerd:check` |
 | Core migration status | `npm run build:<environment>`, then `npm run migrate:<environment> -- --status` (needs an [API token](new-environment.md#cloudflare-api-token)) |
 
 ## Guides

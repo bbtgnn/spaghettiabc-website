@@ -161,7 +161,7 @@ Publisher must not defeat by-default by loading non-essential third-party tech b
 **Art. 14:** Google review republication (categories, source, timing ≤1 month / first disclosure).  
 **Cookie extended notice:** taxonomy + third-party links ([FAQ Q15–Q16](https://www.garanteprivacy.it/faq/cookie)).  
 **Placement:** footer every page; banner → extended; forms/booking adjacency; separate admin/staff note.  
-**Locale:** update the Public route map in `src/platform/public-routes.ts` + `npm run sync:locale-pages`.
+**Locale:** update the Public route map in `src/platform/public-routes.ts` + `npm run locales:sync`.
 
 Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy email/PEC, DPO yes/no, processors, retention schedule.
 

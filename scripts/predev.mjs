@@ -82,7 +82,7 @@ function runNpmScript(script) {
 	}
 }
 
-runNpmScript("sync:locale-pages");
+runNpmScript("locales:sync");
 runNpmScript("assets:webp");
-runNpmScript("wipe:local");
-runNpmScript("seed");
+runNpmScript("local:wipe");
+runNpmScript("local:seed");

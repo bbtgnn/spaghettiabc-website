@@ -6,7 +6,7 @@
  *
  * Prefixed locales and the page allowlist live in `src/platform/public-routes.ts`.
  * After changing root pages, that map, or PREFIXED_PAGE_LOCALES, run
- * `npm run sync:locale-pages` (also hooked from predev and prebuild).
+ * `npm run locales:sync` (also hooked from predev and prebuild).
  */
 import fs from "node:fs";
 import path from "node:path";

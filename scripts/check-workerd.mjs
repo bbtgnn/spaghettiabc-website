@@ -70,7 +70,7 @@ async function checkContactForm(base) {
 		redirect: "manual",
 		headers: { Origin: base },
 		body: new URLSearchParams({
-			name: "check:workerd",
+			name: "workerd:check",
 			email: "check@example.com",
 			message: "Smoke check",
 			return: "/contact",
@@ -145,9 +145,9 @@ try {
 	const res = await waitForHttp(`http://${host}:${port}/`, Date.now() + readyMs);
 	console.log(`workerd preview responded HTTP ${res.status} for /`);
 	await checkContactForm(`http://${host}:${port}`);
-	console.log("check:workerd ok");
+	console.log("workerd:check ok");
 } catch (err) {
-	console.error("check:workerd failed:", err.message);
+	console.error("workerd:check failed:", err.message);
 	if (previewLog.trim()) {
 		console.error("--- preview log ---");
 		console.error(previewLog.trim());

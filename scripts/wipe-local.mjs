@@ -75,7 +75,7 @@ if (removed === 0) {
 
 console.log(`
 Next (if not already via predev):
-  npm run seed
+  npm run local:seed
   npm run dev
   open http://localhost:${DEV_PORT}/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin
 
