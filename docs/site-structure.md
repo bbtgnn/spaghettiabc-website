@@ -7,7 +7,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 - **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo, Modulo contatti). Prefixed locale folders are generated when those locales are active. Routes stay thin: fetch, SEO, compose surfaces only.
 - **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), back link (`back-link/`), catalog pager (`catalog-pager/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
-  - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`
+  - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`, `partner-logo-item.astro`
   - `tour/teaser/` — shared tour cards for Catalogo and Sezione Tour (CTA title and button label from Impostazioni sito); `tour-card-shell.astro` owns spacing and text sizing, `tour-card.astro` (experience) and `tour-cta-card.astro` (contact) fill its slots
   - `tour/catalogo/` — `catalogo-tour.ts` + `catalogo-tour.astro`
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
@@ -42,7 +42,7 @@ Sezione Newsletter links out; there is no signup form on the site. A plain Subst
 - Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/blog/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`. `blog.content` uses the same editorial block allowlist as `pages.content`. The Catalogo Blog lives at `/blog`. Modulo contatti at `/contact` is a fixed page with its copy in `site_globals`, not a `pages` entry.
 - `libri` comes before `homepage` in `content`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
-- Seed images are `$media.url` links to `seed/media/` on GitHub `main`, so a new image seeds only once it is merged. The seeder rejects URLs that point at loopback or private IPs.
+- Seed images live in `seed/media/`. Reference new ones with `$media.file` (path relative to `seed/`), so a branch can seed them before it merges ([ADR-0009](adr/0009-node-dev-workers-prod.md)). `$media.url` links to GitHub `main` seed only once the image is merged, and the seeder rejects URLs that point at loopback or private IPs.
 - A new homepage or Impostazioni sito field goes right after its `form_heading_*` marker in the field array ([ADR-0006](adr/0006-form-headings.md)).
 - On a database that already has content (staging D1), seeding appends new fields at the end of the editor, and flipping `translatable` on an existing field needs a wipe and reseed. Run `npx emdash export-seed` before anything destructive. Staging D1 wipe (same DB id): [`ops/wipe-staging.md`](ops/wipe-staging.md).
 - `npx emdash types` writes `.emdash/types.ts`; the root `emdash-env.d.ts` regenerates only when the dev server starts.

@@ -118,10 +118,12 @@ export type HomepageFormazione = {
 	};
 };
 
+export type HomepagePartnerLogo = NonNullable<Homepage["partner_logos"]>[number];
+
 export type HomepageDicono = {
 	title?: string;
 	subtitle?: string;
-	logos: NonNullable<Homepage["partner_logos"]>;
+	logos: HomepagePartnerLogo[];
 	edit: {
 		dicono_title?: Record<string, unknown>;
 		dicono_subtitle?: Record<string, unknown>;

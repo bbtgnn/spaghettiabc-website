@@ -15,7 +15,7 @@
     "predev": "node scripts/predev.mjs",
     "prebuild": "npm run sync:locale-pages",
     "sync:locale-pages": "node scripts/sync-locale-pages.mjs",
-    "assets:illustrations-webp": "node scripts/convert-illustration-webp.mjs",
+    "assets:webp": "node scripts/convert-svg-webp.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "build:staging": "astro build --mode staging",

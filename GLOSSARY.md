@@ -117,7 +117,7 @@ Blocco della homepage (titolo, sottotitolo, Loghi partner) che mostra le collabo
 _Avoid_: Sezione Collaborazioni; Credibilità; Fiducia; trust section; testimonianze; Collaborazioni (come pagina)
 
 **Logo partner**:
-Marchio di un’azienda o organizzazione con cui Flavia ha collaborato, mostrato nella Sezione Dicono di me.
+Marchio di un’azienda o organizzazione con cui Flavia ha collaborato, mostrato nella Sezione Dicono di me. Ogni logo può avere un Link CMS verso il sito o la pagina di quella collaborazione.
 _Avoid_: sponsor, cliente (salvo copy)
 
 **Punteggio Google**:

@@ -1,20 +1,9 @@
 ---
-import { Image } from "emdash/ui";
-
-type PartnerLogo = {
-	logo?: {
-		id: string;
-		src?: string;
-		alt?: string;
-		width?: number;
-		height?: number;
-		[key: string]: unknown;
-	} | null;
-	name?: string | null;
-};
+import type { HomepagePartnerLogo } from "./homepage";
+import PartnerLogoItem from "./partner-logo-item.astro";
 
 interface Props {
-	logos: PartnerLogo[];
+	logos: HomepagePartnerLogo[];
 	/** Seconds for one full loop when marquee is needed. */
 	duration?: number;
 }
@@ -35,18 +24,12 @@ const { logos, duration = 36 } = Astro.props;
 				<div class="logo-marquee__track">
 					<ul class="logo-marquee__list" data-logo-marquee-primary>
 						{logos.map((item) => (
-							<li class="logo-marquee__item">
-								{item.logo && <Image image={item.logo} />}
-								{item.name && <span class="visually-hidden">{item.name}</span>}
-							</li>
+							<PartnerLogoItem item={item} />
 						))}
 					</ul>
 					<ul class="logo-marquee__list logo-marquee__list--clone" aria-hidden="true">
 						{logos.map((item) => (
-							<li class="logo-marquee__item">
-								{item.logo && <Image image={item.logo} />}
-								{item.name && <span class="visually-hidden">{item.name}</span>}
-							</li>
+							<PartnerLogoItem item={item} isClone />
 						))}
 					</ul>
 				</div>
@@ -57,11 +40,19 @@ const { logos, duration = 36 } = Astro.props;
 
 <style>
 	.logo-marquee {
+		--logo-marquee-gap: 4.5rem;
 		margin-top: 2.5rem;
 	}
 
+	/* Scrolls by hand until the script adds .is-marquee: without JS or with reduced
+	   motion it never does, and every logo still has to be reachable. */
 	.logo-marquee__viewport {
-		overflow: hidden;
+		/* Room for the first and last link's focus ring, which overflow would clip. */
+		margin-inline: -0.375rem;
+		padding-inline: 0.375rem;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: thin;
 	}
 
 	.logo-marquee__track {
@@ -74,7 +65,7 @@ const { logos, duration = 36 } = Astro.props;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 3rem;
+		gap: var(--logo-marquee-gap);
 		width: 100%;
 		margin: 0;
 		padding: 0.85rem 0;
@@ -85,34 +76,49 @@ const { logos, duration = 36 } = Astro.props;
 		display: none;
 	}
 
-	.logo-marquee__item {
+	.logo-marquee :global(.logo-marquee__item) {
 		flex: 0 0 auto;
 		display: grid;
 		place-items: center;
 	}
 
-	.logo-marquee__item :global(img) {
+	.logo-marquee :global(.logo-marquee__mark) {
+		display: grid;
+		place-items: center;
+	}
+
+	.logo-marquee :global(img) {
 		display: block;
-		height: 3.75rem;
+		height: 3.25rem;
 		width: auto;
-		max-width: 12.5rem;
+		max-width: 16rem;
 		object-fit: contain;
 		filter: grayscale(1);
 		opacity: 0.5;
 	}
 
+	.logo-marquee :global(.logo-marquee__link:hover img),
+	.logo-marquee :global(.logo-marquee__link:focus-visible img) {
+		filter: none;
+		opacity: 1;
+	}
+
 	@media (min-width: 900px) {
-		.logo-marquee__item :global(img) {
-			height: 4.5rem;
-			max-width: 14rem;
+		.logo-marquee {
+			--logo-marquee-gap: 5.5rem;
 		}
 
-		.logo-marquee__list {
-			gap: 3.75rem;
+		.logo-marquee :global(img) {
+			height: 3.75rem;
+			max-width: 17.5rem;
 		}
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__viewport {
+		overflow: hidden;
+	}
+
+	.logo-marquee.is-marquee:not(:has(:focus-visible)) .logo-marquee__viewport {
 		mask-image: linear-gradient(
 			to right,
 			transparent,
@@ -134,15 +140,20 @@ const { logos, duration = 36 } = Astro.props;
 		animation: logo-marquee-scroll var(--logo-marquee-duration, 36s) linear infinite;
 	}
 
-	.logo-marquee.is-marquee .logo-marquee__track:hover,
-	.logo-marquee.is-marquee .logo-marquee__track:focus-within {
+	.logo-marquee.is-marquee .logo-marquee__track:hover {
 		animation-play-state: paused;
+	}
+
+	/* Stopped, not paused: a paused offset can leave the focused logo left of the
+	   scroll origin, where scrollIntoView cannot reach it. */
+	.logo-marquee.is-marquee .logo-marquee__track:has(:focus-visible) {
+		animation: none;
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__list {
 		width: max-content;
 		justify-content: flex-start;
-		padding-right: 3.75rem;
+		padding-right: var(--logo-marquee-gap);
 	}
 
 	.logo-marquee.is-marquee .logo-marquee__list--clone {
@@ -154,31 +165,10 @@ const { logos, duration = 36 } = Astro.props;
 			transform: translateX(-50%);
 		}
 	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.logo-marquee.is-marquee .logo-marquee__viewport {
-			mask-image: none;
-			-webkit-mask-image: none;
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
-			-webkit-overflow-scrolling: touch;
-			scrollbar-width: thin;
-		}
-
-		.logo-marquee.is-marquee .logo-marquee__track {
-			animation: none;
-		}
-
-		.logo-marquee.is-marquee .logo-marquee__list--clone {
-			display: none;
-		}
-	}
 </style>
 
 <script>
-	function prefersReducedMotion() {
-		return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	}
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 	function contentWidth(list: HTMLElement) {
 		const items = [...list.children] as HTMLElement[];
@@ -189,13 +179,12 @@ const { logos, duration = 36 } = Astro.props;
 	}
 
 	function syncMarquee(root: HTMLElement) {
-		const viewport = root.querySelector<HTMLElement>(".logo-marquee__viewport");
 		const primary = root.querySelector<HTMLElement>("[data-logo-marquee-primary]");
-		if (!viewport || !primary) return;
+		if (!primary) return;
 
 		root.classList.remove("is-marquee");
 		const needsMarquee =
-			!prefersReducedMotion() && contentWidth(primary) > viewport.clientWidth + 1;
+			!reducedMotion.matches && contentWidth(primary) > primary.clientWidth + 1;
 		root.classList.toggle("is-marquee", needsMarquee);
 	}
 
@@ -212,4 +201,21 @@ const { logos, duration = 36 } = Astro.props;
 	document.addEventListener("astro:page-load", run);
 	window.addEventListener("resize", syncAll);
 	window.addEventListener("load", syncAll);
+	reducedMotion.addEventListener("change", syncAll);
+
+	// Browsers skip scrolling to a focused element that is already partly in view,
+	// which leaves a logo at the edge of the row almost entirely hidden.
+	document.addEventListener("focusin", ({ target }) => {
+		if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+		if (!target.closest("[data-logo-marquee]")) return;
+		target.scrollIntoView({ block: "nearest", inline: "center" });
+	});
+
+	document.addEventListener("focusout", ({ target, relatedTarget }) => {
+		if (!(target instanceof HTMLElement)) return;
+		const root = target.closest("[data-logo-marquee].is-marquee");
+		if (!root || (relatedTarget instanceof Node && root.contains(relatedTarget))) return;
+		// The loop assumes it starts unscrolled.
+		root.querySelector(".logo-marquee__viewport")?.scrollTo({ left: 0 });
+	});
 </script>

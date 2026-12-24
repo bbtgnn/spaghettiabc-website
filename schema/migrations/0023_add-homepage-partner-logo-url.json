@@ -1,0 +1,34 @@
+{
+	"id": "0023_add-homepage-partner-logo-url",
+	"description": "updateField homepage.partner_logos",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "updateField",
+			"collection": "homepage",
+			"field": "partner_logos",
+			"set": {
+				"validation": {
+					"subFields": [
+						{
+							"slug": "logo",
+							"label": "Logo",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "name",
+							"label": "Nome",
+							"type": "string"
+						},
+						{
+							"slug": "url",
+							"label": "Link",
+							"type": "url"
+						}
+					]
+				}
+			}
+		}
+	]
+}
