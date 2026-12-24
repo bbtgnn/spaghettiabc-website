@@ -873,22 +873,6 @@
 					"type": "image"
 				},
 				{
-					"slug": "gallery",
-					"label": "Gallery",
-					"type": "repeater",
-					"translatable": false,
-					"validation": {
-						"subFields": [
-							{
-								"slug": "image",
-								"label": "Image",
-								"type": "image",
-								"required": true
-							}
-						]
-					}
-				},
-				{
 					"slug": "prep_time",
 					"label": "Prep time",
 					"type": "string"
@@ -939,8 +923,42 @@
 				},
 				{
 					"slug": "ingredients",
-					"label": "Ingredients",
-					"type": "text",
+					"label": "Ingredient groups",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "heading",
+								"label": "Heading, only if there is more than one group",
+								"type": "string"
+							},
+							{
+								"slug": "items",
+								"label": "Ingredients, one per line",
+								"type": "text",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "tools",
+					"label": "Tools, one per line",
+					"type": "text"
+				},
+				{
+					"slug": "form_heading_curiosity",
+					"label": "Curiosity",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "curiosity",
+					"label": "Curiosity",
+					"type": "portableText",
 					"searchable": true
 				},
 				{
@@ -954,7 +972,7 @@
 				},
 				{
 					"slug": "method",
-					"label": "Method",
+					"label": "Steps",
 					"type": "portableText",
 					"searchable": true
 				}

@@ -54,7 +54,7 @@ export async function loadRelatedRicette(
 	}
 
 	return {
-		cards: related.map((entry) => buildRecipeCard(locale, entry)),
+		cards: related.map(buildRecipeCard),
 		cacheHints: results.map(({ cacheHint }) => cacheHint),
 	};
 }

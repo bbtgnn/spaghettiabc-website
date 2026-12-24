@@ -6,7 +6,7 @@ describe("buildRecipeCard", () => {
 	it("maps the entry's CMS fields onto the card", () => {
 		const image = { id: "photo" };
 		const edit = { title: {}, featured_image: {} };
-		const card = buildRecipeCard("en", {
+		const card = buildRecipeCard({
 			id: "agnolotti",
 			data: {
 				title: " Agnolotti ",
@@ -30,21 +30,8 @@ describe("buildRecipeCard", () => {
 		});
 	});
 
-	it("puts prep and rest times from the ingredients separately on the card", () => {
-		const card = buildRecipeCard("en", {
-			id: "agnolotti",
-			data: {
-				ingredients:
-					"Ingredients for 4 persons\nflour\nTime: 45 minutes + 60 minutes resting",
-			},
-			edit: {},
-		});
-		assert.equal(card.prepTime, "45 minutes");
-		assert.equal(card.restTime, "60 minutes");
-	});
-
 	it("sets each diet mark from its own flag", () => {
-		const card = buildRecipeCard("en", {
+		const card = buildRecipeCard({
 			id: "pie",
 			data: { title: "Pie", plant_based: true, gluten_free: null },
 			edit: {},
@@ -67,7 +54,7 @@ describe("buildRecipeCard", () => {
 			},
 			edit: {},
 		};
-		const card = buildRecipeCard("en", entry);
+		const card = buildRecipeCard(entry);
 		assert.equal(card.plantBased, false);
 		assert.equal(card.glutenFree, false);
 	});

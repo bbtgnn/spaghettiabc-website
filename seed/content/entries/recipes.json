@@ -14,24 +14,15 @@
 					"filename": "agnolotti-plin-tomato-potatoes.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n300 g of spelt flour\n3 medium eggs\n500 g floury potatoes\n15 tomatoes in oil\n1 and 1/2 tablespoons salted capers\n1 teaspoon oregano\nSalt\nPepper\nPaprika powder\nTime: 45 minutes + 60 minutes resting",
-			"method": [
+			"prep_time": "45 minutes",
+			"rest_time": "60 minutes",
+			"servings": "4 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+					"items": "300 g of spelt flour\n3 medium eggs\n500 g floury potatoes\n15 tomatoes in oil\n1 and 1/2 tablespoons salted capers\n1 teaspoon oregano\nSalt\nPepper\nPaprika powder"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -189,8 +180,14 @@
 					"filename": "arancini-with-cheese-and-ham.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n4 portions of cold risotto\n80 g ham cut into small cubes\n250 g fontina cheese cut into cubes\n50 g grated Parmigiano Reggiano\n40 g butter\n3 eggs\n1 dish of flour\n1 dish of breadcrumbs\nsalt\nground black pepper\noil for frying\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "4 portions of cold risotto\n80 g ham cut into small cubes\n250 g fontina cheese cut into cubes\n50 g grated Parmigiano Reggiano\n40 g butter\n3 eggs\n1 dish of flour\n1 dish of breadcrumbs\nSalt\nGround black pepper\nOil for frying"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -202,23 +199,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -263,6 +246,186 @@
 		"locale": "en"
 	},
 	{
+		"id": "recipe-aubergine-polpette-mint",
+		"slug": "aubergine-polpette-mint",
+		"status": "published",
+		"data": {
+			"plant_based": true,
+			"gluten_free": false,
+			"title": "Aubergine polpette with mint",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/aubergine-polpette-mint.webp",
+					"alt": "Aubergine polpette with mint",
+					"filename": "aubergine-polpette-mint.webp"
+				}
+			},
+			"prep_time": "45 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "1 aubergine\n2 garlic cloves\n1 handful of fresh mint leaves\nExtra-virgin olive oil\n8 spoons of pangrattato (breadcrumb)\n1 lemon\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Do you ever have, from time to time, pieces of stale bread that you don't know how to use? Don't throw them away (ever!) but make pangrattato (breadcrumbs) at home instead.",
+							"_key": "k0"
+						}
+					],
+					"_key": "k1"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cut the bread into pieces, toss them into a food processor fitted with a blade, whizzing until you have breadcrumbs of the size you prefer.",
+							"_key": "k2"
+						}
+					],
+					"_key": "k3"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "How can you use it? To make vegetables au gratin, for meatballs and burgers softer and softer, or to add a special and crunchy texture to your pasta dish.",
+							"_key": "k4"
+						}
+					],
+					"_key": "k5"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Here I have collected 3 quick and easy recipe to use for the next time you will need and inspiration for your breadcrumbs. You can even cook them for the same meal, having a menu ... all made of breadcrumbs.",
+							"_key": "k6"
+						}
+					],
+					"_key": "k7"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Enjoy your reading and your cooking then!",
+							"_key": "k8"
+						}
+					],
+					"_key": "k9"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "This recipe is part of a series on pangrattato (homemade breadcrumbs), together with ",
+							"_key": "s3"
+						},
+						{
+							"_type": "span",
+							"text": "Hot linguine with garlic, anchovies and pangrattato",
+							"_key": "s4",
+							"marks": [
+								"s1"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and ",
+							"_key": "s5"
+						},
+						{
+							"_type": "span",
+							"text": "Gratinated seasonal vegetables",
+							"_key": "s6",
+							"marks": [
+								"s2"
+							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s7"
+						}
+					],
+					"_key": "s8",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s1",
+							"href": "/recipes/hot-linguine-garlic-anchovies-pangrattato"
+						},
+						{
+							"_type": "link",
+							"_key": "s2",
+							"href": "/recipes/gratinated-seasonal-vegetables"
+						}
+					]
+				}
+			],
+			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cut the aubergine in cubes (2x2 cm) and cook them in a pan with a little of olive oil (half spoon) and the garlic, for 10-15 minutes at medium temperature.",
+							"_key": "k36"
+						}
+					],
+					"_key": "k37"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Put the aubergine and the garlic in a tall and narrow container, together with the mint leaves and with a hand blender, make a coarse puree. Add 4 spoons of breadcrumbs, the pepper and the zest of 1/2 lemon. Mix until you get a compact texture (while you lift it with a spoon, it doesn't have to fall from it). If it is necessary, add some more breadcrumbs.",
+							"_key": "k38"
+						}
+					],
+					"_key": "k39"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Using your hands, make 6 breadballs, coat them with the remaining breadcrumbs and cook them in pre-heated oven, 180 C degrees for 25-30 minutes, until they become golden. Serve them with a sprinkle of lemon juice if you like.",
+							"_key": "k40"
+						}
+					],
+					"_key": "k41"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"conscious"
+			]
+		},
+		"locale": "en"
+	},
+	{
 		"id": "recipe-baked-cauliflower-papillote",
 		"slug": "baked-cauliflower-papillote",
 		"status": "published",
@@ -277,8 +440,14 @@
 					"filename": "baked-cauliflower-papillote.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n1 medium-small cauliflower\n3 cloves of garlic\nblack pepper\nsmoked paprika\nsalt\nextra virgin olive oil\nTime: 50 minutes",
-			"method": [
+			"prep_time": "50 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "1 medium-small cauliflower\n3 cloves of garlic\nBlack pepper\nSmoked paprika\nSalt\nExtra virgin olive oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -290,23 +459,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k19",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k20"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -392,24 +547,15 @@
 					"filename": "baked-gnocchi-roman.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n125 g re-milled durum wheat semolina\n1/2 liter milk\n1 egg yolk\n50 g butter\n20 g grated Pecorino Romano cheese\n50 g grated Parmigiano Reggiano cheese\nSalt, to taste\nPepper, to taste\nTime: 40 minutes + 1 hour resting",
-			"method": [
+			"prep_time": "40 minutes",
+			"rest_time": "1 hour",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+					"items": "125 g re-milled durum wheat semolina\n1/2 liter milk\n1 egg yolk\n50 g butter\n20 g grated Pecorino Romano cheese\n50 g grated Parmigiano Reggiano cheese\nSalt, to taste\nPepper, to taste"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -508,24 +654,20 @@
 					"filename": "baked-sicilian-cannoli.webp"
 				}
 			},
-			"ingredients": "Ingredients for 12 cannoli\nFor the cannoli dough:\n150 g all-purpose flour\n1 teaspoon bitter cocoa powder\n1 tablespoon sugar\n30 g butter\n70 g sweet wine\n1 pinch of salt\ncinnamon powder\nSunflower seed oil to taste\nFor the filling:\n350 g ricotta cheese\n8 tablespoons of sugar\nFor garnish: bitter chocolate chips or chopped nuts (hazelnuts, walnuts, etc.)\nTime: 40 minutes + 30 minutes resting",
-			"method": [
+			"prep_time": "40 minutes",
+			"rest_time": "30 minutes",
+			"servings": "12 cannoli",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k31",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k32"
+					"heading": "For the cannoli dough",
+					"items": "150 g all-purpose flour\n1 teaspoon bitter cocoa powder\n1 tablespoon sugar\n30 g butter\n70 g sweet wine\n1 pinch of salt\nCinnamon powder\nSunflower seed oil to taste"
 				},
+				{
+					"heading": "For the filling",
+					"items": "350 g ricotta cheese\n8 tablespoons of sugar\nFor garnish: bitter chocolate chips or chopped nuts (hazelnuts, walnuts, etc.)"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -731,8 +873,14 @@
 					"filename": "baked-tagliatelle.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n1 liter of tomato puree,\n1 onion finely chopped\n1 carrot finely chopped\n1 finely chopped piece of celery\n200 ml béchamel sauce,\n2 mozzarellas\ngrated Parmigiano Reggiano\n500 g dried tagliatelle in nests\nTime: 2 hours",
-			"method": [
+			"prep_time": "2 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "1 liter of tomato puree,\n1 onion finely chopped\n1 carrot finely chopped\n1 finely chopped piece of celery\n200 ml béchamel sauce,\n2 mozzarellas\nGrated Parmigiano Reggiano\n500 g dried tagliatelle in nests"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -768,23 +916,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -869,24 +1003,14 @@
 					"filename": "beet-potato-gnocchi.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n400 g floury potatoes\n150 of cooked beetroot\n150 g flour\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k11",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k12"
-				},
+					"items": "400 g floury potatoes\n150 of cooked beetroot\n150 g flour"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1136,8 +1260,14 @@
 					"filename": "breadballs-tomato-sauce.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n6 slices stale bread (with the crust)\n4 cloves garlic\n1 bunch of parsley\n3 spoons of grated Grana Padano\n2 eggs\nBreadcrumbs\n1 onion\n1 liter sauce\nBasil\nSalt, pepper\nTime: 60 minutes",
-			"method": [
+			"prep_time": "60 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "6 slices stale bread (with the crust)\n4 cloves garlic\n1 bunch of parsley\n3 spoons of grated Grana Padano\n2 eggs\nBreadcrumbs\n1 onion\n1 liter sauce\nBasil\nSalt, pepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1161,23 +1291,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1263,8 +1379,14 @@
 					"filename": "candied-orange-peels.webp"
 				}
 			},
-			"ingredients": "Ingredients\n2 organic oranges\nsugar cane\nwater\nTime: 20 minutes + 4 days to rest",
-			"method": [
+			"prep_time": "20 minutes",
+			"rest_time": "4 days",
+			"ingredients": [
+				{
+					"items": "2 organic oranges\nSugar cane\nWater"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1288,23 +1410,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k15",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k16"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1367,8 +1475,14 @@
 					"filename": "carbonara-vegetarian-squash.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n180 g of spaghetti\n4 egg yolks\n4 spoons of finely grated Pecorino\n150 g of peeled butternut squash\nOil\nBlack pepper\nSmoked paprika\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "180 g of spaghetti\n4 egg yolks\n4 spoons of finely grated Pecorino\n150 g of peeled butternut squash\nOil\nBlack pepper\nSmoked paprika"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1440,23 +1554,9 @@
 						}
 					],
 					"_key": "k11"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k31",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k32"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1541,8 +1641,15 @@
 					"filename": "cavatelli-orecchiette-puglia-handmade.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n400 g Senatore Cappelli semolina\n200 g lukewarm water (approx.)\nTime: 20 minutes + 30 minutes resting time",
-			"method": [
+			"prep_time": "20 minutes",
+			"rest_time": "30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "400 g Senatore Cappelli semolina\n200 g lukewarm water (approx.)"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1578,23 +1685,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k15",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k16"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1751,8 +1844,15 @@
 					"filename": "cavatelli-squash-salsiccia-pecorini.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n200 g of semolina (durum wheat)\n100 g lukewarm water\n200 g of squash\n150 g of fresh salsiccia\n1/2 spoon of fennel seeds\n2 garlic cloves\nsage\nblack pepper\nPecorino cheese\nsalt\nextra-virgin olive oil\nTime: 1 hour + 30 minutes resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "200 g of semolina (durum wheat)\n100 g lukewarm water\n200 g of squash\n150 g of fresh salsiccia\n1/2 spoon of fennel seeds\n2 garlic cloves\nSage\nBlack pepper\nPecorino cheese\nSalt\nExtra-virgin olive oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1776,23 +1876,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k31",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k32"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1912,8 +1998,15 @@
 					"filename": "cherry-blossom-pasta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n350 g durum wheat semolina\n60 g raw, peeled beetroot\nlukewarm water\n200 g ricotta\n1 bouquet of fresh parsley\n2 spoons of grated Parmigiano Reggiano\n2 spoons of grated Pecorino\nsalt and pepper\nbutter\n1/2 lemon\nall purpose flour to dust the pasta\nTime: 1 hour  + 30 minutes of rest",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "350 g durum wheat semolina\n60 g raw, peeled beetroot\nLukewarm water\n200 g ricotta\n1 bouquet of fresh parsley\n2 spoons of grated Parmigiano Reggiano\n2 spoons of grated Pecorino\nSalt and pepper\nButter\n1/2 lemon\nAll purpose flour to dust the pasta"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -1925,23 +2018,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2086,8 +2165,14 @@
 					"filename": "chiacchiere.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6 persons\n220 g all purpose flour\n25 g cold butter\n2 tablespoons marsala (or brandy or sweet wine)\n2 eggs\n40 g sugar\n1 lemon\n1 lt. peanut oil\nicing sugar\ncinnamon\nTime: 60 minutes",
-			"method": [
+			"prep_time": "60 minutes",
+			"servings": "6 persons",
+			"ingredients": [
+				{
+					"items": "220 g all purpose flour\n25 g cold butter\n2 tablespoons marsala (or brandy or sweet wine)\n2 eggs\n40 g sugar\n1 lemon\n1 lt. peanut oil\nIcing sugar\nCinnamon"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2099,23 +2184,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2225,8 +2296,15 @@
 					"filename": "cocoa-pappardelle-hazelnuts.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2 eggs\n2 tablespoons unsweetened cocoa powder\n180 g flour 0\n100 g butter\n1 handful of fresh thyme leaves\n20 hazelnuts\ngrated Parmigiano Reggiano\nsalt and pepper\nTime: 1 hour + 1 hour of rest",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "1 hour",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2 eggs\n2 tablespoons unsweetened cocoa powder\n180 g flour 0\n100 g butter\n1 handful of fresh thyme leaves\n20 hazelnuts\nGrated Parmigiano Reggiano\nSalt and pepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2238,23 +2316,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k22",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k23"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2315,8 +2379,14 @@
 					"filename": "colva-wheat-dead.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6 persons\n200 g wheat in grains\n1 ripe pomegranate\n50 g dark chocolate\n50 g shelled walnuts\ngrape vincotto (alternatively, balsamic vinegar glaze)\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "6 persons",
+			"ingredients": [
+				{
+					"items": "200 g wheat in grains\n1 ripe pomegranate\n50 g dark chocolate\n50 g shelled walnuts\nGrape vincotto (alternatively, balsamic vinegar glaze)"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2376,23 +2446,9 @@
 						}
 					],
 					"_key": "k9"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2467,8 +2523,14 @@
 					"filename": "corzetti-octopus-potatoes.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n250 g semolina\n125 g lukewarm water\n2 boiled potatoes\n8 musky octopus\n2 cloves of garlic\n1 piece of ginger of 2 cm\nExtra virgin olive oil\n2 tablespoons lumpfish roe\nA handful of parsley\n2 tablespoons capers\nsalt\nTime: 1 hour and 30 minutes",
-			"method": [
+			"prep_time": "1 hour and 30 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "250 g semolina\n125 g lukewarm water\n2 boiled potatoes\n8 musky octopus\n2 cloves of garlic\n1 piece of ginger of 2 cm\nExtra virgin olive oil\n2 tablespoons lumpfish roe\nA handful of parsley\n2 tablespoons capers\nSalt"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2492,23 +2554,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k31",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k32"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2594,24 +2642,15 @@
 					"filename": "crackers-nduja.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n140 g sourdough discard\n60 g flour\n20 g EVO oil\n20 g water\n1 teaspoon nduja\nOregano (you decide the quantity according to your taste)\nSalt\nTime: 20 minutes + 30 minutes resting time",
-			"method": [
+			"prep_time": "20 minutes",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k19",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k20"
-				},
+					"items": "140 g sourdough discard\n60 g flour\n20 g EVO oil\n20 g water\n1 teaspoon nduja\nOregano (you decide the quantity according to your taste)\nSalt"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2699,24 +2738,14 @@
 					"filename": "creamy-chickpeas-soup.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n350 g boiled (but al dente) chickpeas\n2 tablespoons tomato pulp\n2 cloves of garlic\n1 medium onion\n2 medium carrots\n4 small floury potatoes\n1 small parsnip\n1 sprig rosemary (or thyme)\n2 bay leaves\nsalt and pepper\nevo oil\na few leaves fresh parsley\nTime: 50 minutes",
-			"method": [
+			"prep_time": "50 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+					"items": "350 g boiled (but al dente) chickpeas\n2 tablespoons tomato pulp\n2 cloves of garlic\n1 medium onion\n2 medium carrots\n4 small floury potatoes\n1 small parsnip\n1 sprig rosemary (or thyme)\n2 bay leaves\nSalt and pepper\nEvo oil\nA few leaves fresh parsley"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -2859,24 +2888,14 @@
 					"filename": "creamy-risotto-asparagus.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6 persons\n390 grams of Carnaroli rice\n2 and 1/2 bunches of asparagus\n80 grams of cold butter\n6 generous tablespoons of Parmigiano Reggiano cheese\nsalt\npepper\nevo oil\n1 onion\n2 carrots\n1 celery\n1 glass white wine\n1 lemon (optional)\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "6 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+					"items": "390 grams of Carnaroli rice\n2 and 1/2 bunches of asparagus\n80 grams of cold butter\n6 generous tablespoons of Parmigiano Reggiano cheese\nSalt\nPepper\nEvo oil\n1 onion\n2 carrots\n1 celery\n1 glass white wine\n1 lemon (optional)"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3058,8 +3077,15 @@
 					"filename": "crespelle-radicchio-basil.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n1 egg\n75 g flour\n150 ml milk\n6 radicchio leaves\n30 basil leaves\n2 tablespoons goat fresh cheese\n2 tablespoon gorgonzola (no rind)\n2 tablespoon of Parmigiano Reggiano cheese\nextra virgin olive oil\npepper\nsalt\nbutter\nTime: 45 minutes + 30 minutes rest",
-			"method": [
+			"prep_time": "45 minutes",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "1 egg\n75 g flour\n150 ml milk\n6 radicchio leaves\n30 basil leaves\n2 tablespoons goat fresh cheese\n2 tablespoon gorgonzola (no rind)\n2 tablespoon of Parmigiano Reggiano cheese\nExtra virgin olive oil\nPepper\nSalt\nButter"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3142,23 +3168,9 @@
 						}
 					],
 					"_key": "k12"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k42",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k43"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3291,24 +3303,20 @@
 					"filename": "crostata-pie-dried-figs-almonds.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6:\nFor the shortcrust pastry:\n150 g whole-wheat spelt flour\n200 g all-purpose flour\n100 g sugar\n80 g EVO oil (or vegetable seed oil)\n80 g sweet wine (if you don't have it, use 80 g water with 1 teaspoon sugar)\n8 g instant baking powder\n1/2 vanilla pod.\nFor the filling:\n80 g dried figs\n80 g almonds\n5 tablespoons of lemon marmalade (or orange, or apple, or pear)\nPowdered sugar to decorate\nTime: 50 minutes + 30 minutes rest",
-			"method": [
+			"prep_time": "50 minutes",
+			"rest_time": "30 minutes",
+			"servings": "6 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k33",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k34"
+					"heading": "For the shortcrust pastry",
+					"items": "150 g whole-wheat spelt flour\n200 g all-purpose flour\n100 g sugar\n80 g EVO oil (or vegetable seed oil)\n80 g sweet wine (if you don't have it, use 80 g water with 1 teaspoon sugar)\n8 g instant baking powder\n1/2 vanilla pod."
 				},
+				{
+					"heading": "For the filling",
+					"items": "80 g dried figs\n80 g almonds\n5 tablespoons of lemon marmalade (or orange, or apple, or pear)\nPowdered sugar to decorate"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3454,8 +3462,14 @@
 					"filename": "farinata-zucchini-onions.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2 zucchini\n1 garlic clove\n1 medium red onion\n1 glass of chickpea flour\n1 glass of water at room temperature\n1 teaspoon salt\nsalt\n2 spoons of extra virgin olive oil\nfresh rosemary\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2 zucchini\n1 garlic clove\n1 medium red onion\n1 glass of chickpea flour\n1 glass of water at room temperature\n1 teaspoon salt\nSalt\n2 spoons of extra virgin olive oil\nFresh rosemary"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3515,23 +3529,9 @@
 						}
 					],
 					"_key": "k9"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k33",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k34"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3640,8 +3640,19 @@
 					"filename": "farro-pastiera-apricot-chocolate.webp"
 				}
 			},
-			"ingredients": "Ingredients for 8 persons\nIngredients for the shortcrust pastry\n250 g flour 0 (or all purpose)\n100 g of powdered sugar\n150 g of cold butter\n1 medium egg\nzest of 1 lemon\n1 pinch of fine salt\nIngredients for the filling\n80 g of semi-pearled farro\n30 g butter\n200 g of milk\n1 pinch of salt\nzest of 1 lemon\n250 g of ricotta\n100 g of sugar\n10 dehydrated apricots\n50 g of dark chocolate\nTime: 3 hours",
-			"method": [
+			"prep_time": "3 hours",
+			"servings": "8 persons",
+			"ingredients": [
+				{
+					"heading": "Ingredients for the shortcrust pastry",
+					"items": "250 g flour 0 (or all purpose)\n100 g of powdered sugar\n150 g of cold butter\n1 medium egg\nZest of 1 lemon\n1 pinch of fine salt"
+				},
+				{
+					"heading": "Ingredients for the filling",
+					"items": "80 g of semi-pearled farro\n30 g butter\n200 g of milk\n1 pinch of salt\nZest of 1 lemon\n250 g of ricotta\n100 g of sugar\n10 dehydrated apricots\n50 g of dark chocolate"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3665,23 +3676,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k43",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k44"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3791,8 +3788,15 @@
 					"filename": "fcazz-a-livre-focaccia-pugliese.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n170 g flour 0\n70 g re-milled semolina\n7 g fresh yeast\n35 g extra virgin olive oil\n1 glass of warm water\n1/2 tsp fine salt\n4-5 tablespoons of tomato puree\n15 black olives\n1 tablespoon capers\nTime: 1 hour + 2 hours resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "2 hours",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "170 g flour 0\n70 g re-milled semolina\n7 g fresh yeast\n35 g extra virgin olive oil\n1 glass of warm water\n1/2 tsp fine salt\n4-5 tablespoons of tomato puree\n15 black olives\n1 tablespoon capers"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3828,23 +3832,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -3954,8 +3944,15 @@
 					"filename": "focaccia-from-bari.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n500 g all-purpose flour\n400 g lukewarm water\n12 g fresh yeast\n1 and 1/2 tsp fine salt\n1 can of cherry tomatoes\nextra virgin olive oil\nflakes salt\ndried oregano\nTime: 1 hour + 2 hours resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "2 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "500 g all-purpose flour\n400 g lukewarm water\n12 g fresh yeast\n1 and 1/2 tsp fine salt\n1 can of cherry tomatoes\nExtra virgin olive oil\nFlakes salt\nDried oregano"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4073,23 +4070,9 @@
 						}
 					],
 					"_key": "k17"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k39",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k40"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4199,8 +4182,14 @@
 					"filename": "fried-rice-milano.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2 portions of cold risotto\n1 tablespoon of Parmigiano Reggiano\n1 large tomato\nextra-virgin olive oil for cooking\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2 portions of cold risotto\n1 tablespoon of Parmigiano Reggiano\n1 large tomato\nExtra-virgin olive oil for cooking"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4247,23 +4236,9 @@
 						}
 					],
 					"_key": "k6"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k20",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k21"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4346,8 +4321,7 @@
 					"filename": "golden-rules-perfect-bruschetta.webp"
 				}
 			},
-			"ingredients": "",
-			"method": [
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4384,7 +4358,9 @@
 						}
 					],
 					"_key": "k5"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4585,6 +4561,157 @@
 		"locale": "en"
 	},
 	{
+		"id": "recipe-gratinated-seasonal-vegetables",
+		"slug": "gratinated-seasonal-vegetables",
+		"status": "published",
+		"data": {
+			"plant_based": true,
+			"gluten_free": false,
+			"title": "Gratinated seasonal vegetables",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/gratinated-seasonal-vegetables.webp",
+					"alt": "Gratinated seasonal vegetables",
+					"filename": "gratinated-seasonal-vegetables.webp"
+				}
+			},
+			"prep_time": "30 minutes",
+			"ingredients": [
+				{
+					"items": "Choose your favorite seasonal vegetables\nIn the amount you like.\nI had zucchini, spring onions, tomatoes\n200 g of linguine\nBreadcrumbs\nExtra-virgin olive oil\nSalt\nBlack pepper\nYour favourite fresh herbs (I had thyme)"
+				}
+			],
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "This recipe is part of a series on pangrattato (homemade breadcrumbs), together with ",
+							"_key": "s19"
+						},
+						{
+							"_type": "span",
+							"text": "Aubergine polpette with mint",
+							"_key": "s20",
+							"marks": [
+								"s17"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and ",
+							"_key": "s21"
+						},
+						{
+							"_type": "span",
+							"text": "Hot linguine with garlic, anchovies and pangrattato",
+							"_key": "s22",
+							"marks": [
+								"s18"
+							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s23"
+						}
+					],
+					"_key": "s24",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s17",
+							"href": "/recipes/aubergine-polpette-mint"
+						},
+						{
+							"_type": "link",
+							"_key": "s18",
+							"href": "/recipes/hot-linguine-garlic-anchovies-pangrattato"
+						}
+					]
+				}
+			],
+			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cut the vegetables into even pieces: I cut my small zucchini in half, the spring onions and the tomatoes into slides.",
+							"_key": "k106"
+						}
+					],
+					"_key": "k107"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Sprinkle the breadcrumbs over them, add a little of olive oil and cook them for 25-30 minutes in a pre-heated over 180 C degrees, until they become golden.",
+							"_key": "k108"
+						}
+					],
+					"_key": "k109"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Tip: if you are cooking for 2 persons, you can bake the ",
+							"_key": "s50"
+						},
+						{
+							"_type": "span",
+							"text": "aubergine polpette",
+							"_key": "s51",
+							"marks": [
+								"s49"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and the gratinated vegetables at the same time, in the same baking tray.",
+							"_key": "s52"
+						}
+					],
+					"_key": "k111",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s49",
+							"href": "/recipes/aubergine-polpette-mint"
+						}
+					]
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Add the salt, the black pepper and the chopped herbs just before serving them.",
+							"_key": "k112"
+						}
+					],
+					"_key": "k113"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"conscious"
+			]
+		},
+		"locale": "en"
+	},
+	{
 		"id": "recipe-herring-tart",
 		"slug": "herring-tart",
 		"status": "published",
@@ -4599,8 +4726,14 @@
 					"filename": "herring-tart.webp"
 				}
 			},
-			"ingredients": "Serves 4:\n350 g herring fresh fillets (8-9 cm), already cleaned and butterflied\n1 clove of garlic finely chopped\n2 tablespoons chopped parsley\n100 g breadcrumbs\n1 tablespoon of Pecorino cheese\n2 tablespoons white dry wine\n4 tablespoons EVO oil\nsalt\npepper\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "350 g herring fresh fillets (8-9 cm), already cleaned and butterflied\n1 clove of garlic finely chopped\n2 tablespoons chopped parsley\n100 g breadcrumbs\n1 tablespoon of Pecorino cheese\n2 tablespoons white dry wine\n4 tablespoons EVO oil\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4647,23 +4780,9 @@
 						}
 					],
 					"_key": "k6"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k30",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k31"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4749,8 +4868,14 @@
 					"filename": "home-made-ricotta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 350 g cheese\n2 l fresh whole milk (3% fat)\n10 g fine salt\n40 ml of lemon juice\nTime: 15 minutes",
-			"method": [
+			"prep_time": "15 minutes",
+			"servings": "350 g cheese",
+			"ingredients": [
+				{
+					"items": "2 l fresh whole milk (3% fat)\n10 g fine salt\n40 ml of lemon juice"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4822,23 +4947,9 @@
 						}
 					],
 					"_key": "k11"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4922,6 +5033,152 @@
 		"locale": "en"
 	},
 	{
+		"id": "recipe-hot-linguine-garlic-anchovies-pangrattato",
+		"slug": "hot-linguine-garlic-anchovies-pangrattato",
+		"status": "published",
+		"data": {
+			"plant_based": false,
+			"gluten_free": false,
+			"title": "Hot linguine with garlic, anchovies and pangrattato",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/hot-linguine-garlic-anchovies-pangrattato.webp",
+					"alt": "Hot linguine with garlic, anchovies and pangrattato",
+					"filename": "hot-linguine-garlic-anchovies-pangrattato.webp"
+				}
+			},
+			"prep_time": "15 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "200 g of linguine\n6 garlic cloves\n10 anchovy fillets in oil\n3 spoons of extra-virgin olive oil\n2 dried chili peppers\n3 spoons of breadcrumbs\nSalt\nParsley (optional)"
+				}
+			],
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "This recipe is part of a series on pangrattato (homemade breadcrumbs), together with ",
+							"_key": "s11"
+						},
+						{
+							"_type": "span",
+							"text": "Aubergine polpette with mint",
+							"_key": "s12",
+							"marks": [
+								"s9"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and ",
+							"_key": "s13"
+						},
+						{
+							"_type": "span",
+							"text": "Gratinated seasonal vegetables",
+							"_key": "s14",
+							"marks": [
+								"s10"
+							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s15"
+						}
+					],
+					"_key": "s16",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s9",
+							"href": "/recipes/aubergine-polpette-mint"
+						},
+						{
+							"_type": "link",
+							"_key": "s10",
+							"href": "/recipes/gratinated-seasonal-vegetables"
+						}
+					]
+				}
+			],
+			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Put a pot of water to boil (100 C degrees).",
+							"_key": "k68"
+						}
+					],
+					"_key": "k69"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "In the meantime, toast the breadcrumbs in a pan with 1 spoon of olive oil. When it is golden brown, set it aside in a plate.",
+							"_key": "k70"
+						}
+					],
+					"_key": "k71"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "In the same pan, sauté the garlic and the chili for a few minutes, until they become golden. Then add the anchovies and let the melt.",
+							"_key": "k72"
+						}
+					],
+					"_key": "k73"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cook the pasta and drain it very al dente (2-3 minutes before the cooking time), remembering to spare some cooking water. Toss the pasta in the pan with the oil and complete the cooking with 2-3 spoons of cooking water.",
+							"_key": "k74"
+						}
+					],
+					"_key": "k75"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Serve immediately with the toasted breadcrumbs and a few parsley leaves if you like.",
+							"_key": "k76"
+						}
+					],
+					"_key": "k77"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"conscious",
+				"fish",
+				"pasta"
+			]
+		},
+		"locale": "en"
+	},
+	{
 		"id": "recipe-ligurian-farinata",
 		"slug": "ligurian-farinata",
 		"status": "published",
@@ -4936,8 +5193,16 @@
 					"filename": "ligurian-farinata.webp"
 				}
 			},
-			"ingredients": "Serves 4:\n30 cm round, anti-stick baking tray\n125 g chickpea flour\n1/2 l water\n45 g EVO olive oil\n5 g salt\npepper for tasting\nTime: 30 minutes + 3 hours resting",
-			"method": [
+			"prep_time": "30 minutes",
+			"rest_time": "3 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "125 g chickpea flour\n1/2 l water\n45 g EVO olive oil\n5 g salt\nPepper for tasting"
+				}
+			],
+			"tools": "30 cm round, anti-stick baking tray",
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -4972,23 +5237,9 @@
 							"href": "https://www.youtube.com/watch?v=4jOsrthKw6c"
 						}
 					]
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k22",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k23"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5134,8 +5385,14 @@
 					"filename": "linguine-pesto-potato-greenbeans.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n180 g of linguine\n15 g fresh basil leaves\n7 g pine nuts\n30 g grated Parmigiano Reggiano\n20 g grated aged pecorino cheese\n1 clove of garlic\n50 g green beans\n100 g potatoes\n100 ml extra virgin olive oil\nSalt and black pepper to taste\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "180 g of linguine\n15 g fresh basil leaves\n7 g pine nuts\n30 g grated Parmigiano Reggiano\n20 g grated aged pecorino cheese\n1 clove of garlic\n50 g green beans\n100 g potatoes\n100 ml extra virgin olive oil\nSalt and black pepper to taste"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5254,23 +5511,9 @@
 						}
 					],
 					"_key": "k17"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k43",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k44"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5409,25 +5652,15 @@
 			"plant_based": true,
 			"gluten_free": false,
 			"title": "Malloreddus with artichokes and sun-dried tomatoes",
-			"featured_image": null,
-			"ingredients": "Ingredients for 6 persons\n600 g malloreddus\n3 artichokes\n1 lemon\n10/12 sun-dried tomatoes\n1 garlic clove\nto taste evo oil\nto taste salt\nto taste pecorino cheese\nTime: 45 minutes + 30 minutes resting time",
-			"method": [
+			"prep_time": "45 minutes",
+			"rest_time": "30 minutes",
+			"servings": "6 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+					"items": "600 g malloreddus\n3 artichokes\n1 lemon\n10/12 sun-dried tomatoes\n1 garlic clove\nTo taste evo oil\nTo taste salt\nTo taste pecorino cheese"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5535,8 +5768,15 @@
 					"filename": "millefoglie-custard.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n1 rectangular puff pastry roll\n1 whole egg\n300 ml fresh whole milk\n2  and 1/2 tablespoons all purpose flour\n130 g sugar\none organic lemon (grated)\n1 pinch of vanilla powder\n1 pinch salt\nqb black cherries in syrup (or fresh fruit in season)\nqb powdered sugar\nTime: 30 minutes + time to rest",
-			"method": [
+			"prep_time": "30 minutes",
+			"rest_time": "time to rest",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "1 rectangular puff pastry roll\n1 whole egg\n300 ml fresh whole milk\n2  and 1/2 tablespoons all purpose flour\n130 g sugar\nOne organic lemon (grated)\n1 pinch of vanilla powder\n1 pinch salt\nQb black cherries in syrup (or fresh fruit in season)\nQb powdered sugar"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5572,23 +5812,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k31",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k32"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5674,8 +5900,14 @@
 					"filename": "minestrone-golden-rules.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n200 g of squash\n120 g of Jerusalem artichoke\n3 medium carrots\n100 g of Swiss chards\n100 g of green kale\n1 medium onion\nextravirgin olive oil\nsalt\nfresh parsley\nTime: 40 minutes",
-			"method": [
+			"prep_time": "40 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "200 g of squash\n120 g of Jerusalem artichoke\n3 medium carrots\n100 g of Swiss chards\n100 g of green kale\n1 medium onion\nExtravirgin olive oil\nSalt\nFresh parsley"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5783,23 +6015,9 @@
 						}
 					],
 					"_key": "k17"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k41",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k42"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5930,8 +6148,14 @@
 					"filename": "mushroom-cotoletta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2 tablespoons capers\n2 tablespoons Parmesan cheese\n2 cloves of garlic\n4 anchovies in oil\nOregano\nOlive oil\nBreadcrumbs\n4 Portobello mushrooms\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2 tablespoons capers\n2 tablespoons Parmesan cheese\n2 cloves of garlic\n4 anchovies in oil\nOregano\nOlive oil\nBreadcrumbs\n4 Portobello mushrooms"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -5943,23 +6167,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6046,8 +6256,15 @@
 					"filename": "olive-leaves-pasta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n70 g spinach leaves\n150 g durum wheat semolina\nwater (about 30-35 g)\nTime: 20 minutes  + 30 minutes of rest",
-			"method": [
+			"prep_time": "20 minutes",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "70 g spinach leaves\n150 g durum wheat semolina\nWater (about 30-35 g)"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6059,23 +6276,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k13",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k14"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6183,8 +6386,15 @@
 					"filename": "onion-and-olive-focaccia.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n600 g flour 0\n3 and 1/2 glasses of warm water\n12 g fresh yeast\n2 tsp salt\n2 tablespoons oil\n2 large onions\n1 handful of black olives\nTime: 1 hour + 2 hours for the dough to rise",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "2 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "600 g flour 0\n3 and 1/2 glasses of warm water\n12 g fresh yeast\n2 tsp salt\n2 tablespoons oil\n2 large onions\n1 handful of black olives"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6196,23 +6406,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6298,8 +6494,15 @@
 					"filename": "onion-calzone-noyeast.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n200 g flour 0\n200 g whole durum wheat semolina Maiorcone\n200 g of water\n70 g extra virgin olive oil\n1/2 teaspoon of salt\n1 leek\n10 cherry tomatoes\n15 pitted black olives\n5 anchovy fillets in olive oil\nTime: 1 hour + 1 hour resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "1 hour",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "200 g flour 0\n200 g whole durum wheat semolina Maiorcone\n200 g of water\n70 g extra virgin olive oil\n1/2 teaspoon of salt\n1 leek\n10 cherry tomatoes\n15 pitted black olives\n5 anchovy fillets in olive oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6311,23 +6514,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6437,8 +6626,14 @@
 					"filename": "orange-olives-cod.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n1 orange\n4 thick slices of cod\n10 taggiasca olives (or black olives)\nSalt\nPepper\nOil\nParsley\nTime: 5 minutes",
-			"method": [
+			"prep_time": "5 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "1 orange\n4 thick slices of cod\n10 taggiasca olives (or black olives)\nSalt\nPepper\nOil\nParsley"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6450,23 +6645,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6529,24 +6710,14 @@
 					"filename": "orecchiette-jerusalem-artichoke-olives.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6 persons\n600 g orecchiette pasta\n450 g Jerusalem artichokes\n50 g anchovies in oil\n2 cloves of garlic\n15 olives (Taggiasca)\nfresh parsley\nOlive oil\nSalt\nPepper\nTime: 25 minutes",
-			"method": [
+			"prep_time": "25 minutes",
+			"servings": "6 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+					"items": "600 g orecchiette pasta\n450 g Jerusalem artichokes\n50 g anchovies in oil\n2 cloves of garlic\n15 olives (Taggiasca)\nFresh parsley\nOlive oil\nSalt\nPepper"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6692,24 +6863,14 @@
 					"filename": "orecchiette-tomato-confit-yogurt.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n250 g fresh orecchiette pasta\n15 cherry tomatoes\n2 tablespoons breadcrumbs\ndried oregano\nsalt\npepper\nEVO oil (2 tablespoons)\n4-5 Nablus yogurt balls (or 3 tablespoons Greek yogurt)\nMint for garnish\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k26",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k27"
-				},
+					"items": "250 g fresh orecchiette pasta\n15 cherry tomatoes\n2 tablespoons breadcrumbs\nDried oregano\nSalt\nPepper\nEVO oil (2 tablespoons)\n4-5 Nablus yogurt balls (or 3 tablespoons Greek yogurt)\nMint for garnish"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6832,8 +6993,15 @@
 					"filename": "oregano-grissini.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6 persons\n250 grams of all-purpose flour\n5 grams fine salt\n60 grams extra virgin olive oil\n90 grams of white wine\n2 grams of baking soda\n2 spoons of oregano\nTime: 30 minutes + 30 minutes resting",
-			"method": [
+			"prep_time": "30 minutes",
+			"rest_time": "30 minutes",
+			"servings": "6 persons",
+			"ingredients": [
+				{
+					"items": "250 grams of all-purpose flour\n5 grams fine salt\n60 grams extra virgin olive oil\n90 grams of white wine\n2 grams of baking soda\n2 spoons of oregano"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6881,23 +7049,9 @@
 						}
 					],
 					"_key": "k7"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -6994,387 +7148,6 @@
 		"locale": "en"
 	},
 	{
-		"id": "recipe-pangrattato-3-recipes-to-recycle-stale-bread",
-		"slug": "pangrattato-3-recipes-to-recycle-stale-bread",
-		"status": "published",
-		"data": {
-			"plant_based": true,
-			"gluten_free": false,
-			"title": "Pangrattato: 3 recipes to elevate stale bread",
-			"featured_image": {
-				"$media": {
-					"file": "content/media/recipes/pangrattato-3-recipes-to-recycle-stale-bread.webp",
-					"alt": "Pangrattato: 3 recipes to elevate stale bread",
-					"filename": "pangrattato-3-recipes-to-recycle-stale-bread.webp"
-				}
-			},
-			"gallery": [
-				{
-					"image": {
-						"$media": {
-							"file": "content/media/recipes/pangrattato-3-recipes-to-recycle-stale-bread-2.webp",
-							"alt": "Pangrattato: 3 recipes to elevate stale bread",
-							"filename": "pangrattato-3-recipes-to-recycle-stale-bread-2.webp"
-						}
-					}
-				},
-				{
-					"image": {
-						"$media": {
-							"file": "content/media/recipes/pangrattato-3-recipes-to-recycle-stale-bread-3.webp",
-							"alt": "Pangrattato: 3 recipes to elevate stale bread",
-							"filename": "pangrattato-3-recipes-to-recycle-stale-bread-3.webp"
-						}
-					}
-				}
-			],
-			"ingredients": "Ingredients for 2 persons\n1 aubergine\n2 garlic cloves\n1 handful of fresh mint leaves\nextra-virgin olive oil\n8 spoons of pangrattato (breadcrumb)\n1 lemon\nsalt\npepper\nTime: 45 minutes\n\nIngredients for 2 persons\n200 g of linguine\n6 garlic cloves\n10 anchovy fillets in oil\n3 spoons of extra-virgin olive oil\n2 dried chili peppers\n3 spoons of breadcrumbs\nsalt\nparsley (optional)\nTime: 15 minutes\n\nIngredients\nChoose your favorite seasonal vegetables\nin the amount you like.\nI had zucchini, spring onions, tomatoes\n200 g of linguine\nbreadcrumbs\nextra-virgin olive oil\nsalt\nblack pepper\nyour favourite fresh herbs (I had thyme)\nTime: 30 minutes",
-			"method": [
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Do you ever have, from time to time, pieces of stale bread that you don't know how to use? Don't throw them away (ever!) but make pangrattato (breadcrumbs) at home instead.",
-							"_key": "k0"
-						}
-					],
-					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cut the bread into pieces, toss them into a food processor fitted with a blade, whizzing until you have breadcrumbs of the size you prefer.",
-							"_key": "k2"
-						}
-					],
-					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "How can you use it? To make vegetables au gratin, for meatballs and burgers softer and softer, or to add a special and crunchy texture to your pasta dish.",
-							"_key": "k4"
-						}
-					],
-					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Here I have collected 3 quick and easy recipe to use for the next time you will need and inspiration for your breadcrumbs. You can even cook them for the same meal, having a menu ... all made of breadcrumbs.",
-							"_key": "k6"
-						}
-					],
-					"_key": "k7"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Enjoy your reading and your cooking then!",
-							"_key": "k8"
-						}
-					],
-					"_key": "k9"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "AUBERGINE POLPETTE WITH MINT",
-							"_key": "k10",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k11"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "(main picture)",
-							"_key": "k12"
-						}
-					],
-					"_key": "k13"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k34",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k35"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cut the aubergine in cubes (2x2 cm) and cook them in a pan with a little of olive oil (half spoon) and the garlic, for 10-15 minutes at medium temperature.",
-							"_key": "k36"
-						}
-					],
-					"_key": "k37"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Put the aubergine and the garlic in a tall and narrow container, together with the mint leaves and with a hand blender, make a coarse puree. Add 4 spoons of breadcrumbs, the pepper and the zest of 1/2 lemon. Mix until you get a compact texture (while you lift it with a spoon, it doesn't have to fall from it). If it is necessary, add some more breadcrumbs.",
-							"_key": "k38"
-						}
-					],
-					"_key": "k39"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Using your hands, make 6 breadballs, coat them with the remaining breadcrumbs and cook them in pre-heated oven, 180 C degrees for 25-30 minutes, until they become golden. Serve them with a sprinkle of lemon juice if you like.",
-							"_key": "k40"
-						}
-					],
-					"_key": "k41"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "",
-							"_key": "k42"
-						}
-					],
-					"_key": "k43"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "HOT LINGUINE WITH GARLIC, ANCHOVIES AND PANGRATTATO",
-							"_key": "k44",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k45"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k66",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k67"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Put a pot of water to boil (100 C degrees).",
-							"_key": "k68"
-						}
-					],
-					"_key": "k69"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "In the meantime, toast the breadcrumbs in a pan with 1 spoon of olive oil. When it is golden brown, set it aside in a plate.",
-							"_key": "k70"
-						}
-					],
-					"_key": "k71"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "In the same pan, sauté the garlic and the chili for a few minutes, until they become golden. Then add the anchovies and let the melt.",
-							"_key": "k72"
-						}
-					],
-					"_key": "k73"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cook the pasta and drain it very al dente (2-3 minutes before the cooking time), remembering to spare some cooking water. Toss the pasta in the pan with the oil and complete the cooking with 2-3 spoons of cooking water.",
-							"_key": "k74"
-						}
-					],
-					"_key": "k75"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Serve immediately with the toasted breadcrumbs and a few parsley leaves if you like.",
-							"_key": "k76"
-						}
-					],
-					"_key": "k77"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "",
-							"_key": "k78"
-						}
-					],
-					"_key": "k79"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "GRATINATED SEASONAL VEGETABLES ",
-							"_key": "k80",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k81"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k104",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k105"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cut the vegetables into even pieces: I cut my small zucchini in half, the spring onions and the tomatoes into slides.",
-							"_key": "k106"
-						}
-					],
-					"_key": "k107"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Sprinkle the breadcrumbs over them, add a little of olive oil and cook them for 25-30 minutes in a pre-heated over 180 C degrees, until they become golden.",
-							"_key": "k108"
-						}
-					],
-					"_key": "k109"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Tip: if you are cooking for 2 persons, you can bake the aubergine polpette (see previous recipe) and the gratinated vegetables at the same time, in the same baking tray.",
-							"_key": "k110"
-						}
-					],
-					"_key": "k111"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Add the salt, the black pepper and the chopped herbs just before serving them.",
-							"_key": "k112"
-						}
-					],
-					"_key": "k113"
-				}
-			]
-		},
-		"taxonomies": {
-			"recipe_category": [
-				"conscious",
-				"fish",
-				"pasta"
-			]
-		},
-		"locale": "en"
-	},
-	{
 		"id": "recipe-panzanella-knackebrod",
 		"slug": "panzanella-knackebrod",
 		"status": "published",
@@ -7389,8 +7162,14 @@
 					"filename": "panzanella-knackebrod.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2-3 knäckebröd (or slices of stale bread)\n10 cherry tomatoes\n5 lettuce leaves\n5 medium-small boiled potatoes, without peels\n1 red onion\n1 tablespoon of olives\nsalt\nvinegar\nevo oil\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2-3 knäckebröd (or slices of stale bread)\n10 cherry tomatoes\n5 lettuce leaves\n5 medium-small boiled potatoes, without peels\n1 red onion\n1 tablespoon of olives\nSalt\nVinegar\nEvo oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7414,23 +7193,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7493,8 +7258,15 @@
 					"filename": "panzerotti-from-bari.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n150 g flour 0\n150 g durum wheat semolina flour\n185 g lukewarm water\n6 g fresh yeast\n10 g salt\n2 mozzarella\n200 g tomato pulp\n3 tablespoons grated Parmigiano Reggiano\n1.5 l oil for frying\nTime: 1 hour + 1 hour and 30 minutes of leavening",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "1 hour and 30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "150 g flour 0\n150 g durum wheat semolina flour\n185 g lukewarm water\n6 g fresh yeast\n10 g salt\n2 mozzarella\n200 g tomato pulp\n3 tablespoons grated Parmigiano Reggiano\n1.5 l oil for frying"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7506,23 +7278,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k25",
-							"marks": [
-								"strong",
-								"em"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7656,24 +7414,14 @@
 					"filename": "pasta-roasted-tomatoes.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n4 medium round tomatoes\n6 tablespoons breadcrumbs\n2-3 cloves of garlic\nEVO oil\nA branch of fresh rosemary\nThe zest of one lemon\nSalt\nYour favorite pasta shape\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+					"items": "4 medium round tomatoes\n6 tablespoons breadcrumbs\n2-3 cloves of garlic\nEVO oil\nA branch of fresh rosemary\nThe zest of one lemon\nSalt\nYour favorite pasta shape"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7772,8 +7520,19 @@
 					"filename": "pepparmisu.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n100 g peppakakor\n300 g cold coffee\n200 g ricotta cheese\n50 g sugar\nbitter cocoa powder\nthe peel of one lemon\nFor the custard\n250 g milk\n50+12 g sugar\n30-35 g of egg yolks\n18 g of cornstarch\nVanilla powder\nTime: 40 minutes + time to rest",
-			"method": [
+			"prep_time": "40 minutes",
+			"rest_time": "time to rest",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "100 g peppakakor\n300 g cold coffee\n200 g ricotta cheese\n50 g sugar\nBitter cocoa powder\nThe peel of one lemon"
+				},
+				{
+					"heading": "For the custard",
+					"items": "250 g milk\n50+12 g sugar\n30-35 g of egg yolks\n18 g of cornstarch\nVanilla powder"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7812,23 +7571,9 @@
 							"href": "https://ladolcepeonia.com"
 						}
 					]
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k35",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k36"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -7925,8 +7670,15 @@
 					"filename": "piadina.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n125 g 0 of all-purpose flour\n65 g lukewarm water\n20 g extra virgin olive oil\n3 g salt\nTime: 10 minutes + 30 minutes resting",
-			"method": [
+			"prep_time": "10 minutes",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "125 g 0 of all-purpose flour\n65 g lukewarm water\n20 g extra virgin olive oil\n3 g salt"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8009,23 +7761,9 @@
 						}
 					],
 					"_key": "k12"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k26",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k27"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8125,24 +7863,14 @@
 					"filename": "pizzaiola-pasta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4:\n1 liter of tomato puree (passata)\nEVO oil to taste\n2 cloves of garlic\n400 gr pasta (radiatori in my case)\n400 gr mozzarella\na teaspoon of oregano\n2 tablespoons capers\n100 g grated Grana Padano cheese\n5 medium-rare round tomatoes\nSalt\nTime: 1 hour and 30 minutes",
-			"method": [
+			"prep_time": "1 hour and 30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+					"items": "1 liter of tomato puree (passata)\nEVO oil to taste\n2 cloves of garlic\n400 gr pasta (radiatori in my case)\n400 gr mozzarella\nA teaspoon of oregano\n2 tablespoons capers\n100 g grated Grana Padano cheese\n5 medium-rare round tomatoes\nSalt"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8314,8 +8042,14 @@
 					"filename": "polenta-pizza-eggplant-feta.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n200 g instant polenta\n6-7 tablespoons tomato puree\n1 eggplant\n150 g feta cheese\n2 tablespoons breadcrumbs\nmint (or basil) for garnish\nevo oil\nsalt\npepper\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "200 g instant polenta\n6-7 tablespoons tomato puree\n1 eggplant\n150 g feta cheese\n2 tablespoons breadcrumbs\nMint (or basil) for garnish\nEvo oil\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8327,23 +8061,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8429,8 +8149,14 @@
 					"filename": "polenta-porcini-leeks.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n200 g instant polenta\n800 ml water\n4 medium porcini mushrooms\n1/2 leek\nsalt\nblack pepper\nevo oil\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "200 g instant polenta\n800 ml water\n4 medium porcini mushrooms\n1/2 leek\nSalt\nBlack pepper\nEvo oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8454,23 +8180,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8555,8 +8267,14 @@
 					"filename": "potato-pitta-salento.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n800 g potatoes\n2 red onions\n2 large portobello mushrooms\n2 eggs\n150 g Parmigiano Reggiano cheese\nBreadcrumbs\nSalt\nPepper\nOil\nTime: 1 hour, 30 minutes",
-			"method": [
+			"prep_time": "1 hour, 30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "800 g potatoes\n2 red onions\n2 large portobello mushrooms\n2 eggs\n150 g Parmigiano Reggiano cheese\nBreadcrumbs\nSalt\nPepper\nOil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8592,23 +8310,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8689,42 +8393,124 @@
 		"locale": "en"
 	},
 	{
-		"id": "recipe-pulses-vegetable-summer-recipe-veg",
-		"slug": "pulses-vegetable-summer-recipe-veg",
+		"id": "recipe-quick-marinated-radishes",
+		"slug": "quick-marinated-radishes",
 		"status": "published",
 		"data": {
 			"plant_based": true,
 			"gluten_free": false,
-			"title": "Pulses and vegetables: 3 recipes to celebrate summer",
+			"title": "Quick marinated radishes",
 			"featured_image": {
 				"$media": {
-					"file": "content/media/recipes/pulses-vegetable-summer-recipe-veg.webp",
-					"alt": "Pulses and vegetables: 3 recipes to celebrate summer",
-					"filename": "pulses-vegetable-summer-recipe-veg.webp"
+					"file": "content/media/recipes/quick-marinated-radishes.webp",
+					"alt": "Quick marinated radishes",
+					"filename": "quick-marinated-radishes.webp"
 				}
 			},
-			"gallery": [
+			"prep_time": "15 minutes",
+			"servings": "one small jar",
+			"ingredients": [
 				{
-					"image": {
-						"$media": {
-							"file": "content/media/recipes/pulses-vegetable-summer-recipe-veg-2.webp",
-							"alt": "Pulses and vegetables: 3 recipes to celebrate summer",
-							"filename": "pulses-vegetable-summer-recipe-veg-2.webp"
-						}
-					}
-				},
-				{
-					"image": {
-						"$media": {
-							"file": "content/media/recipes/pulses-vegetable-summer-recipe-veg-3.webp",
-							"alt": "Pulses and vegetables: 3 recipes to celebrate summer",
-							"filename": "pulses-vegetable-summer-recipe-veg-3.webp"
-						}
-					}
+					"items": "5-6 radishes\n3 tablespoons balsamic vinegar\n2 tablespoons evo oil\n2 tablespoons water\n1 pinch salt\n1 pinch sugar"
 				}
 			],
-			"ingredients": "Ingredients for 1 person\n100 g cooked red lentils\n1/2 coeur de beouf tomato\n10 fresh spinach leaves\n1 top of a onion spring (the green part)\nsesame seeds\nlemon scented olive oil (or you can mix 2 spoons of extra-virgin olive oil with some lemon juice)\nsalt\nTime: 10 minutes\n\nIngredients for 2 persons\n6 fava bean pods\n150 grams frozen peas\n1 spring onion\nsalt\npepper\nfresh mint\nextra virgin olive oil\nice cubes\nTime: 15 minutes\n\nIngredients for 2 persons\n10 asparagus\n10 little spring onions\n1 stalk of rhubarb\n15 spinach leaves\nextra virgin olive oil\nhoney\nricotta salata (or feta)\nsalt\npepper\nalmonds\nTime: 20 minutes",
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Do you have radishes that are no longer very fresh? Marinate them!",
+							"_key": "k0"
+						}
+					],
+					"_key": "k1"
+				}
+			],
 			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cut the radishes into discs and blanch them for 30 seconds.",
+							"_key": "k21"
+						}
+					],
+					"_key": "k22"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Drain them and plunge them into a bowl with cold water and ice.",
+							"_key": "k23"
+						}
+					],
+					"_key": "k24"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "In a bowl, mix the liquids with salt and sugar. Place the radishes in a jar with a lock and pour the marinade over them. Close the jar and store in the refrigerator.",
+							"_key": "k25"
+						}
+					],
+					"_key": "k26"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Eat the radishes after at least 3-4 hours (I like them best after 24 hours). They will keep up to a maximum of 3 days in the refrigerator.",
+							"_key": "k27"
+						}
+					],
+					"_key": "k28"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"antipasti",
+				"salad",
+				"spring"
+			]
+		},
+		"locale": "en"
+	},
+	{
+		"id": "recipe-red-lentils-spinach-tomato-salad",
+		"slug": "red-lentils-spinach-tomato-salad",
+		"status": "published",
+		"data": {
+			"plant_based": true,
+			"gluten_free": false,
+			"title": "Red lentils, spinach and tomato salad",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/red-lentils-spinach-tomato-salad.webp",
+					"alt": "Red lentils, spinach and tomato salad",
+					"filename": "red-lentils-spinach-tomato-salad.webp"
+				}
+			},
+			"prep_time": "10 minutes",
+			"servings": "1 person",
+			"ingredients": [
+				{
+					"items": "100 g cooked red lentils\n1/2 coeur de beouf tomato\n10 fresh spinach leaves\n1 top of a onion spring (the green part)\nSesame seeds\nLemon scented olive oil (or you can mix 2 spoons of extra-virgin olive oil with some lemon juice)\nSalt"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8831,43 +8617,52 @@
 					"children": [
 						{
 							"_type": "span",
-							"text": "RED LENTILS, SPINACH AND TOMATO SALAD",
-							"_key": "k15",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k16"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
+							"text": "This recipe is part of a series on summer pulses and vegetables, together with ",
+							"_key": "s27"
+						},
 						{
 							"_type": "span",
-							"text": "(main picture)",
-							"_key": "k17"
-						}
-					],
-					"_key": "k18"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
+							"text": "Sautéed fava beans (pod to pulse), green peas, spring onions",
+							"_key": "s28",
+							"marks": [
+								"s25"
+							]
+						},
 						{
 							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k37",
+							"text": " and ",
+							"_key": "s29"
+						},
+						{
+							"_type": "span",
+							"text": "Roasted asparagus and spinach salad with rhubarb mayo",
+							"_key": "s30",
 							"marks": [
-								"em",
-								"strong"
+								"s26"
 							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s31"
 						}
 					],
-					"_key": "k38"
-				},
+					"_key": "s32",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s25",
+							"href": "/recipes/sauteed-fava-beans-peas-spring-onions"
+						},
+						{
+							"_type": "link",
+							"_key": "s26",
+							"href": "/recipes/roasted-asparagus-spinach-salad-rhubarb-mayo"
+						}
+					]
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -8903,325 +8698,14 @@
 						}
 					],
 					"_key": "k44"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "",
-							"_key": "k45"
-						}
-					],
-					"_key": "k46"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "SAUTÉED FAVA BEANS (POD TO PULSE), GREEN PEAS, SPRING ONIONS ",
-							"_key": "k47",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k48"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k69",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k70"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Wash and peel the fava beans, shelling them and separating the pods from the pulses. Cut the pods and steam them in the microwave, in a glass container with a lid, for 1 minute and 30 seconds maximum (750 C degrees in my case). Dip the pods into a bowl with cold water and ice. Drain them and put them aside.",
-							"_key": "k71"
-						}
-					],
-					"_key": "k72"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "In a pan, sauté the sliced onion with a drizzle of oil. Add the peas and sauté them for a few minutes so that they cook but remain crisp.",
-							"_key": "k73"
-						}
-					],
-					"_key": "k74"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Add the  steamed broad bean pods and fava beans (the pulses), tossing them with the rest of the vegetables for a few minutes. Serve with a sprinkle of fresh pepper, fresh mint and flaked salt.",
-							"_key": "k75"
-						}
-					],
-					"_key": "k76"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "",
-							"_key": "k77"
-						}
-					],
-					"_key": "k78"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "ROASTED ASPARAGUS AND SPINACH SALAD WITH RHUBARB MAYO",
-							"_key": "k79",
-							"marks": [
-								"strong"
-							]
-						}
-					],
-					"_key": "k80"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k105",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k106"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cut the vegetables into even pieces: cut the rhubarb in small sticks, remove the harder part of the asparagus (the roots), divide the bulbs of the spring onions from the tops.",
-							"_key": "k107"
-						}
-					],
-					"_key": "k108"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Steam the rhubarb sticks into the microwave using a in a glass container with a lid, for 45 seconds at maximum heat (750 C degrees in my case). Set them aside.",
-							"_key": "k109"
-						}
-					],
-					"_key": "k110"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Steam separately also the asparagus (750 C degrees, 60 seconds) and the spring onions (750 C degrees, 45 seconds).",
-							"_key": "k111"
-						}
-					],
-					"_key": "k112"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "In a bowl, toss the asparagus and the bulbs of the spring onions, coating them with a spoon of olive oil. Massage them to distribute the oil on their surface. Stir-fry them for 5 minutes in a pan, until they are golden crispy.",
-							"_key": "k113"
-						}
-					],
-					"_key": "k114"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Prepare the rhubarb mayo using an immersion blender: mix the cooked rhubarb with 2 spoons of olive oil and 1 spoon of honey, for a few seconds, until you have a creamy texture.",
-							"_key": "k115"
-						}
-					],
-					"_key": "k116"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Compose your salad in a big plate: put the spinach in the bottom, add the ricotta salata in thin slices (from 5 to 8 slices), then the roasted asparagus and the spring onions. Season with the rhubarb mayo, adding olive oil if you like and black pepper. Complete with the tops of the spring onions, cutting them with scissors, and the sliver-cut almonds.",
-							"_key": "k117"
-						}
-					],
-					"_key": "k118"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Enjoy :)",
-							"_key": "k119"
-						}
-					],
-					"_key": "k120"
 				}
 			]
 		},
 		"taxonomies": {
 			"recipe_category": [
-				"air-fryer",
 				"conscious",
 				"salad",
 				"summer"
-			]
-		},
-		"locale": "en"
-	},
-	{
-		"id": "recipe-quick-marinated-radishes",
-		"slug": "quick-marinated-radishes",
-		"status": "published",
-		"data": {
-			"plant_based": true,
-			"gluten_free": false,
-			"title": "Quick marinated radishes",
-			"featured_image": {
-				"$media": {
-					"file": "content/media/recipes/quick-marinated-radishes.webp",
-					"alt": "Quick marinated radishes",
-					"filename": "quick-marinated-radishes.webp"
-				}
-			},
-			"ingredients": "Ingredients for one small jar\n5-6 radishes\n3 tablespoons balsamic vinegar\n2 tablespoons evo oil\n2 tablespoons water\n1 pinch salt\n1 pinch sugar\nTime: 15 minutes",
-			"method": [
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Do you have radishes that are no longer very fresh? Marinate them!",
-							"_key": "k0"
-						}
-					],
-					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k19",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k20"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Cut the radishes into discs and blanch them for 30 seconds.",
-							"_key": "k21"
-						}
-					],
-					"_key": "k22"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Drain them and plunge them into a bowl with cold water and ice.",
-							"_key": "k23"
-						}
-					],
-					"_key": "k24"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "In a bowl, mix the liquids with salt and sugar. Place the radishes in a jar with a lock and pour the marinade over them. Close the jar and store in the refrigerator.",
-							"_key": "k25"
-						}
-					],
-					"_key": "k26"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Eat the radishes after at least 3-4 hours (I like them best after 24 hours). They will keep up to a maximum of 3 days in the refrigerator.",
-							"_key": "k27"
-						}
-					],
-					"_key": "k28"
-				}
-			]
-		},
-		"taxonomies": {
-			"recipe_category": [
-				"antipasti",
-				"salad",
-				"spring"
 			]
 		},
 		"locale": "en"
@@ -9241,8 +8725,14 @@
 					"filename": "red-wine-apples-mascarpone-cream.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n2 small apples\n1 tablespoon of sugar\n2 glasses of red wine\n2 cardamom pods\n250 g mascarpone cheese\n3 tablespoons of honey\ncinnamon powder\n1/4 bar of dark chocolate\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "2 small apples\n1 tablespoon of sugar\n2 glasses of red wine\n2 cardamom pods\n250 g mascarpone cheese\n3 tablespoons of honey\nCinnamon powder\n1/4 bar of dark chocolate"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9278,23 +8768,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9369,8 +8845,14 @@
 					"filename": "redkale-squash-orange-salad.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n150 g of red kale\n1 small organic orange\n150 g of squash\nGrana Padano\nsesame seeds\nbalsamico vinegar\nsalt\nextra-virgin olive oil\nTime: 50 minutes",
-			"method": [
+			"prep_time": "50 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "150 g of red kale\n1 small organic orange\n150 g of squash\nGrana Padano\nSesame seeds\nBalsamico vinegar\nSalt\nExtra-virgin olive oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9382,23 +8864,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k23",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k24"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9507,8 +8975,14 @@
 					"filename": "rice-pice-snap-peas-asparagus.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n2 table cups of arborio rice\n4 asparagus\n20 snap peas\n10 almonds\n2 cloves of garlic\n1 mozzarella\n100 g grated Parmigiano Reggiano\nevo oil\nbutter\nsalt\npepper\nTime: 60 minutes",
-			"method": [
+			"prep_time": "60 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "2 table cups of arborio rice\n4 asparagus\n20 snap peas\n10 almonds\n2 cloves of garlic\n1 mozzarella\n100 g grated Parmigiano Reggiano\nEvo oil\nButter\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9520,23 +8994,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9595,6 +9055,176 @@
 		"locale": "en"
 	},
 	{
+		"id": "recipe-roasted-asparagus-spinach-salad-rhubarb-mayo",
+		"slug": "roasted-asparagus-spinach-salad-rhubarb-mayo",
+		"status": "published",
+		"data": {
+			"plant_based": true,
+			"gluten_free": false,
+			"title": "Roasted asparagus and spinach salad with rhubarb mayo",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/roasted-asparagus-spinach-salad-rhubarb-mayo.webp",
+					"alt": "Roasted asparagus and spinach salad with rhubarb mayo",
+					"filename": "roasted-asparagus-spinach-salad-rhubarb-mayo.webp"
+				}
+			},
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "10 asparagus\n10 little spring onions\n1 stalk of rhubarb\n15 spinach leaves\nExtra virgin olive oil\nHoney\nRicotta salata (or feta)\nSalt\nPepper\nAlmonds"
+				}
+			],
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "This recipe is part of a series on summer pulses and vegetables, together with ",
+							"_key": "s43"
+						},
+						{
+							"_type": "span",
+							"text": "Red lentils, spinach and tomato salad",
+							"_key": "s44",
+							"marks": [
+								"s41"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and ",
+							"_key": "s45"
+						},
+						{
+							"_type": "span",
+							"text": "Sautéed fava beans (pod to pulse), green peas, spring onions",
+							"_key": "s46",
+							"marks": [
+								"s42"
+							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s47"
+						}
+					],
+					"_key": "s48",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s41",
+							"href": "/recipes/red-lentils-spinach-tomato-salad"
+						},
+						{
+							"_type": "link",
+							"_key": "s42",
+							"href": "/recipes/sauteed-fava-beans-peas-spring-onions"
+						}
+					]
+				}
+			],
+			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Cut the vegetables into even pieces: cut the rhubarb in small sticks, remove the harder part of the asparagus (the roots), divide the bulbs of the spring onions from the tops.",
+							"_key": "k107"
+						}
+					],
+					"_key": "k108"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Steam the rhubarb sticks into the microwave using a in a glass container with a lid, for 45 seconds at maximum heat (750 C degrees in my case). Set them aside.",
+							"_key": "k109"
+						}
+					],
+					"_key": "k110"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Steam separately also the asparagus (750 C degrees, 60 seconds) and the spring onions (750 C degrees, 45 seconds).",
+							"_key": "k111"
+						}
+					],
+					"_key": "k112"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "In a bowl, toss the asparagus and the bulbs of the spring onions, coating them with a spoon of olive oil. Massage them to distribute the oil on their surface. Stir-fry them for 5 minutes in a pan, until they are golden crispy.",
+							"_key": "k113"
+						}
+					],
+					"_key": "k114"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Prepare the rhubarb mayo using an immersion blender: mix the cooked rhubarb with 2 spoons of olive oil and 1 spoon of honey, for a few seconds, until you have a creamy texture.",
+							"_key": "k115"
+						}
+					],
+					"_key": "k116"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Compose your salad in a big plate: put the spinach in the bottom, add the ricotta salata in thin slices (from 5 to 8 slices), then the roasted asparagus and the spring onions. Season with the rhubarb mayo, adding olive oil if you like and black pepper. Complete with the tops of the spring onions, cutting them with scissors, and the sliver-cut almonds.",
+							"_key": "k117"
+						}
+					],
+					"_key": "k118"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Enjoy :)",
+							"_key": "k119"
+						}
+					],
+					"_key": "k120"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"conscious",
+				"salad",
+				"summer"
+			]
+		},
+		"locale": "en"
+	},
+	{
 		"id": "recipe-roasted-cauliflower-beetroot-salad",
 		"slug": "roasted-cauliflower-beetroot-salad",
 		"status": "published",
@@ -9609,8 +9239,14 @@
 					"filename": "roasted-cauliflower-beetroot-salad.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n1 cauliflower\n3 boiled beets\n1 tablespoon capers\n10 black olives\n1 teaspoon chopped parsley\nevo oil\nbalsamic vinegar (optional)\nTime: 40 minutes",
-			"method": [
+			"prep_time": "40 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "1 cauliflower\n3 boiled beets\n1 tablespoon capers\n10 black olives\n1 teaspoon chopped parsley\nEvo oil\nBalsamic vinegar (optional)"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9622,23 +9258,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9713,8 +9335,14 @@
 					"filename": "rolls-swiss-chard-parmigiana.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n8 medium-large chard leaves\n200 g arborio rice\n500 g tomato sauce in a can\n2 cloves of garlic\nParmigiano Reggiano\nSalt\nPepper\nOlive oil\nBasil\nTime: 60 minutes",
-			"method": [
+			"prep_time": "60 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "8 medium-large chard leaves\n200 g arborio rice\n500 g tomato sauce in a can\n2 cloves of garlic\nParmigiano Reggiano\nSalt\nPepper\nOlive oil\nBasil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9726,23 +9354,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9837,8 +9451,14 @@
 					"filename": "roman-style-artichokes.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n6 artichokes\n1 lemon\n6 cloves of garlic\nfresh mint\nfresh parsley\nfresh lemon thyme\nsalt\npepper\nextra virgin olive oil\nTime: 45 minutes",
-			"method": [
+			"prep_time": "45 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "6 artichokes\n1 lemon\n6 cloves of garlic\nFresh mint\nFresh parsley\nFresh lemon thyme\nSalt\nPepper\nExtra virgin olive oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -9862,23 +9482,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10023,8 +9629,14 @@
 					"filename": "rye-sbrisolona-cake.webp"
 				}
 			},
-			"ingredients": "Ingredients for 8 persons\n300 g all purpose flour\n100 g rye flour\n2 eggs\n150 g sugar\n100 g butter\n8 g baking powder\n1 organic lemon\n4 tablespoons of dark chocolate cream\n20 almonds with skin\n2 organic pears\nTime: 1 hour",
-			"method": [
+			"prep_time": "1 hour",
+			"servings": "8 persons",
+			"ingredients": [
+				{
+					"items": "300 g all purpose flour\n100 g rye flour\n2 eggs\n150 g sugar\n100 g butter\n8 g baking powder\n1 organic lemon\n4 tablespoons of dark chocolate cream\n20 almonds with skin\n2 organic pears"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10048,23 +9660,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10150,8 +9748,14 @@
 					"filename": "salted-cod-red-wine.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n400 g desalted cod fillet (or cod loin)\n1 red onion\n2 cloves of garlic\n7-8 cherry tomatoes\n1/2 glass of Negramaro wine (or Primitivo or structured red wine)\n10 black olives\nExtra virgin olive oil\nSalt\nPepper\nParsley\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "400 g desalted cod fillet (or cod loin)\n1 red onion\n2 cloves of garlic\n7-8 cherry tomatoes\n1/2 glass of Negramaro wine (or Primitivo or structured red wine)\n10 black olives\nExtra virgin olive oil\nSalt\nPepper\nParsley"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10163,23 +9767,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10252,6 +9842,127 @@
 		"locale": "en"
 	},
 	{
+		"id": "recipe-sauteed-fava-beans-peas-spring-onions",
+		"slug": "sauteed-fava-beans-peas-spring-onions",
+		"status": "published",
+		"data": {
+			"plant_based": true,
+			"gluten_free": false,
+			"title": "Sautéed fava beans (pod to pulse), green peas, spring onions",
+			"featured_image": {
+				"$media": {
+					"file": "content/media/recipes/sauteed-fava-beans-peas-spring-onions.webp",
+					"alt": "Sautéed fava beans (pod to pulse), green peas, spring onions",
+					"filename": "sauteed-fava-beans-peas-spring-onions.webp"
+				}
+			},
+			"prep_time": "15 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "6 fava bean pods\n150 grams frozen peas\n1 spring onion\nSalt\nPepper\nFresh mint\nExtra virgin olive oil\nIce cubes"
+				}
+			],
+			"curiosity": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "This recipe is part of a series on summer pulses and vegetables, together with ",
+							"_key": "s35"
+						},
+						{
+							"_type": "span",
+							"text": "Red lentils, spinach and tomato salad",
+							"_key": "s36",
+							"marks": [
+								"s33"
+							]
+						},
+						{
+							"_type": "span",
+							"text": " and ",
+							"_key": "s37"
+						},
+						{
+							"_type": "span",
+							"text": "Roasted asparagus and spinach salad with rhubarb mayo",
+							"_key": "s38",
+							"marks": [
+								"s34"
+							]
+						},
+						{
+							"_type": "span",
+							"text": ".",
+							"_key": "s39"
+						}
+					],
+					"_key": "s40",
+					"markDefs": [
+						{
+							"_type": "link",
+							"_key": "s33",
+							"href": "/recipes/red-lentils-spinach-tomato-salad"
+						},
+						{
+							"_type": "link",
+							"_key": "s34",
+							"href": "/recipes/roasted-asparagus-spinach-salad-rhubarb-mayo"
+						}
+					]
+				}
+			],
+			"method": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Wash and peel the fava beans, shelling them and separating the pods from the pulses. Cut the pods and steam them in the microwave, in a glass container with a lid, for 1 minute and 30 seconds maximum (750 C degrees in my case). Dip the pods into a bowl with cold water and ice. Drain them and put them aside.",
+							"_key": "k71"
+						}
+					],
+					"_key": "k72"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "In a pan, sauté the sliced onion with a drizzle of oil. Add the peas and sauté them for a few minutes so that they cook but remain crisp.",
+							"_key": "k73"
+						}
+					],
+					"_key": "k74"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Add the  steamed broad bean pods and fava beans (the pulses), tossing them with the rest of the vegetables for a few minutes. Serve with a sprinkle of fresh pepper, fresh mint and flaked salt.",
+							"_key": "k75"
+						}
+					],
+					"_key": "k76"
+				}
+			]
+		},
+		"taxonomies": {
+			"recipe_category": [
+				"conscious",
+				"summer"
+			]
+		},
+		"locale": "en"
+	},
+	{
 		"id": "recipe-savory-pie-chards",
 		"slug": "savory-pie-chards",
 		"status": "published",
@@ -10266,8 +9977,15 @@
 					"filename": "savory-pie-chards.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2 persons\n100 g all-purpose flour\n100 g durum wheat semolina\n100 g of water\n35 g extra virgin olive oil\n1/2 teaspoon of salt\n1 small bunch of chards\n15 pitted black olives\n2 garlic cloves\ndried oregano\nTime: 1 hour + 30 minutes resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "30 minutes",
+			"servings": "2 persons",
+			"ingredients": [
+				{
+					"items": "100 g all-purpose flour\n100 g durum wheat semolina\n100 g of water\n35 g extra virgin olive oil\n1/2 teaspoon of salt\n1 small bunch of chards\n15 pitted black olives\n2 garlic cloves\nDried oregano"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10279,23 +9997,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10427,8 +10131,15 @@
 					"filename": "schiacciata-grapes-tuscany.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n250 g all purpose flour\n200 g whole wheat spelt flour\n12 g fresh yeast\n300 g water\n1 teaspoon honey\n2 tablespoons extra-virgin olive oil\n400 g black grapes\n6 tbsp brown sugar\nsalt\nrosemary\nTime: 1 hour + 3 hours resting",
-			"method": [
+			"prep_time": "1 hour",
+			"rest_time": "3 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "250 g all purpose flour\n200 g whole wheat spelt flour\n12 g fresh yeast\n300 g water\n1 teaspoon honey\n2 tablespoons extra-virgin olive oil\n400 g black grapes\n6 tbsp brown sugar\nSalt\nRosemary"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10440,23 +10151,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k27",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k28"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10555,8 +10252,14 @@
 					"filename": "spaghetti-crab-sauce.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n8 medium crabs\n1/2 liter of tomato puree\n4 big juicy red tomatoes\n1/2 glass of white wine\n3 cloves of garlic\n1 bunch parsley\nextra virgin olive oil\nsalt\npepper\nchili\nTime: 1 hour and 30 minutes",
-			"method": [
+			"prep_time": "1 hour and 30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "8 medium crabs\n1/2 liter of tomato puree\n4 big juicy red tomatoes\n1/2 glass of white wine\n3 cloves of garlic\n1 bunch parsley\nExtra virgin olive oil\nSalt\nPepper\nChili"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10580,23 +10283,9 @@
 						}
 					],
 					"_key": "k3"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10694,24 +10383,14 @@
 					"filename": "spaghetti-green-beans.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n160 g of spaghetti\n150 g green beans\n15 cherry tomatoes\n1 clove of garlic\nEVO oil\nGrated Parmigiano Reggiano\nSalt\n3 fresh basil leaves\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+					"items": "160 g of spaghetti\n150 g green beans\n15 cherry tomatoes\n1 clove of garlic\nEVO oil\nGrated Parmigiano Reggiano\nSalt\n3 fresh basil leaves"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10858,24 +10537,14 @@
 					"filename": "spinach-pancakes.webp"
 				}
 			},
-			"ingredients": "Serves 4:\n300 g boiled and well squeezed spinach\n4 tablespoons whole-wheat flour\n1 egg\n1/2 teaspoon turmeric\n1/2 teaspoon crushed fennel seeds\n1 pinch chili powder\nSalt\nEVO oil\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "4 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+					"items": "300 g boiled and well squeezed spinach\n4 tablespoons whole-wheat flour\n1 egg\n1/2 teaspoon turmeric\n1/2 teaspoon crushed fennel seeds\n1 pinch chili powder\nSalt\nEVO oil"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10950,8 +10619,15 @@
 					"filename": "spoja-lorda.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\n200 g all-purpose flour\n2 eggs\n200 gr ricotta cheese\n100 gr Grana Padano cheese\nsalt\npepper\nnutmeg\ncinnamon\nTime: 40 minutes + 30 minutes resting",
-			"method": [
+			"prep_time": "40 minutes",
+			"rest_time": "30 minutes",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"items": "200 g all-purpose flour\n2 eggs\n200 gr ricotta cheese\n100 gr Grana Padano cheese\nSalt\nPepper\nNutmeg\nCinnamon"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -10999,23 +10675,9 @@
 						}
 					],
 					"_key": "k7"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k29",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k30"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11102,8 +10764,14 @@
 					"filename": "stuffed-eggplants-melanzane-mbuttunate.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n3-4 slices of stale bread\n3 medium eggplants\n1 egg\n6 tablespoons grated Pecorino cheese\n1 tablespoon chopped parsley\n1 tablespoon pickled capers\n1 tin of peeled tomatoes\n2 cloves of garlic\nextra-virgin olive oil\nbasil\nsalt\npepper\nTime: 30 minutes",
-			"method": [
+			"prep_time": "30 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "3-4 slices of stale bread\n3 medium eggplants\n1 egg\n6 tablespoons grated Pecorino cheese\n1 tablespoon chopped parsley\n1 tablespoon pickled capers\n1 tin of peeled tomatoes\n2 cloves of garlic\nExtra-virgin olive oil\nBasil\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11139,23 +10807,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k35",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k36"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11229,8 +10883,14 @@
 					"filename": "stuffed-ligurian-vegetables.webp"
 				}
 			},
-			"ingredients": "Serves 8:\n800 g potatoes\n120 g Parmigiano Reggiano cheese\n3 large white onions\n3 big tomatoes\n3 medium zucchini\n2 eggs\n3 bell peppers (red, yellow, green)\n2 cloves of garlic\n3-4 tablespoons breadcrumbs\n3-4 tablespoons fresh thyme\nEVO oil\nsalt\npepper\nTime: 1 hour and 30 minutes",
-			"method": [
+			"prep_time": "1 hour and 30 minutes",
+			"servings": "8 persons",
+			"ingredients": [
+				{
+					"items": "800 g potatoes\n120 g Parmigiano Reggiano cheese\n3 large white onions\n3 big tomatoes\n3 medium zucchini\n2 eggs\n3 bell peppers (red, yellow, green)\n2 cloves of garlic\n3-4 tablespoons breadcrumbs\n3-4 tablespoons fresh thyme\nEVO oil\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11265,23 +10925,9 @@
 							"href": "https://www.lacucinaitaliana.it/ricetta/verdure-ripiene-le-classiche-liguri/"
 						}
 					]
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k36",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k37"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11452,8 +11098,14 @@
 					"filename": "sundried-tomato-pesto.webp"
 				}
 			},
-			"ingredients": "Ingredients for 8 persons\n400 g of sun dried tomatoes in olive oil\n2/3 garlic cloves\n1 teaspoon of oregano\nalmost a whole mint pot (or fresh thyme)\nolive oil\n3 tablespoons of pine nuts\nsalt to taste.\nTime: 10 minutes",
-			"method": [
+			"prep_time": "10 minutes",
+			"servings": "8 persons",
+			"ingredients": [
+				{
+					"items": "400 g of sun dried tomatoes in olive oil\n2/3 garlic cloves\n1 teaspoon of oregano\nAlmost a whole mint pot (or fresh thyme)\nOlive oil\n3 tablespoons of pine nuts\nSalt to taste."
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11465,23 +11117,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let’s cook!",
-							"_key": "k21",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k22"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11530,24 +11168,14 @@
 					"filename": "super-quick-bread-pizza.webp"
 				}
 			},
-			"ingredients": "Ingredients for 2:\n4 slices of bread\n1/2 can of peeled tomatoes\n100 g smoked scamorza cheese\nA pinch of Salt\nEVO Olive oil\nGround black pepper\nTime: 20 minutes",
-			"method": [
+			"prep_time": "20 minutes",
+			"servings": "2 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k17",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k18"
-				},
+					"items": "4 slices of bread\n1/2 can of peeled tomatoes\n100 g smoked scamorza cheese\nA pinch of Salt\nEVO Olive oil\nGround black pepper"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11659,8 +11287,15 @@
 					"filename": "sweet-rice-cake.webp"
 				}
 			},
-			"ingredients": "Serves 8-10:\n120 g rice\n7 eggs\n1 l + 250 ml of whole milk\n250 g organic cane sugar\n2 medium-sized untreated lemons\n2 tablespoons sweet liqueur(limoncello, Sambuca, Grand Marnier\nA nonstick baking dish (28 cm. diameter or 35 x 25 rectangular)\nTime: 1 hour and 15 minutes",
-			"method": [
+			"prep_time": "1 hour and 15 minutes",
+			"servings": "8-10 persons",
+			"ingredients": [
+				{
+					"items": "120 g rice\n7 eggs\n1 l + 250 ml of whole milk\n250 g organic cane sugar\n2 medium-sized untreated lemons\n2 tablespoons sweet liqueur(limoncello, Sambuca, Grand Marnier"
+				}
+			],
+			"tools": "A nonstick baking dish (28 cm. diameter or 35 x 25 rectangular)",
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11694,23 +11329,9 @@
 							"href": "http://www.lecinqueerbe.it/2014/10/la-torta-di-riso-dolce.html"
 						}
 					]
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k24",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k25"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11820,8 +11441,14 @@
 					"filename": "triddhi-pasta-broth.webp"
 				}
 			},
-			"ingredients": "Ingredients for 6-8 persons\n300 g durum wheat flour\n3 eggs\n4 tablespoons Parmigiano cheese\n3 tablespoons chopped parsley\n1 l of vegetable broth\nTime: 15 minutes",
-			"method": [
+			"prep_time": "15 minutes",
+			"servings": "6-8 persons",
+			"ingredients": [
+				{
+					"items": "300 g durum wheat flour\n3 eggs\n4 tablespoons Parmigiano cheese\n3 tablespoons chopped parsley\n1 l of vegetable broth"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11881,23 +11508,9 @@
 						}
 					],
 					"_key": "k9"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11972,8 +11585,15 @@
 					"filename": "tutorial-pici-spaghetti-tuscany.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n300 gr flour\n150 gr lukewarm water\n1 tablespoon evo oil\nTime: 20 minutes + 30 minutes resting time",
-			"method": [
+			"prep_time": "20 minutes",
+			"rest_time": "30 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "300 gr flour\n150 gr lukewarm water\n1 tablespoon evo oil"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -11985,23 +11605,9 @@
 						}
 					],
 					"_key": "k1"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k13",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k14"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -12086,8 +11692,20 @@
 					"filename": "vegetarian-tortano.webp"
 				}
 			},
-			"ingredients": "Ingredients for 4 persons\nFor the dough\n250 g remilled semolina\n250 g all purpose flour\n12 g fresh yeast\n250 g lukewarm water\n70 g evo oil\n9 g salt\nFor the filling\n200 g boiled and squeezed green kale\n50 di grated pecorino cheese\n50 g fresh goat cheese\n50 g fresh or semi-matured sheep cheese, like ricotta salata (you can substitute with feta)\nblack pepper\nTime: 1 hour and 30 minutes + 2 hours resting",
-			"method": [
+			"prep_time": "1 hour and 30 minutes",
+			"rest_time": "2 hours",
+			"servings": "4 persons",
+			"ingredients": [
+				{
+					"heading": "For the dough",
+					"items": "250 g remilled semolina\n250 g all purpose flour\n12 g fresh yeast\n250 g lukewarm water\n70 g evo oil\n9 g salt"
+				},
+				{
+					"heading": "For the filling",
+					"items": "200 g boiled and squeezed green kale\n50 di grated pecorino cheese\n50 g fresh goat cheese\n50 g fresh or semi-matured sheep cheese, like ricotta salata (you can substitute with feta)\nBlack pepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -12123,23 +11741,9 @@
 						}
 					],
 					"_key": "k5"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k37",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k38"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -12274,8 +11878,14 @@
 					"filename": "vegetarian-tortellini-peel-broth.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3 persons\n200 g mixed vegetable peels (pumpkin, cabbage, onion, carrot)\n200 g all purpose flour\n2 eggs\n200 g boiled pumpkin\n1 boiled potato\n15 blanched wild garlic leaves\n100 g grated Parmesan cheese\nsalt\npepper\nTime: 2 hours 30 minutes",
-			"method": [
+			"prep_time": "2 hours 30 minutes",
+			"servings": "3 persons",
+			"ingredients": [
+				{
+					"items": "200 g mixed vegetable peels (pumpkin, cabbage, onion, carrot)\n200 g all purpose flour\n2 eggs\n200 g boiled pumpkin\n1 boiled potato\n15 blanched wild garlic leaves\n100 g grated Parmesan cheese\nSalt\nPepper"
+				}
+			],
+			"curiosity": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -12370,23 +11980,9 @@
 						}
 					],
 					"_key": "k14"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k38",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k39"
-				},
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",
@@ -12472,24 +12068,14 @@
 					"filename": "zucchini-ricotta-caper-pie.webp"
 				}
 			},
-			"ingredients": "Ingredients for 3:\n150 g flour\n70 g water\n2 tablespoons EVO oil\n1/2 teaspoon fine salt\n2 medium zucchini\n3 tablespoons ricotta cheese\n2 eggs\nBlack pepper\n1 tablespoon pickled capers\n(Optional, 5 leaves of caper plant)\nTime: 60 minutes",
-			"method": [
+			"prep_time": "60 minutes",
+			"servings": "3 persons",
+			"ingredients": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Let's cook!",
-							"_key": "k25",
-							"marks": [
-								"em",
-								"strong"
-							]
-						}
-					],
-					"_key": "k26"
-				},
+					"items": "150 g flour\n70 g water\n2 tablespoons EVO oil\n1/2 teaspoon fine salt\n2 medium zucchini\n3 tablespoons ricotta cheese\n2 eggs\nBlack pepper\n1 tablespoon pickled capers\n(Optional, 5 leaves of caper plant)"
+				}
+			],
+			"method": [
 				{
 					"_type": "block",
 					"style": "normal",

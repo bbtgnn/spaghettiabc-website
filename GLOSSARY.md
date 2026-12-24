@@ -149,8 +149,12 @@ La pagina indice che elenca le Schede Ricetta (`/recipes`).
 _Avoid_: blog ricette, archive, listing page (come nome di dominio)
 
 **Scheda Ricetta**:
-La pagina dettaglio di una Ricetta a `/recipes/{slug}`: titolo, immagine, tempo di preparazione, tempo di riposo e porzioni (stringhe CMS), ingredienti (testo semplice), eventuale curiosità sul piatto (blocchi Portable Text del method prima di «Let’s cook!» / «Cuciniamo insieme!»), procedimento (dal marker in poi), e ricette correlate per categoria. Se il post contiene più ricette interne, restano sulla stessa URL: curiosità sotto l’hero del post, poi un blocco per ciascuna ricetta.
+La pagina dettaglio di una Ricetta a `/recipes/{slug}`: titolo, immagine, tempi, porzioni, ingredienti (in gruppi, se la ricetta ne ha più di uno), attrezzi, Curiosità, procedimento e ricette correlate per categoria. Una Ricetta è sempre un solo piatto; più Ricette nate insieme si rimandano con link nella Curiosità.
 _Avoid_: recipe page, pagina ricetta (come nome di dominio), PDP
+
+**Curiosità**:
+Il testo libero che accompagna una Ricetta: storia del piatto, consigli, link ad altre Ricette. Campo `curiosity`, distinto dai passi del procedimento.
+_Avoid_: nota, intro, descrizione
 
 **Categoria ricetta**:
 Taxonomy piatta (`recipe_category`) sulle Ricette, usata come etichette in admin, portata dalle categorie del vecchio sito. Vegetarian or vegan e Gluten free sono checkbox sulla Ricetta (`plant_based`, `gluten_free`).

@@ -2,17 +2,16 @@
  * Shared Ricetta card model: prep time, rest time, and diet marks for Catalogo
  * and related Schede, so a card cannot show different facts on the two surfaces.
  */
-import type { Locale } from "../../platform/i18n/ui.ts";
-import { readRecipeFacts, type RecipeFactsEntry } from "./recipe-facts.ts";
-
 type RecipeCardEdit = { title?: object; featured_image?: object };
 
 /** The part of a `recipes` entry a card reads; any loaded entry fits as is. */
 export type RecipeCardEntry = {
 	id: string;
-	data: RecipeFactsEntry & {
+	data: {
 		title?: string | null;
 		featured_image?: unknown;
+		prep_time?: string | null;
+		rest_time?: string | null;
 		plant_based?: boolean | null;
 		gluten_free?: boolean | null;
 	};
@@ -32,20 +31,18 @@ export type RecipeCard = {
 	glutenFree: boolean;
 };
 
-export function buildRecipeCard(
-	locale: Locale,
-	entry: RecipeCardEntry,
-): RecipeCard {
-	const { data } = entry;
-	const { prepTime, restTime } = readRecipeFacts(locale, data);
-
+export function buildRecipeCard({
+	id,
+	data,
+	edit,
+}: RecipeCardEntry): RecipeCard {
 	return {
-		hrefSlug: entry.id,
+		hrefSlug: id,
 		title: (data.title ?? "").trim(),
 		featuredImage: data.featured_image,
-		edit: entry.edit,
-		prepTime,
-		restTime,
+		edit,
+		prepTime: (data.prep_time ?? "").trim(),
+		restTime: (data.rest_time ?? "").trim(),
 		plantBased: Boolean(data.plant_based),
 		glutenFree: Boolean(data.gluten_free),
 	};

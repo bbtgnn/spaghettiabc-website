@@ -54,7 +54,7 @@ export function buildCatalogoRicette(
 			title: uiTerm(locale, "recipesCatalogTitle"),
 			lede: uiTerm(locale, "recipesCatalogLede"),
 		},
-		recipes: items.map((entry) => buildRecipeCard(locale, entry)),
+		recipes: items.map(buildRecipeCard),
 		empty: {
 			message: uiTerm(locale, "recipesCatalogEmpty"),
 			createLabel: uiTerm(locale, "recipesCatalogCreate"),

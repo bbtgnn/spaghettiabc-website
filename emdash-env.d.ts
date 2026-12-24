@@ -444,7 +444,6 @@ export interface Recipe {
   status: string;
   title: string;
   featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
   prep_time?: string;
   rest_time?: string;
   servings?: string;
@@ -452,7 +451,10 @@ export interface Recipe {
   plant_based?: boolean;
   gluten_free?: boolean;
   form_heading_ingredients?: boolean;
-  ingredients?: string;
+  ingredients?: { "heading"?: string | null; "items": string }[];
+  tools?: string;
+  form_heading_curiosity?: boolean;
+  curiosity?: PortableTextBlock[];
   form_heading_method?: boolean;
   method?: PortableTextBlock[];
   createdAt: Date;
