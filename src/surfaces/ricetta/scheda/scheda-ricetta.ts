@@ -1,40 +1,74 @@
 /**
- * Modello Scheda Ricetta: back-link, categories, meta, and section headings.
+ * Modello Scheda Ricetta: everything the page shows for one `recipes` entry.
+ * A post holds one recipe or several inner ones; both come back as `recipes`,
+ * so the template never asks how the CMS fields were split.
  * Ingredient / time peeling lives in recipe-facts so Catalogo cards stay aligned.
  */
+import type { BackLink } from "../../../platform/back-link/back-link.ts";
 import { uiTerm, type Locale } from "../../../platform/i18n/ui.ts";
 import {
 	readRecipeFacts,
-	splitRecipeIngredientGroups,
 	type RecipeFacts,
+	type RecipeFactsEntry,
 } from "../recipe-facts.ts";
 
-export type SchedaRicettaCategory = {
-	label: string;
+type SchedaRicettaEdit = {
+	title?: object;
+	featured_image?: object;
+	prep_time?: object;
+	rest_time?: object;
+	servings?: object;
+	ingredients?: object;
+	method?: object;
 };
 
-export type SchedaRicettaBack = {
-	href: string;
-	label: string;
-	ariaLabel: string;
+/** The part of a `recipes` entry a Scheda reads; any loaded entry fits as is. */
+export type SchedaRicettaEntry = {
+	data: RecipeFactsEntry & {
+		title?: string | null;
+		featured_image?: unknown;
+		method?: unknown;
+		gallery?: readonly { image?: unknown }[] | null;
+		terms?: { recipe_category?: readonly { label: string }[] };
+	};
+	edit: SchedaRicettaEdit;
 };
 
-export type SchedaRicettaSection = {
-	heading: string;
+export type SchedaRecipe = RecipeFacts & {
+	/** Prefix for the ids of this recipe's elements, unique on the page. */
+	id: string;
+	title: string;
+	image: unknown;
+	/** Portable Text, starting at the cook marker when there is one. */
+	steps: unknown[];
+	/** Empty for an inner recipe: it shows slices of fields shared by the post. */
+	edit: SchedaRicettaEdit;
+};
+
+export type SchedaRecipeLabels = {
+	prep: string;
+	rest: string;
+	downloadPdf: string;
+	ingredients: string;
+	servingsFor: string;
+	method: string;
+	imageFallback: string;
 };
 
 export type SchedaRicettaModel = {
-	back: SchedaRicettaBack;
-	categories: SchedaRicettaCategory[];
-	ingredients: SchedaRicettaSection;
-	note: SchedaRicettaSection;
-	method: SchedaRicettaSection;
-	related: SchedaRicettaSection;
-	downloadPdfLabel: string;
-	servingsForPrefix: string;
-	prepLabel: string;
-	restLabel: string;
-	imageFallbackLabel: string;
+	back: BackLink;
+	hero: {
+		title: string;
+		image: unknown;
+		categories: string[];
+		edit: SchedaRicettaEdit;
+	};
+	/** Curiosity about the dish, written before the first cook marker. */
+	note: { heading: string; blocks: unknown[] } | null;
+	/** Never empty. More than one means inner recipes on the same post. */
+	recipes: SchedaRecipe[];
+	labels: SchedaRecipeLabels;
+	related: { heading: string };
 };
 
 type PortableTextChild = { text?: string };
@@ -71,21 +105,6 @@ function isMainPicture(block: unknown): boolean {
 	return Boolean(pt && MAIN_PICTURE.test(portableTextPlain(pt)));
 }
 
-export type RecipeGalleryRow = {
-	image?: unknown;
-};
-
-export type SchedaRecipeSet = RecipeFacts & {
-	title: string;
-	image: unknown;
-	steps: unknown[];
-};
-
-export type SchedaRecipeSets = {
-	intro: unknown[];
-	sets: SchedaRecipeSet[];
-};
-
 function recipeTitleBefore(
 	blocks: unknown[],
 	cookIndex: number,
@@ -101,7 +120,7 @@ function recipeTitleBefore(
 }
 
 /** WXR inner titles arrive in all caps; show them like the post title. */
-export function formatRecipeSetTitle(title: string): string {
+function formatInnerTitle(title: string): string {
 	const trimmed = title.trim();
 	if (!trimmed) return trimmed;
 	const letters = [...trimmed].filter(
@@ -118,122 +137,132 @@ export function formatRecipeSetTitle(title: string): string {
 }
 
 /**
- * Two or more blank-line ingredient groups plus matching Let’s cook markers
- * are inner recipes on the same Scheda. Anything else stays one recipe.
+ * Multi-recipe posts store each grocery run as a blank-line-separated group
+ * inside the one ingredients string. A single recipe stays one group.
  */
-export function splitRecipeSets(input: {
-	locale: Locale;
-	ingredients: string | null | undefined;
-	method: unknown;
-	featuredImage: unknown;
-	gallery?: readonly RecipeGalleryRow[] | null;
-}): SchedaRecipeSets | null {
-	const groups = splitRecipeIngredientGroups(input.ingredients);
-	const blocks = Array.isArray(input.method) ? input.method : [];
-	const cookIndexes = blocks
-		.map((block, index) => (isCookMarker(block) ? index : -1))
-		.filter((index) => index >= 0);
-
-	if (groups.length < 2 || cookIndexes.length !== groups.length) {
-		return null;
-	}
-
-	const galleryImages = (input.gallery ?? [])
-		.map((row) => row?.image)
+function splitIngredientGroups(
+	ingredients: string | null | undefined,
+): string[] {
+	return (ingredients ?? "")
+		.replace(/\r\n/g, "\n")
+		.split(/\n\s*\n/)
+		.map((group) => group.trim())
 		.filter(Boolean);
-	const titles = cookIndexes.map((cookIndex, setIndex) =>
+}
+
+type SplitRecipes = { note: unknown[]; recipes: SchedaRecipe[] };
+
+function readOneRecipe(
+	locale: Locale,
+	{ data, edit }: SchedaRicettaEntry,
+	blocks: unknown[],
+	cookIndex: number | undefined,
+): SplitRecipes {
+	return {
+		note: blocks.slice(0, cookIndex ?? 0),
+		recipes: [
+			{
+				id: "recipe",
+				title: data.title ?? "",
+				image: data.featured_image,
+				...readRecipeFacts(locale, data),
+				// EmDash hangs the live-edit hook on the array it loaded; a copy loses it.
+				steps: cookIndex === undefined ? blocks : blocks.slice(cookIndex),
+				edit,
+			},
+		],
+	};
+}
+
+function readInnerRecipes(
+	locale: Locale,
+	{ data }: SchedaRicettaEntry,
+	blocks: unknown[],
+	cookIndexes: number[],
+	groups: string[],
+): SplitRecipes {
+	// The post photo belongs to the first recipe; the gallery has the others.
+	const images = [
+		data.featured_image,
+		...(data.gallery ?? []).map((row) => row?.image).filter(Boolean),
+	];
+	const titles = cookIndexes.map((cookIndex, index) =>
 		recipeTitleBefore(
 			blocks,
 			cookIndex,
-			setIndex === 0 ? 0 : cookIndexes[setIndex - 1] + 1,
+			index === 0 ? 0 : cookIndexes[index - 1] + 1,
 		),
 	);
-	const introEnd = titles[0]?.titleIndex ?? cookIndexes[0];
-	const intro = blocks
-		.slice(0, introEnd)
-		.filter((block) => !isMainPicture(block));
+	const blocksBetween = (start: number, end?: number) =>
+		blocks.slice(start, end).filter((block) => !isMainPicture(block));
 
-	const sets = groups.map((group, setIndex) => {
-		const cookIndex = cookIndexes[setIndex];
-		const nextTitleIndex =
-			setIndex + 1 < titles.length
-				? titles[setIndex + 1].titleIndex
-				: blocks.length;
-		const steps = blocks
-			.slice(cookIndex, nextTitleIndex)
-			.filter((block) => !isMainPicture(block));
-		return {
-			title: formatRecipeSetTitle(titles[setIndex].title),
-			image:
-				setIndex === 0
-					? input.featuredImage
-					: (galleryImages[setIndex - 1] ?? null),
-			...readRecipeFacts(input.locale, { ingredients: group }),
-			steps,
-		};
-	});
-
-	return { intro, sets };
+	return {
+		note: blocksBetween(0, titles[0].titleIndex),
+		recipes: groups.map((ingredients, index) => ({
+			id: `recipe-set-${index + 1}`,
+			title: formatInnerTitle(titles[index].title),
+			image: images[index],
+			...readRecipeFacts(locale, { ingredients }),
+			steps: blocksBetween(cookIndexes[index], titles[index + 1]?.titleIndex),
+			edit: {},
+		})),
+	};
 }
 
 /**
- * Blocks before “Let’s cook!” / “Cuciniamo insieme!” are dish intro;
- * the marker and everything after stay in the method column.
- * No marker → all blocks stay in method.
+ * Two or more ingredient groups with as many cook markers are inner recipes on
+ * the same Scheda. Anything else stays one recipe.
  */
-export function splitRecipeMethod(blocks: unknown): {
-	intro: unknown[];
-	steps: unknown[];
-} {
-	if (!Array.isArray(blocks) || blocks.length === 0) {
-		return { intro: [], steps: [] };
-	}
-
-	const cookIndex = blocks.findIndex(
-		(block) =>
-			block &&
-			typeof block === "object" &&
-			COOK_MARKER.test(portableTextPlain(block as PortableTextBlock)),
+function splitRecipes(
+	locale: Locale,
+	recipe: SchedaRicettaEntry,
+): SplitRecipes {
+	const { ingredients, method } = recipe.data;
+	const blocks: unknown[] = Array.isArray(method) ? method : [];
+	const cookIndexes = blocks.flatMap((block, index) =>
+		isCookMarker(block) ? [index] : [],
 	);
+	const groups = splitIngredientGroups(ingredients);
 
-	if (cookIndex < 0) {
-		return { intro: [], steps: blocks };
-	}
-
-	return {
-		intro: blocks.slice(0, cookIndex),
-		steps: blocks.slice(cookIndex),
-	};
+	return groups.length > 1 && groups.length === cookIndexes.length
+		? readInnerRecipes(locale, recipe, blocks, cookIndexes, groups)
+		: readOneRecipe(locale, recipe, blocks, cookIndexes[0]);
 }
 
 export function buildSchedaRicetta(
 	locale: Locale,
+	recipe: SchedaRicettaEntry,
 	catalogHref: string,
-	categories: readonly SchedaRicettaCategory[],
 ): SchedaRicettaModel {
+	const { data, edit } = recipe;
+	const { note, recipes } = splitRecipes(locale, recipe);
+
 	return {
 		back: {
 			href: catalogHref,
 			label: uiTerm(locale, "recipesBackCatalog"),
 			ariaLabel: uiTerm(locale, "recipesBreadcrumb"),
 		},
-		categories: [...categories],
-		ingredients: {
-			heading: uiTerm(locale, "recipesIngredientsHeading"),
+		hero: {
+			title: data.title ?? "",
+			image: data.featured_image,
+			categories: (data.terms?.recipe_category ?? []).map(({ label }) => label),
+			edit,
 		},
-		note: {
-			heading: uiTerm(locale, "recipesNoteHeading"),
+		note:
+			note.length > 0
+				? { heading: uiTerm(locale, "recipesNoteHeading"), blocks: note }
+				: null,
+		recipes,
+		labels: {
+			prep: uiTerm(locale, "recipesPrepLabel"),
+			rest: uiTerm(locale, "recipesRestLabel"),
+			downloadPdf: uiTerm(locale, "recipesDownloadPdf"),
+			ingredients: uiTerm(locale, "recipesIngredientsHeading"),
+			servingsFor: uiTerm(locale, "recipesServingsFor"),
+			method: uiTerm(locale, "recipesMethodHeading"),
+			imageFallback: uiTerm(locale, "recipesImageFallback"),
 		},
-		method: {
-			heading: uiTerm(locale, "recipesMethodHeading"),
-		},
-		related: {
-			heading: uiTerm(locale, "recipesRelatedHeading"),
-		},
-		downloadPdfLabel: uiTerm(locale, "recipesDownloadPdf"),
-		servingsForPrefix: uiTerm(locale, "recipesServingsFor"),
-		prepLabel: uiTerm(locale, "recipesPrepLabel"),
-		restLabel: uiTerm(locale, "recipesRestLabel"),
-		imageFallbackLabel: uiTerm(locale, "recipesImageFallback"),
+		related: { heading: uiTerm(locale, "recipesRelatedHeading") },
 	};
 }

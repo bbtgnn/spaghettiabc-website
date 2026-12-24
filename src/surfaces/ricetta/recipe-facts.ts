@@ -166,18 +166,3 @@ export function readRecipeFacts(
 		toolLines: kept.filter(isRecipeToolLine),
 	};
 }
-
-/**
- * Multi-recipe posts store each grocery run as a blank-line-separated group
- * inside the one ingredients string. A single recipe stays one group.
- */
-export function splitRecipeIngredientGroups(
-	ingredients: string | null | undefined,
-): string[] {
-	const raw = (ingredients ?? "").replace(/\r\n/g, "\n").trim();
-	if (!raw) return [];
-	return raw
-		.split(/\n\s*\n/)
-		.map((group) => group.trim())
-		.filter(Boolean);
-}

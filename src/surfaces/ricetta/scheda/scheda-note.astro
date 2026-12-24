@@ -1,0 +1,60 @@
+---
+/**
+ * Curiosity about the dish. One recipe carries it in its ingredients column;
+ * several leave it above their blocks, so the Scheda places it.
+ */
+import { PortableText } from "emdash/ui";
+import type { SchedaRicettaModel } from "./scheda-ricetta";
+
+type Props = {
+	note: NonNullable<SchedaRicettaModel["note"]>;
+	/** On its own row of the page: cap the line length. */
+	fullRow?: boolean;
+};
+
+const { note, fullRow = false } = Astro.props;
+---
+
+<section
+	class:list={["recipe-detail__section", fullRow && "recipe-detail__note-block"]}
+	aria-labelledby="recipe-note"
+>
+	<h2 id="recipe-note" class="type-h3 recipe-detail__heading">
+		{note.heading}
+	</h2>
+	<div class="recipe-detail__note type-body">
+		<PortableText value={note.blocks as never} />
+	</div>
+</section>
+
+<style>
+	.recipe-detail__section {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.recipe-detail__note-block {
+		max-width: 42rem;
+	}
+
+	.recipe-detail__heading {
+		margin: 0;
+		color: var(--title);
+	}
+
+	.recipe-detail__note {
+		display: grid;
+		gap: 0.85rem;
+		color: var(--ink);
+	}
+
+	.recipe-detail__note :global(p) {
+		margin: 0;
+	}
+
+	@media print {
+		.recipe-detail__note :global(p) {
+			break-inside: avoid;
+		}
+	}
+</style>
