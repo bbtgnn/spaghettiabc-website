@@ -39,7 +39,7 @@ Sezione Newsletter links out; there is no signup form on the site. A plain Subst
 
 ## Seed
 
-Three parts, for three destinations ([ADR-0018](adr/0018-seed-split.md)). `npm run dev` loads all of them; `scripts/seed/load.mjs` composes them and documents each file.
+Three parts, for three destinations ([ADR-0018](adr/0018-seed-split.md)). `npm run dev:seed` starts from all of them, and so does the first `npm run dev`; `scripts/seed/load.mjs` composes them and documents each file.
 
 | Part | What | Goes to |
 |------|------|---------|

@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 /**
  * content:push --url <url> [--dry-run] [--replace <item>]... [--json]
+ * local:push             [--dry-run] [--replace <item>]... [--json]    this checkout's dev server
  *
  * Sends seed/content/ (not seed/demo/) to a site: creates what is missing and never changes what is there, because
  * Flavia owns it. `--replace <item>` overwrites one item, by the name this script prints.
- * Auth: EMDASH_TOKEN, or dev bypass for localhost.
+ * Auth: EMDASH_TOKEN, or dev bypass for localhost. `--local` ignores the token, which belongs to a real site.
  * Exit: 0 ok · 2 usage · 6 at least one item failed, or API error. A failed item does not stop the others; run again.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { devPort } from "../lib/dev-port.mjs";
+import { listenerCwds, ownershipVerdict } from "../lib/port-owner.mjs";
 import { LoopError, parseArgs, run } from "../schema/lib/cli.mjs";
 import { EXIT } from "../schema/lib/errors.mjs";
 import { connect } from "../schema/lib/server.mjs";
@@ -17,13 +20,26 @@ import { createPusher } from "./lib/push-unit.mjs";
 import { buildUnits } from "./lib/units.mjs";
 import { loadContent } from "./load.mjs";
 
-const USAGE = "npm run content:push -- --url <url> [--dry-run] [--replace <item>]... [--json]";
-const SEED_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../seed");
+const USAGE = "npm run content:push -- --url <url> [--dry-run] [--replace <item>]... [--json]\n       npm run local:push -- [--dry-run] [--replace <item>]... [--json]";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const SEED_DIR = path.join(ROOT, "seed");
 const STATUSES = ["created", "replaced", "skipped", "failed"];
 
+/** Connects to this checkout's dev server; another checkout can be serving the same port. */
+async function connectLocal() {
+	const port = devPort(ROOT);
+	const owner = ownershipVerdict(listenerCwds(port), ROOT, { port, explicitUrl: false });
+	if (owner.status === "foreign") throw new LoopError(EXIT.USAGE, "FOREIGN_SERVER", owner.message);
+	try {
+		return await connect({ url: `http://localhost:${port}`, token: null });
+	} catch (e) {
+		throw new LoopError(e.exit ?? EXIT.REMOTE, e.code ?? "NO_SERVER", `${e.message}\nIs \`npm run dev\` running in this checkout?`);
+	}
+}
+
 export async function main(argv = process.argv.slice(2), { seedDir = SEED_DIR } = {}) {
-	const opts = parseArgs(argv, { url: "string", "dry-run": "boolean", replace: "string[]", json: "boolean" }, USAGE);
-	if (!opts.url) throw new LoopError(EXIT.USAGE, "USAGE", `--url is required\nusage: ${USAGE}`);
+	const opts = parseArgs(argv, { url: "string", local: "boolean", "dry-run": "boolean", replace: "string[]", json: "boolean" }, USAGE);
+	if (Boolean(opts.url) === Boolean(opts.local)) throw new LoopError(EXIT.USAGE, "USAGE", `pass either --url or --local\nusage: ${USAGE}`);
 	const dryRun = Boolean(opts["dry-run"]);
 	const say = opts.json ? () => {} : console.log;
 
@@ -33,7 +49,7 @@ export async function main(argv = process.argv.slice(2), { seedDir = SEED_DIR } 
 	const unknown = opts.replace.filter((r) => !names.includes(r));
 	if (unknown.length) throw new LoopError(EXIT.USAGE, "USAGE", `--replace: no item named ${unknown.join(", ")}. Items:\n  ${names.join("\n  ")}`);
 
-	const server = await connect({ url: opts.url });
+	const server = opts.local ? await connectLocal() : await connect({ url: opts.url });
 	say(`content:push ${server.baseUrl} (auth ${server.auth}${dryRun ? ", dry run: nothing is written" : ""})`);
 	const push = createPusher(server, { seedDir, dryRun });
 	const items = [];

@@ -13,6 +13,7 @@ npm run content:push -- --url <site URL> --dry-run
 npm run content:push -- --url <site URL>
 ```
 
+- To rehearse it, run `npm run dev:empty`, then `npm run local:push` in a second terminal: it does the same on your machine, without a token. An empty site has no homepage, so the logos are skipped.
 - To overwrite one item, name it as the script prints it: `--replace menu:primary`. Edits made in the admin are lost.
 - The logos are a field of the homepage entry. If the homepage does not exist yet, they are skipped: create it, then run again.
 - If the homepage has unpublished edits, the logos are added to that draft: publish it in the admin.

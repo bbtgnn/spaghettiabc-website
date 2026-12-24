@@ -3,7 +3,7 @@
  * Wipe local Node/SQLite state (`data.db` + WAL) and `uploads/`.
  * Also clears local `cf` / Vite plugin state under `.cloudflare/state`, and
  * leftover Wrangler Miniflare D1/R2 under `.wrangler` if present.
- * Standalone wipe. `npm run dev` already runs wipe + seed via `predev`.
+ * Refuses when the local collections/fields were edited in the admin and never saved to the seed (FORCE_WIPE=1 skips).
  *
  * Local only — never touches remote D1/R2. Works on macOS, Linux, and Windows.
  */
@@ -13,6 +13,7 @@ import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { devPort } from "./lib/dev-port.mjs";
+import { localSchemaStatus } from "./lib/local-schema.mjs";
 import { classifyListener, listenerCwds } from "./lib/port-owner.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,22 +26,21 @@ const TARGETS = [
 	"data.db-shm",
 	"data.db-wal",
 	"uploads",
+	"seed/.composed.json",
 	".cloudflare/state",
 	".wrangler/state/v3/d1",
 	".wrangler/state/v3/r2",
 ];
 
-function isPortInUse(port) {
-	return new Promise((resolve) => {
-		const server = net.createServer();
-		server.once("error", (err) => {
-			resolve(err && err.code === "EADDRINUSE");
+/** Astro listens on `localhost`, which can be only IPv6, so both loopback addresses have to be free. */
+async function isPortInUse(port) {
+	const busy = (host) =>
+		new Promise((resolve) => {
+			const server = net.createServer();
+			server.once("error", (err) => resolve(err?.code === "EADDRINUSE"));
+			server.listen(port, host, () => server.close(() => resolve(false)));
 		});
-		server.once("listening", () => {
-			server.close(() => resolve(false));
-		});
-		server.listen(port, "127.0.0.1");
-	});
+	return (await busy("127.0.0.1")) || (await busy("::1"));
 }
 
 if (await isPortInUse(DEV_PORT)) {
@@ -54,6 +54,24 @@ if (await isPortInUse(DEV_PORT)) {
 		process.exit(1);
 	}
 	console.log(`Port ${DEV_PORT} is held by another checkout (${cwds.join(", ")}); continuing.`);
+}
+
+if (process.env.FORCE_WIPE === "1") {
+	console.warn("FORCE_WIPE=1: skipping the unsaved-schema check.");
+} else {
+	const { status, dbHash, seedHash } = localSchemaStatus(root);
+	if (status === "edited") {
+		console.error(`
+REFUSING to wipe data.db: its collections/fields differ from seed/seed.json
+and match no committed migration state (db ${dbHash.slice(0, 12)}, seed ${seedHash.slice(0, 12)}).
+Local schema edits would be lost. Either:
+  1. keep them:    npm run dev              # starts on the existing data.db
+                   npm run schema:pull      # (second terminal) writes the live schema into seed/seed.json
+                   npm run schema:generate  # writes the migration; then stop dev
+  2. discard them: FORCE_WIPE=1 npm run local:wipe
+`);
+		process.exit(1);
+	}
 }
 
 let removed = 0;
@@ -72,12 +90,3 @@ if (removed === 0) {
 		"Local SQLite + uploads (and local Cloudflare / leftover Wrangler state, if present) wiped.",
 	);
 }
-
-console.log(`
-Next (if not already via predev):
-  npm run local:seed
-  npm run dev
-  open http://localhost:${DEV_PORT}/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin
-
-Note: EmDash migrations still create built-in category/tag; delete those in admin/API if you want them gone.
-`);

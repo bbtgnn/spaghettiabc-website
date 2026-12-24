@@ -8,7 +8,7 @@
  *   seed/content/media/partner-logos/*.webp — `$media.file` in seed/content/homepage.json
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
- * run this conversion. `npm run dev` runs it before seeding.
+ * run this conversion. `npm run dev` runs it on every start.
  *
  * Sizes (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728

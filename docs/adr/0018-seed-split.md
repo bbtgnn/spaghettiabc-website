@@ -7,6 +7,7 @@
 - `seed/seed.json` is schema only. `schema:check` refuses anything else in it.
 - `seed/content/` is real content: the policies, the partner logos, menus, and redirects, with recipes to follow. `npm run content:push`, run by hand, sends it to a site.
 - `seed/demo/` is test data. It is only ever loaded into the local database.
+- `npm run dev` seeds only when there is no local database, so local edits survive a restart. `npm run dev:seed` starts again from the seed.
 - `content:push` creates what is missing and never changes what exists, unless an item is named with `--replace`. Once content is on a site, its admin is the source, not this repo.
 - Staging receives the push; production is an import of staging at go-live.
 
