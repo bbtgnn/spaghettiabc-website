@@ -31,7 +31,7 @@ All three must hold:
 2. **Surprising without context**: a future reader will wonder why the code looks this way.
 3. **Real trade-off**: there were genuine alternatives, picked for stated reasons.
 
-Keep the choice, the boundary, the reason, and the rejected alternatives that matter. Leave field inventories, file paths, and task lists to the code, and runbooks to `DEPLOY.md`.
+Keep the choice, the boundary, the reason, and the rejected alternatives that matter. Leave field inventories, file paths, and task lists to the code, and runbooks to [`docs/deploy/`](../deploy/README.md).
 
 ## Index
 
@@ -51,3 +51,4 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0014 — Experience rename phase 1 — language first, catalog under `/experiences`](0014-experience-rename-phase-one-urls.md) (`accepted`, [#99](https://github.com/bbtgnn/spaghettiabc-website/issues/99))
 - [0015 — Progressive-enhancement media lightbox](0015-media-lightbox-progressive-enhancement.md) (`accepted`, [#83](https://github.com/bbtgnn/spaghettiabc-website/issues/83))
 - [0016 — Temporary EN-only site](0016-temporary-en-only-site.md) (`accepted`, [#97](https://github.com/spaghettiabc/website/issues/97))
+- [0017 — Hosting environments are config; storage is created once, by hand](0017-hosting-environments.md) (`accepted`, [#119](https://github.com/spaghettiabc/website/issues/119))

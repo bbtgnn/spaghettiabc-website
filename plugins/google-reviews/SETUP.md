@@ -20,7 +20,7 @@ Official references:
 1. Use a **Google Account that is owner or manager** of Flavia’s verified Business Profile (the same account you would use in [Google Business Profile](https://business.google.com/)).
 2. Prefer a **verified location** that has been active long enough for API access approval (Google’s prerequisites ask for a verified, active profile for 60+ days and a website on the listing).
 3. Have a password manager ready. You will store **Client Secret** and **refresh token** there — never in git.
-4. Confirm the site has `EMDASH_ENCRYPTION_KEY` set (local `.env` and Worker secret). Secret settings (`oauthClientSecret`, `refreshToken`) need it. See `DEPLOY.md` and `.env.example`.
+4. Confirm the site has `EMDASH_ENCRYPTION_KEY` set (local `.env` and Worker secret). Secret settings (`oauthClientSecret`, `refreshToken`) need it. See `docs/deploy/new-environment.md` and `.env.example`.
 
 ---
 

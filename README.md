@@ -20,4 +20,5 @@ Every `npm run dev` wipes and reseeds the local SQLite database and uploads from
 - [`docs/site-structure.md`](docs/site-structure.md): where each part of the site lives, and the gotchas.
 - [`docs/adr/`](docs/adr/README.md): why the site is built this way.
 - [`GLOSSARY.md`](GLOSSARY.md): the domain terms (Tour, Scheda Tour, Edizione, …).
-- [`DEPLOY.md`](DEPLOY.md): staging on Cloudflare Workers, D1, and R2.
+- [`docs/deploy/`](docs/deploy/README.md): staging and production on Cloudflare.
+- [`docs/schema-changes.md`](docs/schema-changes.md): changing collections and fields.

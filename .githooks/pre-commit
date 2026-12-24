@@ -26,7 +26,7 @@ if [ "$status" -ne 0 ]; then
 	echo "" >&2
 	echo "pre-commit: schema:check failed (exit $status). Commit blocked." >&2
 	echo "  Seed edited?    npm run schema:generate   (then stage schema/migrations/*)" >&2
-	echo "  STOP code?      see DEPLOY.md > Schema changes" >&2
+	echo "  STOP code?      see docs/schema-changes.md" >&2
 	echo "  Bypass (CI still enforces): git commit --no-verify" >&2
 fi
 exit "$status"
