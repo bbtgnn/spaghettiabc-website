@@ -7,7 +7,7 @@
  *
  * Local only — never touches remote D1/R2. Works on macOS, Linux, and Windows.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import net from "node:net";
 import path from "node:path";
@@ -41,6 +41,23 @@ async function isPortInUse(port) {
 			server.listen(port, host, () => server.close(() => resolve(false)));
 		});
 	return (await busy("127.0.0.1")) || (await busy("::1"));
+}
+
+/** Astro's lock names this checkout's server whatever port it was started on. -> { pid, url } or null */
+function runningServer() {
+	try {
+		const { pid, url } = JSON.parse(readFileSync(path.join(root, ".astro/dev.json"), "utf8"));
+		process.kill(pid, 0); // throws when the process is gone and the lock is stale
+		return { pid, url };
+	} catch {
+		return null;
+	}
+}
+
+const server = runningServer();
+if (server) {
+	console.error(`This checkout's dev server is running at ${server.url} (pid ${server.pid}). Stop it first, then re-run.`);
+	process.exit(1);
 }
 
 if (await isPortInUse(DEV_PORT)) {
