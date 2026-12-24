@@ -1,14 +1,19 @@
 /**
- * Modello Catalogo Ricette: intro / empty / pager copy for presentation.
+ * Modello Catalogo Ricette: one page of Ricetta cards plus intro / empty / pager.
  * The route loads entries and SEO; CatalogoRicette renders.
  */
 import type { CatalogPager } from "../../../platform/catalog-pager/catalog-pager.ts";
-import { catalogPageHref } from "../../../platform/catalog-pagination.ts";
+import { paginateCatalog } from "../../../platform/catalog-pager/paginate-catalog.ts";
 import { uiTerm, type Locale } from "../../../platform/i18n/ui.ts";
+import {
+	buildRecipeCard,
+	type RecipeCard,
+	type RecipeCardEntry,
+} from "../recipe-card.ts";
 
 export type CatalogoRicettePagerInput = {
-	page: number;
-	totalPages: number;
+	/** Raw `?page=` value. */
+	requestedPage?: string | null;
 	catalogHref: string;
 };
 
@@ -25,61 +30,36 @@ export type CatalogoRicetteEmpty = {
 
 export type CatalogoRicetteModel = {
 	intro: CatalogoRicetteIntro;
+	recipes: RecipeCard[];
 	empty: CatalogoRicetteEmpty;
 	pager: CatalogPager | null;
 };
 
+const PAGE_SIZE = 20;
 const CREATE_RECIPE_HREF = "/_emdash/admin/content/recipes/new";
-
-function buildPager(
-	locale: Locale,
-	pager: CatalogoRicettePagerInput | undefined,
-): CatalogPager | null {
-	if (!pager) return null;
-	const { page, totalPages, catalogHref } = pager;
-	if (totalPages <= 1) return null;
-
-	return {
-		ariaLabel: uiTerm(locale, "pagination"),
-		start:
-			page > 1
-				? {
-						href: catalogPageHref(catalogHref, page - 1),
-						label: uiTerm(locale, "recipesPrevPage"),
-					}
-				: undefined,
-		next:
-			page < totalPages
-				? {
-						href: catalogPageHref(catalogHref, page + 1),
-						label: uiTerm(locale, "recipesNextPage"),
-					}
-				: undefined,
-		pages: Array.from({ length: totalPages }, (_, index) => {
-			const n = index + 1;
-			return {
-				href: catalogPageHref(catalogHref, n),
-				label: String(n),
-				current: n === page,
-			};
-		}),
-	};
-}
 
 export function buildCatalogoRicette(
 	locale: Locale,
-	pager?: CatalogoRicettePagerInput,
+	entries: readonly RecipeCardEntry[],
+	{ requestedPage, catalogHref }: CatalogoRicettePagerInput,
 ): CatalogoRicetteModel {
+	const { items, pager } = paginateCatalog(locale, entries, {
+		requestedPage,
+		pageSize: PAGE_SIZE,
+		catalogHref,
+	});
+
 	return {
 		intro: {
 			title: uiTerm(locale, "recipesCatalogTitle"),
 			lede: uiTerm(locale, "recipesCatalogLede"),
 		},
+		recipes: items.map((entry) => buildRecipeCard(locale, entry)),
 		empty: {
 			message: uiTerm(locale, "recipesCatalogEmpty"),
 			createLabel: uiTerm(locale, "recipesCatalogCreate"),
 			createHref: CREATE_RECIPE_HREF,
 		},
-		pager: buildPager(locale, pager),
+		pager,
 	};
 }

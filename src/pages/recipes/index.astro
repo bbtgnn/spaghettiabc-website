@@ -2,53 +2,35 @@
 import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/base.astro";
 import CatalogoRicette from "../../surfaces/ricetta/catalogo/catalogo-ricette.astro";
-import { buildRecipeCard } from "../../surfaces/ricetta/recipe-card";
-import {
-	catalogTotalPages,
-	clampCatalogPage,
-	parseCatalogPage,
-} from "../../platform/catalog-pagination";
-import { localePath, resolveLocale, t } from "../../platform/i18n/utils";
+import { buildCatalogoRicette } from "../../surfaces/ricetta/catalogo/catalogo-ricette";
+import { localePath, resolveLocale } from "../../platform/i18n/utils";
+import { recipesCatalogPath } from "../../platform/public-routes";
 import { loadSiteChromeFrame } from "../../platform/site-chrome/load-frame";
 
-const PER_PAGE = 20;
 const locale = resolveLocale(Astro.currentLocale);
 
 const chromeFramePromise = loadSiteChromeFrame(locale, {
 	localizePath: localePath,
 });
 
-// Offset queries report hasMore, not a total, so numbered pages load the
-// collection and slice.
-const { entries: allRecipes, cacheHint } = await getEmDashCollection("recipes", {
+const { entries, cacheHint } = await getEmDashCollection("recipes", {
 	orderBy: { published_at: "desc" },
 	locale,
 });
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const totalPages = catalogTotalPages(allRecipes.length, PER_PAGE);
-const page = clampCatalogPage(
-	parseCatalogPage(Astro.url.searchParams.get("page")),
-	totalPages,
-);
-const recipeEntries = allRecipes.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-
-const recipes = recipeEntries.map((recipe) => buildRecipeCard(locale, recipe));
+const catalog = buildCatalogoRicette(locale, entries, {
+	requestedPage: Astro.url.searchParams.get("page"),
+	catalogHref: localePath(locale, recipesCatalogPath()),
+});
 
 const chromeFrame = await chromeFramePromise;
-const pageTitle = t(locale, "recipesCatalogTitle");
-const pageDescription = t(locale, "recipesCatalogLede");
 ---
 
 <Base
-	title={pageTitle}
-	description={pageDescription}
+	title={catalog.intro.title}
+	description={catalog.intro.lede}
 	chromeFrame={chromeFrame}
 >
-	<CatalogoRicette
-		recipes={recipes}
-		page={page}
-		totalPages={totalPages}
-		locale={locale}
-	/>
+	<CatalogoRicette catalog={catalog} locale={locale} />
 </Base>

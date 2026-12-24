@@ -1,38 +1,21 @@
 ---
 /**
  * Catalogo Ricette presentation: grid of Schede + intro / empty / pager.
- * The route loads entries and SEO only.
+ * The route loads entries and builds the model.
  */
 import CatalogPager from "../../../platform/catalog-pager/catalog-pager.astro";
 import { localePath, resolveLocale } from "../../../platform/i18n/utils";
-import {
-	recipeEntryPath,
-	recipesCatalogPath,
-} from "../../../platform/public-routes";
-import type { RecipeCard as RecipeCardModel } from "../recipe-card";
+import { recipeEntryPath } from "../../../platform/public-routes";
 import RecipeCard from "../recipe-card.astro";
-import { buildCatalogoRicette } from "./catalogo-ricette";
+import type { CatalogoRicetteModel } from "./catalogo-ricette";
 
 type Props = {
-	recipes: RecipeCardModel[];
-	page?: number;
-	totalPages?: number;
+	catalog: CatalogoRicetteModel;
 	locale?: string;
 };
 
-const {
-	recipes,
-	page = 1,
-	totalPages = 1,
-	locale: localeProp,
-} = Astro.props;
-
+const { catalog, locale: localeProp } = Astro.props;
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const catalog = buildCatalogoRicette(locale, {
-	page,
-	totalPages,
-	catalogHref: localePath(locale, recipesCatalogPath()),
-});
 ---
 
 <section class="shell recipes-catalog">
@@ -42,7 +25,7 @@ const catalog = buildCatalogoRicette(locale, {
 	</header>
 
 	{
-		recipes.length === 0 ? (
+		catalog.recipes.length === 0 ? (
 			<p class="type-body recipes-catalog__empty">
 				{catalog.empty.message}{" "}
 				<a class="link" href={catalog.empty.createHref}>
@@ -52,7 +35,7 @@ const catalog = buildCatalogoRicette(locale, {
 			</p>
 		) : (
 			<ul class="recipes-catalog__list">
-				{recipes.map((recipe) => (
+				{catalog.recipes.map((recipe) => (
 					<li>
 						<RecipeCard
 							recipe={recipe}

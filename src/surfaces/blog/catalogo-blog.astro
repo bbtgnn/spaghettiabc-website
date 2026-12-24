@@ -1,38 +1,18 @@
 ---
 /**
  * Catalogo Blog presentation: intro plus a list of Articolo links.
- * The route loads entries and SEO only.
+ * The route loads entries and builds the model.
  */
 import { Image } from "emdash/ui";
 import CatalogPager from "../../platform/catalog-pager/catalog-pager.astro";
-import { localePath, resolveLocale } from "../../platform/i18n/utils";
-import { blogCatalogPath } from "../../platform/public-routes";
 import SectionOrnament from "../homepage/section-ornament.astro";
-import {
-	buildCatalogoBlog,
-	type CatalogoBlogCmsIntro,
-	type CatalogoBlogEntry,
-} from "./catalogo-blog";
+import type { CatalogoBlogModel } from "./catalogo-blog";
 
 type Props = {
-	entries: CatalogoBlogEntry[];
-	locale?: string;
-	page?: number;
-	cmsIntro?: CatalogoBlogCmsIntro | null;
+	catalog: CatalogoBlogModel;
 };
 
-const { entries, locale: localeProp, page = 1, cmsIntro } = Astro.props;
-const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-const catalog = buildCatalogoBlog(
-	entries,
-	locale,
-	(path) => localePath(locale, path),
-	{
-		page,
-		catalogHref: localePath(locale, blogCatalogPath()),
-	},
-	cmsIntro,
-);
+const { catalog } = Astro.props;
 ---
 
 <section class="shell blog-catalog">

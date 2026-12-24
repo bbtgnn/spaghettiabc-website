@@ -2,46 +2,28 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildCatalogoRicette } from "./catalogo-ricette.ts";
 
-describe("buildCatalogoRicette", () => {
-	it("hides the pager when there is only one page", () => {
-		assert.equal(buildCatalogoRicette("en").pager, null);
-		assert.equal(
-			buildCatalogoRicette("en", {
-				page: 1,
-				totalPages: 1,
-				catalogHref: "/recipes",
-			}).pager,
-			null,
-		);
-	});
+const entries = Array.from({ length: 41 }, (_, index) => ({
+	id: `recipe-${index + 1}`,
+	data: { title: `Recipe ${index + 1}` },
+	edit: {},
+}));
 
-	it("builds numbered pages and marks the current one", () => {
-		const model = buildCatalogoRicette("en", {
-			page: 2,
-			totalPages: 4,
+describe("buildCatalogoRicette", () => {
+	it("shows twenty cards per page with a pager", () => {
+		const model = buildCatalogoRicette("en", entries, {
+			requestedPage: "2",
 			catalogHref: "/recipes",
 		});
-		assert.deepEqual(model.pager, {
-			ariaLabel: "Pagination",
-			start: { href: "/recipes", label: "Previous page" },
-			next: { href: "/recipes?page=3", label: "Next page" },
-			pages: [
-				{ href: "/recipes", label: "1", current: false },
-				{ href: "/recipes?page=2", label: "2", current: true },
-				{ href: "/recipes?page=3", label: "3", current: false },
-				{ href: "/recipes?page=4", label: "4", current: false },
-			],
-		});
+		assert.equal(model.recipes.length, 20);
+		assert.equal(model.recipes[0]?.hrefSlug, "recipe-21");
+		assert.equal(model.recipes[0]?.title, "Recipe 21");
+		assert.equal(model.pager?.pages?.length, 3);
+		assert.equal(model.pager?.next?.href, "/recipes?page=3");
 	});
 
-	it("localizes pager labels", () => {
-		const model = buildCatalogoRicette("it", {
-			page: 1,
-			totalPages: 2,
-			catalogHref: "/it/recipes",
-		});
-		assert.equal(model.pager?.ariaLabel, "Paginazione");
-		assert.equal(model.pager?.next?.label, "Pagina successiva");
-		assert.equal(model.pager?.pages?.[1]?.href, "/it/recipes?page=2");
+	it("has no cards and no pager when the collection is empty", () => {
+		const model = buildCatalogoRicette("it", [], { catalogHref: "/it/recipes" });
+		assert.deepEqual(model.recipes, []);
+		assert.equal(model.pager, null);
 	});
 });
