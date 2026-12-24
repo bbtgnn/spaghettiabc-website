@@ -405,6 +405,22 @@ export interface Blog {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Review {
+  id: string;
+  slug: string | null;
+  status: string;
+  author_name: string;
+  text: string;
+  rating: number;
+  review_url: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface SiteGlobal {
   id: string;
   slug: string | null;
@@ -450,6 +466,7 @@ declare module "emdash" {
     libri: Libri;
     pages: Page;
     blog: Blog;
+    reviews: Review;
     site_globals: SiteGlobal;
   }
   interface EmDashCollectionReferences {

@@ -63,6 +63,7 @@ describe("buildHomepage", () => {
 			),
 			tours,
 			books,
+			[],
 			"en",
 			identity,
 		);
@@ -122,8 +123,51 @@ describe("buildHomepage", () => {
 		assert.equal(model.newsletter.locale, "en");
 	});
 
+	it("shows Recensioni Google in Sezione Tour, in the order given", () => {
+		const review = (author_name: string, rating: number) => ({
+			data: {
+				author_name,
+				text: `Quote by ${author_name}`,
+				rating,
+				review_url: `https://maps.app.goo.gl/${author_name}`,
+			},
+			edit: { text: { "data-edit": author_name } },
+		});
+		const { tour } = buildHomepage(
+			homeSource(),
+			[],
+			[],
+			[review("Ada", 5), review("Bo", 4)],
+			"en",
+			identity,
+		);
+		assert.deepEqual(
+			tour.reviews.map(({ author, quote, rating, url }) => ({
+				author,
+				quote,
+				rating,
+				url,
+			})),
+			[
+				{
+					author: "Ada",
+					quote: "Quote by Ada",
+					rating: 5,
+					url: "https://maps.app.goo.gl/Ada",
+				},
+				{
+					author: "Bo",
+					quote: "Quote by Bo",
+					rating: 4,
+					url: "https://maps.app.goo.gl/Bo",
+				},
+			],
+		);
+		assert.deepEqual(tour.reviews[0]?.edit.text, { "data-edit": "Ada" });
+	});
+
 	it("defaults book CTA and SEO fallbacks; empty logos become []", () => {
-		const en = buildHomepage(homeSource(), [], [], "en", identity);
+		const en = buildHomepage(homeSource(), [], [], [], "en", identity);
 		assert.equal(en.libro.ctaLabel, "Discover");
 		assert.deepEqual(en.seo, {
 			title: "Welcome",
@@ -135,6 +179,7 @@ describe("buildHomepage", () => {
 			homeSource({ book_cta_label: "   " }),
 			[],
 			[],
+			[],
 			"it",
 			identity,
 		);
@@ -142,7 +187,7 @@ describe("buildHomepage", () => {
 	});
 
 	it("keeps only the Blog card while the follow fields are empty", () => {
-		const { cards } = buildHomepage(homeSource(), [], [], "en", identity)
+		const { cards } = buildHomepage(homeSource(), [], [], [], "en", identity)
 			.newsletter;
 		assert.deepEqual(
 			cards.map(({ kind, label, href }) => ({ kind, label, href })),
@@ -159,6 +204,7 @@ describe("buildHomepage", () => {
 			}),
 			[],
 			[],
+			[],
 			"en",
 			identity,
 		).newsletter;
@@ -171,6 +217,7 @@ describe("buildHomepage", () => {
 	it("falls back SEO title to site identity when hero_title is empty", () => {
 		const model = buildHomepage(
 			homeSource({ hero_title: "" }),
+			[],
 			[],
 			[],
 			"en",

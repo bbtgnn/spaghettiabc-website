@@ -1,0 +1,58 @@
+{
+	"id": "0024_add-reviews-collection",
+	"description": "createCollection reviews",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "reviews",
+				"label": "Recensioni Google",
+				"labelSingular": "Recensione Google",
+				"icon": "star",
+				"titleField": "author_name",
+				"sortOrder": 47,
+				"supports": [
+					"drafts",
+					"revisions"
+				],
+				"routable": false
+			},
+			"fields": [
+				{
+					"slug": "author_name",
+					"label": "Autore",
+					"type": "string",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "text",
+					"label": "Testo",
+					"type": "text",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "rating",
+					"label": "Stelle",
+					"type": "integer",
+					"required": true,
+					"translatable": false,
+					"defaultValue": 5,
+					"validation": {
+						"min": 1,
+						"max": 5
+					}
+				},
+				{
+					"slug": "review_url",
+					"label": "Link alla recensione su Google",
+					"type": "url",
+					"required": true,
+					"translatable": false
+				}
+			]
+		}
+	]
+}

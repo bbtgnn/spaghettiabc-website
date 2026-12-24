@@ -1,0 +1,165 @@
+---
+import Star from "@lucide/astro/icons/star";
+import { sanitizeHref } from "emdash";
+import { t } from "../../platform/i18n/utils";
+import type { Locale } from "../../platform/i18n/ui";
+import type { HomepageReview } from "./homepage";
+
+interface Props {
+	reviews: HomepageReview[];
+	locale: Locale;
+}
+
+const { reviews, locale } = Astro.props;
+const starSlots = [1, 2, 3, 4, 5] as const;
+---
+
+{
+	reviews.length > 0 && (
+		<div class="review-rail">
+			<div
+				class="review-rail__track rail-track--fade h-scroll-track"
+				role="list"
+				aria-label={t(locale, "reviewGoogleList")}
+			>
+				{reviews.map(({ author, quote, rating, url, edit }) => (
+					<div class="review-rail__item" role="listitem">
+						<div class="review-rail__card">
+							<div
+								class="star-row review-rail__card-stars"
+								role="img"
+								aria-label={t(locale, "reviewRatingLabel", { rating })}
+							>
+								{starSlots.map((n) => (
+									<Star
+										class={`star-row__icon${n <= rating ? " is-filled" : ""}`}
+										size={12}
+										stroke-width={1.5}
+										aria-hidden="true"
+									/>
+								))}
+							</div>
+							<blockquote class="review-rail__quote">
+								<p {...edit.text}>{quote}</p>
+							</blockquote>
+							<div class="review-rail__source">
+								<span class="review-rail__name" {...edit.author_name}>
+									{author}
+								</span>
+								<a
+									class="review-rail__link"
+									href={sanitizeHref(url)}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`${t(locale, "reviewSeeOnGoogle")}: ${author}`}
+								>
+									{t(locale, "reviewSeeOnGoogle")}
+								</a>
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.review-rail {
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+	}
+
+	.review-rail__track {
+		--rail-fade: 1.25rem;
+		display: flex;
+		align-items: stretch;
+		gap: 0.75rem;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		margin-inline: calc(var(--rail-fade) * -1);
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.review-rail__track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.review-rail__item {
+		flex: 0 0 min(72%, 16.5rem);
+		scroll-snap-align: start;
+	}
+
+	.review-rail__card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		height: 100%;
+		padding: 0.15rem 0.15rem 0.25rem;
+		color: color-mix(in oklab, var(--muted) 78%, transparent);
+	}
+
+	.review-rail__card-stars.star-row {
+		display: flex;
+		gap: 0.12rem;
+		/* Keep stars→quote near the old 0.65rem; quote→name uses the tighter card gap. */
+		margin-bottom: 0.25rem;
+		color: color-mix(in oklab, var(--muted) 28%, transparent);
+	}
+
+	/* Lucide Star is a child component — class string is not scoped onto the SVG. */
+	.review-rail__card-stars :global(.star-row__icon) {
+		stroke: none;
+		fill: currentColor;
+	}
+
+	.review-rail__card-stars :global(.star-row__icon.is-filled) {
+		color: color-mix(in oklab, var(--muted) 48%, transparent);
+	}
+
+	.review-rail__quote {
+		margin: 0;
+	}
+
+	.review-rail__quote p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: color-mix(in oklab, var(--muted) 82%, transparent);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.review-rail__source {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		font-family: var(--font-ui);
+		font-size: var(--font-ui-size);
+		letter-spacing: var(--font-ui-tracking);
+		color: color-mix(in oklab, var(--muted) 70%, transparent);
+	}
+
+	.review-rail__name {
+		font-weight: 500;
+		min-width: 0;
+	}
+
+	.review-rail__link {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.review-rail__link:hover,
+	.review-rail__link:focus-visible {
+		color: var(--accent);
+	}
+</style>
