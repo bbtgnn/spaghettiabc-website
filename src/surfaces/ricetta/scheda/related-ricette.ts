@@ -1,113 +1,60 @@
-/**
- * Related Schede Ricetta: prefer shared recipe_category tags, then fill
- * to exactly RELATED_RICETTE_COUNT from recent recipes.
- */
-import { getEmDashCollection, getEntriesByTerm } from "emdash";
-import type { Locale } from "../../../platform/i18n/ui.ts";
+/** Loads the related Schede Ricetta; `rank-related.ts` decides which ones. */
 import {
-	buildRecipeCard,
-	type RecipeCard,
-	type RecipeCardEntry,
-} from "../recipe-card.ts";
+	getEmDashCollection,
+	type CacheHint,
+	type CollectionFilter,
+} from "emdash";
+import type { Locale } from "../../../platform/i18n/ui.ts";
+import { buildRecipeCard, type RecipeCard } from "../recipe-card.ts";
+import { RELATED_RICETTE_COUNT, rankRelatedRicette } from "./rank-related.ts";
 
-export const RELATED_RICETTE_COUNT = 3;
-
-export type RelatedRicettaTerm = {
-	slug?: string | null;
-	label?: string | null;
+type CurrentRicetta = {
+	data: {
+		id: string;
+		terms?: Record<string, readonly { slug: string }[]>;
+	};
 };
 
-type RelatedEntry = RecipeCardEntry & { data: { id?: string } };
+export type RelatedRicette = {
+	cards: RecipeCard[];
+	/** The page lists these recipes, so its cache entry must carry their tags. */
+	cacheHints: CacheHint[];
+};
 
-function entryDbId(entry: RelatedEntry): string {
-	return String(entry.data.id ?? entry.id);
+/** English recipes stand in when the locale has none that match. */
+async function loadRecipes(locale: Locale, filter: CollectionFilter) {
+	const result = await getEmDashCollection("recipes", { ...filter, locale });
+	if (result.entries.length > 0 || locale === "en") return result;
+	return getEmDashCollection("recipes", { ...filter, locale: "en" });
 }
 
-async function entriesForTerm(
-	termSlug: string,
-	locale: Locale,
-): Promise<RelatedEntry[]> {
-	let entries = (await getEntriesByTerm(
-		"recipes",
-		"recipe_category",
-		termSlug,
-		{ locale },
-	)) as RelatedEntry[];
-
-	if (entries.length === 0 && locale !== "en") {
-		entries = (await getEntriesByTerm(
-			"recipes",
-			"recipe_category",
-			termSlug,
-			{ locale: "en" },
-		)) as RelatedEntry[];
-	}
-
-	return entries;
-}
-
-async function recentRecipes(locale: Locale): Promise<RelatedEntry[]> {
-	let { entries } = await getEmDashCollection("recipes", {
-		orderBy: { published_at: "desc" },
-		limit: RELATED_RICETTE_COUNT + 8,
-		locale,
-	});
-
-	if (entries.length === 0 && locale !== "en") {
-		({ entries } = await getEmDashCollection("recipes", {
-			orderBy: { published_at: "desc" },
-			limit: RELATED_RICETTE_COUNT + 8,
-			locale: "en",
-		}));
-	}
-
-	return entries as RelatedEntry[];
-}
-
-/**
- * Exactly {@link RELATED_RICETTE_COUNT} cards when the catalog has enough
- * other recipes; fewer only if the collection is too small.
- */
 export async function loadRelatedRicette(
-	currentEntryId: string,
-	terms: readonly RelatedRicettaTerm[],
 	locale: Locale,
-): Promise<RecipeCard[]> {
-	const scores = new Map<string, { entry: RelatedEntry; score: number }>();
+	{ data: { id, terms } }: CurrentRicetta,
+): Promise<RelatedRicette> {
+	// Not getEntriesByTerm: it runs this same query but drops the cache hint.
+	const results = await Promise.all(
+		(terms?.recipe_category ?? []).map(({ slug }) =>
+			loadRecipes(locale, { where: { recipe_category: slug } }),
+		),
+	);
+	const byTerm = results.map(({ entries }) => entries);
+	let related = rankRelatedRicette(id, byTerm);
 
-	for (const term of terms) {
-		const termSlug = (term.slug ?? "").trim();
-		if (!termSlug) continue;
-
-		const entries = await entriesForTerm(termSlug, locale);
-		for (const entry of entries) {
-			const id = entryDbId(entry);
-			if (!id || id === currentEntryId) continue;
-			const prev = scores.get(id);
-			scores.set(id, { entry, score: (prev?.score ?? 0) + 1 });
-		}
+	// Conditional, not parallel: a recipe with categories almost always has enough
+	// matches, and one without has no query above to wait for.
+	if (related.length < RELATED_RICETTE_COUNT) {
+		const recent = await loadRecipes(locale, {
+			orderBy: { published_at: "desc" },
+			// One more than needed: the current recipe may be among them.
+			limit: RELATED_RICETTE_COUNT + 1,
+		});
+		results.push(recent);
+		related = rankRelatedRicette(id, byTerm, recent.entries);
 	}
 
-	const ranked = [...scores.values()]
-		.sort((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id))
-		.map((row) => row.entry);
-
-	const picked = new Map<string, RelatedEntry>();
-	for (const entry of ranked) {
-		if (picked.size >= RELATED_RICETTE_COUNT) break;
-		picked.set(entryDbId(entry), entry);
-	}
-
-	if (picked.size < RELATED_RICETTE_COUNT) {
-		for (const entry of await recentRecipes(locale)) {
-			const id = entryDbId(entry);
-			if (!id || id === currentEntryId || picked.has(id)) continue;
-			picked.set(id, entry);
-			if (picked.size >= RELATED_RICETTE_COUNT) break;
-		}
-	}
-
-	return [...picked.values()]
-		.slice(0, RELATED_RICETTE_COUNT)
-		.map((entry) => buildRecipeCard(locale, entry));
+	return {
+		cards: related.map((entry) => buildRecipeCard(locale, entry)),
+		cacheHints: results.map(({ cacheHint }) => cacheHint),
+	};
 }

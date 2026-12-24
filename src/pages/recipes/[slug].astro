@@ -31,13 +31,13 @@ if (!recipe) {
 	return Astro.rewrite("/404");
 }
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const related = await loadRelatedRicette(locale, recipe);
 
-const relatedRecipes = await loadRelatedRicette(
-	recipe.data.id,
-	recipe.data.terms?.recipe_category ?? [],
-	locale,
-);
+if (Astro.cache?.enabled) {
+	for (const hint of [cacheHint, ...related.cacheHints]) {
+		Astro.cache.set(hint);
+	}
+}
 
 const chromeFrame = await chromeFramePromise;
 const path = localePath(locale, recipeEntryPath(slug));
@@ -59,7 +59,7 @@ const seo = getSeoMeta(recipe, {
 >
 	<SchedaRicetta
 		recipe={recipe}
-		relatedRecipes={relatedRecipes}
+		relatedRecipes={related.cards}
 		locale={locale}
 	/>
 </Base>
