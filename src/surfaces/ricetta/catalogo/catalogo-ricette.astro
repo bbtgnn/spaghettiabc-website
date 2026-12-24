@@ -9,14 +9,12 @@ import {
 	recipeEntryPath,
 	recipesCatalogPath,
 } from "../../../platform/public-routes";
+import type { RecipeCard as RecipeCardModel } from "../recipe-card";
 import RecipeCard from "../recipe-card.astro";
-import {
-	buildCatalogoRicette,
-	type CatalogoRicettaCard,
-} from "./catalogo-ricette";
+import { buildCatalogoRicette } from "./catalogo-ricette";
 
 type Props = {
-	recipes: CatalogoRicettaCard[];
+	recipes: RecipeCardModel[];
 	page?: number;
 	totalPages?: number;
 	locale?: string;

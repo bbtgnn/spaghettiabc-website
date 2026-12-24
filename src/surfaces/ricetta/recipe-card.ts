@@ -3,33 +3,27 @@
  * and related Schede, so a card cannot show different facts on the two surfaces.
  */
 import type { Locale } from "../../platform/i18n/ui.ts";
-import { readRecipeFacts } from "./recipe-facts.ts";
+import { readRecipeFacts, type RecipeFactsEntry } from "./recipe-facts.ts";
 
-export type RecipeCardCategory = {
-	slug?: string | null;
-	label?: string | null;
-};
+type RecipeCardEdit = { title?: object; featured_image?: object };
 
-export type RecipeCardSource = {
+/** The part of a `recipes` entry a card reads; any loaded entry fits as is. */
+export type RecipeCardEntry = {
 	id: string;
-	hrefSlug: string;
-	title: string;
-	featuredImage: unknown;
-	edit: { title?: object; featured_image?: object };
-	categories: RecipeCardCategory[];
-	plantBased?: boolean | null;
-	glutenFree?: boolean | null;
-	ingredients?: string | null;
-	prepTime?: string | null;
-	restTime?: string | null;
+	data: RecipeFactsEntry & {
+		title?: string | null;
+		featured_image?: unknown;
+		plant_based?: boolean | null;
+		gluten_free?: boolean | null;
+	};
+	edit: RecipeCardEdit;
 };
 
 export type RecipeCard = {
-	id: string;
 	hrefSlug: string;
 	title: string;
 	featuredImage: unknown;
-	edit: { title?: object; featured_image?: object };
+	edit: RecipeCardEdit;
 	/** Prep duration. Empty when unknown. */
 	prepTime: string;
 	/** Rest / wait duration. Empty when unknown or prep-only. */
@@ -38,37 +32,21 @@ export type RecipeCard = {
 	glutenFree: boolean;
 };
 
-export function recipeDietMarks(flags: {
-	plantBased?: boolean | null;
-	glutenFree?: boolean | null;
-}): { plantBased: boolean; glutenFree: boolean } {
-	return {
-		plantBased: Boolean(flags.plantBased),
-		glutenFree: Boolean(flags.glutenFree),
-	};
-}
-
 export function buildRecipeCard(
 	locale: Locale,
-	recipe: RecipeCardSource,
+	entry: RecipeCardEntry,
 ): RecipeCard {
-	const facts = readRecipeFacts(locale, {
-		ingredients: recipe.ingredients,
-		prep_time: recipe.prepTime,
-		rest_time: recipe.restTime,
-	});
-
-	const diet = recipeDietMarks(recipe);
+	const { data } = entry;
+	const { prepTime, restTime } = readRecipeFacts(locale, data);
 
 	return {
-		id: recipe.id,
-		hrefSlug: recipe.hrefSlug,
-		title: recipe.title,
-		featuredImage: recipe.featuredImage,
-		edit: recipe.edit,
-		prepTime: facts.prepTime,
-		restTime: facts.restTime,
-		plantBased: diet.plantBased,
-		glutenFree: diet.glutenFree,
+		hrefSlug: entry.id,
+		title: (data.title ?? "").trim(),
+		featuredImage: data.featured_image,
+		edit: entry.edit,
+		prepTime,
+		restTime,
+		plantBased: Boolean(data.plant_based),
+		glutenFree: Boolean(data.gluten_free),
 	};
 }

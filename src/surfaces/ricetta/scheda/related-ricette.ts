@@ -4,7 +4,11 @@
  */
 import { getEmDashCollection, getEntriesByTerm } from "emdash";
 import type { Locale } from "../../../platform/i18n/ui.ts";
-import { buildRecipeCard, type RecipeCard } from "../recipe-card.ts";
+import {
+	buildRecipeCard,
+	type RecipeCard,
+	type RecipeCardEntry,
+} from "../recipe-card.ts";
 
 export const RELATED_RICETTE_COUNT = 3;
 
@@ -13,45 +17,10 @@ export type RelatedRicettaTerm = {
 	label?: string | null;
 };
 
-export type RelatedRicettaCard = RecipeCard;
-
-type RelatedEntry = {
-	id: string;
-	data: {
-		id?: string;
-		title?: string | null;
-		featured_image?: unknown;
-		ingredients?: string | null;
-		prep_time?: string | null;
-		rest_time?: string | null;
-		plant_based?: boolean | null;
-		gluten_free?: boolean | null;
-		terms?: { recipe_category?: RelatedRicettaTerm[] };
-	};
-	edit?: { title?: object; featured_image?: object };
-};
+type RelatedEntry = RecipeCardEntry & { data: { id?: string } };
 
 function entryDbId(entry: RelatedEntry): string {
 	return String(entry.data.id ?? entry.id);
-}
-
-function toCard(locale: Locale, entry: RelatedEntry): RelatedRicettaCard {
-	return buildRecipeCard(locale, {
-		id: entryDbId(entry),
-		hrefSlug: entry.id,
-		title: (entry.data.title ?? "").trim(),
-		featuredImage: entry.data.featured_image ?? null,
-		edit: {
-			title: entry.edit?.title,
-			featured_image: entry.edit?.featured_image,
-		},
-		categories: entry.data.terms?.recipe_category ?? [],
-		plantBased: entry.data.plant_based,
-		glutenFree: entry.data.gluten_free,
-		ingredients: entry.data.ingredients,
-		prepTime: entry.data.prep_time,
-		restTime: entry.data.rest_time,
-	});
 }
 
 async function entriesForTerm(
@@ -103,7 +72,7 @@ export async function loadRelatedRicette(
 	currentEntryId: string,
 	terms: readonly RelatedRicettaTerm[],
 	locale: Locale,
-): Promise<RelatedRicettaCard[]> {
+): Promise<RecipeCard[]> {
 	const scores = new Map<string, { entry: RelatedEntry; score: number }>();
 
 	for (const term of terms) {
@@ -140,5 +109,5 @@ export async function loadRelatedRicette(
 
 	return [...picked.values()]
 		.slice(0, RELATED_RICETTE_COUNT)
-		.map((entry) => toCard(locale, entry));
+		.map((entry) => buildRecipeCard(locale, entry));
 }

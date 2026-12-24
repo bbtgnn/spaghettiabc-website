@@ -17,13 +17,13 @@ import {
 	recipesCatalogPath,
 } from "../../../platform/public-routes";
 import { readRecipeFacts } from "../recipe-facts";
+import type { RecipeCard as RecipeCardModel } from "../recipe-card";
 import RecipeCard from "../recipe-card.astro";
 import {
 	buildSchedaRicetta,
 	splitRecipeMethod,
 	splitRecipeSets,
 } from "./scheda-ricetta";
-import type { RelatedRicettaCard } from "./related-ricette";
 
 type RecipeCategory = { label: string };
 
@@ -53,7 +53,7 @@ type RecipeEntry = {
 
 type Props = {
 	recipe: RecipeEntry;
-	relatedRecipes?: RelatedRicettaCard[];
+	relatedRecipes?: RecipeCardModel[];
 	locale?: string;
 };
 

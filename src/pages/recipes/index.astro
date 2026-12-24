@@ -1,8 +1,8 @@
 ---
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { getEmDashCollection } from "emdash";
 import Base from "../../layouts/base.astro";
 import CatalogoRicette from "../../surfaces/ricetta/catalogo/catalogo-ricette.astro";
-import { buildCatalogoRicetteCard } from "../../surfaces/ricetta/catalogo/catalogo-ricette";
+import { buildRecipeCard } from "../../surfaces/ricetta/recipe-card";
 import {
 	catalogTotalPages,
 	clampCatalogPage,
@@ -33,27 +33,7 @@ const page = clampCatalogPage(
 );
 const recipeEntries = allRecipes.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
-const categoriesByEntry = await getTermsForEntries(
-	"recipes",
-	recipeEntries.map((r) => r.data.id),
-	"recipe_category",
-);
-
-const recipes = recipeEntries.map((recipe) =>
-	buildCatalogoRicetteCard(locale, {
-		id: recipe.data.id,
-		hrefSlug: recipe.id,
-		title: recipe.data.title ?? "",
-		featuredImage: recipe.data.featured_image,
-		edit: recipe.edit,
-		categories: categoriesByEntry.get(recipe.data.id) ?? [],
-		plantBased: recipe.data.plant_based,
-		glutenFree: recipe.data.gluten_free,
-		ingredients: recipe.data.ingredients,
-		prepTime: recipe.data.prep_time,
-		restTime: recipe.data.rest_time,
-	}),
-);
+const recipes = recipeEntries.map((recipe) => buildRecipeCard(locale, recipe));
 
 const chromeFrame = await chromeFramePromise;
 const pageTitle = t(locale, "recipesCatalogTitle");
