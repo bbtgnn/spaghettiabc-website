@@ -31,7 +31,7 @@ All three must hold:
 2. **Surprising without context**: a future reader will wonder why the code looks this way.
 3. **Real trade-off**: there were genuine alternatives, picked for stated reasons.
 
-Keep the choice, the boundary, the reason, and the rejected alternatives that matter. Leave field inventories, file paths, and task lists to the code, and runbooks to `DEPLOY.md`.
+Keep the choice, the boundary, the reason, and the rejected alternatives that matter. Leave field inventories, file paths, and task lists to the code, and runbooks to [`docs/deploy/`](../deploy/README.md).
 
 ## Index
 

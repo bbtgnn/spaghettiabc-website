@@ -49,7 +49,7 @@ export async function main(argv = process.argv.slice(2)) {
 		const near = nearest(positions, live.canonical);
 		result.live = { hash: live.hash, position: null };
 		result.drift = { nearest: near.position.label, diff: near.diff };
-		say(`DRIFT: live schema ${short(live.hash)} is not in the migration chain. Nearest: ${near.position.label}\n${fmtDiff(near.diff, "chain", "live")}\nFirst deploy against a pre-i18n staging? See DEPLOY.md > Schema changes > First deploy (wipe + reseed staging, or the expand pattern).`);
+		say(`DRIFT: live schema ${short(live.hash)} is not in the migration chain. Nearest: ${near.position.label}\n${fmtDiff(near.diff, "chain", "live")}\nSee docs/schema-changes.md > Exit codes.`);
 		return finish(EXIT.DRIFT);
 	}
 	result.live = { hash: live.hash, position: loc.position.label, interrupted: !loc.exact };

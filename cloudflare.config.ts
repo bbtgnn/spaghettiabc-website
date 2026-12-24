@@ -7,7 +7,8 @@ const compatibilityDate = "2026-11-25";
 const ACCOUNT_ID = "460164b39263cff9f7bad64cf3caeafd";
 
 // Storage is created by hand, in `eu`, before an environment's first deploy
-// (DEPLOY.md). Location is fixed at creation, so a deploy must never create it.
+// (docs/deploy/new-environment.md). Location is fixed at creation, so a deploy
+// must never create it.
 const ENVIRONMENTS = {
 	staging: {
 		worker: "spaghettiabc-staging",
@@ -33,7 +34,7 @@ export default defineConfig(({ mode }) => {
 	const { worker, d1, r2, kv } = ENVIRONMENTS[mode];
 	if (!d1.id || !kv) {
 		throw new Error(
-			`${mode} storage is not provisioned yet: set its D1 and KV ids in cloudflare.config.ts (DEPLOY.md)`,
+			`${mode} storage is not provisioned yet: set its D1 and KV ids in cloudflare.config.ts (docs/deploy/new-environment.md)`,
 		);
 	}
 

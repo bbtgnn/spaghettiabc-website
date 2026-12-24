@@ -5,7 +5,7 @@ Staging and production run on the spaghettiabc Cloudflare account, each with its
 **Decision:**
 
 - `cloudflare.config.ts` is the single source for the account ID, names, and storage IDs. They are identifiers, not secrets. `cf` and `emdash migrate` both read them from there. An environment without IDs throws.
-- D1, R2, and KV are created by hand in the `eu` jurisdiction, following [`DEPLOY.md`](../../DEPLOY.md#new-environment-one-time). Personal data stays in the EU, and Cloudflare fixes the location at creation.
+- D1, R2, and KV are created by hand in the `eu` jurisdiction, following [New environment](../deploy/new-environment.md). Personal data stays in the EU, and Cloudflare fixes the location at creation.
 - Deploys never create storage (`--no-provision`), and stop when the Worker has no `EMDASH_ENCRYPTION_KEY`.
 - One Deploy workflow serves both environments. Staging deploys on push to `main`; production is started by hand and first ships on `workers.dev`.
 
