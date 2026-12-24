@@ -2,7 +2,7 @@
 
 ## Push content from the repo
 
-`content:push` sends [`seed/content/`](../site-structure.md#seed) to a site: policies, partner logos, menus. It adds what is missing and skips what is already there, so it is safe to run again.
+`content:push` sends [`seed/content/`](../site-structure.md#seed) to a site: policies, partner logos, recipes, menus. It adds what is missing and skips what is already there, so it is safe to run again.
 
 1. On the site, as an Admin, create a personal access token with scopes `content:read content:write media:write settings:manage`. Put it in `.env` as `EMDASH_TOKEN`. Do not widen the one GitHub uses.
 2. Deploy first, so that the site has the collections.

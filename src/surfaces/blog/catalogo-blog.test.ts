@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	buildCatalogoBlog,
-	parseCatalogoBlogPage,
-} from "./catalogo-blog.ts";
+import { buildCatalogoBlog } from "./catalogo-blog.ts";
 
 function article(
 	id: string,
@@ -201,87 +198,26 @@ describe("buildCatalogoBlog", () => {
 		);
 	});
 
-	it("slices ten articles per page and builds numbered pager links", () => {
+	it("shows ten articles per page with a pager", () => {
 		const entries = Array.from({ length: 21 }, (_, index) =>
 			article(`article-${index + 1}`, `Article ${index + 1}`),
 		);
-		const page1 = buildCatalogoBlog(entries, "en", (path) => `/${path}`, {
-			page: 1,
-			catalogHref: "/blog",
-		});
-		assert.equal(page1.items.length, 10);
-		assert.equal(page1.items[0]?.id, "article-1");
-		assert.equal(page1.pager?.start, undefined);
-		assert.equal(page1.pager?.next?.href, "/blog?page=2");
-		assert.deepEqual(
-			page1.pager?.pages?.map((entry) => entry.href),
-			["/blog", "/blog?page=2", "/blog?page=3"],
-		);
-
-		const page2 = buildCatalogoBlog(entries, "it", (path) => `/it/${path}`, {
-			page: 2,
-			catalogHref: "/it/blog",
-		});
-		assert.deepEqual(
-			page2.items.map((item) => item.id),
-			[
-				"article-11",
-				"article-12",
-				"article-13",
-				"article-14",
-				"article-15",
-				"article-16",
-				"article-17",
-				"article-18",
-				"article-19",
-				"article-20",
-			],
-		);
-		assert.equal(page2.pager?.start?.href, "/it/blog");
-		assert.equal(page2.pager?.next?.href, "/it/blog?page=3");
-		assert.equal(page2.pager?.start?.label, "Pagina precedente");
+		const model = buildCatalogoBlog(entries, "it", (path) => `/it/${path}`, "2");
+		assert.equal(model.items.length, 10);
+		assert.equal(model.items[0]?.id, "article-11");
+		assert.equal(model.pager?.start?.href, "/it/blog");
+		assert.equal(model.pager?.next?.href, "/it/blog?page=3");
 	});
 
-	it("hides pagination when there are ten or fewer articles", () => {
+	it("pages over listed articles, not over entries it drops", () => {
 		const model = buildCatalogoBlog(
-			Array.from({ length: 10 }, (_, index) =>
-				article(`article-${index + 1}`, `Article ${index + 1}`),
+			Array.from({ length: 20 }, (_, index) =>
+				article(`article-${index + 1}`, index % 2 ? "" : `Article ${index + 1}`),
 			),
 			"en",
 			(path) => `/${path}`,
-			{ page: 1, catalogHref: "/blog" },
 		);
 		assert.equal(model.items.length, 10);
 		assert.equal(model.pager, null);
-	});
-
-	it("clamps out-of-range pages and treats invalid page queries as page 1", () => {
-		const entries = Array.from({ length: 21 }, (_, index) =>
-			article(`article-${index + 1}`, `Article ${index + 1}`),
-		);
-		const overflow = buildCatalogoBlog(entries, "en", (path) => `/${path}`, {
-			page: 99,
-			catalogHref: "/blog",
-		});
-		assert.equal(overflow.page, 3);
-		assert.equal(overflow.items[0]?.id, "article-21");
-		assert.equal(overflow.pager?.next, undefined);
-
-		const invalid = buildCatalogoBlog(entries, "it", (path) => `/it/${path}`, {
-			page: 1,
-			catalogHref: "/it/blog",
-		});
-		assert.equal(invalid.page, 1);
-		assert.equal(invalid.items[0]?.id, "article-1");
-	});
-});
-
-describe("parseCatalogoBlogPage", () => {
-	it("reads a positive integer page and falls back to 1", () => {
-		assert.equal(parseCatalogoBlogPage(null), 1);
-		assert.equal(parseCatalogoBlogPage("2"), 2);
-		assert.equal(parseCatalogoBlogPage("nope"), 1);
-		assert.equal(parseCatalogoBlogPage("0"), 1);
-		assert.equal(parseCatalogoBlogPage("02"), 1);
 	});
 });

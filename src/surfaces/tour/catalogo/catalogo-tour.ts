@@ -94,7 +94,7 @@ function buildPager(
 		next: nextCursor
 			? {
 					href: `${catalogHref}?cursor=${encodeURIComponent(nextCursor)}`,
-					label: uiTerm(locale, "tourNextPage"),
+					label: uiTerm(locale, "paginationNext"),
 				}
 			: undefined,
 	};

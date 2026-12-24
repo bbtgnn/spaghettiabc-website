@@ -1,0 +1,136 @@
+{
+	"id": "0024_create-recipes",
+	"description": "createCollection recipes",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "createCollection",
+			"collection": {
+				"slug": "recipes",
+				"label": "Ricette",
+				"labelSingular": "Ricetta",
+				"urlPattern": "/recipes/{slug}",
+				"supports": [
+					"drafts",
+					"preview",
+					"revisions",
+					"scheduling",
+					"search",
+					"seo"
+				]
+			},
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "prep_time",
+					"label": "Prep time",
+					"type": "string"
+				},
+				{
+					"slug": "rest_time",
+					"label": "Rest time",
+					"type": "string"
+				},
+				{
+					"slug": "servings",
+					"label": "Servings",
+					"type": "string"
+				},
+				{
+					"slug": "form_heading_diet",
+					"label": "Diet",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "plant_based",
+					"label": "Vegetarian or vegan",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false
+				},
+				{
+					"slug": "gluten_free",
+					"label": "Gluten free",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false
+				},
+				{
+					"slug": "form_heading_ingredients",
+					"label": "Ingredients",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "ingredients",
+					"label": "Ingredient groups",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "heading",
+								"label": "Heading, only if there is more than one group",
+								"type": "string"
+							},
+							{
+								"slug": "items",
+								"label": "Ingredients, one per line",
+								"type": "text",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "tools",
+					"label": "Tools, one per line",
+					"type": "text"
+				},
+				{
+					"slug": "form_heading_curiosity",
+					"label": "Curiosity",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "curiosity",
+					"label": "Curiosity",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "form_heading_method",
+					"label": "Method",
+					"type": "boolean",
+					"translatable": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading"
+				},
+				{
+					"slug": "method",
+					"label": "Steps",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	]
+}

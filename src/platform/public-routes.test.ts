@@ -9,6 +9,8 @@ import {
 	entrySlug,
 	legalPagePath,
 	LEGAL_PAGE_SLUGS,
+	recipeEntryPath,
+	recipesCatalogPath,
 	tourEntryPath,
 	toursCatalogPath,
 	trainingPath,
@@ -34,6 +36,9 @@ describe("call-site path helpers", () => {
 		assert.equal(blogCatalogPath(), "blog");
 		assert.equal(blogEntryPath("olive-oil-morning"), "blog/olive-oil-morning");
 		assert.equal(blogEntryPath("/it/olive-oil-morning"), "blog/olive-oil-morning");
+		assert.equal(recipesCatalogPath(), "recipes");
+		assert.equal(recipeEntryPath("cavatelli"), "recipes/cavatelli");
+		assert.equal(recipeEntryPath("/it/cavatelli"), "recipes/cavatelli");
 		assert.equal(trainingPath(), TRAINING_PAGE_SLUG);
 		assert.equal(trainingPath(), contentPublicPath("pages", "training"));
 		assert.equal(contactPath(), "contact");

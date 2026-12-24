@@ -17,6 +17,11 @@
 			},
 			{
 				"type": "custom",
+				"label": "Recipes",
+				"url": "/recipes"
+			},
+			{
+				"type": "custom",
 				"label": "The book",
 				"url": "/#libro"
 			},

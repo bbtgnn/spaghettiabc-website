@@ -24,7 +24,10 @@ export const RECOMMENDED_NAV_HIDDEN = [
 export const RECOMMENDED_NAV_ALWAYS_VISIBLE = ["/plugins-manager"] as const;
 
 /** Editor sidebar sections recommended for Spaghetti ABC editors (#37). */
-export const RECOMMENDED_EDITOR_HIDDEN = ["bylines", "taxonomies"] as const;
+export const RECOMMENDED_EDITOR_HIDDEN = ["bylines"] as const;
+
+/** Recipe categories are assigned in the editor taxonomies section. */
+const EDITOR_TAXONOMIES = "taxonomies";
 
 function emptyLayout(): AdminLayout {
 	return {
@@ -60,7 +63,8 @@ export function isRecommendedLayoutApplied(layout: AdminLayout | null): boolean 
 	if (!layout) return false;
 	return (
 		includesAll(layout.nav.hidden, RECOMMENDED_NAV_HIDDEN) &&
-		includesAll(layout.editor.hidden, RECOMMENDED_EDITOR_HIDDEN)
+		includesAll(layout.editor.hidden, RECOMMENDED_EDITOR_HIDDEN) &&
+		!layout.editor.hidden.includes(EDITOR_TAXONOMIES)
 	);
 }
 
@@ -81,7 +85,10 @@ export function applyRecommendedLayout(layout: AdminLayout | null): AdminLayout 
 		},
 		editor: {
 			order: [...base.editor.order],
-			hidden: mergeUnique(base.editor.hidden, RECOMMENDED_EDITOR_HIDDEN),
+			hidden: withoutIds(
+				mergeUnique(base.editor.hidden, RECOMMENDED_EDITOR_HIDDEN),
+				[EDITOR_TAXONOMIES],
+			),
 		},
 	};
 }
@@ -99,7 +106,10 @@ export function removeRecommendedLayout(layout: AdminLayout | null): AdminLayout
 		},
 		editor: {
 			order: [...base.editor.order],
-			hidden: withoutIds(base.editor.hidden, RECOMMENDED_EDITOR_HIDDEN),
+			hidden: withoutIds(base.editor.hidden, [
+				...RECOMMENDED_EDITOR_HIDDEN,
+				EDITOR_TAXONOMIES,
+			]),
 		},
 	};
 }
