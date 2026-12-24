@@ -17,9 +17,7 @@ concurrency:
 
 env:
   DEPLOY_ENV: ${{ inputs.environment || 'staging' }}
-  # Repository-level settings are staging's; the `production` GitHub environment
-  # overrides them. The URL variable has its own name so a missing one stays empty
-  # and stops the job, instead of falling back to staging's.
+  # Repository variables: a GitHub environment's own may not resolve outside its job.
   SITE_URL: ${{ vars[inputs.environment == 'production' && 'PRODUCTION_URL' || 'STAGING_URL'] }}
 
 jobs:
@@ -29,7 +27,7 @@ jobs:
     steps:
       - name: Check settings
         run: |
-          : "${SITE_URL:?set the STAGING_URL repository variable, or PRODUCTION_URL in the production environment}"
+          : "${SITE_URL:?set the STAGING_URL or PRODUCTION_URL repository variable}"
           echo "### Deploy $DEPLOY_ENV to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/checkout@v4
@@ -78,7 +76,7 @@ jobs:
         env:
           EMDASH_TOKEN: ${{ secrets.EMDASH_TOKEN }}
         run: |
-          : "${EMDASH_TOKEN:?set the EMDASH_TOKEN repository secret}"
+          : "${EMDASH_TOKEN:?set EMDASH_TOKEN in the $DEPLOY_ENV GitHub environment}"
           set +e
           npm run -s schema:apply -- --url "$SITE_URL" --phase pre 2>&1 | tee schema-pre.log
           code=${PIPESTATUS[0]}

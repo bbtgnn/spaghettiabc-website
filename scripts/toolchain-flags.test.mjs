@@ -101,6 +101,11 @@ describe("toolchain public scripts and CI flags", () => {
 		);
 	});
 
+	it("PR check never asks for a deploy credential", () => {
+		assert.match(schemaYml, /secrets\.STAGING_SCHEMA_READ_TOKEN\b/);
+		assert.doesNotMatch(schemaYml, /secrets\.(EMDASH_TOKEN|CLOUDFLARE_API_TOKEN)\b/);
+	});
+
 	it("takes the account and database from cloudflare.config.ts, not GitHub variables", () => {
 		assert.doesNotMatch(deployYml, /vars\.(CLOUDFLARE_ACCOUNT_ID|D1_DATABASE_ID)/);
 	});
