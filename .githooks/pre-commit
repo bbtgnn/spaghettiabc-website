@@ -9,7 +9,7 @@ cd "$root" || exit 0
 # Deletions and renames count: removing a committed migration must be caught.
 staged=$(git diff --cached --name-only --no-renames) || exit 0
 
-relevant=$(printf '%s\n' "$staged" | grep -E '^(seed/seed\.json|schema/|scripts/schema/|src/|package\.json$)')
+relevant=$(printf '%s\n' "$staged" | grep -E '^(seed/|schema/|scripts/schema/|src/|package\.json$)')
 if [ -z "$relevant" ]; then
 	exit 0
 fi

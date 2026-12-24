@@ -46,4 +46,4 @@ Rate-limited, invalid, and ordinary refused-token submissions are not logged. Ne
 
 ## Local dev
 
-`npm run dev` prints mail to the console, and stores a test inbox and Cloudflare's always-pass [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). The keys need `EMDASH_ENCRYPTION_KEY` in `.env`, and submitting needs internet access.
+`npm run dev` prints mail to the console, and stores a test inbox and Cloudflare's always-pass [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). The keys need `EMDASH_ENCRYPTION_KEY` in `.env` when the database is created: if you add it later, run `npm run dev:seed`. Submitting needs internet access.

@@ -30,6 +30,7 @@
  *
  * Seed / live
  *   loadSeedSchema(root?) -> { path, seed, collections, blockTypes, canonical, hash, errors }
+ *   lintSchemaOnly(seed) -> [{code,message}]                      content / menus / ... that belong in seed/content or seed/demo
  *   validateSeedData(seed) -> Promise<[{code,message}]>          EmDash `validateSeed`, lazy import
  *   canonicalFromSeed(seedOrCollections) -> canonical
  *   canonicalFromLive(liveOrCollections) -> canonical              `{collections, blockTypes}` or bare collections array
@@ -74,7 +75,7 @@ export { EXIT, LoopError, asLoopError } from "./errors.mjs";
 
 export { stableStringify, hashSchema, sha256, deepEqual } from "./hash.mjs";
 export { canonicalFromSeed, canonicalFromLive, diffPaths } from "./canonical.mjs";
-export { loadSeedSchema, lintSeedCollections, lintSeedBlockTypes, validateSeedData } from "./seed.mjs";
+export { loadSeedSchema, lintSchemaOnly, lintSeedCollections, lintSeedBlockTypes, validateSeedData } from "./seed.mjs";
 export { loadMigrations, validateMigrationDoc, backfillModuleName, TODO_STUB } from "./migrations.mjs";
 export {
 	buildPositions, locate, nearest, positionAt, buildChain, locateInChain, chainFromBuilt,

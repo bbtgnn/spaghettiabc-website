@@ -8,11 +8,12 @@
  *   assertModelLiveParity({ chainFinal, liveHash, liveCanonical, seedHash }) -> { ok } | { ok:false, message, diff }
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { composeSeed } from "../../seed/load.mjs";
 import { EXIT, LoopError } from "./errors.mjs";
 import { diffPaths, loadSchemaStateOrFail } from "./index.mjs";
 import { connect as defaultConnect } from "./server.mjs";
@@ -24,6 +25,15 @@ const git = (root, args) => {
 	const r = spawnSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 	return { ok: r.status === 0, out: r.stdout ?? "" };
 };
+
+/** Copy `seed/` (media included) as it was at `ref` into `dest`. -> false when `ref` has no seed */
+function extractSeedDir(root, ref, dest) {
+	if (!git(root, ["cat-file", "-e", `${ref}:seed/seed.json`]).ok) return false;
+	const archive = path.join(dest, "seed.tar");
+	const ok = git(root, ["archive", "--format=tar", "-o", archive, ref, "seed"]).ok && spawnSync("tar", ["-xf", archive, "-C", dest]).status === 0;
+	if (!ok) throw new LoopError(EXIT.REMOTE, "REHEARSE_FAILED", `cannot extract seed/ at ${ref}`);
+	return true;
+}
 
 function freePort() {
 	return new Promise((resolve, reject) => {
@@ -77,7 +87,7 @@ export function assertModelLiveParity({ chainFinal, liveHash, liveCanonical, see
  */
 export async function rehearse(root, opts = {}) {
 	const json = Boolean(opts.json);
-	// Process-group kill, seed/media symlink, and `diff` are POSIX-only; Linux CI is the gate.
+	// Process-group kill, `tar`, and `diff` are POSIX-only; Linux CI is the gate.
 	if (process.platform === "win32") {
 		console.error("");
 		console.error("################################################################");
@@ -161,27 +171,25 @@ export async function rehearse(root, opts = {}) {
 		// 1. merge-base seed
 		const mb = git(root, ["merge-base", "HEAD", "origin/main"]);
 		const base = mb.ok && mb.out.trim() ? mb.out.trim() : "HEAD";
-		let baseSeedText = git(root, ["show", `${base}:seed/seed.json`]);
-		if (!baseSeedText.ok) {
-			report.notes.push(`no seed/seed.json at ${base}: seeding from the working tree seed`);
-			baseSeedText = { ok: true, out: readFileSync(seed.path, "utf8") };
-		}
 		log(`rehearse: seeding from ${base === "HEAD" ? "HEAD" : base.slice(0, 10)} (${migrations.length} migration${migrations.length === 1 ? "" : "s"}, target ${chain.final.hash.slice(0, 12)})`);
 		tmp = mkdtempSync(path.join(process.env.SCHEMA_REHEARSE_TMP || os.tmpdir(), "schema-rehearse-"));
-		mkdirSync(path.join(tmp, "seed"));
-		writeFileSync(path.join(tmp, "seed", "seed.json"), baseSeedText.out);
-		const media = path.join(root, "seed", "media");
-		if (existsSync(media)) symlinkSync(media, path.join(tmp, "seed", "media"));
+		const baseSeedDir = path.join(tmp, "seed");
+		if (!extractSeedDir(root, base, tmp)) {
+			report.notes.push(`no seed/seed.json at ${base}: seeding from the working tree seed`);
+			cpSync(path.dirname(seed.path), baseSeedDir, { recursive: true });
+		}
+		const composedSeed = path.join(baseSeedDir, ".composed.json");
+		writeFileSync(composedSeed, JSON.stringify(composeSeed(baseSeedDir)));
 		const dbPath = path.join(tmp, "data.db");
 		const uploads = path.join(tmp, "uploads");
 		emdashSeedBackup = existsSync(emdashSeedFile) ? readFileSync(emdashSeedFile, "utf8") : null;
 		mkdirSync(path.dirname(emdashSeedFile), { recursive: true });
-		writeFileSync(emdashSeedFile, baseSeedText.out);
+		cpSync(path.join(baseSeedDir, "seed.json"), emdashSeedFile);
 
 		// 2. seed with content
 		let t = performance.now();
 		const emdashBin = path.join(root, "node_modules", ".bin", "emdash");
-		const seeded = await runChild(emdashBin, ["seed", path.join(tmp, "seed", "seed.json"), "--database", dbPath, "--uploads-dir", uploads, "--content"], { cwd: root, env: process.env });
+		const seeded = await runChild(emdashBin, ["seed", composedSeed, "--database", dbPath, "--uploads-dir", uploads, "--content"], { cwd: root, env: process.env });
 		lap("seedMs", t);
 		if (seeded.code !== 0) {
 			console.error(seeded.stdout.split("\n").slice(-25).join("\n"), seeded.stderr);

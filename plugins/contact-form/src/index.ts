@@ -28,7 +28,7 @@ const LOCAL_INBOX = "inbox@example.com";
 export type ContactFormPluginOptions = {
 	/**
 	 * Local dev: store a test inbox and Cloudflare's published always-pass keys on
-	 * first boot, because every `npm run dev` wipes the plugin settings.
+	 * first boot, because a wiped local database has no plugin settings.
 	 */
 	localDefaults?: boolean;
 };

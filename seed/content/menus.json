@@ -1,0 +1,83 @@
+[
+	{
+		"id": "menu-primary-en",
+		"name": "primary",
+		"label": "Primary Navigation",
+		"locale": "en",
+		"items": [
+			{
+				"type": "custom",
+				"label": "Home",
+				"url": "/"
+			},
+			{
+				"type": "custom",
+				"label": "Tours & Experiences",
+				"url": "/experiences"
+			},
+			{
+				"type": "custom",
+				"label": "The book",
+				"url": "/#libro"
+			},
+			{
+				"type": "custom",
+				"label": "Training",
+				"url": "/training"
+			},
+			{
+				"type": "custom",
+				"label": "Blog",
+				"url": "/blog"
+			}
+		]
+	},
+	{
+		"id": "menu-footer-en",
+		"name": "footer",
+		"label": "Footer",
+		"locale": "en",
+		"items": [
+			{
+				"type": "custom",
+				"label": "Explore",
+				"url": "#",
+				"children": [
+					{
+						"type": "custom",
+						"label": "Tours & Experiences",
+						"url": "/experiences"
+					},
+					{
+						"type": "custom",
+						"label": "The book",
+						"url": "/#libro"
+					},
+					{
+						"type": "custom",
+						"label": "Training",
+						"url": "/training"
+					}
+				]
+			},
+			{
+				"type": "custom",
+				"label": "Elsewhere",
+				"url": "#",
+				"children": [
+					{
+						"type": "custom",
+						"label": "Contact",
+						"url": "/contact"
+					},
+					{
+						"type": "custom",
+						"label": "Instagram",
+						"url": "https://www.instagram.com/spaghettiabc/",
+						"target": "_blank"
+					}
+				]
+			}
+		]
+	}
+]

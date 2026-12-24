@@ -1,69 +1,19 @@
 #!/usr/bin/env node
 /**
- * Locale-page sync, illustration WebPs, wipe + seed before `astro dev`.
- * Invoked via the npm `predev` lifecycle.
+ * predev [--no-seed]
+ *
+ * Locale-page sync and illustration WebPs before `astro dev`. Seeds only when there is no local database (or its first
+ * seeding was cut short); otherwise local data is kept and a schema that differs from the seed is reported.
+ * Invoked via the npm `predev` lifecycle, and with --no-seed by `npm run dev:empty`.
  * Cross-platform (macOS, Linux, Windows) — uses Node + `shell: true` for npm.cmd.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { localSchemaStatus } from "./lib/local-schema.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-
-/**
- * Refuse to wipe a `data.db` whose collections/fields were edited locally (admin UI) and never saved to the seed.
- * Schema hash of data.db (public `emdash export-seed`, no content) vs seed.json. A hash that is a known
- * migration-chain state is safe: it is a committed schema (e.g. seed edited, or branch pulled), not a local edit.
- * Skips when data.db is absent, FORCE_WIPE=1, or the DB cannot be read (the wipe repairs it).
- */
-async function guardUnsavedSchema() {
-	if (process.env.FORCE_WIPE === "1") {
-		console.warn("predev: FORCE_WIPE=1 — skipping the unsaved-schema guard.");
-		return;
-	}
-	if (!existsSync(path.join(root, "data.db"))) return;
-
-	const exported = spawnSync("npx --no-install emdash export-seed --database data.db --no-pretty", {
-		cwd: root,
-		shell: true,
-		encoding: "utf8",
-		maxBuffer: 256 * 1024 * 1024,
-		env: { ...process.env, NODE_NO_WARNINGS: "1" },
-	});
-	let dbSeed;
-	try {
-		dbSeed = JSON.parse(exported.stdout.slice(exported.stdout.indexOf("{")));
-	} catch {
-		console.warn("predev: could not read data.db schema (export-seed failed); skipping the guard.");
-		return;
-	}
-
-	const lib = await import(pathToFileURL(path.join(root, "scripts/schema/lib/index.mjs")).href);
-	const dbHash = lib.hashSchema(lib.canonicalFromSeed(dbSeed));
-	const seedHash = lib.loadSeedSchema(root).hash;
-	if (dbHash === seedHash) return;
-
-	const state = lib.loadSchemaState(root);
-	// Unreadable / invalid migrations (or seed): fall through to refusing (hash differs from seed).
-	if (!state.errors.length) {
-		const hit = lib.locate(state.positions, dbHash);
-		if (hit) return; // known position including partial/interrupted
-	}
-
-	console.error(`
-predev: REFUSING to wipe data.db — its collections/fields differ from seed/seed.json
-and match no committed migration state (db ${dbHash.slice(0, 12)}, seed ${seedHash.slice(0, 12)}).
-Local schema edits would be lost. Either:
-  1. keep them:    npx astro dev            # starts the server on the existing data.db, no wipe
-                   npm run schema:pull      # (second terminal) writes the live schema into seed/seed.json
-                   npm run schema:generate  # writes the migration; then stop dev
-  2. discard them: FORCE_WIPE=1 npm run dev
-`);
-	process.exit(1);
-}
-
-await guardUnsavedSchema();
 
 function runNpmScript(script) {
 	// Single-string + shell so Windows resolves npm.cmd without DEP0190.
@@ -82,7 +32,30 @@ function runNpmScript(script) {
 	}
 }
 
-runNpmScript("sync:locale-pages");
+function reportSchema() {
+	const { status } = localSchemaStatus(root);
+	if (status === "committed") {
+		console.warn(`
+predev: your local database has a different schema from seed/seed.json, so pages may break. Either:
+  npm run dev:seed                                      # start again from the seed; local content is lost
+  npm run schema:apply -- --url http://localhost:<port> # with dev running; keeps local content, needs a generated migration
+`);
+	} else if (status === "edited") {
+		console.warn(`
+predev: your local database has schema edits that are not in seed/seed.json.
+To save them, run \`npm run schema:pull\` and then \`npm run schema:generate\` with dev running.
+`);
+	} else if (status === "unreadable") {
+		console.warn("predev: could not read the schema in data.db. If the site does not start, run `npm run dev:seed`.");
+	}
+}
+
+runNpmScript("locales:sync");
 runNpmScript("assets:webp");
-runNpmScript("wipe:local");
-runNpmScript("seed");
+
+if (!process.argv.includes("--no-seed")) {
+	// local:seed deletes the composed file when it finishes, so one left behind means a half-seeded database.
+	const cutShort = existsSync(path.join(root, "seed/.composed.json"));
+	if (cutShort || !existsSync(path.join(root, "data.db"))) runNpmScript("local:seed");
+	else reportSchema();
+}

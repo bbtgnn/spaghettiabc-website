@@ -198,4 +198,4 @@ _Avoid_: data migration (as a synonym that hides the draft gate); content seed
 
 **Schema loop / Rehearse**:
 The edit → generate → check → PR cycle; Rehearse is the dress rehearsal that seeds from merge-base, applies all migrations on a throwaway local server, and asserts live == model == seed without touching the checkout’s own DB.
-_Avoid_: staging apply as “rehearse”; local `npm run dev` wipe/reseed as the rehearsal
+_Avoid_: staging apply as “rehearse”; local `npm run dev:seed` as the rehearsal

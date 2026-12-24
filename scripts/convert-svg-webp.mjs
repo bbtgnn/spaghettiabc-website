@@ -5,10 +5,10 @@
  * Sources (edit these, then re-run): src/assets/illustrations/source/*.svg
  * Outputs:
  *   src/assets/illustrations/*.webp — imported by hero / SectionOrnament / libro / tour CTA / newsletter cards
- *   seed/media/collaborazioni-logos/*.webp — homepage seed `$media.file`
+ *   seed/content/media/partner-logos/*.webp — `$media.file` in seed/content/homepage.json
  *
  * Why offline sharp, not Astro Image on SVG: Astro cannot SVG→WebP; Workers must not
- * run this conversion. `npm run dev` runs it before seeding.
+ * run this conversion. `npm run dev` runs it on every start.
  *
  * Sizes (CSS layout × 2–3x; SVG is vector so higher than viewBox is fine):
  *   hero-desktop — max stage is 54rem (864px) → 1728
@@ -28,7 +28,7 @@ import sharp from "sharp";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(root, "src/assets/illustrations/source");
 const illustrationsDir = path.join(root, "src/assets/illustrations");
-const logosDir = path.join(root, "seed/media/collaborazioni-logos");
+const logosDir = path.join(root, "seed/content/media/partner-logos");
 
 const quality = Number(process.env.WEBP_QUALITY) || 82;
 const effort = Number(process.env.WEBP_EFFORT) || 6;

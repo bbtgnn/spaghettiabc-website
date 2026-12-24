@@ -16,7 +16,8 @@ The [Deploy workflow](../../.github/workflows/deploy.yml) builds, migrates the E
 | Task | Command / place |
 |------|------------------|
 | Admin | `<site URL>/_emdash/admin` |
-| Try the staging build locally | `npm run check:workerd` |
+| Add the repo's content to staging | [`npm run content:push`](content-and-backups.md#push-content-from-the-repo) |
+| Try the staging build locally | `npm run workerd:check` |
 | Core migration status | `npm run build:<environment>`, then `npm run migrate:<environment> -- --status` (needs an [API token](new-environment.md#cloudflare-api-token)) |
 
 ## Guides
@@ -24,7 +25,7 @@ The [Deploy workflow](../../.github/workflows/deploy.yml) builds, migrates the E
 - [New environment](new-environment.md): the one-time setup.
 - [Email and Turnstile](email-and-turnstile.md): the contact form and system email, and why an enquiry was not delivered.
 - [Domain DNS](domain-dns.md): move spaghettiabc.com from Register.it to Cloudflare, at launch.
-- [Content and backups](content-and-backups.md): copy content between sites, and what can be restored.
+- [Content and backups](content-and-backups.md): push content from the repo, copy it between sites, and what can be restored.
 - [Wipe staging](wipe-staging.md): empty the staging database.
 - [Stuck migration lock](stuck-migration-lock.md)
 

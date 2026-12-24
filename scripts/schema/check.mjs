@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
- * schema:check — offline, no server. Verifies seed.json collections/fields/blockTypes == replay of schema/migrations.
+ * schema:check — offline, no server. Verifies seed.json collections/fields/blockTypes == replay of schema/migrations,
+ * that seed.json holds nothing but schema, and that seed/content + seed/demo compose into a valid EmDash seed.
  * Exit 0 ok · 1 check failed · 2 usage.
  */
+import path from "node:path";
+import { composeSeed } from "../seed/load.mjs";
 import {
-	EXIT, checkImmutability, diffPaths, lintRefs, loadSchemaState, validateSeedData,
+	EXIT, checkImmutability, diffPaths, lintRefs, lintSchemaOnly, loadSchemaState, validateSeedData,
 } from "./lib/index.mjs";
 import { repoRoot } from "./lib/paths.mjs";
 import { lintPublicRoutesForRepo } from "./lib/public-routes-lint.mjs";
@@ -27,7 +30,12 @@ const chain = state.chain;
 const count = state.migrations.length;
 
 if (seed) {
-	errors.push(...(await validateSeedData(seed.seed)));
+	errors.push(...lintSchemaOnly(seed.seed));
+	try {
+		errors.push(...(await validateSeedData(composeSeed(path.dirname(seed.path)))));
+	} catch (e) {
+		errors.push({ code: "SEED_INVALID", message: e.message });
+	}
 	errors.push(...(await lintPublicRoutesForRepo(root, seed.collections)));
 }
 

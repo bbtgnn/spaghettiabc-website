@@ -6,4 +6,4 @@ Privacy, Cookie, and Terms of booking need stable public URLs that Flavia and co
 
 **Rejected:** short `/privacy` `/cookies` `/terms` slugs (too easy to collide with casual CMS pages and too opaque once linked); hard-coded Astro legal routes by default; scattering policy URL strings in Site Chrome; putting those slugs in `RESERVED_ROOT_SEGMENTS` (that set blocks the catch-all that must serve them).
 
-**Status:** accepted
+**Status:** accepted. Their first text is pushed from `seed/content/pages/` ([ADR-0018](0018-seed-split.md)).
