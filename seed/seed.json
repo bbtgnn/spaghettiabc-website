@@ -847,6 +847,120 @@
 			]
 		},
 		{
+			"slug": "recipes",
+			"label": "Ricette",
+			"labelSingular": "Ricetta",
+			"urlPattern": "/recipes/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "gallery",
+					"label": "Gallery",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Image",
+								"type": "image",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "prep_time",
+					"label": "Prep time",
+					"type": "string"
+				},
+				{
+					"slug": "rest_time",
+					"label": "Rest time",
+					"type": "string"
+				},
+				{
+					"slug": "servings",
+					"label": "Servings",
+					"type": "string"
+				},
+				{
+					"slug": "form_heading_diet",
+					"label": "Diet",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "plant_based",
+					"label": "Vegetarian or vegan",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "gluten_free",
+					"label": "Gluten free",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "form_heading_ingredients",
+					"label": "Ingredients",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "ingredients",
+					"label": "Ingredients",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "form_heading_method",
+					"label": "Method",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "method",
+					"label": "Method",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
 			"slug": "site_globals",
 			"label": "Impostazioni sito",
 			"labelSingular": "Impostazioni sito",
@@ -1011,6 +1125,16 @@
 			]
 		}
 	],
-	"taxonomies": [],
+	"taxonomies": [
+		{
+			"name": "recipe_category",
+			"label": "Categorie ricetta",
+			"labelSingular": "Categoria ricetta",
+			"hierarchical": false,
+			"collections": [
+				"recipes"
+			]
+		}
+	],
 	"defaultLocale": "en"
 }

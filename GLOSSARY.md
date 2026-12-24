@@ -9,7 +9,7 @@ Lingua del sito in cui si legge una pagina, con le sue traduzioni dei contenuti 
 _Avoid_: confondere con la lingua parlata di un’Esperienza
 
 **Public route map**:
-The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under prefixed locales, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `trainingPath`, `contactPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/blog`/`/training`/`/contact`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
+The single module (`src/platform/public-routes.ts`) that owns how EmDash collections become public paths, which root segments are reserved, which root pages are mirrored under prefixed locales, and the `urlPattern` values seed must match. Callers use its path helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `recipesCatalogPath`, `recipeEntryPath`, `trainingPath`, `contactPath`, `legalPagePath`, `contentPublicPath`, `entrySlug`) instead of hardcoding `/experiences`/`/books`/`/blog`/`/recipes`/`/training`/`/contact`/`/privacy-policy` or re-normalizing slugs. Fixed `pages` slugs for Formazione and legal policies live here too (`TRAINING_PAGE_SLUG`, `LEGAL_PAGE_SLUGS`).
 _Avoid_: scattering collection→path switches, reserved-slug sets, or locale allowlists beside routes; treating seed `urlPattern` as a second source of truth for path shape; duplicating slug normalization beside `localePath`; inventing legal URLs beside Site Chrome
 
 **Site Chrome**:
@@ -139,6 +139,22 @@ _Avoid_: archive; listing page come nome di dominio
 **Articolo**:
 La pagina dettaglio di una voce Blog, composta con i blocchi editoriali.
 _Avoid_: post; pagina CMS `pages`
+
+**Ricetta**:
+Contenuto di prima classe nel CMS: una ricetta di Flavia (collection `recipes`, URL `/recipes/{slug}`). Distinta da Articolo, Pagine e dal canale Newsletter.
+_Avoid_: post, articolo, recipe post, `posts`
+
+**Catalogo Ricette**:
+La pagina indice che elenca le Schede Ricetta (`/recipes`).
+_Avoid_: blog ricette, archive, listing page (come nome di dominio)
+
+**Scheda Ricetta**:
+La pagina dettaglio di una Ricetta a `/recipes/{slug}`: titolo, immagine, tempo di preparazione, tempo di riposo e porzioni (stringhe CMS), ingredienti (testo semplice), eventuale curiosità sul piatto (blocchi Portable Text del method prima di «Let’s cook!» / «Cuciniamo insieme!»), procedimento (dal marker in poi), e ricette correlate per categoria. Se il post contiene più ricette interne, restano sulla stessa URL: curiosità sotto l’hero del post, poi un blocco per ciascuna ricetta.
+_Avoid_: recipe page, pagina ricetta (come nome di dominio), PDP
+
+**Categoria ricetta**:
+Taxonomy piatta (`recipe_category`) sulle Ricette, usata come etichette in admin, portata dalle categorie del vecchio sito. Vegetarian or vegan e Gluten free sono checkbox sulla Ricetta (`plant_based`, `gluten_free`).
+_Avoid_: tag ricetta, category (generico)
 
 **Newsletter**:
 Canale di aggiornamento di Flavia (ricette di stagione, eventi e novità). Sul sito è la card Newsletter della Sezione Newsletter, con URL Substack editabile in admin; non è una landing dedicata né un form di iscrizione sul sito.

@@ -1,0 +1,66 @@
+[
+	{
+		"slug": "air-fryer",
+		"label": "air fryer"
+	},
+	{
+		"slug": "antipasti",
+		"label": "Antipasti"
+	},
+	{
+		"slug": "autumn",
+		"label": "Autumn"
+	},
+	{
+		"slug": "baking",
+		"label": "Baking"
+	},
+	{
+		"slug": "conscious",
+		"label": "conscious"
+	},
+	{
+		"slug": "desserts",
+		"label": "Desserts"
+	},
+	{
+		"slug": "finger-food",
+		"label": "Finger food"
+	},
+	{
+		"slug": "fish",
+		"label": "Fish"
+	},
+	{
+		"slug": "main-course",
+		"label": "main course"
+	},
+	{
+		"slug": "microwave",
+		"label": "Microwave"
+	},
+	{
+		"slug": "pasta",
+		"label": "Pasta"
+	},
+	{
+		"slug": "pizza-co",
+		"label": "Pizza & co"
+	},
+	{
+		"slug": "salad",
+		"label": "salad"
+	},
+	{
+		"slug": "spring",
+		"label": "spring"
+	},
+	{
+		"slug": "summer",
+		"label": "summer"
+	},
+	{
+		"slug": "winter",
+		"label": "winter"
+	}
+]

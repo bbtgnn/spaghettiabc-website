@@ -4,7 +4,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 ## Map
 
-- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo, Modulo contatti). Prefixed locale folders are generated when those locales are active. Routes stay thin: fetch, SEO, compose surfaces only.
+- **Pages:** `src/pages/`, one per Glossary surface (Homepage, Catalogo Tour, Scheda Tour, Scheda Edizione, Formazione, Catalogo Blog, Articolo, Catalogo Ricette, Scheda Ricetta, Modulo contatti). Prefixed locale folders are generated when those locales are active. Routes stay thin: fetch, SEO, compose surfaces only.
 - **Platform:** `src/platform/` — Public route map (`public-routes.ts`), locale UI (`i18n/`), shared tokens (`styles/theme.css`), Site Chrome (`site-chrome/`), back link (`back-link/`), catalog pager (`catalog-pager/`), Consent Gate (`consent-gate/` + `POST /api/consent`), Impostazioni sito load (`impostazioni-sito/`).
 - **Surfaces:** `src/surfaces/` — glossary-owned Modello + Astro + scoped CSS + tests per folder:
   - `homepage/` — `homepage.ts`, Sezioni (`sezioni/sezione-*.astro`), `partner-logo-marquee.astro`, `partner-logo-item.astro`
@@ -12,6 +12,10 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
   - `tour/catalogo/` — `catalogo-tour.ts` + `catalogo-tour.astro`
   - `tour/scheda/` — `scheda-tour.ts` + scheda markup; `prenotazione/` — Calendly embed, island host, client boot
   - `edizione/` — `scheda-edizione.ts` + `scheda-edizione.astro` (`parseEdizioneTitle` shared with Sezione Libro)
+  - `ricetta/recipe-facts.ts` — peel Time / servings from the ingredients blob, capitalize list items, and mark tools for Catalogo cards and Scheda Ricetta
+  - `ricetta/recipe-card.ts` + `recipe-card.astro` — shared Ricetta card (prep time, rest time, diet marks from `recipes.plant_based` / `recipes.gluten_free`, card/list look) for Catalogo and related on Scheda
+  - `ricetta/catalogo/` — `catalogo-ricette.ts` + `catalogo-ricette.astro`
+  - `ricetta/scheda/` — `scheda-ricetta.ts` + `scheda-ricetta.astro`; `related-ricette.ts` loads related Schede as the shared card shape. Posts with several inner recipes stay one URL: Curiosity under the post hero, then one photo / ingredients / method block per inner recipe. Extra photos live on `recipes.gallery`.
   - `editorial/` — `editorial-blocks.astro`, kit membership, `blocks/`
   - `blog/` — `catalogo-blog.ts` + catalogo/articolo markup
   - `contact/` — Modulo contatti page + form (`contact-page.astro`, `contact-form.astro`); submission is `plugins/contact-form`, and both import `@spaghettiabc/contact-form/form` ([ADR-0013](adr/0013-contact-form-email.md))
@@ -24,7 +28,7 @@ Where each part of the site lives, plus the rules the code cannot show. For deta
 
 The site is English-only for now ([ADR 0016](adr/0016-temporary-en-only-site.md)). Field `translatable` flags stay so Italian can return without a schema rewrite.
 
-- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `trainingPath`, `contactPath`, `legalPagePath`, …).
+- Pass the locale to every query. Read entries with `getEmDashEntryWithFallback`, and build links with `localePath()` plus Public route map helpers (`toursCatalogPath`, `tourEntryPath`, `bookEntryPath`, `blogCatalogPath`, `blogEntryPath`, `recipesCatalogPath`, `recipeEntryPath`, `trainingPath`, `contactPath`, `legalPagePath`, …).
 - Pages pass `content` to `Base`, so the language switcher can find the paired entry when more than one locale is active.
 - Site title and tagline are shared across locales, because EmDash 1.6 has no per-locale settings. Copy that differs per locale goes on `homepage` or Impostazioni sito (`site_globals`). The tagline is also the footer brand blurb.
 - The `primary` and `footer` menus each exist once per active locale. Footer Legal links are hardcoded from `LEGAL_PAGE_SLUGS` (not menu items).
@@ -49,7 +53,7 @@ Three parts, for three destinations ([ADR-0018](adr/0018-seed-split.md)). `npm r
 
 - To add real content: `content/entries/<collection>.json` for entries, `content/terms/<taxonomy>.json` for taxonomy terms (the taxonomy itself is defined in `seed.json`), `content/pages/<slug>.md` for a page that is only text.
 - `content/homepage.json` holds single fields, because the rest of the homepage entry is Flavia's. Locally they are laid over the demo homepage.
-- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/blog/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`. `blog.content` uses the same editorial block allowlist as `pages.content`. The Catalogo Blog lives at `/blog`. Modulo contatti at `/contact` is a fixed page with its copy in `site_globals`, not a `pages` entry.
+- Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/blog/{slug}`, `/recipes/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` has no page, so it has neither `urlPattern` nor `preview`. `blog.content` uses the same editorial block allowlist as `pages.content`. The Catalogo Blog lives at `/blog`. The Catalogo Ricette lives at `/recipes`. Modulo contatti at `/contact` is a fixed page with its copy in `site_globals`, not a `pages` entry.
 - `libri` comes before `homepage` in `demo/demo.json`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.
 - Seed images live in the `media/` folder next to the data that uses them. Reference them with `$media.file` (path relative to `seed/`), so a branch can seed them before it merges ([ADR-0009](adr/0009-node-dev-workers-prod.md)). For `$media.url`, the seeder rejects URLs that point at loopback or private IPs.

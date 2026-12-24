@@ -68,6 +68,12 @@ const PUBLIC_COLLECTIONS: Record<string, PublicCollectionRoute> = {
 		localePages: ["blog/index.astro", "blog/[slug].astro"],
 		path: (slug) => (slug ? `blog/${slug}` : "blog"),
 	},
+	recipes: {
+		urlPattern: "/recipes/{slug}",
+		reservedSegment: "recipes",
+		localePages: ["recipes/index.astro", "recipes/[slug].astro"],
+		path: (slug) => (slug ? `recipes/${slug}` : "recipes"),
+	},
 	pages: {
 		urlPattern: "/{slug}",
 		localePages: ["[slug].astro"],
@@ -127,6 +133,16 @@ export function blogCatalogPath(): string {
 /** Articolo path for an entry id or slug. */
 export function blogEntryPath(slug: string | null | undefined): string {
 	return contentPublicPath("blog", slug);
+}
+
+/** Catalogo Ricette index path (no leading slash; pass through `localePath`). */
+export function recipesCatalogPath(): string {
+	return contentPublicPath("recipes", "");
+}
+
+/** Scheda Ricetta path for an entry id or slug. */
+export function recipeEntryPath(slug: string | null | undefined): string {
+	return contentPublicPath("recipes", slug);
 }
 
 /** Formazione landing path (`pages` entry at {@link TRAINING_PAGE_SLUG}). */
