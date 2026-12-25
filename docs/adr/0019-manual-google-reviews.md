@@ -4,6 +4,8 @@ Syncing reviews ([ADR-0008](0008-google-reviews-plugin.md)) needed Google's appr
 
 **Decision:** Recensioni Google are entries in the `reviews` collection. Flavia copies the ones she wants from Google, each with a link to the original. Publishing an entry puts it in the rail of Sezione Tour; unpublishing removes it. The rail shows no Punteggio Google: an aggregate typed by hand would go stale and mislead. No reviewer photos.
 
+The reviews that existed at the switch are in `seed/content/entries/reviews.json`, copied once from the public profile. `content:push` publishes them top to bottom, so the file runs oldest to newest and the rail shows the newest first.
+
 **Rejected:**
 
 - Places API: five reviews at most, and Google does not allow storing them.

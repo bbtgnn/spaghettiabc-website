@@ -4770,30 +4770,6 @@
 		],
 		"reviews": [
 			{
-				"id": "review-1",
-				"slug": "demo-review-1",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"author_name": "Example guest one",
-					"text": "Demo review. A short one.",
-					"rating": 5,
-					"review_url": "https://www.google.com/maps"
-				}
-			},
-			{
-				"id": "review-2",
-				"slug": "demo-review-2",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"author_name": "Example guest two",
-					"text": "Demo review. Long enough to be cut after three lines in the rail, to check the clamp and that the card still ends with the author and the link to Google.",
-					"rating": 5,
-					"review_url": "https://www.google.com/maps"
-				}
-			},
-			{
 				"id": "review-3",
 				"slug": "demo-review-3",
 				"locale": "en",
@@ -4802,30 +4778,6 @@
 					"author_name": "Example guest three",
 					"text": "Demo review. Four stars, to check that the last star stays empty.",
 					"rating": 4,
-					"review_url": "https://www.google.com/maps"
-				}
-			},
-			{
-				"id": "review-4",
-				"slug": "demo-review-4",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"author_name": "Example guest four",
-					"text": "Recensione demo. In italiano, perché le recensioni restano nella lingua originale.",
-					"rating": 5,
-					"review_url": "https://www.google.com/maps"
-				}
-			},
-			{
-				"id": "review-5",
-				"slug": "demo-review-5",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"author_name": "Example guest five",
-					"text": "Demo review. One more, so the rail scrolls on wide screens.",
-					"rating": 5,
 					"review_url": "https://www.google.com/maps"
 				}
 			}
