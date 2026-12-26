@@ -2,7 +2,7 @@
 
 ## Push content from the repo
 
-`content:push` sends [`seed/content/`](../site-structure.md#seed) to a site: policies, partner logos, menus. It adds what is missing and skips what is already there, so it is safe to run again.
+`content:push` sends [`seed/content/`](../site-structure.md#seed) to a site: policies, partner logos, Google reviews and the link to the Google profile, menus. It adds what is missing and skips what is already there, so it is safe to run again.
 
 1. On the site, as an Admin, create a personal access token with scopes `content:read content:write media:write settings:manage`. Put it in `.env` as `EMDASH_TOKEN`. Do not widen the one GitHub uses.
 2. Deploy first, so that the site has the collections.
@@ -13,10 +13,10 @@ npm run content:push -- --url <site URL> --dry-run
 npm run content:push -- --url <site URL>
 ```
 
-- To rehearse it, run `npm run dev:empty`, then `npm run local:push` in a second terminal: it does the same on your machine, without a token. An empty site has no homepage, so the logos are skipped.
+- To rehearse it, run `npm run dev:empty`, then `npm run local:push` in a second terminal: it does the same on your machine, without a token. An empty site has no homepage and no Impostazioni sito, so their fields are skipped.
 - To overwrite one item, name it as the script prints it: `--replace menu:primary`. Edits made in the admin are lost.
-- The logos are a field of the homepage entry. If the homepage does not exist yet, they are skipped: create it, then run again.
-- If the homepage has unpublished edits, the logos are added to that draft: publish it in the admin.
+- The logos are a field of the homepage entry, and the Google profile link one of Impostazioni sito. If the entry does not exist yet, the field is skipped: create the entry, then run again.
+- If the entry has unpublished edits, the field is added to that draft: publish it in the admin.
 - **Do not push to production before the go-live import below.** It would no longer be empty, and EmDash would refuse the import.
 
 ## Copy content from one site to another

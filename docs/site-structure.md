@@ -47,7 +47,7 @@ Three parts, for three destinations ([ADR-0018](adr/0018-seed-split.md)). `npm r
 | `seed/demo/` | Test data | your machine only |
 
 - To add real content: `content/entries/<collection>.json` for entries, `content/terms/<taxonomy>.json` for taxonomy terms (the taxonomy itself is defined in `seed.json`), `content/pages/<slug>.md` for a page that is only text.
-- `content/homepage.json` holds single fields, because the rest of the homepage entry is Flavia's. Locally they are laid over the demo homepage.
+- `content/homepage.json` and `content/site_globals.json` hold single fields, because the rest of those entries is Flavia's. Locally they are laid over the demo entries.
 - Each public collection’s `urlPattern` must match the Public route map in `src/platform/public-routes.ts` (`/` homepage, `/experiences/{slug}`, `/books/{slug}`, `/blog/{slug}`, `/{slug}` for Pages including Formazione at `/training` and legal policies at `/privacy-policy`, `/cookies-policy`, `/terms-of-service`). `schema:check` enforces that. Admin preview and “View on site” use that pattern. `site_globals` and `reviews` have no page, so they have neither `urlPattern` nor `preview`. `blog.content` uses the same editorial block allowlist as `pages.content`. The Catalogo Blog lives at `/blog`. Modulo contatti at `/contact` is a fixed page with its copy in `site_globals`, not a `pages` entry.
 - `libri` comes before `homepage` in `demo/demo.json`, so `featured_books` resolves.
 - A reference field holds one selection per translation group: seed the same `$ref`s on both locales.

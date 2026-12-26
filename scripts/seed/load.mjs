@@ -15,6 +15,9 @@ const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const readJsonIfExists = (file, fallback) => (existsSync(file) ? readJson(file) : fallback);
 const filesIn = (dir, ext) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(ext)).sort() : []);
 
+/** The entries that exist once per site, with their fixed slugs (ADR-0001). `content/<collection>.json` fills single fields of them. */
+const SINGLE_ENTRIES = { homepage: "home", site_globals: "site" };
+
 /** `# Title` + body -> a published `pages` entry with one text block. The file name is the slug. */
 export function pageFromMarkdown(slug, markdown, locale) {
 	const match = markdown.match(/^#\s+(.+)\n/);
@@ -44,7 +47,7 @@ export function pageFromMarkdown(slug, markdown, locale) {
  *   menus, redirects,                 seed `menus` / `redirects`
  *   terms: { [taxonomy]: SeedTerm[] } from content/terms/<taxonomy>.json (the definition is in seed.json)
  *   entries: { [collection]: SeedEntry[] } from content/entries/<collection>.json and content/pages/*.md
- *   homepage: { [field]: value }      fields to fill on the homepage entry, which is otherwise Flavia's
+ *   fields: { collection, slug, field, value }[]   fields to fill on a single entry, which is otherwise Flavia's
  * }
  */
 export function loadContent(seedDir, locale = "en") {
@@ -63,7 +66,9 @@ export function loadContent(seedDir, locale = "en") {
 		redirects: readJsonIfExists(path.join(dir, "redirects.json"), []),
 		terms: byName("terms"),
 		entries,
-		homepage: readJsonIfExists(path.join(dir, "homepage.json"), {}),
+		fields: Object.entries(SINGLE_ENTRIES).flatMap(([collection, slug]) =>
+			Object.entries(readJsonIfExists(path.join(dir, `${collection}.json`), {})).map(([field, value]) => ({ collection, slug, field, value })),
+		),
 	};
 }
 
@@ -96,9 +101,9 @@ export function composeSeed(seedDir) {
 			seen.add(key);
 		}
 	}
-	if (Object.keys(real.homepage).length) {
-		if (!content.homepage?.length) throw new Error("content/homepage.json needs a homepage entry in demo/demo.json");
-		content.homepage = content.homepage.map((e) => ({ ...e, data: { ...e.data, ...real.homepage } }));
+	for (const { collection, field, value } of real.fields) {
+		if (!content[collection]?.length) throw new Error(`content/${collection}.json needs a ${collection} entry in demo/demo.json`);
+		content[collection] = content[collection].map((e) => ({ ...e, data: { ...e.data, [field]: value } }));
 	}
 	seed.content = content;
 	return seed;

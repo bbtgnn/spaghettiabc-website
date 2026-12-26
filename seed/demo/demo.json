@@ -4768,20 +4768,6 @@
 				}
 			}
 		],
-		"reviews": [
-			{
-				"id": "review-3",
-				"slug": "demo-review-3",
-				"locale": "en",
-				"status": "published",
-				"data": {
-					"author_name": "Example guest three",
-					"text": "Demo review. Four stars, to check that the last star stays empty.",
-					"rating": 4,
-					"review_url": "https://www.google.com/maps"
-				}
-			}
-		],
 		"site_globals": [
 			{
 				"id": "site",

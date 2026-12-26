@@ -74,7 +74,8 @@ export function buildUnits({ content, taxonomies = [], defaultLocale = "en", see
 				...unsupportedKeys(entry, ["translationOf", "bylines"]),
 				...dataProblems(entry.data, seedDir),
 			]);
-	for (const [field, value] of Object.entries(content.homepage)) add("homepage", `homepage.${field}`, { value }, { field }, dataProblems(value, seedDir));
+	for (const { collection, slug, field, value } of content.fields)
+		add("field", `${collection}.${field}`, { value }, { collection, slug, field }, dataProblems(value, seedDir));
 	for (const menu of content.menus) add("menu", `menu:${menu.name}`, menu, {}, [...unsupportedKeys(menu, ["translationOf"]), ...menuProblems(menu.items)]);
 	for (const redirect of content.redirects) add("redirect", `redirect:${redirect.source}`, redirect, {}, []);
 
