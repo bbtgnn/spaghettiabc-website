@@ -1055,6 +1055,21 @@
 					"slug": "tour_cta_button_label",
 					"label": "Pulsante",
 					"type": "string"
+				},
+				{
+					"slug": "form_heading_reviews",
+					"label": "Recensioni Google",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "reviews_profile_url",
+					"label": "Link al profilo Google",
+					"type": "url",
+					"translatable": false
 				}
 			]
 		}

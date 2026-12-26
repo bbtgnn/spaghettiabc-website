@@ -446,6 +446,8 @@ export interface SiteGlobal {
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
   tour_cta_button_label?: string;
+  form_heading_reviews?: boolean;
+  reviews_profile_url?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

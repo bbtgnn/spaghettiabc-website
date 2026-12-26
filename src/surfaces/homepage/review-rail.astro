@@ -36,14 +36,16 @@ const starSlots = [1, 2, 3, 4, 5] as const;
 						<p class="review-rail__score-count">
 							{t(locale, "reviewCount", { count: score.count })}
 						</p>
-						<a
-							class="review-rail__score-link"
-							href={score.profileUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{t(locale, "reviewSeeOnGoogle")}
-						</a>
+						{score.profileUrl && (
+							<a
+								class="review-rail__score-link"
+								href={sanitizeHref(score.profileUrl)}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t(locale, "reviewSeeOnGoogle")}
+							</a>
+						)}
 					</aside>
 				)}
 

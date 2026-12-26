@@ -25,6 +25,8 @@ function homeSource(
 	};
 }
 
+const noGoogle = { reviews: [] };
+
 describe("buildHomepage", () => {
 	it("maps sections, SEO, and pass-through featured refs", () => {
 		const tours = [{ id: "t1" }];
@@ -63,7 +65,7 @@ describe("buildHomepage", () => {
 			),
 			tours,
 			books,
-			[],
+			noGoogle,
 			"en",
 			identity,
 		);
@@ -137,7 +139,10 @@ describe("buildHomepage", () => {
 			homeSource(),
 			[],
 			[],
-			[review("Ada", 5), review("Bo", 4)],
+			{
+				reviews: [review("Ada", 5), review("Bo", 4)],
+				profileUrl: " https://maps.app.goo.gl/profile ",
+			},
 			"en",
 			identity,
 		);
@@ -164,17 +169,45 @@ describe("buildHomepage", () => {
 			],
 		);
 		assert.deepEqual(tour.reviews[0]?.edit.text, { "data-edit": "Ada" });
-		assert.equal(tour.reviewScore?.average, 4.5);
-		assert.equal(tour.reviewScore?.count, 2);
+		assert.deepEqual(tour.reviewScore, {
+			average: 4.5,
+			count: 2,
+			profileUrl: "https://maps.app.goo.gl/profile",
+		});
+	});
+
+	it("keeps Punteggio Google without a link when the setting is empty", () => {
+		const source = {
+			data: {
+				author_name: "Ada",
+				text: "Quote",
+				rating: 5,
+				review_url: "https://maps.app.goo.gl/ada",
+			},
+			edit: {},
+		};
+		const { tour } = buildHomepage(
+			homeSource(),
+			[],
+			[],
+			{ reviews: [source], profileUrl: "  " },
+			"en",
+			identity,
+		);
+		assert.deepEqual(tour.reviewScore, {
+			average: 5,
+			count: 1,
+			profileUrl: null,
+		});
 	});
 
 	it("has no Punteggio Google without Recensioni Google", () => {
-		const { tour } = buildHomepage(homeSource(), [], [], [], "en", identity);
+		const { tour } = buildHomepage(homeSource(), [], [], noGoogle, "en", identity);
 		assert.equal(tour.reviewScore, null);
 	});
 
 	it("defaults book CTA and SEO fallbacks; empty logos become []", () => {
-		const en = buildHomepage(homeSource(), [], [], [], "en", identity);
+		const en = buildHomepage(homeSource(), [], [], noGoogle, "en", identity);
 		assert.equal(en.libro.ctaLabel, "Discover");
 		assert.deepEqual(en.seo, {
 			title: "Welcome",
@@ -186,7 +219,7 @@ describe("buildHomepage", () => {
 			homeSource({ book_cta_label: "   " }),
 			[],
 			[],
-			[],
+			noGoogle,
 			"it",
 			identity,
 		);
@@ -194,7 +227,7 @@ describe("buildHomepage", () => {
 	});
 
 	it("keeps only the Blog card while the follow fields are empty", () => {
-		const { cards } = buildHomepage(homeSource(), [], [], [], "en", identity)
+		const { cards } = buildHomepage(homeSource(), [], [], noGoogle, "en", identity)
 			.newsletter;
 		assert.deepEqual(
 			cards.map(({ kind, label, href }) => ({ kind, label, href })),
@@ -211,7 +244,7 @@ describe("buildHomepage", () => {
 			}),
 			[],
 			[],
-			[],
+			noGoogle,
 			"en",
 			identity,
 		).newsletter;
@@ -226,7 +259,7 @@ describe("buildHomepage", () => {
 			homeSource({ hero_title: "" }),
 			[],
 			[],
-			[],
+			noGoogle,
 			"en",
 			identity,
 		);

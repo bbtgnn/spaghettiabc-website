@@ -1,0 +1,29 @@
+{
+	"id": "0025_add-site-globals-reviews-profile-url",
+	"description": "addField site_globals.form_heading_reviews; addField site_globals.reviews_profile_url",
+	"destructive": false,
+	"ops": [
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "form_heading_reviews",
+				"label": "Recensioni Google",
+				"type": "boolean",
+				"translatable": false,
+				"defaultValue": false,
+				"widget": "form-headings:heading"
+			}
+		},
+		{
+			"op": "addField",
+			"collection": "site_globals",
+			"field": {
+				"slug": "reviews_profile_url",
+				"label": "Link al profilo Google",
+				"type": "url",
+				"translatable": false
+			}
+		}
+	]
+}

@@ -47,7 +47,10 @@ const homepage = home
 			home,
 			home.references?.featured_tours?.entries ?? [],
 			home.references?.featured_books?.entries ?? [],
-			reviews,
+			{
+				reviews,
+				profileUrl: chromeFrame.impostazioniSito?.data.reviews_profile_url,
+			},
 			locale,
 			{ siteTitle, siteTagline },
 		)

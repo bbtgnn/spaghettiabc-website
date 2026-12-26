@@ -75,6 +75,12 @@ export type ReviewSource = {
 	};
 };
 
+/** Recensioni Google, newest first, and the profile link from Impostazioni sito. */
+export type HomepageGoogleSource = {
+	reviews: readonly ReviewSource[];
+	profileUrl?: string | null;
+};
+
 export type HomepageSeo = {
 	title: string;
 	description: string;
@@ -101,7 +107,7 @@ export type HomepageReview = {
 export type HomepageReviewScore = {
 	average: number;
 	count: number;
-	profileUrl: string;
+	profileUrl: string | null;
 };
 
 export type HomepageTourSection<TTour> = {
@@ -240,18 +246,16 @@ function buildFollowCards(
 	return cards.filter((card) => card.href);
 }
 
-const GOOGLE_PROFILE_URL =
-	"https://www.google.com/maps?cid=10723366905443534715";
-
-function buildReviewScore(
-	reviews: readonly ReviewSource[],
-): HomepageReviewScore | null {
+function buildReviewScore({
+	reviews,
+	profileUrl,
+}: HomepageGoogleSource): HomepageReviewScore | null {
 	if (reviews.length === 0) return null;
 	const total = reviews.reduce((sum, { data }) => sum + data.rating, 0);
 	return {
 		average: total / reviews.length,
 		count: reviews.length,
-		profileUrl: GOOGLE_PROFILE_URL,
+		profileUrl: profileUrl?.trim() || null,
 	};
 }
 
@@ -264,7 +268,7 @@ export function buildHomepage<TTour, TBook>(
 	home: HomepageSource,
 	featuredTours: readonly TTour[],
 	featuredBooks: readonly TBook[],
-	reviews: readonly ReviewSource[],
+	google: HomepageGoogleSource,
 	locale: Locale,
 	identity: HomepageIdentitySource,
 ): HomepageModel<TTour, TBook> {
@@ -289,14 +293,14 @@ export function buildHomepage<TTour, TBook>(
 			subtitle: home.data.tour_subtitle,
 			ctaLabel: home.data.tour_cta_label,
 			tours: [...featuredTours],
-			reviews: reviews.map(({ data, edit }) => ({
+			reviews: google.reviews.map(({ data, edit }) => ({
 				author: data.author_name,
 				quote: data.text,
 				rating: data.rating,
 				url: data.review_url,
 				edit: { author_name: edit.author_name, text: edit.text },
 			})),
-			reviewScore: buildReviewScore(reviews),
+			reviewScore: buildReviewScore(google),
 			locale,
 			edit: {
 				tour_title: home.edit.tour_title,
