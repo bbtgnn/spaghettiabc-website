@@ -42,7 +42,7 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0005 — Prenotazione via an embedded Calendly](0005-prenotazione-calendly.md)
 - [0006 — Form headings are marker fields](0006-form-headings.md)
 - [0007 — Bilingual site on EmDash locales](0007-bilingual-site.md) (temporarily EN-only per 0016)
-- [0008 — Recensioni Google via Business Profile plugin](0008-google-reviews-plugin.md)
+- [0008 — Recensioni Google via Business Profile plugin](0008-google-reviews-plugin.md) (superseded by 0019)
 - [0009 — Node for local dev, Workers for production](0009-node-dev-workers-prod.md)
 - [0010 — Composable Pages live in a `pages` collection](0010-pages-blocks-composer.md)
 - [0011 — Shared Consent Gate for third-party embeds](0011-consent-gate.md)
@@ -53,3 +53,4 @@ Keep the choice, the boundary, the reason, and the rejected alternatives that ma
 - [0016 — Temporary EN-only site](0016-temporary-en-only-site.md) (`accepted`, [#97](https://github.com/spaghettiabc/website/issues/97))
 - [0017 — Hosting environments are config; storage is created once, by hand](0017-hosting-environments.md) (`accepted`, [#119](https://github.com/spaghettiabc/website/issues/119))
 - [0018 — The seed is split into schema, real content, and demo data](0018-seed-split.md)
+- [0019 — Recensioni Google are entered by hand](0019-manual-google-reviews.md) (`accepted`)

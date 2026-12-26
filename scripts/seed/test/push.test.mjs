@@ -3,12 +3,12 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { decideHomepageField, isOwnUnfinishedEntry, isUnfinishedMenu, matchesSeed, unfinishedMenuLabel } from "../lib/decide.mjs";
+import { decideField, isOwnUnfinishedEntry, isUnfinishedMenu, matchesSeed, unfinishedMenuLabel } from "../lib/decide.mjs";
 import { mediaResolver } from "../lib/media.mjs";
 import { createPusher } from "../lib/push-unit.mjs";
 import { buildUnits, parentsFirst } from "../lib/units.mjs";
 
-const EMPTY = { menus: [], redirects: [], terms: {}, entries: {}, homepage: {} };
+const EMPTY = { menus: [], redirects: [], terms: {}, entries: {}, fields: [] };
 const image = (ref) => ({ $media: { file: "logo.webp", alt: "Logo", ...ref } });
 
 function seedDir(t) {
@@ -27,11 +27,14 @@ test("units come in dependency order, named as --replace expects them", (t) => {
 			redirects: [{ source: "/tours" }],
 			terms: { recipe_category: [{ slug: "pasta" }] },
 			entries: { pages: [{ slug: "privacy-policy", data: {} }] },
-			homepage: { partner_logos: [{ logo: image() }] },
+			fields: [
+				{ collection: "homepage", slug: "home", field: "partner_logos", value: [{ logo: image() }] },
+				{ collection: "site_globals", slug: "site", field: "reviews_profile_url", value: "https://x.test" },
+			],
 		},
 	});
 	assert.deepEqual(units.map((u) => u.name), [
-		"taxonomy:recipe_category", "term:recipe_category/pasta", "pages/privacy-policy", "homepage.partner_logos", "menu:primary", "menu:primary@it", "redirect:/tours",
+		"taxonomy:recipe_category", "term:recipe_category/pasta", "pages/privacy-policy", "homepage.partner_logos", "site_globals.reviews_profile_url", "menu:primary", "menu:primary@it", "redirect:/tours",
 	]);
 	assert.deepEqual(units.flatMap((u) => u.problems), []);
 });
@@ -90,8 +93,8 @@ test("only an untouched draft with the seed's data counts as an interrupted run"
 	assert.ok(!isOwnUnfinishedEntry(item, { ...seed, status: "draft" }));
 });
 
-test("a homepage field is filled only when empty, and an editor's draft is never published", () => {
-	const decide = (o) => decideHomepageField({ published: true, live: {}, draft: null, field: "logos", seed: ["a"], ...o });
+test("a field of a single entry is filled only when empty, and an editor's draft is never published", () => {
+	const decide = (o) => decideField({ published: true, live: {}, draft: null, field: "logos", seed: ["a"], ...o });
 	const outcome = ({ skip, write, publish }) => (skip ? "skip" : `${write ? "write" : ""}${publish ? "+publish" : ""}`);
 	assert.equal(outcome(decide({})), "write+publish");
 	assert.equal(outcome(decide({ live: { logos: [] } })), "write+publish");
@@ -141,6 +144,28 @@ test("a dry run and an entry in the trash write nothing", async () => {
 	assert.match((await push(page)).note, /trash/);
 	assert.equal((await push(page, { replace: true })).status, "failed");
 	assert.deepEqual(trashed.writes, []);
+});
+
+test("a field is written to its own entry and published; a missing entry is skipped", async () => {
+	const unit = { kind: "field", name: "site_globals.url", collection: "site_globals", slug: "site", field: "url", locale: "en", problems: [], seed: { value: "https://x.test" } };
+	const routes = { "GET /content/site_globals": { items: [] }, "GET /content/site_globals/trash": { items: [] } };
+	const { server, writes } = fakeServer({
+		...routes,
+		"GET /content/site_globals/site": { item: { id: "1", status: "published", data: { faq: [1] } }, _rev: "r1" },
+		"PUT /content/site_globals/1": { _rev: "r2" },
+		"POST /content/site_globals/1/publish": {},
+	});
+	assert.equal((await createPusher(server, {})(unit)).status, "created");
+	assert.deepEqual(writes, [
+		["PUT /content/site_globals/1", { data: { url: "https://x.test" }, _rev: "r1" }],
+		["POST /content/site_globals/1/publish", { _rev: "r2" }],
+	]);
+
+	const missing = fakeServer(routes);
+	const result = await createPusher(missing.server, {})(unit);
+	assert.equal(result.status, "skipped");
+	assert.match(result.note, /no site_globals entry with slug "site"/);
+	assert.deepEqual(missing.writes, []);
 });
 
 test("a missing collection asks for a schema deploy", async () => {

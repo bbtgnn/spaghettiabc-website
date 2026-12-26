@@ -77,9 +77,9 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | # | Activity | Evidence | Data (verified / likely) | Purpose | Basis candidates | Recipients | Transfers |
 |---|---|---|---|---|---|---|---|
 | **A** | Public browsing (SSR) | `src/layouts/base.astro`; Workers via `wrangler.jsonc`, `src/worker.ts` | IP, UA, URL, TLS metadata; **possible** CF edge cookies (**unknown** until Network panel) | Deliver pages, security, cache | Art. 6(1)(f)/(b); ePrivacy exemption **if** strictly necessary | Cloudflare (processor); EmDash stack | US possible; CF DPA + DPF [#5666](https://dataprivacyframework.gov/participant/5666) |
-| **B** | EmDash admin `/_emdash/admin` | `docs/deploy/`; `SESSION` KV `wrangler.jsonc:22-26`; no cookie **names** in repo | Auth sessions, editor IDs, drafts, OAuth secrets (Google plugin) | CMS | Art. 6(1)(b)/(f); session cookies → requested admin service | CF D1/R2/KV; EmDash | Same as hosting |
+| **B** | EmDash admin `/_emdash/admin` | `docs/deploy/`; `SESSION` KV `wrangler.jsonc:22-26`; no cookie **names** in repo | Auth sessions, editor IDs, drafts, plugin secrets | CMS | Art. 6(1)(b)/(f); session cookies → requested admin service | CF D1/R2/KV; EmDash | Same as hosting |
 | **C** | Calendly booking embed | `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro` (`hide_gdpr_banner=1`); `client.ts` (`widget.js`); used from `src/surfaces/tour/scheda/scheda-tour-hero-prenota-split.astro`; ADR-0005 | Name, email, phone, event fields **in Calendly**; payment card data via **Stripe inside Calendly**; Calendly cookies/similar even with banner hidden ([vendor](https://calendly.com/help/calendly-cookie-management-and-banner)); live jars include Stripe + reCAPTCHA; DPA Exhibit D: embed **Cookie Data** = independent controllers | Schedule tour + take payment in Calendly/Stripe | Booking fields: Art. 6(1)(b); **terminal tech: consent unless strictly necessary after explicit request** — pre-click embed **fails** by-default test (B1) | Calendly; Stripe (payment) | Calendly DPF [#6050](https://dataprivacyframework.gov/participant/6050) + SCCs in DPA; Stripe DPF/SCCs via Stripe terms |
-| **D** | Google reviews display | SSR `getTourGoogleSocialProof` → public `featured` (`plugins/google-reviews`); `src/integrations/google-reviews/compact-review-rail.astro`; ADR-0008 | Author name, quote, rating, `authorPhotoUri`, Maps URIs; OAuth tokens **admin-only** | Social proof on Tour section | Display: Art. 6(1)(f) candidate + Art. **14** duties; sync: map roles under EDPB 07/2020 | Google (platform); site as republisher | Google infra; Cloud DPA if API processor |
+| **D** | Google reviews display | `reviews` collection, copied by hand; `src/surfaces/homepage/review-rail.astro`; ADR-0019 | Author name, quote, rating, link to the review on Google | Social proof on Tour section | Art. 6(1)(f) candidate + Art. **14** duties | Site as republisher; Google only when a visitor follows a link | None from the display itself |
 | **E** | Homepage newsletter | `src/surfaces/homepage/sezioni/sezione-newsletter.astro`; `docs/site-structure.md` Newsletter; `src/platform/i18n/ui.ts` “not connected” | Email in DOM only; **no fetch/POST** | Future marketing | Art. 6(1)(a) + Art. **130(2)** when live | Future ESP | TBD |
 | **F** | Media R2 / uploads | `astro.config.mjs` R2/`MEDIA`; local `./uploads` | Images (may depict people) | Content | Art. 6(1)(f)/consent/contract per photo | Cloudflare R2 | Same as CF |
 | **G** | Contact forms (Modulo contatti) | `src/pages/contact.astro`; `src/surfaces/contact/`; `plugins/contact-form/`; ADR-0013 | Name, email, message, optional topic; IP for rate limit / Turnstile. Enquiries are not stored in D1. The rate limit stores a salted SHA-256 of the IP in D1, with the salt in the same database: pseudonymous personal data, not anonymous. An hourly cron deletes it about an hour after its 15-minute window starts, if cron runs on time; deleted rows stay recoverable through D1 Time Travel (7 or 30 days, by plan) | Reply to enquiry | Art. 6(1)(b) steps prior to contract and/or Art. 6(1)(f) answering unsolicited requests — **counsel to confirm**; retention = mailbox copy until answered/deleted (Flavia practice; counsel to set period) | Cloudflare Email Sending; Flavia inbox (contact-form plugin setting); Turnstile after Consent Gate | CF Email + Turnstile infra; CF DPA |
@@ -97,7 +97,7 @@ Legal bases below are **candidates**, not decisions. Retention / entity / signed
 | **Double opt-in** | Not in Art. 130 text; Garante treats confirmation email as **state-of-the-art proof** of consent ([docweb 10143278](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10143278)). |
 | **Art. 130(4) soft-spam** | Lex specialis for **similar** email to **existing customers** — do **not** label as Art. 6(1)(f) in policy copy. |
 | **Google roles** | Need EDPB 07/2020 + product-terms mapping; “depending on product” is insufficient for counsel. |
-| **Google API storage** | BP API policies: content cache **≤30 days** ([API policies](https://developers.google.com/my-business/content/policies)) vs persistent plugin storage — product/legal stance needed. |
+| **Google API storage** | Resolved: reviews are copied by hand, so the BP API ≤30-day cache rule no longer applies (ADR-0019). |
 
 ---
 
@@ -173,7 +173,7 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 |---|---|---|---|---|
 | **Cloudflare** | Processor | Customer DPA (Self-Serve incorporates DPA); disclose **actual** edge cookies; sub-processors | `wrangler.jsonc`; [Customer DPA](https://www.cloudflare.com/cloudflare-customer-dpa/); [cookies](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/) | [#5666 Active](https://dataprivacyframework.gov/participant/5666) (recert ~2027-09-15) |
 | **Calendly** | Processor for scheduling Personal Data; **independent controllers** for embed Cookie Data (Exhibit D) | Accepted DPA; **do not** hide banner without site consent + delayed load; link Calendly notices | ADR-0005; embed code; [DPA](https://calendly.com/legal/data-processing-addendum); [banner help](https://calendly.com/help/calendly-cookie-management-and-banner) | [#6050 Active](https://dataprivacyframework.gov/participant/6050) (recert ~2027-10-06) |
-| **Google** (Business Profile) | Platform controller of reviews; site controller of curation; API sync roles via EDPB 07/2020 + terms | Cloud/product DPA if processor; Art. 14 transparency; avatar CDN risk; **≤30-day** API content policy vs storage | ADR-0008; plugin; [API policies](https://developers.google.com/my-business/content/policies); [Cloud DPA](https://cloud.google.com/terms/data-processing-addendum) | Per Google entity / agreement |
+| **Google** (Business Profile) | Platform controller of reviews; site controller of curation and republication | Art. 14 transparency | ADR-0019 | Per Google entity / agreement |
 | **Future ESP** | Processor | DPA; double opt-in + suppression; Art. 130(2) | Newsletter inert today | TBD |
 | **Stripe** (via Calendly payments) | Payment processor / often independent controller for card data; loaded by Calendly embed | Disclose in privacy + cookie notice; confirm Stripe account + DPA/terms accepted; consent gate covers Stripe scripts/cookies | Live DevTools jars `js.stripe.com`, `m.stripe.network`; ADR-0005 | Check [Stripe DPF](https://dataprivacyframework.gov/) / Stripe privacy + DPA for the linked account |
 | **SumUp** | **Not used** (superseded) | — | Earlier ADR draft; corrected 2026-12-01 | — |
@@ -217,7 +217,6 @@ Controller fields Flavia must supply: legal name, address, CF/P.IVA, privacy ema
 | G12 | Monitor | Minor ISS plan if under-14 targeted | **1** | Art. 8; 2-quinquies | Unknown audience intent |
 | — | Should | Footer policy links | **0** | Art. 12 accessibility | Header/nav only |
 | — | Should | Prefer first-party/cached review avatars | **1** | minimise third-party requests | Hotlink `authorPhotoUri` |
-| — | Monitor | Google API ≤30-day storage vs plugin | **0** | BP API policies | Persistent `StoredReview` |
 | — | Monitor | Live CF cookie inventory | **0** | Art. 122 disclosure | Not in `wrangler.jsonc` |
 
 **Positives:** SSR core content without JS; Google reviews not a client Maps widget; newsletter not transmitting; self-hosted fonts; no analytics deps in `package.json`.
@@ -328,7 +327,7 @@ Some of those may set cookies under domains not listed in the Cookies sidebar un
 | **Cloudflare Workers Logs** | Auto-expire **3 days** (Free) / **7 days** (Paid) | [Workers Logs limits](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) |
 | **D1 CMS content / PII in DB** | While published or account active; define admin account lifecycle | App-owned; no CF auto-delete |
 | **R2 media** | While used on site (+ backups you keep) | Objects until you delete / lifecycle rules |
-| **Google reviews plugin copy** | While displayed; revisit Google BP API **≤30-day** cache rule vs persistent store | Product/counsel |
+| **Google reviews copy** | While displayed; unpublish or delete on request | Entered by hand, no API cache rule (ADR-0019) |
 | **Amazon** | No visitor PII stored by you for a plain outbound click | Amazon is separate controller on their site |
 
 ### Still need from humans
@@ -395,10 +394,10 @@ Some of those may set cookies under domains not listed in the Cookies sidebar un
 
 - `src/surfaces/tour/scheda/prenotazione/calendly-embed.astro`, `client.ts`  
 - `src/surfaces/homepage/sezioni/sezione-newsletter.astro` (newsletter inert)  
-- `plugins/google-reviews/**`, `src/integrations/google-reviews/tour-google-social-proof.ts`, `src/integrations/google-reviews/compact-review-rail.astro`  
+- `src/surfaces/homepage/review-rail.astro`  
 - `wrangler.jsonc`, `astro.config.mjs`, `src/worker.ts`, `src/layouts/base.astro`  
 - `src/platform/public-routes.ts` (locale page allowlist)  
-- `docs/adr/0005-prenotazione-calendly.md`, `0008-google-reviews-plugin.md`, `0009-node-dev-workers-prod.md`  
+- `docs/adr/0005-prenotazione-calendly.md`, `0019-manual-google-reviews.md`, `0009-node-dev-workers-prod.md`  
 - `docs/site-structure.md`  
 
 ---

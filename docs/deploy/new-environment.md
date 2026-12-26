@@ -47,7 +47,7 @@ rm tmp/secrets.json
 
 Later deploys keep the key, and stop if the Worker has none.
 
-**Never upload a different key to a live environment:** the plugin secrets stored with the old one (Turnstile, Google reviews, SMTP) become unreadable. To rotate, run `npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode <environment> --type secret_text` and paste `new-key,old-key`.
+**Never upload a different key to a live environment:** the plugin secrets stored with the old one (Turnstile, SMTP) become unreadable. To rotate, run `npx cf workers secrets update EMDASH_ENCRYPTION_KEY --mode <environment> --type secret_text` and paste `new-key,old-key`.
 
 ## 4. Finish the EmDash setup (you first)
 

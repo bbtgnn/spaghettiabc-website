@@ -115,7 +115,7 @@ function LayoutConsigliatoPage() {
 				</p>
 				<p>
 					Nella navigazione laterale vengono nascoste Categorie, Tag, Tipi di contenuto e Schema dei
-					crediti. Plugins resta visibile (serve per impostazioni come Recensioni Google). Nell’editor
+					crediti. Plugins resta visibile (serve per impostazioni come il modulo contatti). Nell’editor
 					dei contenuti spariscono le sezioni Crediti e Tassonomie.
 				</p>
 			</div>

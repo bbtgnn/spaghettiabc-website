@@ -2,7 +2,7 @@
  * Modello Homepage: map homepage entry + featured refs + site identity into
  * Sezione inputs and SEO. The route loads and does SEO only; Sezioni render.
  */
-import type { Homepage } from "../../../emdash-env";
+import type { Homepage, Review } from "../../../emdash-env";
 import { uiTerm, type Locale } from "../../platform/i18n/ui.ts";
 import { blogCatalogPath } from "../../platform/public-routes.ts";
 
@@ -66,6 +66,21 @@ export type HomepageSource = {
 	};
 };
 
+/** Recensione Google entry fields the Modello Homepage reads. */
+export type ReviewSource = {
+	data: Pick<Review, "author_name" | "text" | "rating" | "review_url">;
+	edit: {
+		author_name?: Record<string, unknown>;
+		text?: Record<string, unknown>;
+	};
+};
+
+/** Recensioni Google, newest first, and the profile link from Impostazioni sito. */
+export type HomepageGoogleSource = {
+	reviews: readonly ReviewSource[];
+	profileUrl?: string | null;
+};
+
 export type HomepageSeo = {
 	title: string;
 	description: string;
@@ -80,11 +95,28 @@ export type HomepageHero = {
 	};
 };
 
+export type HomepageReview = {
+	author: string;
+	quote: string;
+	rating: number;
+	url: string;
+	edit: ReviewSource["edit"];
+};
+
+/** Punteggio Google, computed from the published Recensioni Google. */
+export type HomepageReviewScore = {
+	average: number;
+	count: number;
+	profileUrl: string | null;
+};
+
 export type HomepageTourSection<TTour> = {
 	title: string;
 	subtitle?: string;
 	ctaLabel?: string;
 	tours: TTour[];
+	reviews: HomepageReview[];
+	reviewScore: HomepageReviewScore | null;
 	locale: Locale;
 	edit: {
 		tour_title?: Record<string, unknown>;
@@ -214,14 +246,29 @@ function buildFollowCards(
 	return cards.filter((card) => card.href);
 }
 
+function buildReviewScore({
+	reviews,
+	profileUrl,
+}: HomepageGoogleSource): HomepageReviewScore | null {
+	if (reviews.length === 0) return null;
+	const total = reviews.reduce((sum, { data }) => sum + data.rating, 0);
+	return {
+		average: total / reviews.length,
+		count: reviews.length,
+		profileUrl: profileUrl?.trim() || null,
+	};
+}
+
 /**
- * Build the Modello Homepage from a CMS entry + featured refs + site identity.
+ * Build the Modello Homepage from a CMS entry + featured refs + Recensioni
+ * Google + site identity.
  * Side-effect-free: callers fetch entries and render the returned model.
  */
 export function buildHomepage<TTour, TBook>(
 	home: HomepageSource,
 	featuredTours: readonly TTour[],
 	featuredBooks: readonly TBook[],
+	google: HomepageGoogleSource,
 	locale: Locale,
 	identity: HomepageIdentitySource,
 ): HomepageModel<TTour, TBook> {
@@ -246,6 +293,14 @@ export function buildHomepage<TTour, TBook>(
 			subtitle: home.data.tour_subtitle,
 			ctaLabel: home.data.tour_cta_label,
 			tours: [...featuredTours],
+			reviews: google.reviews.map(({ data, edit }) => ({
+				author: data.author_name,
+				quote: data.text,
+				rating: data.rating,
+				url: data.review_url,
+				edit: { author_name: edit.author_name, text: edit.text },
+			})),
+			reviewScore: buildReviewScore(google),
 			locale,
 			edit: {
 				tour_title: home.edit.tour_title,

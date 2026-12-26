@@ -847,6 +847,54 @@
 			]
 		},
 		{
+			"slug": "reviews",
+			"label": "Recensioni Google",
+			"labelSingular": "Recensione Google",
+			"icon": "star",
+			"sortOrder": 47,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"titleField": "author_name",
+			"fields": [
+				{
+					"slug": "author_name",
+					"label": "Autore",
+					"type": "string",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "text",
+					"label": "Testo",
+					"type": "text",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "rating",
+					"label": "Stelle",
+					"type": "integer",
+					"required": true,
+					"defaultValue": 5,
+					"validation": {
+						"min": 1,
+						"max": 5
+					},
+					"translatable": false
+				},
+				{
+					"slug": "review_url",
+					"label": "Link alla recensione su Google",
+					"type": "url",
+					"required": true,
+					"translatable": false
+				}
+			]
+		},
+		{
 			"slug": "site_globals",
 			"label": "Impostazioni sito",
 			"labelSingular": "Impostazioni sito",
@@ -1007,6 +1055,21 @@
 					"slug": "tour_cta_button_label",
 					"label": "Pulsante",
 					"type": "string"
+				},
+				{
+					"slug": "form_heading_reviews",
+					"label": "Recensioni Google",
+					"type": "boolean",
+					"required": false,
+					"defaultValue": false,
+					"widget": "form-headings:heading",
+					"translatable": false
+				},
+				{
+					"slug": "reviews_profile_url",
+					"label": "Link al profilo Google",
+					"type": "url",
+					"translatable": false
 				}
 			]
 		}

@@ -5,7 +5,6 @@ import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 import { contactFormPlugin } from "@spaghettiabc/contact-form";
 import { formHeadingsPlugin } from "@spaghettiabc/form-headings";
-import { googleReviewsPlugin } from "@spaghettiabc/google-reviews";
 import { layoutConsigliatoPlugin } from "@spaghettiabc/layout-consigliato";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
@@ -71,7 +70,6 @@ export default defineConfig({
 			plugins: [
 				contactFormPlugin({ localDefaults: !isProd }),
 				formHeadingsPlugin(),
-				googleReviewsPlugin(),
 				layoutConsigliatoPlugin(),
 				// Workers only: local Node keeps EmDash’s console provider (ADR-0009).
 				...(isProd && contactSendingIdentity

@@ -1,11 +1,8 @@
 ---
-import CompactReviewRail from "../../../integrations/google-reviews/compact-review-rail.astro";
 import TourTeaserLayout from "../../tour/teaser/tour-teaser-layout.astro";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
-import {
-	EMPTY_TOUR_GOOGLE_SOCIAL_PROOF,
-	getTourGoogleSocialProof,
-} from "../../../integrations/google-reviews/tour-google-social-proof";
+import ReviewRail from "../review-rail.astro";
+import type { HomepageReview, HomepageReviewScore } from "../homepage";
 import type { TourCtaCard } from "../../../platform/impostazioni-sito/tour-cta";
 import type { TourTeaserEntry } from "../../tour/teaser/tour-teaser-layout.astro";
 
@@ -16,6 +13,8 @@ interface Props {
 	ctaLabel?: string | null;
 	ctaCard?: TourCtaCard | null;
 	tours: TourTeaserEntry[];
+	reviews: HomepageReview[];
+	reviewScore: HomepageReviewScore | null;
 	locale?: string;
 	edit?: {
 		tour_title?: Record<string, unknown>;
@@ -29,16 +28,13 @@ const {
 	subtitle,
 	ctaCard = null,
 	tours,
+	reviews,
+	reviewScore,
 	locale: localeProp,
 	edit,
 } = Astro.props;
 
 const locale = resolveLocale(localeProp ?? Astro.currentLocale);
-// Proof only surfaces beside featured tours — skip the plugin call when empty.
-const googleSocialProof =
-	tours.length > 0
-		? await getTourGoogleSocialProof(Astro.locals, Astro.request)
-		: EMPTY_TOUR_GOOGLE_SOCIAL_PROOF;
 ---
 
 <section class="shell section sezione-tour">
@@ -77,8 +73,9 @@ const googleSocialProof =
 				/>
 
 				<div data-reveal>
-					<CompactReviewRail
-						googleSocialProof={googleSocialProof}
+					<ReviewRail
+						reviews={reviews}
+						score={reviewScore}
 						locale={locale}
 					/>
 				</div>

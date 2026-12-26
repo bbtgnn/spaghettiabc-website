@@ -3,11 +3,10 @@
  * Every handler reads first and is safe to run again, which is how conflicts and interrupted runs are handled.
  */
 import { setTimeout as sleep } from "node:timers/promises";
-import { decideHomepageField, isOwnUnfinishedEntry, isOwnUnpublishedDraft, isUnfinishedMenu, unfinishedMenuLabel, wantsPublished } from "./decide.mjs";
+import { decideField, isOwnUnfinishedEntry, isOwnUnpublishedDraft, isUnfinishedMenu, unfinishedMenuLabel, wantsPublished } from "./decide.mjs";
 import { mediaResolver } from "./media.mjs";
 
 const enc = encodeURIComponent;
-const HOMEPAGE_SLUG = "home";
 const MAX_ATTEMPTS = 4;
 const RETRYABLE = new Set(["CONFLICT", "REDIRECT_BUSY"]);
 
@@ -172,22 +171,22 @@ export function createPusher(server, { seedDir, dryRun = false }) {
 			return replaced();
 		},
 
-		async homepage({ seed, field, locale }, { replace }) {
-			await requireCollections(["homepage"]);
-			const existing = await getEntry("homepage", HOMEPAGE_SLUG, locale);
+		async field({ seed, collection, slug, field, locale }, { replace }) {
+			await requireCollections([collection]);
+			const existing = await getEntry(collection, slug, locale);
 			if (!existing) {
-				const why = (await inTrash("homepage", HOMEPAGE_SLUG, locale))
-					? "the homepage is in the trash"
-					: `there is no homepage entry with slug "${HOMEPAGE_SLUG}": create it in the admin, then run again`;
+				const why = (await inTrash(collection, slug, locale))
+					? "the entry is in the trash"
+					: `there is no ${collection} entry with slug "${slug}": create it in the admin, then run again`;
 				return replace ? failed(why) : skipped(why);
 			}
 			const { item, _rev } = existing;
-			const base = `/content/homepage/${enc(item.id)}`;
-			const action = decideHomepageField({ published: item.status === "published", ...(await versions("homepage", item)), field, seed: seed.value, replace });
+			const base = `/content/${enc(collection)}/${enc(item.id)}`;
+			const action = decideField({ published: item.status === "published", ...(await versions(collection, item)), field, seed: seed.value, replace });
 			if (action.skip) return skipped(action.skip);
 			if (!dryRun) {
 				const saved = action.write ? await write("PUT", base, { data: { [field]: await resolveMedia(seed.value) }, _rev }) : existing;
-				if (action.publish) await publish("homepage", item.id, saved._rev);
+				if (action.publish) await publish(collection, item.id, saved._rev);
 			}
 			return (replace ? replaced : created)(action.note);
 		},

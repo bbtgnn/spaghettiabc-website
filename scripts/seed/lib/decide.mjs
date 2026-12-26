@@ -53,15 +53,15 @@ export function isOwnUnpublishedDraft({ live, draft, data }) {
  * -> { write, publish, note } or { skip }
  * `live` / `draft` are the entry's data; `draft` is null when nothing is waiting to be published.
  */
-export function decideHomepageField({ published, live, draft, field, seed, replace }) {
+export function decideField({ published, live, draft, field, seed, replace }) {
 	if (published && draft && isOwnUnpublishedDraft({ live, draft, data: { [field]: seed } })) return { write: false, publish: true, note: "finished an interrupted run" };
 
 	if (!replace) {
 		if (!isEmpty(live[field])) return { skip: "already filled" };
-		if (draft && !isEmpty(draft[field])) return { skip: "already filled in the homepage's unpublished draft: publish it in the admin" };
+		if (draft && !isEmpty(draft[field])) return { skip: "already filled in the entry's unpublished draft: publish it in the admin" };
 	}
-	if (!published) return { write: true, publish: false, note: "the homepage is not published: written, not published" };
-	if (draft) return { write: true, publish: false, note: "the homepage has unpublished edits: written into that draft, publish it in the admin" };
+	if (!published) return { write: true, publish: false, note: "the entry is not published: written, not published" };
+	if (draft) return { write: true, publish: false, note: "the entry has unpublished edits: written into that draft, publish it in the admin" };
 	return { write: true, publish: true };
 }
 

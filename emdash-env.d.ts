@@ -405,6 +405,22 @@ export interface Blog {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Review {
+  id: string;
+  slug: string | null;
+  status: string;
+  author_name: string;
+  text: string;
+  rating: number;
+  review_url: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface SiteGlobal {
   id: string;
   slug: string | null;
@@ -430,6 +446,8 @@ export interface SiteGlobal {
   form_heading_tour_cta?: boolean;
   tour_cta_title?: string;
   tour_cta_button_label?: string;
+  form_heading_reviews?: boolean;
+  reviews_profile_url?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -450,6 +468,7 @@ declare module "emdash" {
     libri: Libri;
     pages: Page;
     blog: Blog;
+    reviews: Review;
     site_globals: SiteGlobal;
   }
   interface EmDashCollectionReferences {

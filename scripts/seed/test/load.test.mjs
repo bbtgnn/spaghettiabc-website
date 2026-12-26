@@ -21,8 +21,9 @@ test("real content is merged over the demo data", (t) => {
 	const seed = composeSeed(
 		seedDir(t, {
 			"seed.json": SCHEMA,
-			"demo/demo.json": { settings: { title: "T" }, content: { homepage: [{ slug: "home", data: { hero_title: "Hi" } }], pages: [{ slug: "about" }] } },
+			"demo/demo.json": { settings: { title: "T" }, content: { homepage: [{ slug: "home", data: { hero_title: "Hi" } }], site_globals: [{ slug: "site", data: { faq: [] } }], pages: [{ slug: "about" }] } },
 			"content/homepage.json": { partner_logos: ["logo"] },
+			"content/site_globals.json": { reviews_profile_url: "https://x.test" },
 			"content/menus.json": [{ name: "primary" }],
 			"content/pages/privacy-policy.md": "# Privacy policy\n\nText.\n",
 			"content/entries/recipes.json": [{ slug: "orecchiette" }],
@@ -31,6 +32,7 @@ test("real content is merged over the demo data", (t) => {
 	);
 	assert.equal(seed.settings.title, "T");
 	assert.deepEqual(seed.content.homepage[0].data, { hero_title: "Hi", partner_logos: ["logo"] });
+	assert.deepEqual(seed.content.site_globals[0].data, { faq: [], reviews_profile_url: "https://x.test" });
 	assert.deepEqual(seed.menus, [{ name: "primary" }]);
 	assert.deepEqual(seed.content.pages.map((p) => p.slug), ["about", "privacy-policy"]);
 	assert.deepEqual(seed.content.recipes, [{ slug: "orecchiette" }]);
@@ -49,6 +51,11 @@ test("an entry in both content/ and demo/ is refused", (t) => {
 		"content/pages/privacy-policy.md": "# Privacy policy\n\nText.\n",
 	});
 	assert.throws(() => composeSeed(dir), /seeded twice/);
+});
+
+test("fields for a single entry need that entry in the demo data", (t) => {
+	const dir = seedDir(t, { "seed.json": SCHEMA, "content/site_globals.json": { reviews_profile_url: "https://x.test" } });
+	assert.throws(() => composeSeed(dir), /needs a site_globals entry/);
 });
 
 test("terms need a taxonomy definition in seed.json", (t) => {

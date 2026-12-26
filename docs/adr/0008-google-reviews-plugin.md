@@ -15,4 +15,4 @@ Flavia needs more than five Google quotes on Sezione Tour, with control over whi
 - Showing Google proof in Sezione Dicono di me (logos only).
 - Hotlinking `authorPhotoUri` on public pages (visitor IP to Google without consent).
 
-**Status:** accepted. Supersedes the “nothing is fetched from Google / curated only on homepage” claim in [ADR-0004](0004-homepage-social-proof.md); that ADR’s placement of proof in Sezione Tour (not Collaborazioni) still holds.
+**Status:** superseded by [ADR-0019](0019-manual-google-reviews.md). The plugin and its code are gone.
