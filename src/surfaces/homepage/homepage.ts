@@ -97,12 +97,20 @@ export type HomepageReview = {
 	edit: ReviewSource["edit"];
 };
 
+/** Punteggio Google, computed from the published Recensioni Google. */
+export type HomepageReviewScore = {
+	average: number;
+	count: number;
+	profileUrl: string;
+};
+
 export type HomepageTourSection<TTour> = {
 	title: string;
 	subtitle?: string;
 	ctaLabel?: string;
 	tours: TTour[];
 	reviews: HomepageReview[];
+	reviewScore: HomepageReviewScore | null;
 	locale: Locale;
 	edit: {
 		tour_title?: Record<string, unknown>;
@@ -232,6 +240,21 @@ function buildFollowCards(
 	return cards.filter((card) => card.href);
 }
 
+const GOOGLE_PROFILE_URL =
+	"https://www.google.com/maps?cid=10723366905443534715";
+
+function buildReviewScore(
+	reviews: readonly ReviewSource[],
+): HomepageReviewScore | null {
+	if (reviews.length === 0) return null;
+	const total = reviews.reduce((sum, { data }) => sum + data.rating, 0);
+	return {
+		average: total / reviews.length,
+		count: reviews.length,
+		profileUrl: GOOGLE_PROFILE_URL,
+	};
+}
+
 /**
  * Build the Modello Homepage from a CMS entry + featured refs + Recensioni
  * Google + site identity.
@@ -273,6 +296,7 @@ export function buildHomepage<TTour, TBook>(
 				url: data.review_url,
 				edit: { author_name: edit.author_name, text: edit.text },
 			})),
+			reviewScore: buildReviewScore(reviews),
 			locale,
 			edit: {
 				tour_title: home.edit.tour_title,

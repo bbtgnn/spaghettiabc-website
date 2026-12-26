@@ -164,6 +164,13 @@ describe("buildHomepage", () => {
 			],
 		);
 		assert.deepEqual(tour.reviews[0]?.edit.text, { "data-edit": "Ada" });
+		assert.equal(tour.reviewScore?.average, 4.5);
+		assert.equal(tour.reviewScore?.count, 2);
+	});
+
+	it("has no Punteggio Google without Recensioni Google", () => {
+		const { tour } = buildHomepage(homeSource(), [], [], [], "en", identity);
+		assert.equal(tour.reviewScore, null);
 	});
 
 	it("defaults book CTA and SEO fallbacks; empty logos become []", () => {

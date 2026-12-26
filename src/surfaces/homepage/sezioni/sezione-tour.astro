@@ -2,7 +2,7 @@
 import TourTeaserLayout from "../../tour/teaser/tour-teaser-layout.astro";
 import { resolveLocale, t } from "../../../platform/i18n/utils";
 import ReviewRail from "../review-rail.astro";
-import type { HomepageReview } from "../homepage";
+import type { HomepageReview, HomepageReviewScore } from "../homepage";
 import type { TourCtaCard } from "../../../platform/impostazioni-sito/tour-cta";
 import type { TourTeaserEntry } from "../../tour/teaser/tour-teaser-layout.astro";
 
@@ -14,6 +14,7 @@ interface Props {
 	ctaCard?: TourCtaCard | null;
 	tours: TourTeaserEntry[];
 	reviews: HomepageReview[];
+	reviewScore: HomepageReviewScore | null;
 	locale?: string;
 	edit?: {
 		tour_title?: Record<string, unknown>;
@@ -28,6 +29,7 @@ const {
 	ctaCard = null,
 	tours,
 	reviews,
+	reviewScore,
 	locale: localeProp,
 	edit,
 } = Astro.props;
@@ -71,7 +73,11 @@ const locale = resolveLocale(localeProp ?? Astro.currentLocale);
 				/>
 
 				<div data-reveal>
-					<ReviewRail reviews={reviews} locale={locale} />
+					<ReviewRail
+						reviews={reviews}
+						score={reviewScore}
+						locale={locale}
+					/>
 				</div>
 			</>
 		)

@@ -97,7 +97,7 @@ Blocco di apertura della homepage (titolo, sottotitolo, immagine, CTA verso Cata
 _Avoid_: hero generico; confondere con editorial_hero / SchedaTourHero
 
 **Sezione Tour ed Esperienze**:
-Blocco della homepage che presenta le Esperienze in evidenza, con le Recensioni Google, e rimanda al Catalogo Tour ed Esperienze. Copy pubblico allineato al catalogo (EN «Tours & Experiences», IT «Tour ed Esperienze»).
+Blocco della homepage che presenta le Esperienze in evidenza, con Punteggio e Recensioni Google, e rimanda al Catalogo Tour ed Esperienze. Copy pubblico allineato al catalogo (EN «Tours & Experiences», IT «Tour ed Esperienze»).
 _Avoid_: Sezione Tour (nome di dominio superato); lista tour; chiamare questo blocco «Catalogo Tour ed Esperienze»; product grid
 
 **Cornice**:
@@ -120,9 +120,13 @@ _Avoid_: Sezione Collaborazioni; Credibilità; Fiducia; trust section; testimoni
 Marchio di un’azienda o organizzazione con cui Flavia ha collaborato, mostrato nella Sezione Dicono di me. Ogni logo può avere un Link CMS verso il sito o la pagina di quella collaborazione.
 _Avoid_: sponsor, cliente (salvo copy)
 
+**Punteggio Google**:
+Media delle stelle e numero delle Recensioni Google pubblicate, con link al profilo Google di Flavia, nella Sezione Tour ed Esperienze. È calcolato, non è un campo CMS: coincide con Google solo se tutte le recensioni del profilo sono inserite e pubblicate.
+_Avoid_: rating globale, score widget; campi `google_*` sulla homepage
+
 **Recensione Google**:
-Citazione da Google (autore, testo, stelle, link all’originale) che Flavia ricopia a mano nella collection `reviews`; le voci pubblicate compaiono nella Sezione Tour ed Esperienze. Il testo resta nella lingua originale. Niente foto dell’autore e niente voto complessivo ([ADR-0019](docs/adr/0019-manual-google-reviews.md)).
-_Avoid_: Testimonianza, testimonial, review widget Google; Punteggio Google (voto aggregato, rimosso)
+Citazione da Google (autore, testo, stelle, link all’originale) che Flavia ricopia a mano nella collection `reviews`; le voci pubblicate compaiono nella Sezione Tour ed Esperienze. Il testo resta nella lingua originale. Niente foto dell’autore ([ADR-0019](docs/adr/0019-manual-google-reviews.md)).
+_Avoid_: Testimonianza, testimonial, review widget Google
 
 **Blog**:
 Collezione CMS di articoli di Flavia. Ogni Articolo ha titolo e un body a blocchi editoriali (lo stesso kit delle Pagine, hero incluso). In pubblico: Catalogo Blog a `/blog` e Articolo a `/blog/{slug}`; la voce di menu sta nella navbar.
